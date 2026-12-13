@@ -1,7 +1,7 @@
 import type { FeaturePageContent } from "../../_components/site-kit/feature-page/feature-page.types";
 import { SITE_HREFS } from "../../_components/site-links/site-links.constants";
 
-const SEARCH_HREF = "/knowledgebase/case-laws";
+const SEARCH_HREF = "/case-laws";
 
 export const CASE_LAW_SEARCH = {
   slug: "case-law-search",

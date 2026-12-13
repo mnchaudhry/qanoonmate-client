@@ -25,7 +25,7 @@ const FEATURE_COPY: Record<HomeFeatureId, HomeFeatureCopy> = {
     title: 'Draft legal documents',
     paragraphs: [
       ['Choose a document, answer a few questions about the people, dates and amounts involved, and QanoonMate fills in a draft in the usual format. Review it and change what you need before you print it.'],
-      ['Drafts follow common Pakistani formats, such as a ', { text: 'rent agreement', href: SITE_HREFS.rentAgreement }, ' or an ', { text: 'affidavit', href: SITE_HREFS.affidavit }, '. For anything that will be signed and relied on, ask a lawyer to check the final version.'],
+      ['Drafts follow common Pakistani formats, such as a ', { text: 'rent agreement', href: SITE_HREFS.templates }, ' or an ', { text: 'affidavit', href: SITE_HREFS.templates }, '. For anything that will be signed and relied on, ask a lawyer to check the final version.'],
     ],
     label: 'Rent agreement',
     imageAlt: 'A laptop, an agreement on stamp paper, a rubber stamp and green sticky notes',

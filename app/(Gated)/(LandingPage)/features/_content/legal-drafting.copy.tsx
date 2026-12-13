@@ -1,7 +1,7 @@
 import type { FeaturePageContent } from "../../_components/site-kit/feature-page/feature-page.types";
 import { SITE_HREFS } from "../../_components/site-links/site-links.constants";
 
-const DRAFT_HREF = "/knowledgebase/drafts";
+const DRAFT_HREF = "/templates";
 
 export const LEGAL_DRAFTING = {
   slug: "legal-drafting",
@@ -28,7 +28,7 @@ export const LEGAL_DRAFTING = {
         "Open the rent agreement format. Fill the landlord, the tenant, the rent, the address and the dates.",
         "Read every clause before anyone signs. The draft is a starting paper. It does not register the tenancy and it does not advise you on this house.",
       ],
-      source: { label: "Rent agreement format", href: SITE_HREFS.rentAgreement },
+      source: { label: "Rent agreement format", href: SITE_HREFS.templates },
     },
   },
   zFold: {
@@ -46,7 +46,7 @@ export const LEGAL_DRAFTING = {
       ],
       points: [["Names, address, rent and dates."], ["You read the clauses."], ["Registration is a separate step."]],
       image: { src: "/home/use-business.webp", alt: "A business owner reading a contract in her office" },
-      link: { label: "Rent agreement format", href: SITE_HREFS.rentAgreement },
+      link: { label: "Rent agreement format", href: SITE_HREFS.templates },
     },
     {
       id: "affidavit",
@@ -57,7 +57,7 @@ export const LEGAL_DRAFTING = {
       ],
       points: [["The facts must be yours."], ["The oath comes after the draft."], ["Read it before you sign."]],
       image: { src: "/home/library-templates.webp", alt: "Illustrated letters and a certificate held with green paper clips" },
-      link: { label: "Affidavit format", href: SITE_HREFS.affidavit },
+      link: { label: "Affidavit format", href: SITE_HREFS.templates },
     },
     {
       id: "notice",
@@ -68,7 +68,7 @@ export const LEGAL_DRAFTING = {
       ],
       points: [["State the facts and what you want."], ["You decide whether to send it."], ["A notice is not a court case."]],
       image: { src: "/home/blog-fir.webp", alt: "A police station desk at night, a register open and a paper being handed over" },
-      link: { label: "Legal notice format", href: SITE_HREFS.legalNotice },
+      link: { label: "Legal notice format", href: SITE_HREFS.templates },
     },
     {
       id: "review",
@@ -164,21 +164,21 @@ export const LEGAL_DRAFTING = {
   blog: { title: "Formats that sit next to this draft", description: "The rent agreement, the affidavit, and the legal notice each have their own page." },
   posts: [
     {
-      href: SITE_HREFS.rentAgreement,
+      href: SITE_HREFS.templates,
       topic: "Rent",
       title: "Rent agreement format",
       excerpt: "The clauses a rent agreement usually carries, and what you fill in yourself.",
       image: { src: "/home/library-guides.webp", alt: "An illustrated path of five steps leading to a courthouse and a signed paper" },
     },
     {
-      href: SITE_HREFS.affidavit,
+      href: SITE_HREFS.templates,
       topic: "Affidavit",
       title: "Affidavit format",
       excerpt: "What an affidavit states, and why the oath comes after the draft.",
       image: { src: "/home/library-dict.webp", alt: "An open book with a green highlighter resting on a marked line" },
     },
     {
-      href: SITE_HREFS.legalNotice,
+      href: SITE_HREFS.templates,
       topic: "Notice",
       title: "Legal notice format",
       excerpt: "What a notice should say, and why sending it is still your decision.",

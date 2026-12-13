@@ -73,14 +73,12 @@ export const NAV_MENUS: SiteNavMenu[] = [
         ],
       },
       {
-        title: "Templates",
-        href: H.templates,
+        title: "More",
         links: [
-          { label: "Resignation letter", href: H.resignationLetter },
-          { label: "Experience letter", href: H.experienceLetter },
-          { label: "Affidavit", href: H.affidavit },
-          { label: "Rent agreement", href: H.rentAgreement },
-          { label: "Legal notice", href: H.legalNotice },
+          { label: "Templates", href: H.templates },
+          { label: "Who it is for", href: H.useCases },
+          { label: "Compare", href: H.compare },
+          { label: "About", href: H.about },
         ],
       },
       {
@@ -132,6 +130,7 @@ export const FOOTER_COLUMNS: SiteLinkColumn[] = [
       { label: "Constitution of Pakistan", href: H.constitution },
       { label: "Case laws", href: H.caseLaws },
       { label: "Legal dictionary", href: H.legalDictionary },
+      { label: "Templates", href: H.templates },
     ],
   },
   {
@@ -144,18 +143,6 @@ export const FOOTER_COLUMNS: SiteLinkColumn[] = [
       { label: "Succession certificate", href: H.successionCertificate },
       { label: "NTN registration", href: H.ntnRegistration },
       { label: "Company registration", href: H.companyRegistration },
-    ],
-  },
-  {
-    title: "Templates",
-    href: H.templates,
-    links: [
-      { label: "Resignation letter", href: H.resignationLetter },
-      { label: "Experience letter", href: H.experienceLetter },
-      { label: "Affidavit", href: H.affidavit },
-      { label: "Rent agreement", href: H.rentAgreement },
-      { label: "Power of attorney", href: H.powerOfAttorney },
-      { label: "Legal notice", href: H.legalNotice },
     ],
   },
   {
