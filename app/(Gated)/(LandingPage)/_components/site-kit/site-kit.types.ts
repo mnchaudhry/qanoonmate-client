@@ -43,7 +43,7 @@ export interface SiteSectionProps {
 
 export interface SiteHeroExample {
   question: string;
-  detail: string;
+  paragraphs: string[];
   source: SiteLink;
 }
 
@@ -51,6 +51,7 @@ export interface SiteHeroProps {
   breadcrumbs: SiteLink[];
   title: string;
   lead: string;
+  note?: string;
   primary: SiteLink;
   secondary?: SiteLink;
   image: SiteImage;
@@ -165,6 +166,16 @@ export interface SiteBlogsProps {
   description?: string;
   posts: SiteBlogPost[];
   guides?: SiteLink[];
+  showCta?: boolean;
+}
+
+export interface SiteCtaProps {
+  title: string;
+  body: string;
+  primary: SiteLink;
+  secondary?: SiteLink;
+  image: SiteImage;
+  analyticsSection: string;
 }
 
 export interface SiteBlogPostCardProps {

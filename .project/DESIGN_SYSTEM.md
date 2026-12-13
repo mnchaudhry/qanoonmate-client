@@ -113,7 +113,7 @@ Tailwind's scale only; no one-off pixel values.
 | 4, 8 | Inside controls and tight stacks |
 | 12, 16 | Related text, form fields |
 | 24, 32 | Between blocks inside a section |
-| 64, 96 | Between sections (`py-16 md:py-24`) |
+| 96, 144 | Between sections (`py-24 md:py-36`) |
 
 - Content sits in one centred column: `max-w-6xl` with `px-4 md:px-6`. Reading text is capped at `max-w-2xl` or `max-w-3xl`.
 - Article headings keep modest space above them: about 32px above an H2 and 16px above an H3.
@@ -167,13 +167,13 @@ Every public page is built from the shared kit in `app/(Gated)/(LandingPage)/_co
 
 | Section | Component | Notes |
 |---|---|---|
-| Hero | `site-hero` | Split hero with breadcrumb for inner pages. The home page keeps its own hero; never copy it onto another page. |
+| Hero | `site-hero` | Split hero with breadcrumb, a short note under the lead, and a sample question with its reply. The home page keeps its own hero; never copy it onto another page. |
 | Z-fold | `site-z-fold` | Alternating image and text rows, numbered, with inline links. Carries the page's secondary keywords. |
 | How it works | `site-how-it-works` | Three numbered steps, each with an illustration. |
-| Call to action | `cta-band` | Dark band mid-page with one image. Not at the very end: the newsletter block already sits above the footer. |
+| Call to action | `site-cta` | Full-width band with a background photo, above pricing. `cta-band` remains the card version. Not at the very end: the newsletter block already sits above the footer. |
 | Use cases | `site-use-cases` | Audience cards with photos, linking to `/use-cases/*`. |
 | Pricing | `site-pricing` | The three credit packages. |
-| FAQ | `site-faq` | Pinned heading with a help card, numbered rows, `FAQPage` structured data. |
+| FAQ | `site-faq` | Heading and numbered rows, `FAQPage` structured data. |
 | Blog | `site-blogs` | One featured post and four smaller ones, plus popular guides. |
 | Explore more | `site-explore-more` | Internal links with thumbnails. Always the last section before the newsletter and footer. |
 

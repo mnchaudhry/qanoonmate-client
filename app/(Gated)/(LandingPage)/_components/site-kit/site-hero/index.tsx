@@ -9,8 +9,8 @@ import { Button } from "@/components/ui/button";
 import type { SiteHeroProps } from "../site-kit.types";
 import { reveal } from "../site-kit.utils";
 
-const SiteHero = ({ breadcrumbs, title, lead, primary, secondary, image, example }: SiteHeroProps) => (
-  <section className="bg-background px-4 pb-16 pt-28 md:px-6 md:pb-20 md:pt-32">
+const SiteHero = ({ breadcrumbs, title, lead, note, primary, secondary, image, example }: SiteHeroProps) => (
+  <section className="bg-background px-4 pb-24 pt-28 md:px-6 md:pb-36 md:pt-32">
     <div className="mx-auto max-w-6xl">
       <motion.div {...reveal()}>
         <nav aria-label="Breadcrumb">
@@ -36,7 +36,10 @@ const SiteHero = ({ breadcrumbs, title, lead, primary, secondary, image, example
         <div className="mt-8 grid items-end gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
           <div className="flex flex-col gap-6">
             <h1 className="max-w-xl text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl md:text-6xl">{title}</h1>
-            <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">{lead}</p>
+            <div className="flex max-w-lg flex-col gap-3">
+              <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">{lead}</p>
+              {note && <p className="text-base leading-relaxed text-muted-foreground">{note}</p>}
+            </div>
             <div className="flex flex-wrap gap-3">
               <Button size="lg" asChild>
                 <Link href={primary.href}>
@@ -57,14 +60,22 @@ const SiteHero = ({ breadcrumbs, title, lead, primary, secondary, image, example
         </div>
       </motion.div>
       {example && (
-        <motion.div {...reveal(0.1)} className="mt-14 grid gap-4 border-t border-border pt-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.7fr)] md:items-end md:gap-16">
-          <p className="text-balance text-xl font-semibold tracking-tight text-foreground md:text-2xl">{example.question}</p>
-          <div>
-            <p className="text-sm leading-relaxed text-muted-foreground">{example.detail}</p>
-            <Link href={example.source.href} className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline">
-              {example.source.label}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+        <motion.div {...reveal(0.1)} className="mt-16 overflow-hidden rounded-xl border border-border md:mt-20">
+          <div className="grid md:grid-cols-2">
+            <div className="flex flex-col justify-between gap-8 border-b border-border p-6 md:border-b-0 md:border-r md:p-10">
+              <p className="text-balance text-2xl font-semibold tracking-tight text-foreground md:text-3xl">{example.question}</p>
+              <Link href={example.source.href} className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline">
+                {example.source.label}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <div className="flex flex-col gap-4 p-6 md:p-10">
+              {example.paragraphs.map((paragraph) => (
+                <p key={paragraph} className="text-base leading-relaxed text-muted-foreground">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           </div>
         </motion.div>
       )}

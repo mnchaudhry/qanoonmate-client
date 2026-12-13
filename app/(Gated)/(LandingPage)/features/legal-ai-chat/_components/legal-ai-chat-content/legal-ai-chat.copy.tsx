@@ -19,12 +19,16 @@ export const LEGAL_AI_CHAT_HERO = {
   ] satisfies SiteLink[],
   title: LEGAL_AI_CHAT_TITLE,
   lead: "AI lawyer Pakistan answers a question in plain words and names the statute or the judgment it used.",
+  note: "This is not legal advice on your case. You read the statute or the judgment yourself, and credits pay for the reply.",
   primary: { label: "Ask a legal question", href: ASK_HREF },
   secondary: { label: "Read the law", href: SITE_HREFS.acts },
   image: HERO_IMAGE,
   example: {
     question: "What does the law say if a cheque I was given bounces?",
-    detail: "The answer names the section. You open it and read the wording yourself.",
+    paragraphs: [
+      "The reply names Pakistan Penal Code, section 489-F. It does not decide your cheque, and it does not tell you what to file.",
+      "Open the section and read the wording. If a judgment is the source, the answer names that case, and you open the decision the same way.",
+    ],
     source: { label: "Pakistan Penal Code, section 489-F", href: SITE_HREFS.ppc },
   },
 };
@@ -206,13 +210,6 @@ export const LEGAL_AI_CHAT_POSTS: SiteBlogPost[] = [
   },
 ];
 
-export const LEGAL_AI_CHAT_GUIDES: SiteLink[] = [
-  { label: "Bail", href: SITE_HREFS.bail },
-  { label: "Nikah nama", href: SITE_HREFS.nikahNama },
-  { label: "Succession certificate", href: SITE_HREFS.successionCertificate },
-  { label: "E-stamp paper", href: SITE_HREFS.eStampPaper },
-];
-
 export const LEGAL_AI_CHAT_EXPLORE_TITLE = "More ways to use the law";
 
 export const LEGAL_AI_CHAT_EXPLORE: SiteExploreLink[] = [
@@ -259,7 +256,6 @@ export const LEGAL_AI_CHAT = {
   faqItems: LEGAL_AI_CHAT_FAQ_ITEMS,
   blog: LEGAL_AI_CHAT_BLOG,
   posts: LEGAL_AI_CHAT_POSTS,
-  guides: LEGAL_AI_CHAT_GUIDES,
   exploreTitle: LEGAL_AI_CHAT_EXPLORE_TITLE,
   explore: LEGAL_AI_CHAT_EXPLORE,
 };
