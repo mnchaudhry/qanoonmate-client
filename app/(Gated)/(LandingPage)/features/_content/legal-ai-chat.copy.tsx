@@ -1,5 +1,6 @@
-import type { SiteBlogPost, SiteExploreLink, SiteFaqItem, SiteLink, SiteStep, SiteUseCase, SiteZFoldRow } from "../../../../_components/site-kit/site-kit.types";
-import { SITE_HREFS } from "../../../../_components/site-links/site-links.constants";
+import type { FeaturePageContent } from "../../_components/site-kit/feature-page/feature-page.types";
+import type { SiteBlogPost, SiteExploreLink, SiteFaqItem, SiteLink, SiteStep, SiteUseCase, SiteZFoldRow } from "../../_components/site-kit/site-kit.types";
+import { SITE_HREFS } from "../../_components/site-links/site-links.constants";
 
 const ASK_HREF = "/chat";
 
@@ -252,9 +253,12 @@ export const LEGAL_AI_CHAT_EXPLORE: SiteExploreLink[] = [
 ];
 
 export const LEGAL_AI_CHAT = {
+  slug: "legal-ai-chat",
   path: LEGAL_AI_CHAT_PATH,
   title: LEGAL_AI_CHAT_TITLE,
   description: LEGAL_AI_CHAT_DESCRIPTION,
+  sectionId: "legal-ai-chat",
+  analyticsSection: "legal_ai_chat_cta",
   hero: LEGAL_AI_CHAT_HERO,
   zFold: LEGAL_AI_CHAT_Z_FOLD,
   rows: LEGAL_AI_CHAT_ROWS,
@@ -270,4 +274,4 @@ export const LEGAL_AI_CHAT = {
   posts: LEGAL_AI_CHAT_POSTS,
   exploreTitle: LEGAL_AI_CHAT_EXPLORE_TITLE,
   explore: LEGAL_AI_CHAT_EXPLORE,
-};
+} satisfies FeaturePageContent;

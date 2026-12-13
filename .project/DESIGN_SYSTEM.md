@@ -168,6 +168,7 @@ Every public page is built from the shared kit in `app/(Gated)/(LandingPage)/_co
 
 | Section | Component | Notes |
 |---|---|---|
+| Feature page | `feature-page` | The shared feature template: hero, z-fold, how it works, audience carousel, full-width call to action, pricing, FAQ, blog, explore. A new feature page is a content file in `features/_content` plus one line in `feature-pages.ts`. |
 | Hero | `site-hero` | Split hero with breadcrumb, a short note under the lead, and a sample question with its reply. The home page keeps its own hero; never copy it onto another page. |
 | Z-fold | `site-z-fold` | Alternating image and text rows, numbered, with inline links. Carries the page's secondary keywords. |
 | How it works | `site-how-it-works` | Three numbered steps, each with an illustration. |
