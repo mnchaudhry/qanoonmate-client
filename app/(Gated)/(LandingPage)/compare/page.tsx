@@ -1,9 +1,8 @@
-import FeaturePage from "../_components/site-kit/feature-page";
-import { featurePageMetadata } from "../_components/site-kit/feature-page/feature-page.utils";
-import { COMPARE_HUB_PAGE } from "./_content/compare-pages";
+import CompareHub from "./_components/compare-hub";
+import { compareHubMetadata, getCompareHub } from "./_content/compare.utils";
 
-export const metadata = featurePageMetadata(COMPARE_HUB_PAGE);
+export const metadata = compareHubMetadata();
 
-const ComparePage = () => <FeaturePage page={COMPARE_HUB_PAGE} />;
+const ComparePage = () => <CompareHub content={getCompareHub()} />;
 
 export default ComparePage;

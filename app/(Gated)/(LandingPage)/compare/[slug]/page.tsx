@@ -1,27 +1,24 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import FeaturePage from "../../_components/site-kit/feature-page";
-import { featurePageMetadata } from "../../_components/site-kit/feature-page/feature-page.utils";
-import { COMPARE_DETAIL_PAGES, getComparePage } from "../_content/compare-pages";
-
-type CompareSlugPageProps = { params: Promise<{ slug: string }> };
+import ComparePage from "../_components/compare-page";
+import { compareMetadata, getCompare, getCompares } from "../_content/compare.utils";
+import type { CompareRouteProps } from "./page.types";
 
 export const dynamicParams = false;
 
-export const generateStaticParams = () => COMPARE_DETAIL_PAGES.map((page) => ({ slug: page.slug }));
+export const generateStaticParams = () => getCompares().map((item) => ({ slug: item.slug }));
 
-export const generateMetadata = async ({ params }: CompareSlugPageProps): Promise<Metadata> => {
+export const generateMetadata = async ({ params }: CompareRouteProps): Promise<Metadata> => {
   const { slug } = await params;
-  const page = getComparePage(slug);
-  if (!page) return {};
-  return featurePageMetadata(page);
+  const item = getCompare(slug);
+  return item ? compareMetadata(item) : {};
 };
 
-const CompareSlugPage = async ({ params }: CompareSlugPageProps) => {
+const CompareRoute = async ({ params }: CompareRouteProps) => {
   const { slug } = await params;
-  const page = getComparePage(slug);
-  if (!page) notFound();
-  return <FeaturePage page={page} />;
+  const item = getCompare(slug);
+  if (!item) notFound();
+  return <ComparePage content={item} />;
 };
 
-export default CompareSlugPage;
+export default CompareRoute;
