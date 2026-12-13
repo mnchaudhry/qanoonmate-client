@@ -178,6 +178,6 @@ Every public page is built from the shared kit in `app/(Gated)/(LandingPage)/_co
 | Explore more | `site-explore-more` | Internal links with thumbnails. Always the last section before the newsletter and footer. |
 
 - A page type may own a different version of a section (the home page has its own hero, answer demo, law library, summaries and lawyers sections). Add it to the kit when a second page needs it.
-- Pass `tone` (`background`, `surface`, `dark`) so backgrounds alternate down the page. The newsletter is `surface` and the footer is `background`, so the last kit section should be `background`.
+- Keep the page on `background` (white). Do not stripe sections between `background` and `surface`. Use `surface` only when one band needs to sit apart, and keep `dark` for the mid-page call to action card. The newsletter is `surface` and the footer is `background`, so the last kit section stays `background`.
 - Almost every section carries an image that shows what the section says. Photos by default; illustrations for how-it-works steps. Every image has a small touch of brand green.
 - Each page has one primary keyword (H1, title, first lead) and 4 to 6 secondary keywords used in z-fold titles, FAQ and body copy.

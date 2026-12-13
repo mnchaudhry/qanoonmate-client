@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
-export type SectionTone = 'background' | 'surface' | 'dark';
+export type SectionTone = "background" | "surface" | "dark";
 
-export type SiteIconName = 'message' | 'book' | 'file' | 'scroll' | 'user' | 'scale' | 'calculator' | 'sparkles';
+export type SiteIconName = "message" | "book" | "file" | "scroll" | "user" | "scale" | "calculator" | "sparkles";
 
 export interface SiteImage {
   src: string;
@@ -41,15 +41,19 @@ export interface SiteSectionProps {
   children: ReactNode;
 }
 
+export interface SiteHeroPoint {
+  title: string;
+  body: string;
+}
+
 export interface SiteHeroProps {
   breadcrumbs: SiteLink[];
-  eyebrow: string;
   title: string;
   lead: string;
   primary: SiteLink;
   secondary?: SiteLink;
   image: SiteImage;
-  imageLabel?: string;
+  points?: SiteHeroPoint[];
 }
 
 export interface SiteZFoldRow {

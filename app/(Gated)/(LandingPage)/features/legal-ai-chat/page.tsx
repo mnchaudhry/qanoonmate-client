@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import StructuredData from "@/components/structured-data";
-import { toFaqStructuredData } from "../../_components/site-kit/site-faq/site-faq.utils";
 import CtaBand from "../../_components/site-kit/cta-band";
 import SiteBlogs from "../../_components/site-kit/site-blogs";
 import SiteExploreMore from "../../_components/site-kit/site-explore-more";
 import SiteFaq from "../../_components/site-kit/site-faq";
+import { toFaqStructuredData } from "../../_components/site-kit/site-faq/site-faq.utils";
 import SiteHero from "../../_components/site-kit/site-hero";
 import SiteHowItWorks from "../../_components/site-kit/site-how-it-works";
 import SitePricing from "../../_components/site-kit/site-pricing";
@@ -40,13 +40,13 @@ const LegalAiChatPage = () => {
         }}
       />
       <SiteHero {...LEGAL_AI_CHAT.hero} />
-      <SiteZFold id="legal-ai-chat" tone="surface" {...LEGAL_AI_CHAT.zFold} rows={LEGAL_AI_CHAT.rows} />
+      <SiteZFold id="legal-ai-chat" tone="background" {...LEGAL_AI_CHAT.zFold} rows={LEGAL_AI_CHAT.rows} />
       <SiteHowItWorks tone="background" {...LEGAL_AI_CHAT.howItWorks} steps={LEGAL_AI_CHAT.steps} />
-      <SiteUseCases tone="surface" {...LEGAL_AI_CHAT.useCases} items={LEGAL_AI_CHAT.useCaseItems} />
+      <SiteUseCases tone="background" {...LEGAL_AI_CHAT.useCases} items={LEGAL_AI_CHAT.useCaseItems} />
       <CtaBand tone="background" {...LEGAL_AI_CHAT.cta} analyticsSection="legal_ai_chat_cta" />
-      <SitePricing tone="surface" {...LEGAL_AI_CHAT.pricing} />
+      <SitePricing tone="background" {...LEGAL_AI_CHAT.pricing} />
       <SiteFaq tone="background" {...LEGAL_AI_CHAT.faq} items={LEGAL_AI_CHAT.faqItems} />
-      <SiteBlogs tone="surface" {...LEGAL_AI_CHAT.blog} posts={LEGAL_AI_CHAT.posts} guides={LEGAL_AI_CHAT.guides} />
+      <SiteBlogs tone="background" {...LEGAL_AI_CHAT.blog} posts={LEGAL_AI_CHAT.posts} guides={LEGAL_AI_CHAT.guides} />
       <SiteExploreMore tone="background" title={LEGAL_AI_CHAT.exploreTitle} links={LEGAL_AI_CHAT.explore} />
     </>
   );
