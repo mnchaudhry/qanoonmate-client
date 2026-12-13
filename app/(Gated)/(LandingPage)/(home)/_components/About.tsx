@@ -6,7 +6,7 @@ import { About as AboutImage } from '@/constants/images'
 import { motion } from 'framer-motion'
 import type { Variants } from 'framer-motion'
 import { ArrowRight, CheckCircle } from 'lucide-react'
-import SectionHeading from './SectionHeading'
+import SectionHeading from '../../_components/site-kit/section-heading'
 
 const About: React.FC = () => {
   const fadeUpVariants: Variants = {

@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUp, BookOpen, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import SectionHeading from '../SectionHeading';
+import SectionHeading from '../../../_components/site-kit/section-heading';
 import { ANSWER_DEMO_COPY, DEMO_ANSWERS } from './home-answer-demo.copy';
 import { useHomeAnswerDemo } from './use-home-answer-demo';
 

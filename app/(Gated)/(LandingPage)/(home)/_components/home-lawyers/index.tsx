@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import SectionHeading from '../SectionHeading';
+import SectionHeading from '../../../_components/site-kit/section-heading';
 import { LAWYER_SIGN_UP_HREF, LAWYERS_HREF, LAWYERS_SHOWN } from './home-lawyers.constants';
 import { LAWYERS_COPY, PRACTICE_OPTIONS } from './home-lawyers.copy';
 import LawyerCard from './lawyer-card';
@@ -15,7 +15,7 @@ const HomeLawyers = () => {
   const message = hasError ? LAWYERS_COPY.unavailable : LAWYERS_COPY.empty;
 
   return (
-    <section className="bg-background py-16 md:py-24">
+    <section className="bg-surface py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <SectionHeading eyebrow={LAWYERS_COPY.eyebrow} title={LAWYERS_COPY.title} description={LAWYERS_COPY.description} />
 

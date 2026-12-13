@@ -12,7 +12,7 @@ const SiteNewsletter = () => {
   const { email, setEmail, isSubmitting, submit, onAskClick } = useSiteNewsletter();
 
   return (
-    <section className="bg-background px-4 py-16 md:px-6 md:py-24">
+    <section className="bg-surface px-4 py-16 md:px-6 md:py-24">
       <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-foreground">
         <Image src={NEWSLETTER_IMAGE} alt={NEWSLETTER_COPY.imageAlt} fill sizes="(min-width: 1152px) 1152px, 100vw" className="object-cover object-right" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/0 md:via-black/40" />

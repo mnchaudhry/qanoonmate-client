@@ -160,3 +160,24 @@ Tailwind's scale only; no one-off pixel values.
 - Text contrast meets WCAG AA. `--muted-foreground` is the lightest text colour on white.
 - Every interactive element is reachable by keyboard and shows the focus ring.
 - Icon-only controls have an `aria-label`; menus set `aria-expanded`.
+
+## Page sections (site kit)
+
+Every public page is built from the shared kit in `app/(Gated)/(LandingPage)/_components/site-kit`. Most pages include all of these, in roughly this order:
+
+| Section | Component | Notes |
+|---|---|---|
+| Hero | `site-hero` | Split hero with breadcrumb for inner pages. The home page keeps its own hero; never copy it onto another page. |
+| Z-fold | `site-z-fold` | Alternating image and text rows, numbered, with inline links. Carries the page's secondary keywords. |
+| How it works | `site-how-it-works` | Three numbered steps, each with an illustration. |
+| Call to action | `cta-band` | Dark band mid-page with one image. Not at the very end: the newsletter block already sits above the footer. |
+| Use cases | `site-use-cases` | Audience cards with photos, linking to `/use-cases/*`. |
+| Pricing | `site-pricing` | The three credit packages. |
+| FAQ | `site-faq` | Pinned heading with a help card, numbered rows, `FAQPage` structured data. |
+| Blog | `site-blogs` | One featured post and four smaller ones, plus popular guides. |
+| Explore more | `site-explore-more` | Internal links with thumbnails. Always the last section before the newsletter and footer. |
+
+- A page type may own a different version of a section (the home page has its own hero, answer demo, law library, summaries and lawyers sections). Add it to the kit when a second page needs it.
+- Pass `tone` (`background`, `surface`, `dark`) so backgrounds alternate down the page. The newsletter is `surface` and the footer is `background`, so the last kit section should be `background`.
+- Almost every section carries an image that shows what the section says. Photos by default; illustrations for how-it-works steps. Every image has a small touch of brand green.
+- Each page has one primary keyword (H1, title, first lead) and 4 to 6 secondary keywords used in z-fold titles, FAQ and body copy.

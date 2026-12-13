@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowRight, CornerDownRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import SectionHeading from '../SectionHeading';
+import SectionHeading from '../../../_components/site-kit/section-heading';
 import { SUMMARY_MODES } from './home-summaries.constants';
 import { SUMMARIES_COPY, SUMMARY_MODE_COPY } from './home-summaries.copy';
 import SummaryPreview from './summary-preview';
