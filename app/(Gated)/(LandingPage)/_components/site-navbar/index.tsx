@@ -35,13 +35,12 @@ const SiteNavbar = () => {
           <p>You are signed in as an admin.</p>
         </div>
       ) : null}
-      {nav.openMenu ? <button type="button" aria-label="Close menu" className="fixed inset-0 z-40 hidden bg-foreground/10 lg:block" onClick={nav.closeMenus} /> : null}
       <div ref={nav.wrapRef} className="relative z-50" onPointerEnter={nav.keepMenusOpen} onPointerLeave={nav.scheduleCloseMenus}>
         <div className="border-b border-border bg-background">
           <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-6 px-4 md:px-6">
             <Logo size="sm" containerClassName="sm:hidden" />
             <Logo size="md" containerClassName="hidden sm:flex" />
-            <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
+            <nav aria-label="Main" className="relative hidden items-center gap-0.5 lg:flex">
               {NAV_MENUS.map((menu) => (
                 <NavMenuTrigger
                   key={menu.id}
@@ -64,6 +63,30 @@ const SiteNavbar = () => {
                   {link.label}
                 </Link>
               ))}
+              <AnimatePresence>
+                {nav.openMenu ? (
+                  <motion.div
+                    key="panel"
+                    id={NAV_PANEL_ID}
+                    initial={nav.reduceMotion ? false : { opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={nav.reduceMotion ? undefined : { opacity: 0, y: -4 }}
+                    transition={{ duration: nav.reduceMotion ? 0 : 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute left-0 top-full z-50 pt-2"
+                  >
+                    <div className={cn("overflow-hidden rounded-3xl border border-border bg-background shadow-md", nav.openMenu.columns.length >= 3 ? "w-[44rem]" : "w-[40rem]")}>
+                      <NavMenuPanel
+                        key={nav.openMenu.id}
+                        menu={nav.openMenu}
+                        onNavigate={(label, href) => {
+                          nav.onNavigate(label, href, { isSubLink: true });
+                          nav.closeMenus();
+                        }}
+                      />
+                    </div>
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
             </nav>
             <div className="ml-auto flex items-center gap-2">
               {nav.isAuthenticated ? (
@@ -97,32 +120,6 @@ const SiteNavbar = () => {
             </div>
           </div>
         </div>
-        <AnimatePresence>
-          {nav.openMenu ? (
-            <motion.div
-              key="panel"
-              id={NAV_PANEL_ID}
-              initial={nav.reduceMotion ? false : { opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={nav.reduceMotion ? undefined : { opacity: 0, y: -4 }}
-              transition={{ duration: nav.reduceMotion ? 0 : 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-x-0 top-full z-50 hidden px-4 pt-2 lg:block md:px-6"
-            >
-              <div className="pointer-events-none mx-auto flex max-w-6xl justify-start">
-                <div className="pointer-events-auto w-full max-w-5xl overflow-hidden rounded-3xl border border-border bg-background shadow-md">
-                  <NavMenuPanel
-                    key={nav.openMenu.id}
-                    menu={nav.openMenu}
-                    onNavigate={(label, href) => {
-                      nav.onNavigate(label, href, { isSubLink: true });
-                      nav.closeMenus();
-                    }}
-                  />
-                </div>
-              </div>
-            </motion.div>
-          ) : null}
-        </AnimatePresence>
       </div>
       <MobileNav
         open={nav.mobileOpen}

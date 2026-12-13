@@ -121,7 +121,7 @@ Tailwind's scale only; no one-off pixel values.
 
 ## Navigation
 
-- Navbar: a fixed white bar with a hairline. Logo, then Features, Law library, and Resources. Those three open one panel on hover or click, and the panel closes when the pointer leaves or Escape is pressed. Blog, Lawyers, and Pricing are links. Sign in is `outline` and Get started is `default`. Below `lg`, a menu button opens a white sheet with the same sections.
+- Navbar: a fixed white bar with a hairline. Logo, then Features, Law library, and Resources. Those three open one panel under the menu, sized to the links, on hover or click. The panel closes when the pointer leaves or Escape is pressed. Blog, Lawyers, and Pricing are links. Sign in is `outline` and Get started is `default`. Below `lg`, a menu button opens a white sheet with the same sections.
 - Footer: `--surface` band with a hairline top border, logo and one line, contact links, then link columns for every hub.
 - Links come from `app/(Gated)/(LandingPage)/_components/site-links/`. Add a page there, not in the component.
 
