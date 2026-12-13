@@ -4,10 +4,10 @@ import { useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useSelector, useDispatch } from "react-redux";
 import { AppDispatch, RootState } from "@/store/store";
-import { getClientSettings } from "@/store/reducers/clientSettingsSlice";
-import { SettingsSidebar } from "./_components/SettingsSidebar";
-import { MobileSettingsSidebar } from "./_components/MobileSettingsSidebar";
-import { SettingsContent } from "./_components/SettingsContent";
+import { getClientSettings } from "@/store/reducers/client-settings-slice";
+import { SettingsSidebar } from "./_components/settings-sidebar";
+import { MobileSettingsSidebar } from "./_components/mobile-settings-sidebar";
+import { SettingsContent } from "./_components/settings-content";
 
 const SettingsPage = () => {
 

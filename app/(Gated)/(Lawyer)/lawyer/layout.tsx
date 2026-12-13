@@ -1,8 +1,8 @@
 "use client"
 
-import LawyerNavbar from "./_components/LawyerNavbar"
-import { LawyerGuard } from "@/components/AuthGuard";
-import PageSkeleton from "@/components/skeletons/PageSkeleton";
+import LawyerNavbar from "./_components/lawyer-navbar"
+import { LawyerGuard } from "@/components/auth-guard";
+import PageSkeleton from "@/components/skeletons/page-skeleton";
 
 export default function LawyerLayout({ children }: { children: React.ReactNode }) {
 

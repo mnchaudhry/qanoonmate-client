@@ -4,8 +4,8 @@ import { useCallback, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store/store';
-import { useStateContext } from '@/context/useStateContext';
-import { useAnalytics } from '@/hooks/useAnalytics';
+import { useStateContext } from '@/context/use-state-context';
+import { useAnalytics } from '@/hooks/use-analytics';
 import { ReleaseChannel, UserRole } from '@/lib/enums';
 import type { SiteNavMenu } from '../site-links/site-links.types';
 

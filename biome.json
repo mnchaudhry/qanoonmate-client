@@ -1,0 +1,114 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": ["**", "!**/node_modules", "!**/.next", "!**/dist", "!**/build", "!**/coverage"]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 200
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "semicolons": "always",
+      "expand": "never"
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "correctness": {
+        "noUnusedImports": "error",
+        "noUnusedVariables": "warn"
+      },
+      "suspicious": {
+        "noExplicitAny": "warn",
+        "noImportCycles": "error",
+        "noConsole": {
+          "level": "warn",
+          "options": {
+            "allow": ["error", "warn"]
+          }
+        }
+      },
+      "style": {
+        "useImportType": "warn",
+        "noNonNullAssertion": "warn",
+        "noEnum": "warn",
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "filenameCases": ["kebab-case"],
+            "requireAscii": true
+          }
+        }
+      },
+      "complexity": {
+        "useArrowFunction": "off"
+      },
+      "performance": {
+        "noBarrelFile": "error",
+        "noReExportAll": "error"
+      }
+    },
+    "domains": {
+      "next": "recommended",
+      "react": "recommended"
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "plugins": [
+    {
+      "path": "./biome-plugins/module-file-names.js",
+      "includes": ["app/**", "components/**", "hooks/**", "lib/**", "wrappers/**", "store/**", "utils/**", "context/**", "constants/**"]
+    },
+    {
+      "path": "./biome-plugins/one-line-imports.js",
+      "includes": ["app/**", "components/**", "hooks/**", "lib/**", "wrappers/**", "store/**", "utils/**", "context/**", "constants/**"]
+    },
+    {
+      "path": "./biome-plugins/one-line-comments.js",
+      "includes": ["app/**", "components/**", "hooks/**", "lib/**", "wrappers/**", "store/**", "utils/**", "context/**", "constants/**"]
+    },
+    {
+      "path": "./biome-plugins/one-component-per-file.js",
+      "includes": ["components/**", "hooks/**", "wrappers/**"]
+    },
+    {
+      "path": "./biome-plugins/max-one-hook-call.js",
+      "includes": ["components/**", "wrappers/**"]
+    },
+    {
+      "path": "./biome-plugins/logic-in-hooks.grit",
+      "includes": ["components/**/*.tsx", "wrappers/**/*.tsx"]
+    },
+    {
+      "path": "./biome-plugins/types-in-types-files.grit",
+      "includes": ["app/**", "components/**", "hooks/**", "lib/**", "wrappers/**", "store/**", "utils/**", "context/**", "constants/**"]
+    },
+    {
+      "path": "./biome-plugins/constants-in-constants-files.grit",
+      "includes": ["components/**/*.tsx", "wrappers/**/*.tsx"]
+    }
+  ]
+}

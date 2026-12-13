@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { XCircle, RefreshCcw, Home, HelpCircle } from 'lucide-react';
 import SiteNavbar from '../../(LandingPage)/_components/site-navbar';
-import { useAnalytics } from '@/hooks/useAnalytics';
+import { useAnalytics } from '@/hooks/use-analytics';
 
 const PaymentCancelPage = () => {
   const router = useRouter();

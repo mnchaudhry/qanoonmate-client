@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import Logo from '@/components/Logo';
+import Logo from '@/components/logo';
 import { FOOTER_COLUMNS, FOOTER_CONTACT, FOOTER_DESCRIPTION } from '../site-links/site-links.copy';
 import { CONTACT_ICONS, FOOTER_SOCIALS } from './site-footer.constants';
 import { useSiteFooter } from './use-site-footer';

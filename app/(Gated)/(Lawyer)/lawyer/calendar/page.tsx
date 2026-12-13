@@ -3,14 +3,14 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/store/store';
-import { getMyConsultations } from '@/store/reducers/consultationSlice';
+import { getMyConsultations } from '@/store/reducers/consultation-slice';
 import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid/index.js';
 import timeGridPlugin from '@fullcalendar/timegrid/index.js';
 import interactionPlugin from '@fullcalendar/interaction/index.js';
-import EventDetailsModal from './_components/EventDetailsModal';
-import AgendaView from './_components/AgendaView';
-import DashboardPageHeader from '@/components/DashboardPageHeader';
+import EventDetailsModal from './_components/event-details-modal';
+import AgendaView from './_components/agenda-view';
+import DashboardPageHeader from '@/components/dashboard-page-header';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -20,7 +20,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { ConsultationStatus, ConsultationType } from '@/lib/enums';
 import { enumToLabel } from '@/lib/utils';
 import { IConsultation } from '@/store/types/consultation.types';
-import { StatCard } from '@/components/StatCard';
+import { StatCard } from '@/components/stat-card';
 
 export interface CalendarEvent {
   id: string;

@@ -1,7 +1,7 @@
-import { addAIMessage, finalizeStreamingMessage, incrementInteractionCount, setCurrentSessionId, setIsStreaming, setIsMetadataLoading, setStreamingMessage, updateBotMessage, updateLastModified, } from "../reducers/aiSessionSlice";
-import { addMessage, setOnlineStatus, setTypingStatus, setUnreadCount, updateRoomState, } from "../reducers/chatSlice";
-import { handleSummaryComplete, handleSummaryError, handleSummaryProgress, handleSummaryStream, } from "../reducers/summarySlice";
-import { socketNewNotification, socketMarkRead, socketMarkUnread, socketDeleteNotification, } from "../reducers/notificationSlice";
+import { addAIMessage, finalizeStreamingMessage, incrementInteractionCount, setCurrentSessionId, setIsStreaming, setIsMetadataLoading, setStreamingMessage, updateBotMessage, updateLastModified, } from "../reducers/ai-session-slice";
+import { addMessage, setOnlineStatus, setTypingStatus, setUnreadCount, updateRoomState, } from "../reducers/chat-slice";
+import { handleSummaryComplete, handleSummaryError, handleSummaryProgress, handleSummaryStream, } from "../reducers/summary-slice";
+import { socketNewNotification, socketMarkRead, socketMarkUnread, socketDeleteNotification, } from "../reducers/notification-slice";
 import store, { AppDispatch } from "../store";
 import type { AuthAuthenticateEmit, ChatError, ChatJoinRoomEmit, ChatLeaveRoomEmit, ChatMarkReadEmit, ChatMessageRead, ChatNewMessage, ChatSendMessageEmit, ChatStopTypingEmit, ChatTypingEmit, ChatUserJoined, ChatUserStopTyping, ChatUserTyping, ModelChatMessageEmit, ModelMessageReceived, ModelMessageStream, ModelSessionStarted, ModelStartChatEmit, ModelUpdateTitleEmit, SummaryComplete, SummaryError, SummaryProgress, SummarySubmitEmit, } from "../types/socket";
 

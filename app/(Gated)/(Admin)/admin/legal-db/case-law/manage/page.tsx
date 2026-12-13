@@ -1,4 +1,4 @@
-import { PageHeader } from '@/app/(Gated)/(Admin)/_components/PageHeader';
+import { PageHeader } from '@/app/(Gated)/(Admin)/_components/page-header';
 import React from 'react';
 
 const ManageCaseLawsPage = () => (

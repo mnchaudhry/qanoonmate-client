@@ -2,13 +2,13 @@ import type React from "react";
 import type { Metadata } from "next";
 import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
-import StateProvider from "@/wrappers/StateProvider";
+import StateProvider from "@/wrappers/state-provider";
 import { Toaster } from "react-hot-toast";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
-import AnalyticsProvider from "@/wrappers/AnalyticsProvider";
-import PostHogProvider from "@/wrappers/PostHogProvider";
+import AnalyticsProvider from "@/wrappers/analytics-provider";
+import PostHogProvider from "@/wrappers/post-hog-provider";
 
 const inter = Inter({
   subsets: ["latin"],

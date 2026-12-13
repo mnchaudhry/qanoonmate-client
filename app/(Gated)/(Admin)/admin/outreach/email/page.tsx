@@ -1,14 +1,14 @@
 'use client'
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { PageHeader } from '../../../_components/PageHeader'
+import { PageHeader } from '../../../_components/page-header'
 import { AppDispatch, RootState } from '@/store/store'
-import { sendAdminEmail as sendAdminEmailThunk } from '@/store/reducers/emailSlice'
-import EmailFilters from './_components/EmailFilters'
-import { EmailComposer } from './_components/EmailComposer'
-import { UsersPickTable } from './_components/UsersPickTable'
+import { sendAdminEmail as sendAdminEmailThunk } from '@/store/reducers/email-slice'
+import EmailFilters from './_components/email-filters'
+import { EmailComposer } from './_components/email-composer'
+import { UsersPickTable } from './_components/users-pick-table'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { useDebounce } from '@/hooks/useDebounce'
+import { useDebounce } from '@/hooks/use-debounce'
 
 export default function AdminEmailPage() {
 

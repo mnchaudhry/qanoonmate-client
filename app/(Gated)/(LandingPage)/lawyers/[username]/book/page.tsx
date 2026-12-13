@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "next/navigation";
 import { AppDispatch, RootState } from "@/store/store";
-import { getLawyerByUsername } from "@/store/reducers/lawyerSlice";
-import BookingHeader from "./_components/BookingHeader";
-import BookingForm from "./_components/BookingForm";
-import BookingSummary from "./_components/BookingSummary";
+import { getLawyerByUsername } from "@/store/reducers/lawyer-slice";
+import BookingHeader from "./_components/booking-header";
+import BookingForm from "./_components/booking-form";
+import BookingSummary from "./_components/booking-summary";
 
 export default function BookConsultationPage() {
 

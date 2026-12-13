@@ -4,17 +4,17 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/store/store';
-import { getConsultationById } from '@/store/reducers/consultationSlice';
+import { getConsultationById } from '@/store/reducers/consultation-slice';
 
 // Import components
-import Header from './_components/Header';
-import LawyerInformation from './_components/LawyerInformation';
-import ConsultationDetails from './_components/ConsultationDetails';
-import ConsultationPurpose from './_components/ConsultationPurpose';
-import AttachmentsSection from './_components/AttachmentsSection';
-import StatusAndActions from './_components/StatusAndActions';
-import FeedbackSection from './_components/FeedbackSection';
-import RemindersSection from './_components/RemindersSection';
+import Header from './_components/header';
+import LawyerInformation from './_components/lawyer-information';
+import ConsultationDetails from './_components/consultation-details';
+import ConsultationPurpose from './_components/consultation-purpose';
+import AttachmentsSection from './_components/attachments-section';
+import StatusAndActions from './_components/status-and-actions';
+import FeedbackSection from './_components/feedback-section';
+import RemindersSection from './_components/reminders-section';
 import { IConsultation } from '@/store/types/consultation.types';
 
 export default function ConsultationDetailPage() {

@@ -1,6 +1,6 @@
 import { APIClient } from './axios';
 import { AppDispatch, RootState } from '../store';
-import { refreshToken as refreshTokenThunk, logout as logoutThunk } from '../reducers/authSlice';
+import { refreshToken as refreshTokenThunk, logout as logoutThunk } from '../reducers/auth-slice';
 import { track, trackApiError } from '@/utils/analytics';
 
 // --- Token/Session Management ---

@@ -1,17 +1,17 @@
 "use client";
 
 import React, { useCallback, useEffect, useState, useMemo } from 'react';
-import { PageHeader } from '../../_components/PageHeader';
-import ConsultationStats from './_components/ConsultationStats';
-import ConsultationPagination from './_components/ConsultationPagination';
+import { PageHeader } from '../../_components/page-header';
+import ConsultationStats from './_components/consultation-stats';
+import ConsultationPagination from './_components/consultation-pagination';
 import { Button } from '@/components/ui/button';
 import { RefreshCw } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '@/store/store';
-import { getMyConsultations } from '@/store/reducers/consultationSlice';
+import { getMyConsultations } from '@/store/reducers/consultation-slice';
 import { cn } from '@/lib/utils';
-import ConsultationFilters from './_components/ConsultationFilters';
-import ConsultationList from './_components/ConsultationList';
-import ViewToggle from '@/components/ViewToggle';
+import ConsultationFilters from './_components/consultation-filters';
+import ConsultationList from './_components/consultation-list';
+import ViewToggle from '@/components/view-toggle';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { ConsultationStatus } from '@/lib/enums';

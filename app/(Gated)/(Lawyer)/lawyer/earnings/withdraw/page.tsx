@@ -8,9 +8,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Wallet, DollarSign, CheckCircle, Clock, XCircle, CreditCard, Building2 } from 'lucide-react';
 import { format } from 'date-fns';
-import DashboardPageHeader from '@/components/DashboardPageHeader';
+import DashboardPageHeader from '@/components/dashboard-page-header';
 import { toast } from 'sonner';
-import { useAnalytics } from '@/hooks/useAnalytics';
+import { useAnalytics } from '@/hooks/use-analytics';
 
 const WithdrawPaymentsPage = () => {
 

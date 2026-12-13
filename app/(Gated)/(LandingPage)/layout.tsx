@@ -3,7 +3,7 @@
 import React, { ReactNode } from 'react'
 import SiteNavbar from './_components/site-navbar'
 import SiteFooter from './_components/site-footer'
-import NewsLetter from './_components/Newsletter'
+import NewsLetter from './_components/newsletter'
 import { usePathname } from 'next/navigation'
 
 const LandingPageLayout = ({ children }: { children: ReactNode }) => {

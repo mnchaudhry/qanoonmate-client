@@ -1,5 +1,5 @@
 import React from 'react'
-import { PageHeader } from '@/app/(Gated)/(Admin)/_components/PageHeader';
+import { PageHeader } from '@/app/(Gated)/(Admin)/_components/page-header';
 
 const Admin = () => {
 

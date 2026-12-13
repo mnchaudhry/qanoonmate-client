@@ -1,5 +1,7 @@
-# Types
+# Types in `.types.ts`
 
-Follow `.project/preferences/file-conventions.md`.
+Every `type` and `interface` lives in a colocated `<name>.types.ts`. Enforced by `biome-plugins/types-in-types-files.grit`.
 
-Every shared `type` and `interface` lives in a colocated `<name>.types.ts`. Component-only props may stay in the `.tsx` that renders them until another file needs them.
+A component's own `*Props` type may stay in its `index.tsx`.
+
+Do not use a bare `types.ts` filename. Use `<name>.types.ts`. A type-only re-export from a `.types.ts` file is allowed. A value re-export is not.

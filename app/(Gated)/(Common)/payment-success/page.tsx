@@ -7,9 +7,9 @@ import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { CheckCircle2, Loader2, Receipt } from 'lucide-react';
 import dynamic from 'next/dynamic';
-const ReceiptComponent = dynamic(() => import('@/components/Receipt'), { ssr: false });
+const ReceiptComponent = dynamic(() => import('@/components/receipt'), { ssr: false });
 import SiteNavbar from '../../(LandingPage)/_components/site-navbar';
-import { useAnalytics } from '@/hooks/useAnalytics';
+import { useAnalytics } from '@/hooks/use-analytics';
 
 const PaymentSuccessPage = () => {
 

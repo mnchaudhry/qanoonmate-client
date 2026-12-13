@@ -4,11 +4,11 @@ import React, { FormEvent, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import toast from 'react-hot-toast';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { resetPassword } from '@/store/reducers/authSlice';
+import { resetPassword } from '@/store/reducers/auth-slice';
 import { AppDispatch } from '@/store/store';
 import { UserRole } from '@/lib/enums';
-import localStorageManager from '@/utils/localStorage';
-import { useAnalytics } from '@/hooks/useAnalytics';
+import localStorageManager from '@/utils/local-storage';
+import { useAnalytics } from '@/hooks/use-analytics';
 
 const NewPassword: React.FC = () => {
 

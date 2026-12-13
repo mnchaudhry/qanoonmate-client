@@ -3,13 +3,13 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/store/store';
-import { getMyClients } from '@/store/reducers/lawyerSlice';
-import ClientsHeader from './_components/ClientsHeader';
-import ClientsTable, { Client } from './_components/ClientsTable';
+import { getMyClients } from '@/store/reducers/lawyer-slice';
+import ClientsHeader from './_components/clients-header';
+import ClientsTable, { Client } from './_components/clients-table';
 import { Pagination } from '@/components/ui/pagination';
 import { Users, UserCheck, UserX, TrendingUp } from 'lucide-react';
-import DashboardPageHeader from '@/components/DashboardPageHeader';
-import { StatCard } from '@/components/StatCard';
+import DashboardPageHeader from '@/components/dashboard-page-header';
+import { StatCard } from '@/components/stat-card';
 
 const PAGE_SIZE = 9;
 const FILTERS = ['All', 'Active', 'Inactive'];

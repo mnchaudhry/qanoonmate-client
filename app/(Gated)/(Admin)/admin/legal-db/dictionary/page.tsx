@@ -3,19 +3,19 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState, AppDispatch } from "@/store/store";
-import { fetchAdminDictionaryTerms, createAdminDictionaryTerm, updateAdminDictionaryTerm, deleteAdminDictionaryTerm, verifyAdminDictionaryTerm, } from "@/store/reducers/dictionarySlice";
+import { fetchAdminDictionaryTerms, createAdminDictionaryTerm, updateAdminDictionaryTerm, deleteAdminDictionaryTerm, verifyAdminDictionaryTerm, } from "@/store/reducers/dictionary-slice";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Trash2, PlusCircle, CheckCircle, Edit2 } from "lucide-react";
-import AddDictionaryTermModal from './_components/AddDictionaryTermModal';
+import AddDictionaryTermModal from './_components/add-dictionary-term-modal';
 import AlertModal from '@/components/alert-modal';
 import { Pagination } from '@/components/ui/pagination';
 import { LawCategory } from '@/lib/enums';
-import { PageHeader } from '@/app/(Gated)/(Admin)/_components/PageHeader';
+import { PageHeader } from '@/app/(Gated)/(Admin)/_components/page-header';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
 import { enumToLabel } from '@/lib/utils'
-import SearchBar from '@/components/SearchBar'
+import SearchBar from '@/components/search-bar'
 
 const LETTERS = Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i));
 const PAGE_SIZE = 20;

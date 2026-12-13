@@ -5,12 +5,12 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowUpRight, ArrowDownLeft, DollarSign, Filter, Loader2 } from 'lucide-react';
 import { format } from 'date-fns';
-import DashboardPageHeader from '@/components/DashboardPageHeader';
+import DashboardPageHeader from '@/components/dashboard-page-header';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/store/store';
-import { getPayments, getPaymentStats } from '@/store/reducers/paymentSlice';
+import { getPayments, getPaymentStats } from '@/store/reducers/payment-slice';
 import { PaymentType, PaymentStatus } from '@/lib/enums';
 
 const TransactionHistoryPage = () => {

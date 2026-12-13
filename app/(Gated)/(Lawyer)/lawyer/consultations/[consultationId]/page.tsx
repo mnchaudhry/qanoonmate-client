@@ -3,20 +3,20 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "@/store/store";
-import { getConsultationById, confirmConsultation, startConsultation, completeConsultation, cancelConsultation, addNote, uploadDocument, } from "@/store/reducers/consultationSlice";
+import { getConsultationById, confirmConsultation, startConsultation, completeConsultation, cancelConsultation, addNote, uploadDocument, } from "@/store/reducers/consultation-slice";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowLeft, AlertCircle } from "lucide-react";
-import ConsultationHeader from "./_components/ConsultationHeader";
-import ConsultationDetails from "./_components/ConsultationDetails";
-import Documents from "./_components/Documents";
-import Notes from "./_components/Notes";
-import Timeline from "./_components/Timeline";
+import ConsultationHeader from "./_components/consultation-header";
+import ConsultationDetails from "./_components/consultation-details";
+import Documents from "./_components/documents";
+import Notes from "./_components/notes";
+import Timeline from "./_components/timeline";
 import { Card, CardContent } from "@/components/ui/card";
 import { ConsultationStatus } from "@/lib/enums";
 import toast from "react-hot-toast";
 import AlertModal from "@/components/alert-modal";
-import { useAnalytics } from "@/hooks/useAnalytics";
+import { useAnalytics } from "@/hooks/use-analytics";
 
 export default function ConsultationDetailPage() {
 

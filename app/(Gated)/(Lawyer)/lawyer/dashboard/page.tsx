@@ -1,14 +1,14 @@
 "use client"
 
-import DashboardHeader from './_components/DashboardHeader'
-import OverviewStats from './_components/OverviewStats'
-import ConsultationRequests from './_components/ConsultationRequests'
-import CalendarSchedule from './_components/CalendarSchedule'
-import PendingActions from './_components/PendingActions'
-import ActivityLog from './_components/ActivityLog'
-import ClientFeedback from './_components/ClientFeedback'
-import QuickActions from './_components/QuickActions'
-import ProfileProgress from './_components/ProfileProgress'
+import DashboardHeader from './_components/dashboard-header'
+import OverviewStats from './_components/overview-stats'
+import ConsultationRequests from './_components/consultation-requests'
+import CalendarSchedule from './_components/calendar-schedule'
+import PendingActions from './_components/pending-actions'
+import ActivityLog from './_components/activity-log'
+import ClientFeedback from './_components/client-feedback'
+import QuickActions from './_components/quick-actions'
+import ProfileProgress from './_components/profile-progress'
 
 export default function LawyerDashboard() {
 

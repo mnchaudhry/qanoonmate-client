@@ -3,19 +3,19 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState, AppDispatch } from "@/store/store";
-import { fetchAdminFaqs, createAdminFaq, updateAdminFaq, deleteAdminFaq, verifyAdminFaq, } from "@/store/reducers/faqSlice";
+import { fetchAdminFaqs, createAdminFaq, updateAdminFaq, deleteAdminFaq, verifyAdminFaq, } from "@/store/reducers/faq-slice";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Trash2, CheckCircle, Edit2, PlusCircle } from "lucide-react";
-import AddFaqModal from './_components/AddFaqModal';
+import AddFaqModal from './_components/add-faq-modal';
 import AlertModal from '@/components/alert-modal';
 import { LawCategory } from '@/lib/enums';
 import { Pagination } from '@/components/ui/pagination';
-import { PageHeader } from '@/app/(Gated)/(Admin)/_components/PageHeader';
+import { PageHeader } from '@/app/(Gated)/(Admin)/_components/page-header';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
 import { enumToLabel } from '@/lib/utils'
-import SearchBar from '@/components/SearchBar'
+import SearchBar from '@/components/search-bar'
 
 const PAGE_SIZE = 40;
 

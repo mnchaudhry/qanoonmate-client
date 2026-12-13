@@ -1,4 +1,4 @@
-import NotificationsPage from "@/components/NotificationsPage";
+import NotificationsPage from "@/components/notifications-page";
 
 export default function AdminNotifications() {
   return <NotificationsPage />;

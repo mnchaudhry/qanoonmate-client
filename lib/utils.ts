@@ -1,11 +1,11 @@
 import { clsx, type ClassValue } from "clsx"
 import toast from "react-hot-toast"
 import { twMerge } from "tailwind-merge"
-import { SidebarChatItem } from "@/store/reducers/aiSessionSlice"
+import { SidebarChatItem } from "@/store/reducers/ai-session-slice"
 import { AIChatSession } from "@/store/types/api"
-import { logout } from "@/store/reducers/authSlice"
+import { logout } from "@/store/reducers/auth-slice"
 import { AppDispatch } from "@/store/store"
-import localStorageManager from "@/utils/localStorage"
+import localStorageManager from "@/utils/local-storage"
 import { format, isToday, isTomorrow, isYesterday, parseISO } from 'date-fns'
 
 export function cn(...inputs: ClassValue[]) {

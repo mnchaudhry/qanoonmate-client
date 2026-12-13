@@ -1,13 +1,13 @@
 "use client"
 
 import React from 'react'
-import DashboardHeader from './_components/DashboardHeader'
-import UpcomingConsultations from './_components/UpcomingConsultations'
-import RecentMessages from './_components/RecentMessages'
-import QuickActions from './_components/QuickActions'
-import LegalGuides from './_components/LegalGuides'
-import ConsultationStats from './_components/ConsultationStats'
-import Notifications from './_components/Notifications'
+import DashboardHeader from './_components/dashboard-header'
+import UpcomingConsultations from './_components/upcoming-consultations'
+import RecentMessages from './_components/recent-messages'
+import QuickActions from './_components/quick-actions'
+import LegalGuides from './_components/legal-guides'
+import ConsultationStats from './_components/consultation-stats'
+import Notifications from './_components/notifications'
 
 const DashboardPage = () => {
   return (

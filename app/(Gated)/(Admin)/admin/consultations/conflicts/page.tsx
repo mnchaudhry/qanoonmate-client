@@ -1,9 +1,12 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { ConflictsFilterActionBar, ConflictsTable, ConflictDetailModal, BulkActionsBar } from './_components'
+import ConflictsFilterActionBar from "./_components/conflicts-filter-action-bar"
+import ConflictsTable from "./_components/conflicts-table"
+import ConflictDetailModal from "./_components/conflict-detail-modal"
+import BulkActionsBar from "./_components/bulk-actions-bar"
 import { Conflict } from './_components/types'
-import { PageHeader } from '@/app/(Gated)/(Admin)/_components/PageHeader'
+import { PageHeader } from '@/app/(Gated)/(Admin)/_components/page-header'
 
 const PAGE_SIZE = 10
 

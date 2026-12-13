@@ -3,19 +3,19 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState, AppDispatch } from '@/store/store';
-import { getQCBalance, getQCPackages, getQCTransactionHistory, purchaseQC } from '@/store/reducers/creditSlice';
+import { getQCBalance, getQCPackages, getQCTransactionHistory, purchaseQC } from '@/store/reducers/credit-slice';
 import { Card, CardContent } from '@/components/ui/card';
 import { IQCPackage } from '@/store/types/credits.types';
-import { useAuthGuard } from '@/hooks/useAuthGuard';
-import SignInModal from '@/components/auth/SignInModal';
+import { useAuthGuard } from '@/hooks/use-auth-guard';
+import SignInModal from '@/components/auth/sign-in-modal';
 import { toast } from 'sonner';
-import DashboardPageHeader from '@/components/DashboardPageHeader';
-import { BalanceCard } from './_components/BalanceCard';
-import { QuickStats } from './_components/QuickStats';
-import { CreditPackageCard } from './_components/CreditPackageCard';
-import { TransactionItem } from './_components/TransactionItem';
-import { EmptyTransactions } from './_components/EmptyTransactions';
-import { useAnalytics } from '@/hooks/useAnalytics';
+import DashboardPageHeader from '@/components/dashboard-page-header';
+import { BalanceCard } from './_components/balance-card';
+import { QuickStats } from './_components/quick-stats';
+import { CreditPackageCard } from './_components/credit-package-card';
+import { TransactionItem } from './_components/transaction-item';
+import { EmptyTransactions } from './_components/empty-transactions';
+import { useAnalytics } from '@/hooks/use-analytics';
 
 const WalletPage = () => {
 

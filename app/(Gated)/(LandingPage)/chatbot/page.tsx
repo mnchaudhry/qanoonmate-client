@@ -1,15 +1,15 @@
 'use client'
 
 import React from 'react'
-import LandingPageHeader from '../_components/LandingPageHeader'
-import ChatDemo from './_components/ChatDemo'
-import ChatFeatures from './_components/ChatFeatures'
-import UseCases from './_components/UseCases'
-import Testimonials from './_components/Testimonials'
-import ChatbotFAQs from './_components/ChatbotFAQs'
-import ChatbotCTA from './_components/ChatbotCTA'
-import SecurityAndPrivacy from './_components/SecurityAndPrivacy'
-import HowItWorks from './_components/HowItWorks'
+import LandingPageHeader from '../_components/landing-page-header'
+import ChatDemo from './_components/chat-demo'
+import ChatFeatures from './_components/chat-features'
+import UseCases from './_components/use-cases'
+import Testimonials from './_components/testimonials'
+import ChatbotFAQs from './_components/chatbot-faqs'
+import ChatbotCTA from './_components/chatbot-cta'
+import SecurityAndPrivacy from './_components/security-and-privacy'
+import HowItWorks from './_components/how-it-works'
 
 export default function ChatbotPage() {
   return (

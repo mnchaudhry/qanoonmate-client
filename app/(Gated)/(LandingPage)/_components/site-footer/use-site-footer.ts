@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback } from 'react';
-import { useAnalytics } from '@/hooks/useAnalytics';
+import { useAnalytics } from '@/hooks/use-analytics';
 
 export const useSiteFooter = () => {
   const { trackCTA } = useAnalytics();

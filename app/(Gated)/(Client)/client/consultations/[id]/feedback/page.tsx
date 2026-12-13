@@ -8,12 +8,12 @@ import { Button } from "@/components/ui/button";
 import { ChevronLeft, AlertCircle } from "lucide-react";
 
 // Import Components
-import ConsultationSummary from "./_components/ConsultationSummary";
-import RatingSection from "./_components/RatingSection";
-import ReviewTextArea from "./_components/ReviewTextArea";
-import PrivacyAndConsent from "./_components/PrivacyAndConsent";
-import AttachmentsUpload from "./_components/AttachmentsUpload";
-import SubmitButton from "./_components/SubmitButton";
+import ConsultationSummary from "./_components/consultation-summary";
+import RatingSection from "./_components/rating-section";
+import ReviewTextArea from "./_components/review-text-area";
+import PrivacyAndConsent from "./_components/privacy-and-consent";
+import AttachmentsUpload from "./_components/attachments-upload";
+import SubmitButton from "./_components/submit-button";
 import { IConsultation } from "@/store/types/consultation.types";
 
 export default function ConsultationFeedbackPage() {

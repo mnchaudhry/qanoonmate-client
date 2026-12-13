@@ -1,10 +1,10 @@
 "use client";
-import { PageHeader } from '@/app/(Gated)/(Admin)/_components/PageHeader';
+import { PageHeader } from '@/app/(Gated)/(Admin)/_components/page-header';
 import React, { useEffect, useState } from 'react';
 import { APIClient } from '@/store/api/axios';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { StatCard, StatCardSkeleton } from '@/components/StatCard';
+import { StatCard, StatCardSkeleton } from '@/components/stat-card';
 import { BarChart3 } from 'lucide-react';
 
 const PlatformUsageAnalyticsPage = () => {

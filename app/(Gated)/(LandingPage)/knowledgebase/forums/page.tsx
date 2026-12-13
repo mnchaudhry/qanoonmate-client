@@ -1,8 +1,8 @@
 "use client"
 
 import React from 'react'
-import LandingPageHeader from '../../_components/LandingPageHeader'
-import ComingSoon from '@/components/ComingSoon'
+import LandingPageHeader from '../../_components/landing-page-header'
+import ComingSoon from '@/components/coming-soon'
 
 const LegalForums = () => {
     return (

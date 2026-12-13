@@ -1,9 +1,9 @@
 'use client'
 
 import React from 'react'
-import LandingPageHeader from '../_components/LandingPageHeader'
-import Blogs from './_components/Blogs'
-import News from './_components/News'
+import LandingPageHeader from '../_components/landing-page-header'
+import Blogs from './_components/blogs'
+import News from './_components/news'
 
 const BlogsAndNews = () => {
 

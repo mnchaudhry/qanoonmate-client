@@ -6,11 +6,11 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Clock, DollarSign, Calendar, FileText, Send, Loader2 } from 'lucide-react';
 import { format } from 'date-fns';
-import DashboardPageHeader from '@/components/DashboardPageHeader';
+import DashboardPageHeader from '@/components/dashboard-page-header';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/store/store';
-import { getPayments, getPaymentStats } from '@/store/reducers/paymentSlice';
+import { getPayments, getPaymentStats } from '@/store/reducers/payment-slice';
 import { PaymentStatus } from '@/lib/enums';
 
 const PendingPaymentsPage = () => {

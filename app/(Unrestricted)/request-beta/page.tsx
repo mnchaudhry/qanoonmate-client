@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
 import { UserRole } from '@/lib/enums'
-import { submitBetaRequest } from '@/store/reducers/betaRequestSlice'
+import { submitBetaRequest } from '@/store/reducers/beta-request-slice'
 import Link from 'next/link'
 
 export default function RequestBetaPage() {

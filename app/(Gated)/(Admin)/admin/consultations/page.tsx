@@ -1,14 +1,16 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
-import ViewConsultationModal from './_components/ViewConsultationModal'
+import ViewConsultationModal from './_components/view-consultation-modal'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState, AppDispatch } from '@/store/store'
-import { getConsultations, confirmConsultation, startConsultation, completeConsultation, markAsNoShow, cancelConsultation } from '@/store/reducers/consultationSlice'
+import { getConsultations, confirmConsultation, startConsultation, completeConsultation, markAsNoShow, cancelConsultation } from '@/store/reducers/consultation-slice'
 import AlertModal from '@/components/alert-modal'
-import { ConsultationsFilterActionBar, ConsultationsTable, ConsultationsSummaryStats } from './_components'
-import { PageHeader } from '../../_components/PageHeader'
-import AdminSkeleton from '@/components/skeletons/AdminPageSkeleton'
+import ConsultationsFilterActionBar from "./_components/consultations-filter-action-bar"
+import ConsultationsTable from "./_components/consultations-table"
+import ConsultationsSummaryStats from "./_components/consultations-summary-stats"
+import { PageHeader } from '../../_components/page-header'
+import AdminSkeleton from '@/components/skeletons/admin-page-skeleton'
 import { IConsultation } from '@/store/types/consultation.types'
 import { ConsultationStatus } from '@/lib/enums'
 

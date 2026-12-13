@@ -1,7 +1,7 @@
 'use client'
 
-import AdminSkeleton from '@/components/skeletons/AdminPageSkeleton'
-import { PageHeader } from '@/app/(Gated)/(Admin)/_components/PageHeader';
+import AdminSkeleton from '@/components/skeletons/admin-page-skeleton'
+import { PageHeader } from '@/app/(Gated)/(Admin)/_components/page-header';
 import React, { useState, useEffect } from 'react';
 
 const PlatformSettingsPage = () => {

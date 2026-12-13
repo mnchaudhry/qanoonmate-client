@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import ComingSoonWrapper from '@/wrappers/ComingSoonWrapper';
+import ComingSoonWrapper from '@/wrappers/coming-soon-wrapper';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 

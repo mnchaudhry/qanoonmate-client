@@ -2,11 +2,11 @@
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { PageHeader } from '../../../_components/PageHeader'
+import { PageHeader } from '../../../_components/page-header'
 import { AppDispatch, RootState } from '@/store/store'
-import { fetchNewsletterSubscribers, setNewsletterPage, setNewsletterParams, updateNewsletterSubscriber, deleteNewsletterSubscriber } from '@/store/reducers/newsletterSlice'
-import NewsletterFilters from './_components/NewsletterFilters'
-import NewsletterTable from './_components/NewsletterTable'
+import { fetchNewsletterSubscribers, setNewsletterPage, setNewsletterParams, updateNewsletterSubscriber, deleteNewsletterSubscriber } from '@/store/reducers/newsletter-slice'
+import NewsletterFilters from './_components/newsletter-filters'
+import NewsletterTable from './_components/newsletter-table'
 import { Pagination } from '@/components/ui/pagination'
 
 function useDebounced<T>(value: T, delay = 500) {

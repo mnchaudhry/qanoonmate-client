@@ -10,9 +10,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Settings, Shield, Bell, Activity, ChevronLeft, Palette, CreditCard, } from "lucide-react";
 
-import SecuritySettings from "../profile/_components/SecuritySettings";
-import NotificationPreferences from "../profile/_components/NotificationPreferences";
-import ActivityHistory from "../profile/_components/ActivityHistory";
+import SecuritySettings from "../profile/_components/security-settings";
+import NotificationPreferences from "../profile/_components/notification-preferences";
+import ActivityHistory from "../profile/_components/activity-history";
 
 export default function SettingsPage() {
     const authUser = useSelector((state: RootState) => (state as any)?.auth?.user as IUser | undefined);

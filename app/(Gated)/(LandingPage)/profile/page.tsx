@@ -12,7 +12,7 @@ import { Separator } from "@/components/ui/separator";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { User as UserIcon, Shield, Bell, Settings, Edit3, Camera, Calendar, MessageSquare, FileText, Star, MapPin, Globe, Phone, ChevronRight, ExternalLink } from "lucide-react";
 
-import PersonalInfo from "./_components/PersonalInfo";
+import PersonalInfo from "./_components/personal-info";
 import Image from "next/image";
 
 interface ProfileStats {

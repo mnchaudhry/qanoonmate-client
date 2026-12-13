@@ -6,16 +6,16 @@ import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, Tabl
 import { Trash2, PlusCircle, Edit2, Download } from 'lucide-react'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState, AppDispatch } from '@/store/store'
-import { fetchCaseLaws, deleteCaseLawThunk } from '@/store/reducers/caseLawSlice'
+import { fetchCaseLaws, deleteCaseLawThunk } from '@/store/reducers/case-law-slice'
 import { LawCategory } from '@/lib/enums'
-import AddCaseLawModal from './_components/AddCaseLawModal'
+import AddCaseLawModal from './_components/add-case-law-modal'
 import AlertModal from '@/components/alert-modal'
 import { Pagination } from '@/components/ui/pagination'
 import { CaseLaw } from '@/store/types/api'
-import { PageHeader } from '@/app/(Gated)/(Admin)/_components/PageHeader'
+import { PageHeader } from '@/app/(Gated)/(Admin)/_components/page-header'
 import { Select, SelectItem, SelectTrigger, SelectContent, SelectValue } from '@/components/ui/select'
 import { enumToLabel } from '@/lib/utils'
-import SearchBar from '@/components/SearchBar'
+import SearchBar from '@/components/search-bar'
 
 const PAGE_SIZE = 40;
 

@@ -20,7 +20,7 @@ When someone says "remember this", "guideline", "preference", or "always do this
 
 Structural code rules live in `.agents/rules/`. `CLAUDE.md` imports that folder.
 
-- Comments, file size, types, constants, hooks, module folders, and no re-exports
+- Frontend structure, shadcn, comments, code style, file size, types, hooks, module folders, and no re-exports
 - Commits, pull requests, and git workflow (the workflow file points at `GIT_RULES.md`)
 
 Design, copy, and SEO rules live in `.project/`. Product claims from other repos do not apply here.
@@ -30,8 +30,9 @@ Design, copy, and SEO rules live in `.project/`. Product claims from other repos
 This repo is the Next.js client. It is not a monorepo.
 
 ```
-app/                 routes, including public marketing pages
-components/          shared UI
+app/                 routes. Next files stay here (page, layout, route). Components are <name>/index.tsx
+components/          shared UI, including components/ui
+biome.json           lint and format. Plugins live in biome-plugins/
 scripts/pipeline.mjs release pipeline
 .project/            design, SEO, and preferences
 .agents/rules/       structural code rules

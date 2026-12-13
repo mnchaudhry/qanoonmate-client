@@ -3,14 +3,14 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState, AppDispatch } from "@/store/store";
-import { getMessages, getUserChatRooms, sendFileMessage, setCurrentRoom } from "@/store/reducers/chatSlice";
-import { useSocketContext } from "@/context/useSocketContext";
+import { getMessages, getUserChatRooms, sendFileMessage, setCurrentRoom } from "@/store/reducers/chat-slice";
+import { useSocketContext } from "@/context/use-socket-context";
 import { useRouter, useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
-import MessagesHeader from "./_components/MessagesHeader";
-import ConversationList from "./_components/ConversationList";
-import ChatWindow from "./_components/ChatWindow";
-import EmptyState from "./_components/EmptyState";
+import MessagesHeader from "./_components/messages-header";
+import ConversationList from "./_components/conversation-list";
+import ChatWindow from "./_components/chat-window";
+import EmptyState from "./_components/empty-state";
 import { socketEvents } from "@/store/socket/events";
 import toast from "react-hot-toast";
 

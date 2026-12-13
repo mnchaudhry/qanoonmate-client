@@ -3,18 +3,18 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState, AppDispatch } from '@/store/store';
-import { getQCBalance, getQCPackages, getQCTransactionHistory, purchaseQC } from '@/store/reducers/creditSlice';
+import { getQCBalance, getQCPackages, getQCTransactionHistory, purchaseQC } from '@/store/reducers/credit-slice';
 import { Card, CardContent } from '@/components/ui/card';
 import { IQCPackage } from '@/store/types/credits.types';
-import { useAuthGuard } from '@/hooks/useAuthGuard';
-import SignInModal from '@/components/auth/SignInModal';
+import { useAuthGuard } from '@/hooks/use-auth-guard';
+import SignInModal from '@/components/auth/sign-in-modal';
 import { toast } from 'sonner';
-import DashboardPageHeader from '@/components/DashboardPageHeader';
-import { BalanceCard } from '@/app/(Gated)/(Client)/client/wallet/_components/BalanceCard';
-import { QuickStats } from '@/app/(Gated)/(Client)/client/wallet/_components/QuickStats';
-import { CreditPackageCard } from '@/app/(Gated)/(Client)/client/wallet/_components/CreditPackageCard';
-import { TransactionItem } from '@/app/(Gated)/(Client)/client/wallet/_components/TransactionItem';
-import { EmptyTransactions } from '@/app/(Gated)/(Client)/client/wallet/_components/EmptyTransactions';
+import DashboardPageHeader from '@/components/dashboard-page-header';
+import { BalanceCard } from '@/app/(Gated)/(Client)/client/wallet/_components/balance-card';
+import { QuickStats } from '@/app/(Gated)/(Client)/client/wallet/_components/quick-stats';
+import { CreditPackageCard } from '@/app/(Gated)/(Client)/client/wallet/_components/credit-package-card';
+import { TransactionItem } from '@/app/(Gated)/(Client)/client/wallet/_components/transaction-item';
+import { EmptyTransactions } from '@/app/(Gated)/(Client)/client/wallet/_components/empty-transactions';
 
 const LawyerWalletPage = () => {
 

@@ -10,10 +10,10 @@ import dynamic from "next/dynamic"
 import type { APIResponse } from "@/store/types/api"
 import { editorDataToMarkdown, editorDataToHTML, markdownToEditorData } from "@/utils/editorjs-convert"
 
-const Editor = dynamic(() => import("./_components/Editor"), { ssr: false })
+const Editor = dynamic(() => import("./_components/editor"), { ssr: false })
 
 import type { OutputData as EditorData } from "@editorjs/editorjs"
-import localStorageManager from "@/utils/localStorage"
+import localStorageManager from "@/utils/local-storage"
 
 const AUTOSAVE_KEY = "qanoonmate_blog_autosave_v1"
 

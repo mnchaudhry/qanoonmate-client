@@ -6,10 +6,10 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/store/store";
 import { ILawyer } from "@/store/types/lawyer.types";
 import { ProfileCompletionData } from "@/lib/types/profile.types";
-import { calculateProfileCompletion } from "@/lib/utils/profileCompletion";
-import { SettingsSidebar } from "./_components/SettingsSidebar";
-import { MobileSettingsSidebar } from "./_components/MobileSettingsSidebar";
-import { SettingsContent } from "./_components/SettingsContent";
+import { calculateProfileCompletion } from "@/lib/utils/profile-completion";
+import { SettingsSidebar } from "./_components/settings-sidebar";
+import { MobileSettingsSidebar } from "./_components/mobile-settings-sidebar";
+import { SettingsContent } from "./_components/settings-content";
 
 
 export default function LawyerSettings() {

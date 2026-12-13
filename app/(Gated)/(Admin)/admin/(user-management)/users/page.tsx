@@ -1,19 +1,19 @@
 'use client'
 import { useEffect, useState, useRef } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useDebounce } from '@/hooks/useDebounce'
+import { useDebounce } from '@/hooks/use-debounce'
 import { useDispatch, useSelector } from 'react-redux'
-import { PageHeader } from '../../../_components/PageHeader'
+import { PageHeader } from '../../../_components/page-header'
 import { AppDispatch, RootState } from '@/store/store'
-import { getUsers, setCurrentPage, exportUsersCsv, bulkUploadUsers } from '@/store/reducers/userSlice'
+import { getUsers, setCurrentPage, exportUsersCsv, bulkUploadUsers } from '@/store/reducers/user-slice'
 import { Plus, Upload, Download, RefreshCw } from "lucide-react"
 import { Button } from '@/components/ui/button'
 import toast from 'react-hot-toast'
-import FiltersActionBar from './_components/FiltersActionBar'
-import UsersTable from './_components/UsersTable'
-import UserDetailsModal from './_components/UserDetailsModal'
-import { TableSkeleton } from '@/components/skeletons'
-import AddUserModal from './_components/AddUserModal'
+import FiltersActionBar from './_components/filters-action-bar'
+import UsersTable from './_components/users-table'
+import UserDetailsModal from './_components/user-details-modal'
+import TableSkeleton from "@/components/skeletons/table-skeleton"
+import AddUserModal from './_components/add-user-modal'
 import { ReleaseChannel, UserRole } from '@/lib/enums'
 
 

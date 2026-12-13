@@ -4,12 +4,12 @@ import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { RootState, AppDispatch } from '@/store/store';
-import { getGuides } from '@/store/reducers/guideSlice';
-import { useDebounce } from '@/hooks/useDebounce';
-import LandingPageHeader from '../../_components/LandingPageHeader';
-import GuideSidebar from './_components/GuideSidebar';
-import GuidesList from './_components/GuidesList';
-import ViewToggle from '@/components/ViewToggle';
+import { getGuides } from '@/store/reducers/guide-slice';
+import { useDebounce } from '@/hooks/use-debounce';
+import LandingPageHeader from '../../_components/landing-page-header';
+import GuideSidebar from './_components/guide-sidebar';
+import GuidesList from './_components/guides-list';
+import ViewToggle from '@/components/view-toggle';
 import { Pagination } from '@/components/ui/pagination';
 import { Skeleton } from '@/components/ui/skeleton';
 import EmptyState from '@/components/ui/empty-state';
@@ -17,7 +17,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/compon
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Filter } from 'lucide-react'
-import { useAnalytics } from '@/hooks/useAnalytics'
+import { useAnalytics } from '@/hooks/use-analytics'
 
 const PAGE_SIZE = 42;
 

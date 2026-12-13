@@ -1,11 +1,11 @@
 "use client"
 
 import { SidebarProvider } from "@/components/ui/sidebar"
-import { AdminSidebar } from "./_components/AdminSidebar"
+import { AdminSidebar } from "./_components/admin-sidebar"
 import Breadcrumbs from "@/components/bread-crumb"
-import AdminNavbar from "./_components/AdminNavbar"
-import { AdminGuard } from "@/components/AuthGuard"
-import { PageSkeleton } from "@/components/skeletons"
+import AdminNavbar from "./_components/admin-navbar"
+import { AdminGuard } from "@/components/auth-guard"
+import PageSkeleton from "@/components/skeletons/page-skeleton"
 
 export default function Layout({ children }: { children: React.ReactNode }) {
     return (

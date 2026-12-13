@@ -4,21 +4,21 @@ import { useState, useEffect, useCallback } from "react";
 import { useParams } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
 import { LawyerProfile } from "@/lib/types/profile.types";
-import { LawyerProfileHeader } from "./_components/LawyerProfileHeader";
-import { LawyerOverview } from "./_components/LawyerOverview";
-import { LegalExpertise } from "./_components/LegalExpertise";
-import { Credentials } from "./_components/Credentials";
-import { Portfolio } from "./_components/Portfolio";
-import { Testimonials } from "./_components/Testimonials";
-import { ContactCard } from "./_components/ContactCard";
-import { AvailabilityCard } from "./_components/AvailabilityCard";
-import { SimilarLawyers } from "./_components/SimilarLawyers";
-import { EditModalProvider } from "./_components/edit/EditModalContext";
-import { getLawyerByUsername } from "@/store/reducers/lawyerSlice";
+import { LawyerProfileHeader } from "./_components/lawyer-profile-header";
+import { LawyerOverview } from "./_components/lawyer-overview";
+import { LegalExpertise } from "./_components/legal-expertise";
+import { Credentials } from "./_components/credentials";
+import { Portfolio } from "./_components/portfolio";
+import { Testimonials } from "./_components/testimonials";
+import { ContactCard } from "./_components/contact-card";
+import { AvailabilityCard } from "./_components/availability-card";
+import { SimilarLawyers } from "./_components/similar-lawyers";
+import { EditModalProvider } from "./_components/edit/edit-modal-context";
+import { getLawyerByUsername } from "@/store/reducers/lawyer-slice";
 import { RootState, AppDispatch } from "@/store/store";
 import { ILawyer } from "@/store/types/lawyer.types";
 import { PakistanCities, PakistanProvinces, LawCategory } from "@/lib/enums";
-import { useAnalytics } from "@/hooks/useAnalytics";
+import { useAnalytics } from "@/hooks/use-analytics";
 
 export default function LawyerProfilePage() {
 

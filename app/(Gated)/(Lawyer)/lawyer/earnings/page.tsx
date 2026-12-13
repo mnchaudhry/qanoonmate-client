@@ -2,12 +2,12 @@
 
 import React from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import EarningsStatsStrip from './_components/EarningsStatsStrip';
-import EarningsChart from './_components/EarningsChart';
-import EarningsBreakdownTable from './_components/EarningsBreakdownTable';
-import WithdrawalRequestsTable from './_components/WithdrawalRequestsTable';
-import DashboardPageHeader from '@/components/DashboardPageHeader';
-import ComingSoon from '@/components/ComingSoon';
+import EarningsStatsStrip from './_components/earnings-stats-strip';
+import EarningsChart from './_components/earnings-chart';
+import EarningsBreakdownTable from './_components/earnings-breakdown-table';
+import WithdrawalRequestsTable from './_components/withdrawal-requests-table';
+import DashboardPageHeader from '@/components/dashboard-page-header';
+import ComingSoon from '@/components/coming-soon';
 
 export default function Earnings() {
 

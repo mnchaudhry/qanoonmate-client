@@ -4,16 +4,16 @@ import React, { useState, useEffect, useCallback } from 'react'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, } from "@/components/ui/table"
 import { Trash2, UploadCloud, ExternalLink, Download } from 'lucide-react'
-import UploadDraftModal from './UploadDrafts'
+import UploadDraftModal from './upload-drafts'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
-import { PageHeader } from '@/app/(Gated)/(Admin)/_components/PageHeader'
-import AdminSkeleton from '@/components/skeletons/AdminPageSkeleton'
-import SearchBar from '@/components/SearchBar'
+import { PageHeader } from '@/app/(Gated)/(Admin)/_components/page-header'
+import AdminSkeleton from '@/components/skeletons/admin-page-skeleton'
+import SearchBar from '@/components/search-bar'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
 import { useDispatch, useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '@/store/store'
-import { getDrafts as fetchDrafts, deleteDraft as removeDraft } from '@/store/reducers/draftSlice'
+import { getDrafts as fetchDrafts, deleteDraft as removeDraft } from '@/store/reducers/draft-slice'
 
 const PAGE_SIZE = 20
 

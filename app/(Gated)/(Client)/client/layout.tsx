@@ -1,8 +1,8 @@
 "use client"
 
-import ClientNavbar from "./_components/ClientNavbar";
-import { ClietGuard } from "@/components/AuthGuard";
-import PageSkeleton from "@/components/skeletons/PageSkeleton";
+import ClientNavbar from "./_components/client-navbar";
+import { ClietGuard } from "@/components/auth-guard";
+import PageSkeleton from "@/components/skeletons/page-skeleton";
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
 

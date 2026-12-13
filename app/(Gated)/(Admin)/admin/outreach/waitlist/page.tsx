@@ -1,16 +1,16 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { PageHeader } from '../../../_components/PageHeader'
+import { PageHeader } from '../../../_components/page-header'
 import { AppDispatch, RootState } from '@/store/store'
-import { fetchWaitlistThunk } from '@/store/reducers/waitlistSlice'
+import { fetchWaitlistThunk } from '@/store/reducers/waitlist-slice'
 import { Button } from '@/components/ui/button'
-import { TableSkeleton } from '@/components/skeletons'
+import TableSkeleton from "@/components/skeletons/table-skeleton"
 import { RefreshCw } from 'lucide-react'
-import WaitlistFilters from './_components/WaitlistFilters'
+import WaitlistFilters from './_components/waitlist-filters'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { useDebounce } from '@/hooks/useDebounce'
-import WaitlistTable from './_components/WaitlistTable'
+import { useDebounce } from '@/hooks/use-debounce'
+import WaitlistTable from './_components/waitlist-table'
 
 const PAGE_SIZE = 20
 

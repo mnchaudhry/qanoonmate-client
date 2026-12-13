@@ -1,21 +1,21 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
-import { LawyersList } from "./_components/LawyersList";
-import { LawyerGrid } from "./_components/LawyerGrid";
-import LandingPageHeader from "../_components/LandingPageHeader";
+import { LawyersList } from "./_components/lawyers-list";
+import { LawyerGrid } from "./_components/lawyer-grid";
+import LandingPageHeader from "../_components/landing-page-header";
 import { useDispatch, useSelector } from "react-redux";
-import { getLawyers } from "@/store/reducers/lawyerSlice";
+import { getLawyers } from "@/store/reducers/lawyer-slice";
 import { AppDispatch } from "@/store/store";
-import LawyersSidebar from "./_components/LawyersSidebar";
+import LawyersSidebar from "./_components/lawyers-sidebar";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useDebounce } from "@/hooks/useDebounce";
-import ViewToggle from "@/components/ViewToggle";
+import { useDebounce } from "@/hooks/use-debounce";
+import ViewToggle from "@/components/view-toggle";
 import EmptyState from "@/components/ui/empty-state";
 import { Pagination } from "@/components/ui/pagination";
 import { Skeleton } from "@/components/ui/skeleton";
 import { LawCategory, Languages, Days, PakistanCities, PakistanProvinces, Ratings, LawyerFeeRange, LawyerExperienceRange, AccountStatus } from "@/lib/enums";
-import { useAnalytics } from "@/hooks/useAnalytics";
+import { useAnalytics } from "@/hooks/use-analytics";
 
 const PAGE_SIZE = 42;
 

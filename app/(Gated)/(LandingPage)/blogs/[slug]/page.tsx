@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import BlogDetails from "../_components/BlogDetails";
-import AuthorInfo from "../_components/AuthorInfo";
-import EngagementBar from "../_components/EngagementBar";
-import CommentsSection from "../_components/CommentsSection";
-import Breadcrumb from "@/components/Breadcrumb";
-import { useAnalytics } from "@/hooks/useAnalytics";
+import BlogDetails from "../_components/blog-details";
+import AuthorInfo from "../_components/author-info";
+import EngagementBar from "../_components/engagement-bar";
+import CommentsSection from "../_components/comments-section";
+import Breadcrumb from "@/components/breadcrumb";
+import { useAnalytics } from "@/hooks/use-analytics";
 
 export default function BlogDetailPage() {
 

@@ -3,11 +3,11 @@
 import { useEffect, useState, useMemo, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/store/store";
-import { getMyConsultations } from "@/store/reducers/consultationSlice";
-import FiltersAndSearch from "./_components/FiltersAndSearch";
-import ConsultationList from "./_components/ConsultationList";
-import Pagination from "./_components/Pagination";
-import DashboardPageHeader from "@/components/DashboardPageHeader";
+import { getMyConsultations } from "@/store/reducers/consultation-slice";
+import FiltersAndSearch from "./_components/filters-and-search";
+import ConsultationList from "./_components/consultation-list";
+import Pagination from "./_components/pagination";
+import DashboardPageHeader from "@/components/dashboard-page-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { ConsultationStatus } from "@/lib/enums";

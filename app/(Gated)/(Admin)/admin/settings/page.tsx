@@ -1,5 +1,5 @@
 import React from 'react'
-import { PageHeader } from '../../_components/PageHeader'
+import { PageHeader } from '../../_components/page-header'
 import { Button } from '@/components/ui/button'
 import { PlusIcon } from 'lucide-react'
 

@@ -3,8 +3,14 @@
 import { getAdminDashboardStats } from '@/store/api'
 import { DashboardStats } from '@/store/types/admin.types'
 import { useEffect, useState } from 'react'
-import { PageHeader } from '../../_components/PageHeader'
-import { AIInsights, CalendarLogsPanel, ModerationStatus, PlatformStatistics, QuickActions, RecentActivityFeed, UsageAnalytics } from './_components'
+import { PageHeader } from '../../_components/page-header'
+import AIInsights from "./_components/ai-insights"
+import CalendarLogsPanel from "./_components/calendar-logs-panel"
+import ModerationStatus from "./_components/moderation-status"
+import PlatformStatistics from "./_components/platform-statistics"
+import QuickActions from "./_components/quick-actions"
+import RecentActivityFeed from "./_components/recent-activity-feed"
+import UsageAnalytics from "./_components/usage-analytics"
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState<DashboardStats | null>(null)

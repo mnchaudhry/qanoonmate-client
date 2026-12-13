@@ -1,7 +1,7 @@
 import { IUser } from './user.types';
 import { APIResponse, PaginationMeta } from './api';
 import { BarCouncils, Currency } from '@/lib/enums';
-import { ILawyerSettings } from './lawyerSettings.types';
+import { ILawyerSettings } from './lawyer-settings.types';
 import { LawCategory } from '@/lib/enums';
 import { IClient } from './client.types';
 

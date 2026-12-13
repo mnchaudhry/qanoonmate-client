@@ -3,13 +3,13 @@
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/store/store';
-import { getPayments, getPaymentStats } from '@/store/reducers/paymentSlice';
-import PaymentStats from './_components/PaymentStats';
-import PaymentFilters from './_components/PaymentFilters';
-import PaymentTable from './_components/PaymentTable';
-import InvoiceDrawer from './_components/InvoiceDrawer';
-import PaymentSecurity from './_components/PaymentSecurity';
-import DashboardPageHeader from '@/components/DashboardPageHeader';
+import { getPayments, getPaymentStats } from '@/store/reducers/payment-slice';
+import PaymentStats from './_components/payment-stats';
+import PaymentFilters from './_components/payment-filters';
+import PaymentTable from './_components/payment-table';
+import InvoiceDrawer from './_components/invoice-drawer';
+import PaymentSecurity from './_components/payment-security';
+import DashboardPageHeader from '@/components/dashboard-page-header';
 import { IPayment } from '@/store/types/payments.types';
 
 const PaymentPage = () => {

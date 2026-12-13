@@ -5,13 +5,13 @@ import { useDispatch } from 'react-redux';
 import toast from 'react-hot-toast';
 import OTPInput from "react-otp-input";
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useStateContext } from '@/context/useStateContext';
+import { useStateContext } from '@/context/use-state-context';
 import { OtpVerificationType, UserRole } from '@/lib/enums';
 import { AppDispatch } from '@/store/store';
-import { verifyOTP } from '@/store/reducers/authSlice';
-import { forgetPasswordRequest } from '@/store/reducers/authSlice';
-import localStorageManager from '@/utils/localStorage';
-import { useAnalytics } from '@/hooks/useAnalytics';
+import { verifyOTP } from '@/store/reducers/auth-slice';
+import { forgetPasswordRequest } from '@/store/reducers/auth-slice';
+import localStorageManager from '@/utils/local-storage';
+import { useAnalytics } from '@/hooks/use-analytics';
 
 const VerifyOTP: React.FC = () => {
 

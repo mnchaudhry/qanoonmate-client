@@ -1,13 +1,13 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { useDebounce } from '@/hooks/useDebounce'
+import { useDebounce } from '@/hooks/use-debounce'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { AppDispatch, RootState } from '@/store/store'
-import { fetchCommunications, setCurrentPage } from '@/store/reducers/communicationSlice'
-import { PageHeader } from '../../../_components/PageHeader'
-import CommunicationLogFilters from './_components/CommunicationLogFilters'
-import CommunicationLogsTable from './_components/CommunicationLogsTable'
+import { fetchCommunications, setCurrentPage } from '@/store/reducers/communication-slice'
+import { PageHeader } from '../../../_components/page-header'
+import CommunicationLogFilters from './_components/communication-log-filters'
+import CommunicationLogsTable from './_components/communication-logs-table'
 import { CommunicationChannel, CommunicationStatus, CommunicationType } from '@/store/types/communication.types'
 
 export default function CommunicationsPage() {

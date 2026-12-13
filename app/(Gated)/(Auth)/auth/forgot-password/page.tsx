@@ -6,10 +6,10 @@ import { validate } from 'email-validator';
 import toast from 'react-hot-toast';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { OtpVerificationType, UserRole } from '@/lib/enums';
-import { useStateContext } from '@/context/useStateContext';
+import { useStateContext } from '@/context/use-state-context';
 import { AppDispatch } from '@/store/store';
-import { forgetPasswordRequest } from '@/store/reducers/authSlice';
-import { useAnalytics } from '@/hooks/useAnalytics';
+import { forgetPasswordRequest } from '@/store/reducers/auth-slice';
+import { useAnalytics } from '@/hooks/use-analytics';
 
 const ForgotPassword: React.FC = () => {
 

@@ -8,10 +8,10 @@ import { validate } from 'email-validator';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { AppDispatch } from '@/store/store';
 import Link from 'next/link';
-import { login } from '@/store/reducers/authSlice';
+import { login } from '@/store/reducers/auth-slice';
 import { UserRole } from '@/lib/enums';
 import { LoginRequest } from '@/store/types/auth.types';
-import localStorageManager from '@/utils/localStorage';
+import localStorageManager from '@/utils/local-storage';
 
 const BetaSignin: React.FC = () => {
 

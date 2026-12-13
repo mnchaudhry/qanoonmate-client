@@ -20,15 +20,15 @@ import {
   setSelectedDocument,
   setUploadLoading,
   setUploadProgress,
-} from "@/store/reducers/documentSlice";
-import DashboardPageHeader from "@/components/DashboardPageHeader";
-import FileManagerHeader from "./_components/FileManagerHeader";
-import FileTree from "./_components/FileTree";
-import FileDetailsPanel from "./_components/FileDetailsPanel";
-import FileGridView from "./_components/FileGridView";
-import FileListView from "./_components/FileListView";
-import UploadZone from "./_components/UploadZone";
-import Breadcrumb from "./_components/Breadcrumb";
+} from "@/store/reducers/document-slice";
+import DashboardPageHeader from "@/components/dashboard-page-header";
+import FileManagerHeader from "./_components/file-manager-header";
+import FileTree from "./_components/file-tree";
+import FileDetailsPanel from "./_components/file-details-panel";
+import FileGridView from "./_components/file-grid-view";
+import FileListView from "./_components/file-list-view";
+import UploadZone from "./_components/upload-zone";
+import Breadcrumb from "./_components/breadcrumb";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

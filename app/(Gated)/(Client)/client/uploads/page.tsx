@@ -1,15 +1,15 @@
 "use client"
 
 import React, { useEffect, useState } from 'react';
-import DocumentsHeader from './_components/DocumentsHeader';
-import DocumentsToolbar from './_components/DocumentsToolbar';
-import DocumentsList from './_components/DocumentsList';
-import DocumentPreview from './_components/DocumentPreview';
-import UploadModal from './_components/UploadModal';
-import EmptyState from './_components/EmptyState';
+import DocumentsHeader from './_components/documents-header';
+import DocumentsToolbar from './_components/documents-toolbar';
+import DocumentsList from './_components/documents-list';
+import DocumentPreview from './_components/document-preview';
+import UploadModal from './_components/upload-modal';
+import EmptyState from './_components/empty-state';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState, AppDispatch } from '@/store/store';
-import { fetchDocuments, deleteDocument, setSelectedDocument } from '@/store/reducers/documentSlice';
+import { fetchDocuments, deleteDocument, setSelectedDocument } from '@/store/reducers/document-slice';
 import type { Document } from '@/store/types/api';
 import { toast } from 'sonner';
 

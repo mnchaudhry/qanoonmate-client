@@ -4,9 +4,9 @@ import React, { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { UserRole } from '@/lib/enums';
-import ClientSignupForm from './_components/ClientSignupForm';
-import LawyerSignupForm from './_components/LawyerSignupForm';
-import { useAnalytics } from '@/hooks/useAnalytics';
+import ClientSignupForm from './_components/client-signup-form';
+import LawyerSignupForm from './_components/lawyer-signup-form';
+import { useAnalytics } from '@/hooks/use-analytics';
 
 const SignUp: React.FC = () => {
 

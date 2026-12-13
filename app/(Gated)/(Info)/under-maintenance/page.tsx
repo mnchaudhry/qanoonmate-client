@@ -4,7 +4,7 @@ import React from 'react';
 
 import Link from 'next/link';
 import CountdownItem from '@/components/ui/countdown-timer';
-import Logo from '@/components/Logo';
+import Logo from '@/components/logo';
 
 const UnderMaintenance: React.FC = () => {
 

@@ -3,13 +3,13 @@ import type * as API from "../types/api";
 import type * as AuthAPI from "../types/auth.types";
 import type * as BetaRequestAPI from "../types/beta-request.types";
 import type * as ClientAPI from "../types/client.types";
-import type * as ClientSettingsAPI from "../types/clientSettings.types";
+import type * as ClientSettingsAPI from "../types/client-settings.types";
 import type * as CommAPI from "../types/communication.types";
 import type * as ConsultationAPI from "../types/consultation.types";
 import type * as CreditsAPI from "../types/credits.types";
 import type * as EmailAPI from "../types/email.types";
 import type * as LawyerAPI from "../types/lawyer.types";
-import type * as LawyerSettingsAPI from "../types/lawyerSettings.types";
+import type * as LawyerSettingsAPI from "../types/lawyer-settings.types";
 import type * as PaymentsAPI from "../types/payments.types";
 import type * as UserAPI from "../types/user.types";
 

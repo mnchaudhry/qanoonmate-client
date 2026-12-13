@@ -1,14 +1,14 @@
 'use client';
 
-import PricingFAQs from "./_components/PricingFAQs";
-import ConsultationService from "./_components/ConsultationService";
-import ServicePricing from "./_components/ServicePricing";
-import Plan from "@/components/Plan";
-import LandingPageHeader from "../_components/LandingPageHeader";
+import PricingFAQs from "./_components/pricing-faqs";
+import ConsultationService from "./_components/consultation-service";
+import ServicePricing from "./_components/service-pricing";
+import Plan from "@/components/plan";
+import LandingPageHeader from "../_components/landing-page-header";
 import { Coins, Zap, Shield, Clock } from "lucide-react";
 import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/store/store";
-import { getQCPackages } from "@/store/reducers/creditSlice";
+import { getQCPackages } from "@/store/reducers/credit-slice";
 
 export default function PricingPage() {
 

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import { PROMPT } from "../../constants/PROMPT";
+import { PROMPT } from "../../constants/prompt";
 
 
 export async function POST(request: Request) {
