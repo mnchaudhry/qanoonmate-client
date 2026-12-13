@@ -1,28 +1,126 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
 import { useParams } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { LawyerProfile } from "@/lib/types/profile.types";
-import { LawyerProfileHeader } from "./_components/LawyerProfileHeader";
-import { LawyerOverview } from "./_components/LawyerOverview";
-import { LegalExpertise } from "./_components/LegalExpertise";
-import { Credentials } from "./_components/Credentials";
-import { Portfolio } from "./_components/Portfolio";
-import { Testimonials } from "./_components/Testimonials";
-import { ContactCard } from "./_components/ContactCard";
-import { AvailabilityCard } from "./_components/AvailabilityCard";
-import { SimilarLawyers } from "./_components/SimilarLawyers";
-import { EditModalProvider } from "./_components/edit/EditModalContext";
-import { getLawyerByUsername } from "@/store/reducers/lawyerSlice";
-import { RootState, AppDispatch } from "@/store/store";
-import { ILawyer } from "@/store/types/lawyer.types";
-import { PakistanCities, PakistanProvinces, LawCategory } from "@/lib/enums";
-import { useAnalytics } from "@/hooks/useAnalytics";
+import { useAnalytics } from "@/hooks/use-analytics";
+import { LawCategory, PakistanCities, PakistanProvinces } from "@/lib/enums";
+import type { LawyerProfile } from "@/lib/types/profile.types";
+import { getLawyerByUsername } from "@/store/reducers/lawyer-slice";
+import type { AppDispatch, RootState } from "@/store/store";
+import type { ILawyer } from "@/store/types/lawyer.types";
+import { AvailabilityCard } from "./_components/availability-card";
+import { ContactCard } from "./_components/contact-card";
+import { Credentials } from "./_components/credentials";
+import { EditModalProvider } from "./_components/edit/edit-modal-context";
+import { LawyerOverview } from "./_components/lawyer-overview";
+import { LawyerProfileHeader } from "./_components/lawyer-profile-header";
+import { LegalExpertise } from "./_components/legal-expertise";
+import { Portfolio } from "./_components/portfolio";
+import { SimilarLawyers } from "./_components/similar-lawyers";
+import { Testimonials } from "./_components/testimonials";
+
+const convertLawyerToProfile = (lawyer: ILawyer): LawyerProfile => {
+  return {
+    personalInfo: {
+      firstname: lawyer.firstname,
+      lastname: lawyer.lastname,
+      fullName: lawyer.fullName,
+      email: lawyer.email,
+      phone: lawyer.phone,
+      profilePicture: lawyer.profilePicture,
+      location: {
+        city: (lawyer.location?.city as PakistanCities) || PakistanCities.LAHORE,
+        province: (lawyer.location?.province as PakistanProvinces) || PakistanProvinces.PUNJAB,
+        country: "Pakistan",
+      },
+    },
+    professionalOverview: {
+      title: lawyer.title || "Legal Professional",
+      bio: lawyer.bio || lawyer.summary || "Experienced legal professional committed to providing quality legal services.",
+      tagline: lawyer.title || "Your trusted legal advisor",
+      yearsOfExperience: lawyer.preLicensedYearsOfExperience || 0,
+      profileVisibility: lawyer.profileVisibility?.public ? "public" : "private",
+    },
+    legalExpertise: {
+      primarySpecialization: (lawyer.primarySpecialization as LawCategory) || LawCategory.GENERAL_LAWS,
+      secondarySpecializations: (lawyer.specializations as LawCategory[]) || [],
+      jurisdictions: lawyer.jurisdictions?.map((j) => ({
+        geography: { province: j?.geography?.province as PakistanProvinces, district: j?.geography?.district || undefined, tehsil: j?.geography?.tehsil || undefined },
+        courts: j.courts,
+      })) || [
+        { geography: { province: (lawyer.location?.province as PakistanProvinces) || PakistanProvinces.PUNJAB, district: "Lahore", tehsil: "Lahore" }, courts: ["High Court", "District Court"] },
+      ],
+      languages: lawyer.languages || ["English", "Urdu"],
+      certifications: lawyer.certifications || [],
+    },
+    credentials: {
+      education: lawyer.education?.map((edu) => ({ degree: "LLB", institution: edu, year: 2010, field: "Law" })) || [],
+      barCouncil: lawyer.barCouncil!,
+      licenseNumber: lawyer.licenseNumber!,
+      licenseValidity: lawyer.licenseValidity || undefined,
+      barAssociation: lawyer.barAssociation || "",
+      barCouncilEnrollmentDate: lawyer.barCouncilEnrollmentDate,
+      preLicensedExperience: lawyer.preLicensedYearsOfExperience || 0,
+      workHistory: [],
+    },
+    portfolio: {
+      notableCases: [],
+      publications: [],
+      awards: [],
+      testimonials:
+        lawyer.reviews?.map((review) => ({
+          clientName: typeof review.reviewer === "string" ? review.reviewer : `${(review.reviewer as any).firstname} ${(review.reviewer as any).lastname}`,
+          clientType: "individual" as const,
+          rating: review.rating,
+          comment: review.comment || "Great service!",
+          date: new Date(review.createdAt),
+          verified: true,
+        })) || [],
+      caseStudies: [],
+    },
+    services: {
+      hourlyRate: lawyer.hourlyRate || 0,
+      availability: {
+        timezone: "Asia/Karachi",
+        workingDays: {
+          monday: [{ start: "09:00", end: "17:00", available: true }],
+          tuesday: [{ start: "09:00", end: "17:00", available: true }],
+          wednesday: [{ start: "09:00", end: "17:00", available: true }],
+          thursday: [{ start: "09:00", end: "17:00", available: true }],
+          friday: [{ start: "09:00", end: "17:00", available: true }],
+          saturday: [{ start: "10:00", end: "14:00", available: true }],
+          sunday: [],
+        },
+        exceptions: [],
+      },
+      responseTime: "24 hours",
+      serviceAreas: [lawyer.location?.city || "Lahore"],
+    },
+    verification: {
+      identityVerified: lawyer.identityVerified || false,
+      barCardVerified: false, // This field doesn't exist in Lawyer type
+      documents: {},
+      verificationStatus: lawyer.identityVerified ? "verified" : "pending",
+    },
+    profileCompletion: {
+      overallPercentage: 85,
+      sectionCompletion: {
+        personalInfo: { completed: true, percentage: 100 },
+        professionalOverview: { completed: true, percentage: 100 },
+        legalExpertise: { completed: true, percentage: 100 },
+        credentials: { completed: true, percentage: 100 },
+        portfolio: { completed: false, percentage: 50 },
+        services: { completed: true, percentage: 100 },
+        verification: { completed: !!lawyer.identityVerified, percentage: lawyer.identityVerified ? 100 : 50 },
+      },
+      lastUpdated: new Date(),
+      nextRecommendedAction: "",
+    },
+  };
+};
 
 export default function LawyerProfilePage() {
-
-  //////////////////////////////////////////////// VARIABLES ///////////////////////////////////////////
   const params = useParams();
   const username = params.username as string;
   const dispatch = useDispatch<AppDispatch>();
@@ -30,11 +128,9 @@ export default function LawyerProfilePage() {
   const { selectedLawyer } = useSelector((state: RootState) => state.lawyer);
   const { trackLawyerProfileView } = useAnalytics();
 
-  //////////////////////////////////////////////// STATES ///////////////////////////////////////////
   const [lawyerProfile, setLawyerProfile] = useState<LawyerProfile | null>(null);
   const [loading, setLoading] = useState(true);
 
-  //////////////////////////////////////////////// USE EFFECTS ///////////////////////////////////////////
   useEffect(() => {
     if (lawyerProfile) {
       trackLawyerProfileView({
@@ -50,16 +146,16 @@ export default function LawyerProfilePage() {
     try {
       setLoading(true);
 
-      if (username == 'me') {
+      if (username === "me") {
         const profile = convertLawyerToProfile(user);
         setLawyerProfile(profile);
         return;
       }
 
-      if (!selectedLawyer && username && username != 'me') {
+      if (!selectedLawyer && username && username !== "me") {
         dispatch(getLawyerByUsername({ username }))
           .then(({ payload, meta }: any) => {
-            if (meta.requestStatus === 'fulfilled' && payload?.data) {
+            if (meta.requestStatus === "fulfilled" && payload?.data) {
               const profile = convertLawyerToProfile(payload.data);
               setLawyerProfile(profile);
             }
@@ -70,7 +166,7 @@ export default function LawyerProfilePage() {
           .finally(() => {
             setLoading(false);
           });
-      } else if (selectedLawyer && username != 'me') {
+      } else if (selectedLawyer && username !== "me") {
         const profile = convertLawyerToProfile(selectedLawyer);
         setLawyerProfile(profile);
       }
@@ -86,121 +182,6 @@ export default function LawyerProfilePage() {
     }
   }, [fetchLawyerProfile, username]);
 
-  //////////////////////////////////////////////// FUNCTIONS ///////////////////////////////////////////
-  const convertLawyerToProfile = (lawyer: ILawyer): LawyerProfile => {
-    return {
-      personalInfo: {
-        firstname: lawyer.firstname,
-        lastname: lawyer.lastname,
-        fullName: lawyer.fullName,
-        email: lawyer.email,
-        phone: lawyer.phone,
-        profilePicture: lawyer.profilePicture,
-        location: {
-          city: (lawyer.location?.city as PakistanCities) || PakistanCities.LAHORE,
-          province: (lawyer.location?.province as PakistanProvinces) || PakistanProvinces.PUNJAB,
-          country: "Pakistan"
-        }
-      },
-      professionalOverview: {
-        title: lawyer.title || "Legal Professional",
-        bio: lawyer.bio || lawyer.summary || "Experienced legal professional committed to providing quality legal services.",
-        tagline: lawyer.title || "Your trusted legal advisor",
-        yearsOfExperience: lawyer.preLicensedYearsOfExperience || 0,
-        profileVisibility: lawyer.profileVisibility?.public ? "public" : "private"
-      },
-      legalExpertise: {
-        primarySpecialization: (lawyer.primarySpecialization as LawCategory) || LawCategory.GENERAL_LAWS,
-        secondarySpecializations: (lawyer.specializations as LawCategory[]) || [],
-        jurisdictions: lawyer.jurisdictions?.map(j => ({
-          geography: {
-            province: j?.geography?.province as PakistanProvinces,
-            district: j?.geography?.district || undefined,
-            tehsil: j?.geography?.tehsil || undefined
-          },
-          courts: j.courts
-        })) || [{
-          geography: {
-            province: (lawyer.location?.province as PakistanProvinces) || PakistanProvinces.PUNJAB,
-            district: "Lahore",
-            tehsil: "Lahore"
-          },
-          courts: ["High Court", "District Court"]
-        }],
-        languages: lawyer.languages || ["English", "Urdu"],
-        certifications: lawyer.certifications || []
-      },
-      credentials: {
-        education: lawyer.education?.map(edu => ({
-          degree: "LLB",
-          institution: edu,
-          year: 2010,
-          field: "Law"
-        })) || [],
-        barCouncil: lawyer.barCouncil!,
-        licenseNumber: lawyer.licenseNumber!,
-        licenseValidity: lawyer.licenseValidity || undefined,
-        barAssociation: lawyer.barAssociation || "",
-        barCouncilEnrollmentDate: lawyer.barCouncilEnrollmentDate,
-        preLicensedExperience: lawyer.preLicensedYearsOfExperience || 0,
-        workHistory: []
-      },
-      portfolio: {
-        notableCases: [],
-        publications: [],
-        awards: [],
-        testimonials: lawyer.reviews?.map(review => ({
-          clientName: (typeof review.reviewer === 'string' ? review.reviewer : (review.reviewer as any).firstname + " " + (review.reviewer as any).lastname),
-          clientType: "individual" as const,
-          rating: review.rating,
-          comment: review.comment || "Great service!",
-          date: new Date(review.createdAt),
-          verified: true
-        })) || [],
-        caseStudies: []
-      },
-      services: {
-        hourlyRate: lawyer.hourlyRate || 0,
-        availability: {
-          timezone: "Asia/Karachi",
-          workingDays: {
-            monday: [{ start: "09:00", end: "17:00", available: true }],
-            tuesday: [{ start: "09:00", end: "17:00", available: true }],
-            wednesday: [{ start: "09:00", end: "17:00", available: true }],
-            thursday: [{ start: "09:00", end: "17:00", available: true }],
-            friday: [{ start: "09:00", end: "17:00", available: true }],
-            saturday: [{ start: "10:00", end: "14:00", available: true }],
-            sunday: []
-          },
-          exceptions: []
-        },
-        responseTime: "24 hours",
-        serviceAreas: [lawyer.location?.city || "Lahore"],
-      },
-      verification: {
-        identityVerified: lawyer.identityVerified || false,
-        barCardVerified: false, // This field doesn't exist in Lawyer type
-        documents: {},
-        verificationStatus: lawyer.identityVerified ? "verified" : "pending"
-      },
-      profileCompletion: {
-        overallPercentage: 85,
-        sectionCompletion: {
-          personalInfo: { completed: true, percentage: 100 },
-          professionalOverview: { completed: true, percentage: 100 },
-          legalExpertise: { completed: true, percentage: 100 },
-          credentials: { completed: true, percentage: 100 },
-          portfolio: { completed: false, percentage: 50 },
-          services: { completed: true, percentage: 100 },
-          verification: { completed: !!lawyer.identityVerified, percentage: lawyer.identityVerified ? 100 : 50 }
-        },
-        lastUpdated: new Date(),
-        nextRecommendedAction: ""
-      }
-    };
-  };
-
-  //////////////////////////////////////////////// RENDER ///////////////////////////////////////////
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 pt-20">

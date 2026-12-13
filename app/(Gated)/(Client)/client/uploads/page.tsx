@@ -1,29 +1,26 @@
-"use client"
+"use client";
 
-import React, { useEffect, useState } from 'react';
-import DocumentsHeader from './_components/DocumentsHeader';
-import DocumentsToolbar from './_components/DocumentsToolbar';
-import DocumentsList from './_components/DocumentsList';
-import DocumentPreview from './_components/DocumentPreview';
-import UploadModal from './_components/UploadModal';
-import EmptyState from './_components/EmptyState';
-import { useDispatch, useSelector } from 'react-redux';
-import { RootState, AppDispatch } from '@/store/store';
-import { fetchDocuments, deleteDocument, setSelectedDocument } from '@/store/reducers/documentSlice';
-import type { Document } from '@/store/types/api';
-import { toast } from 'sonner';
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { toast } from "sonner";
+import { deleteDocument, fetchDocuments, setSelectedDocument } from "@/store/reducers/document-slice";
+import type { AppDispatch, RootState } from "@/store/store";
+import type { Document } from "@/store/types/api.types";
+import DocumentPreview from "./_components/document-preview";
+import DocumentsHeader from "./_components/documents-header";
+import DocumentsList from "./_components/documents-list";
+import DocumentsToolbar from "./_components/documents-toolbar";
+import EmptyState from "./_components/empty-state";
+import UploadModal from "./_components/upload-modal";
 
 const DocumentsPage = () => {
-  /////////////////////////////////////////////// VARIABLES ////////////////////////////////////////////////
   const dispatch = useDispatch<AppDispatch>();
   const { documents, loading, error, selectedDocument } = useSelector((state: RootState) => state.document);
 
-  /////////////////////////////////////////////// STATES ////////////////////////////////////////////////
-  const [searchQuery, setSearchQuery] = useState('');
-  const [typeFilter, setTypeFilter] = useState('all');
+  const [searchQuery, setSearchQuery] = useState("");
+  const [typeFilter, setTypeFilter] = useState("all");
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
 
-  /////////////////////////////////////////////// USE EFFECTS ////////////////////////////////////////////
   useEffect(() => {
     dispatch(fetchDocuments(undefined));
   }, [dispatch]);
@@ -31,24 +28,22 @@ const DocumentsPage = () => {
     if (error) toast.error(error);
   }, [error]);
 
-  /////////////////////////////////////////////// FILTER ////////////////////////////////////////////////
-  const filteredDocuments = documents.filter(doc => {
+  const filteredDocuments = documents.filter((doc) => {
     const matchesSearch =
       doc.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       (doc.description?.toLowerCase().includes(searchQuery.toLowerCase()) ?? false) ||
-      (doc.tags?.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase())) ?? false) ||
+      (doc.tags?.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase())) ?? false) ||
       (doc.fileName?.toLowerCase().includes(searchQuery.toLowerCase()) ?? false);
-    const matchesType = typeFilter === 'all' || (doc.fileType?.toLowerCase() === typeFilter.toLowerCase());
+    const matchesType = typeFilter === "all" || doc.fileType?.toLowerCase() === typeFilter.toLowerCase();
     return matchesSearch && matchesType;
   });
 
-  /////////////////////////////////////////////// HANDLERS ////////////////////////////////////////////////
   const handleSelectDocument = (doc: Document) => {
     dispatch(setSelectedDocument(doc));
   };
 
   const handleDeleteDocument = (id: string) => {
-    if (!confirm('Are you sure you want to delete this document?')) return;
+    if (!confirm("Are you sure you want to delete this document?")) return;
     dispatch(deleteDocument(id));
   };
 
@@ -57,18 +52,11 @@ const DocumentsPage = () => {
     setUploadModalOpen(true);
   };
 
-  /////////////////////////////////////////////// RENDER ////////////////////////////////////////////////
   return (
     <div className="space-y-4 ">
       <DocumentsHeader />
 
-      <DocumentsToolbar
-        searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
-        typeFilter={typeFilter}
-        setTypeFilter={setTypeFilter}
-        onUploadClick={() => setUploadModalOpen(true)}
-      />
+      <DocumentsToolbar searchQuery={searchQuery} setSearchQuery={setSearchQuery} typeFilter={typeFilter} setTypeFilter={setTypeFilter} onUploadClick={() => setUploadModalOpen(true)} />
 
       {loading ? (
         <div className="text-center py-8 text-muted-foreground">Loading documents...</div>
@@ -78,20 +66,12 @@ const DocumentsPage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Documents List */}
           <div className="lg:col-span-1">
-            <DocumentsList
-              documents={filteredDocuments}
-              selectedDocument={selectedDocument}
-              onSelectDocument={handleSelectDocument}
-            />
+            <DocumentsList documents={filteredDocuments} selectedDocument={selectedDocument} onSelectDocument={handleSelectDocument} />
           </div>
 
           {/* Document Preview */}
           <div className="lg:col-span-2">
-            <DocumentPreview
-              document={selectedDocument}
-              onEdit={handleEditDocument}
-              onDelete={handleDeleteDocument}
-            />
+            <DocumentPreview document={selectedDocument} onEdit={handleEditDocument} onDelete={handleDeleteDocument} />
           </div>
         </div>
       )}

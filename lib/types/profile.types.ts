@@ -1,4 +1,4 @@
-import { LawCategory, BarCouncils, Gender, PakistanProvinces, PakistanCities } from '@/lib/enums';
+import type { BarCouncils, Gender, LawCategory, PakistanCities, PakistanProvinces } from "@/lib/enums";
 
 // Enhanced lawyer profile structure
 export interface LawyerProfile {
@@ -13,11 +13,7 @@ export interface LawyerProfile {
     gender?: Gender;
     dob?: string;
     cnic?: string;
-    location: {
-      city: PakistanCities;
-      province: PakistanProvinces;
-      country: string;
-    };
+    location: { city: PakistanCities; province: PakistanProvinces; country: string };
   };
 
   // Professional Overview
@@ -26,7 +22,7 @@ export interface LawyerProfile {
     bio: string; // Professional summary
     tagline: string; // Short one-liner
     yearsOfExperience: number;
-    profileVisibility: 'public' | 'private' | 'limited';
+    profileVisibility: "public" | "private" | "limited";
   };
 
   // Legal Expertise
@@ -36,7 +32,7 @@ export interface LawyerProfile {
     jurisdictions?: {
       geography: {
         province: string;
-        district?: string | null;  // null = whole province
+        district?: string | null; // null = whole province
         tehsil?: string | null;
       };
       courts: string[];
@@ -58,34 +54,17 @@ export interface LawyerProfile {
   };
 
   // Portfolio & Achievements
-  portfolio: {
-    notableCases: NotableCase[];
-    publications: Publication[];
-    awards: Award[];
-    testimonials: Testimonial[];
-    caseStudies: CaseStudy[];
-  };
+  portfolio: { notableCases: NotableCase[]; publications: Publication[]; awards: Award[]; testimonials: Testimonial[]; caseStudies: CaseStudy[] };
 
   // Service Setup
-  services: {
-    hourlyRate: number;
-    availability: AvailabilitySchedule;
-    responseTime: string;
-    serviceAreas: string[];
-  };
+  services: { hourlyRate: number; availability: AvailabilitySchedule; responseTime: string; serviceAreas: string[] };
 
   // Verification & Documents
   verification: {
     identityVerified: boolean;
     barCardVerified: boolean;
-    documents: {
-      cnicFront?: string;
-      cnicBack?: string;
-      barCardFront?: string;
-      barCardBack?: string;
-      selfie?: string;
-    };
-    verificationStatus: 'pending' | 'verified' | 'rejected';
+    documents: { cnicFront?: string; cnicBack?: string; barCardFront?: string; barCardBack?: string; selfie?: string };
+    verificationStatus: "pending" | "verified" | "rejected";
   };
 
   // Profile Completion Tracking
@@ -133,7 +112,7 @@ export interface NotableCase {
 
 export interface Publication {
   title: string;
-  type: 'article' | 'book' | 'paper' | 'blog';
+  type: "article" | "book" | "paper" | "blog";
   publisher?: string;
   year: number;
   url?: string;
@@ -148,7 +127,7 @@ export interface Award {
 
 export interface Testimonial {
   clientName: string;
-  clientType: 'individual' | 'corporate';
+  clientType: "individual" | "corporate";
   rating: number;
   comment: string;
   date: Date;
@@ -166,20 +145,8 @@ export interface CaseStudy {
 
 export interface AvailabilitySchedule {
   timezone: string;
-  workingDays: {
-    monday: TimeSlot[];
-    tuesday: TimeSlot[];
-    wednesday: TimeSlot[];
-    thursday: TimeSlot[];
-    friday: TimeSlot[];
-    saturday: TimeSlot[];
-    sunday: TimeSlot[];
-  };
-  exceptions: {
-    date: Date;
-    available: boolean;
-    reason?: string;
-  }[];
+  workingDays: { monday: TimeSlot[]; tuesday: TimeSlot[]; wednesday: TimeSlot[]; thursday: TimeSlot[]; friday: TimeSlot[]; saturday: TimeSlot[]; sunday: TimeSlot[] };
+  exceptions: { date: Date; available: boolean; reason?: string }[];
 }
 
 export interface TimeSlot {
@@ -205,15 +172,7 @@ export interface ProfileCompletionData {
 }
 
 // Section weights for profile strength calculation
-export const PROFILE_SECTION_WEIGHTS = {
-  personalInfo: 15,
-  professionalOverview: 20,
-  legalExpertise: 25,
-  credentials: 20,
-  portfolio: 10,
-  services: 15,
-  verification: 5
-} as const;
+export const PROFILE_SECTION_WEIGHTS = { personalInfo: 15, professionalOverview: 20, legalExpertise: 25, credentials: 20, portfolio: 10, services: 15, verification: 5 } as const;
 
 // Profile completion benefits
 export interface ProfileBenefit {

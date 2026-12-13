@@ -1,60 +1,48 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
-import { useSelector, useDispatch } from "react-redux";
-import { AppDispatch, RootState } from "@/store/store";
-import { getClientSettings } from "@/store/reducers/clientSettingsSlice";
-import { SettingsSidebar } from "./_components/SettingsSidebar";
-import { MobileSettingsSidebar } from "./_components/MobileSettingsSidebar";
-import { SettingsContent } from "./_components/SettingsContent";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { getClientSettings } from "@/store/reducers/client-settings-slice";
+import type { AppDispatch, RootState } from "@/store/store";
+import { MobileSettingsSidebar } from "./_components/mobile-settings-sidebar";
+import { SettingsContent } from "./_components/settings-content";
+import { SettingsSidebar } from "./_components/settings-sidebar";
 
 const SettingsPage = () => {
-
-  //////////////////////////////////////////////// VARIABLES /////////////////////////////////////////////////
   const router = useRouter();
   const searchParams = useSearchParams();
   const dispatch = useDispatch<AppDispatch>();
   const { loading } = useSelector((state: RootState) => state.clientSettings);
 
-  //////////////////////////////////////////////// STATE /////////////////////////////////////////////////
   const [activeSection, setActiveSection] = useState("profile");
 
-  //////////////////////////////////////////////// EFFECTS /////////////////////////////////////////////////
   useEffect(() => {
     dispatch(getClientSettings());
   }, [dispatch]);
 
   useEffect(() => {
-    const section = searchParams.get('section');
+    const section = searchParams.get("section");
     if (section) {
       setActiveSection(section);
     }
   }, [searchParams]);
 
-  //////////////////////////////////////////////// FUNCTIONS /////////////////////////////////////////////////
   const handleSectionChange = (section: string) => {
     setActiveSection(section);
     router.push(`/client/settings?section=${section}`, { scroll: false });
   };
 
-  //////////////////////////////////////////////// RENDER /////////////////////////////////////////////////
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="flex flex-col lg:flex-row gap-6">
           {/* Mobile Sidebar */}
-          <MobileSettingsSidebar
-            activeSection={activeSection}
-            onSectionChange={handleSectionChange}
-          />
+          <MobileSettingsSidebar activeSection={activeSection} onSectionChange={handleSectionChange} />
 
           {/* Desktop Sidebar */}
           <div className="hidden lg:block">
-            <SettingsSidebar
-              activeSection={activeSection}
-              onSectionChange={handleSectionChange}
-            />
+            <SettingsSidebar activeSection={activeSection} onSectionChange={handleSectionChange} />
           </div>
 
           {/* Content */}

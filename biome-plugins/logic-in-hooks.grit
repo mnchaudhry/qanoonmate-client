@@ -1,0 +1,5 @@
+// State, effects, mutations and forms live in a colocated use-<name>.ts hook; reading data and router hooks are fine.
+`$hook($args)` as $call where {
+  $hook <: r"^(?:useState|useReducer|useEffect|useLayoutEffect|useMemo|useCallback|useMutation|useForm|useTransition|useActionState|useOptimistic)$",
+  register_diagnostic(span=$call, message="Move state, effects, mutations and forms into a colocated use-<name>.ts hook; keep the component to rendering.")
+}

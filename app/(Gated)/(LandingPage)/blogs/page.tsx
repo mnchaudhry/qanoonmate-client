@@ -1,29 +1,9 @@
-'use client'
+import type { Metadata } from "next";
+import BlogHub from "./_components/blog-hub";
+import { blogHubMetadata } from "./_content/blog-posts/blog-posts.utils";
 
-import React from 'react'
-import LandingPageHeader from '../_components/LandingPageHeader'
-import Blogs from './_components/Blogs'
-import News from './_components/News'
+export const metadata: Metadata = blogHubMetadata();
 
-const BlogsAndNews = () => {
+const BlogHubPage = () => <BlogHub />;
 
-    return (
-        <section className="relative bg-background antialiased min-h-screen !pt-0">
-
-            <LandingPageHeader
-                title="Blogs"
-                description="Explore our collection of insightful blogs covering various topics, including legal updates, case studies, and expert opinions."
-            />
-
-            <div className="container mx-auto mt-10 grid grid-cols-1 lg:grid-cols-3 gap-8 px-4">
-                <Blogs />
-                <div className="order-first lg:order-none">
-                  <News />
-                </div>
-            </div>
-
-        </section>
-    )
-}
-
-export default BlogsAndNews
+export default BlogHubPage;

@@ -1,15 +1,11 @@
-import { PageHeader } from '@/app/(Gated)/(Admin)/_components/PageHeader'
-import React from 'react'
+import { PageHeader } from "@/app/(Gated)/(Admin)/_components/page-header";
 
 const AdminChats = () => {
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Chats"
-        description="View and manage chats between users and lawyers."
-      />
+      <PageHeader title="Chats" description="View and manage chats between users and lawyers." />
     </div>
-  )
-}
+  );
+};
 
-export default AdminChats
+export default AdminChats;

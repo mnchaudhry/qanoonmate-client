@@ -5,7 +5,7 @@ export default function ConsultationDetailLoading() {
         <div className="h-10 w-32 bg-gray-200 rounded mb-4"></div>
         <div className="bg-gray-200 h-24 rounded-lg"></div>
       </div>
-      
+
       <div className="space-y-6">
         {/* Lawyer Information skeleton */}
         <div className="border rounded-lg animate-pulse">
@@ -25,7 +25,7 @@ export default function ConsultationDetailLoading() {
             </div>
           </div>
         </div>
-        
+
         {/* Consultation Details skeleton */}
         <div className="border rounded-lg animate-pulse">
           <div className="bg-gray-100 p-4 border-b">
@@ -44,7 +44,7 @@ export default function ConsultationDetailLoading() {
             </div>
           </div>
         </div>
-        
+
         {/* More skeleton items */}
         {[1, 2, 3].map((item) => (
           <div key={item} className="border rounded-lg animate-pulse">

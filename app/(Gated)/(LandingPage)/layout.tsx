@@ -1,27 +1,28 @@
 "use client";
 
 import React, { ReactNode } from 'react'
-import LandingPageNavbar from './_components/LandingPageNavbar'
-import Footer from './_components/Footer'
-import NewsLetter from './_components/Newsletter'
+import SiteNavbar from './_components/site-navbar'
+import SiteFooter from './_components/site-footer'
+import SiteClosing from './_components/site-closing'
+import { CLOSING_HIDDEN_SEGMENT } from './_components/site-closing/site-closing.constants'
 import { usePathname } from 'next/navigation'
 
 const LandingPageLayout = ({ children }: { children: ReactNode }) => {
 
   const pathname = usePathname();
-  const exludedNewsletter = pathname.includes('/book')
+  const hideClosing = pathname.includes(CLOSING_HIDDEN_SEGMENT)
 
   return (
-    <div className='flex flex-col min-h-screen w-screen overflow-x-hidden '>
-      <LandingPageNavbar />
+    <div className='site flex min-h-screen w-screen flex-col overflow-x-clip bg-background text-foreground'>
+      <SiteNavbar />
       <div className="min-h-[50vh]">
         {children}
       </div>
       {
-        !exludedNewsletter &&
-        <NewsLetter />
+        !hideClosing &&
+        <SiteClosing />
       }
-      <Footer />
+      <SiteFooter />
     </div>
   )
 }

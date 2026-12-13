@@ -1,0 +1,8 @@
+// Types live in a colocated <name>.types.ts; only a component's own *Props type may stay (types.md).
+or {
+  `type $name = $_`,
+  `interface $name { $_ }`
+} as $decl where {
+  not $name <: r"^.*Props$",
+  register_diagnostic(span=$decl, message="Move this type to a colocated <name>.types.ts. Only a component's own *Props type may live outside a .types.ts file.")
+}

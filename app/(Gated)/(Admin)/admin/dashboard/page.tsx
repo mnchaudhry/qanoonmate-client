@@ -1,27 +1,32 @@
-"use client"
+"use client";
 
-import { getAdminDashboardStats } from '@/store/api'
-import { DashboardStats } from '@/store/types/admin.types'
-import { useEffect, useState } from 'react'
-import { PageHeader } from '../../_components/PageHeader'
-import { AIInsights, CalendarLogsPanel, ModerationStatus, PlatformStatistics, QuickActions, RecentActivityFeed, UsageAnalytics } from './_components'
+import { useEffect, useState } from "react";
+import { getAdminDashboardStats } from "@/store/api";
+import type { DashboardStats } from "@/store/types/admin.types";
+import { PageHeader } from "../../_components/page-header";
+import AIInsights from "./_components/ai-insights";
+import CalendarLogsPanel from "./_components/calendar-logs-panel";
+import ModerationStatus from "./_components/moderation-status";
+import PlatformStatistics from "./_components/platform-statistics";
+import QuickActions from "./_components/quick-actions";
+import RecentActivityFeed from "./_components/recent-activity-feed";
+import UsageAnalytics from "./_components/usage-analytics";
 
 export default function AdminDashboard() {
-  const [stats, setStats] = useState<DashboardStats | null>(null)
+  const [stats, setStats] = useState<DashboardStats | null>(null);
 
   useEffect(() => {
-    getAdminDashboardStats().then(res => {
-      setStats(res.data.data!);
-    }).catch(err => console.error(err));
+    getAdminDashboardStats()
+      .then((res) => {
+        setStats(res.data.data!);
+      })
+      .catch((err) => console.error(err));
   }, []);
 
   return (
     <div className="space-y-6">
       {/* Overview Header */}
-      <PageHeader
-        title="Platform Overview"
-        description="Monitor platform performance, user activity, and system metrics at a glance."
-      />
+      <PageHeader title="Platform Overview" description="Monitor platform performance, user activity, and system metrics at a glance." />
 
       {/* Platform Statistics */}
       <PlatformStatistics stats={stats} />
@@ -49,5 +54,5 @@ export default function AdminDashboard() {
       {/* AI Insights */}
       <AIInsights />
     </div>
-  )
+  );
 }

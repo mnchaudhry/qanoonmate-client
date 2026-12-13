@@ -1,4 +1,4 @@
-export type EmailTemplate = 'custom' | 'waitlist_invite' | 'waitlist_joined' | 'beta_invite';
+export type EmailTemplate = "custom" | "waitlist_invite" | "waitlist_joined" | "beta_invite";
 
 export interface SendEmailRequest {
   subject: string;
@@ -7,22 +7,16 @@ export interface SendEmailRequest {
   inviteLink?: string;
   to?: string[];
   userIds?: string[];
-  roles?: Array<'ADMIN' | 'LAWYER' | 'CLIENT'>;
+  roles?: Array<"ADMIN" | "LAWYER" | "CLIENT">;
 }
 
 export interface SendEmailResultItem {
   to: string;
-  status: 'sent' | 'skipped' | 'failed';
+  status: "sent" | "skipped" | "failed";
   error?: string;
 }
 
 export interface SendEmailResponse {
-  data: {
-    totalRequested: number;
-    totalSent: number;
-    results: SendEmailResultItem[];
-  };
+  data: { totalRequested: number; totalSent: number; results: SendEmailResultItem[] };
   message: string;
 }
-
-

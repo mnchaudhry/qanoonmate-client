@@ -5,6 +5,7 @@ This module provides comprehensive management for schedule conflicts in the Qano
 ## Overview
 
 The Schedule Conflicts feature allows administrators to:
+
 - View all consultation scheduling conflicts
 - Filter conflicts by date, lawyer, and conflict type
 - Perform bulk actions on multiple conflicts
@@ -14,13 +15,15 @@ The Schedule Conflicts feature allows administrators to:
 ## Components
 
 ### 1. ScheduleConflictsHeader
+
 - **Purpose**: Displays the page title and description
-- **Features**: 
+- **Features**:
   - Centered layout with warning icon
   - Clear description of the feature's purpose
   - Theme-compliant styling
 
 ### 2. ConflictsFilterActionBar
+
 - **Purpose**: Provides filtering and action controls
 - **Features**:
   - Date filter (All, Today, Tomorrow, This Week, Next Week)
@@ -30,6 +33,7 @@ The Schedule Conflicts feature allows administrators to:
   - Export CSV functionality
 
 ### 3. ConflictsTable
+
 - **Purpose**: Displays conflicts in a structured table format
 - **Features**:
   - Sortable columns (ID, User Name, Lawyer Name, Conflict Date/Time, Conflict Type)
@@ -39,6 +43,7 @@ The Schedule Conflicts feature allows administrators to:
   - Hover effects for better UX
 
 ### 4. ConflictDetailModal
+
 - **Purpose**: Shows detailed information about a specific conflict
 - **Features**:
   - Booking reference display
@@ -49,6 +54,7 @@ The Schedule Conflicts feature allows administrators to:
   - Responsive modal layout
 
 ### 5. BulkActionsBar
+
 - **Purpose**: Provides bulk operations for selected conflicts
 - **Features**:
   - Selection count display
@@ -60,17 +66,20 @@ The Schedule Conflicts feature allows administrators to:
 ## Conflict Types
 
 ### 1. Double Booking
+
 - **Description**: Two users scheduled with the same lawyer at the same time
 - **Badge Color**: Destructive (red theme)
 - **Actions**: Cancel one booking, reschedule one of the bookings
 
 ### 2. Lawyer Not Available
+
 - **Description**: Lawyer marked slot as unavailable or busy
 - **Badge Color**: Secondary (gray theme)
 - **Note**: Shows "(Blocked Slot)" indicator
 - **Actions**: Reschedule, contact lawyer
 
 ### 3. Overlapping User Slot
+
 - **Description**: User already booked with another lawyer at that time
 - **Badge Color**: Accent (blue theme)
 - **Note**: Shows "(User has another)" indicator
@@ -79,28 +88,24 @@ The Schedule Conflicts feature allows administrators to:
 ## Data Structure
 
 ### Conflict Interface
+
 ```typescript
 interface Conflict {
-  id: string
-  user: {
-    name: string
-    email: string
-  }
-  lawyer: {
-    name: string
-    specialization: string
-  }
-  conflictDateTime: string
-  conflictType: 'double_booking' | 'lawyer_unavailable' | 'overlapping_slot'
-  bookingRef: string
-  description: string
-  status: 'pending' | 'resolved' | 'cancelled'
+  id: string;
+  user: { name: string; email: string };
+  lawyer: { name: string; specialization: string };
+  conflictDateTime: string;
+  conflictType: "double_booking" | "lawyer_unavailable" | "overlapping_slot";
+  bookingRef: string;
+  description: string;
+  status: "pending" | "resolved" | "cancelled";
 }
 ```
 
 ## Theme Colors Used
 
 All components strictly use theme colors from `tailwind.config.ts`:
+
 - **Primary**: Main action buttons, links, important information
 - **Secondary**: Secondary actions, lawyer unavailable conflicts
 - **Accent**: Overlapping slot conflicts, hover states
@@ -115,21 +120,25 @@ All components strictly use theme colors from `tailwind.config.ts`:
 ## Features
 
 ### Filtering
+
 - **Date Range**: Filter conflicts by specific date ranges
 - **Lawyer**: Filter by specific lawyers
 - **Status**: Filter by conflict type
 
 ### Pagination
+
 - **Page Size**: 10 conflicts per page
 - **Navigation**: Previous/Next buttons and page numbers
 - **Information**: Shows current page range and total count
 
 ### Bulk Actions
+
 - **Selection**: Individual or bulk selection of conflicts
 - **Actions**: Cancel multiple bookings, reschedule multiple conflicts
 - **Feedback**: Selection count and clear selection option
 
 ### Modal Actions
+
 - **Cancel Booking**: Remove the conflicting appointment
 - **Reschedule**: Move to next available slot
 - **Contact Parties**: Initiate communication with user and lawyer
@@ -147,6 +156,7 @@ All components strictly use theme colors from `tailwind.config.ts`:
 ## Integration
 
 The schedule conflicts system integrates with:
+
 - User management system
 - Lawyer scheduling system
 - Notification system (for contacting parties)

@@ -1,13 +1,9 @@
-import { PageHeader } from '@/app/(Gated)/(Admin)/_components/PageHeader';
-import React from 'react';
+import { PageHeader } from "@/app/(Gated)/(Admin)/_components/page-header";
 
 const ClosedSupportTicketsPage = () => (
-  <div className='space-y-6'>
-    <PageHeader
-      title="Closed Support Tickets"
-      description="View and manage closed support tickets."
-    />
+  <div className="space-y-6">
+    <PageHeader title="Closed Support Tickets" description="View and manage closed support tickets." />
   </div>
 );
 
-export default ClosedSupportTicketsPage; 
+export default ClosedSupportTicketsPage;

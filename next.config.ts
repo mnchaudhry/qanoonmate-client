@@ -3,32 +3,14 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'assets.aceternity.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'qanoonmate.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'randomuser.me',
-      },
-      {
-        protocol: 'https',
-        hostname: 'encrypted-tbn0.gstatic.com'
-      },
-      {
-        protocol: 'https',
-        hostname: 'courtingthelaw.com'
-      },
-      {
-        protocol: 'https',
-        hostname: '**'
-      },
+      { protocol: "https", hostname: "assets.aceternity.com" },
+      { protocol: "https", hostname: "qanoonmate.com" },
+      { protocol: "https", hostname: "randomuser.me" },
+      { protocol: "https", hostname: "encrypted-tbn0.gstatic.com" },
+      { protocol: "https", hostname: "courtingthelaw.com" },
+      { protocol: "https", hostname: "**" },
     ],
-    formats: ['image/avif', 'image/webp'],
+    formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60,
   },
 
@@ -37,83 +19,45 @@ const nextConfig: NextConfig = {
   compress: true,
 
   // Enable experimental features for better SEO
-  experimental: {
-    optimizePackageImports: ['lucide-react'],
-  },
+  experimental: { optimizePackageImports: ["lucide-react"] },
 
   // Headers for better SEO and security
   async headers() {
     return [
       {
-        source: '/(.*)',
+        source: "/(.*)",
         headers: [
-          {
-            key: 'X-Content-Type-Options',
-            value: 'nosniff',
-          },
-          {
-            key: 'X-Frame-Options',
-            value: 'DENY',
-          },
-          {
-            key: 'X-XSS-Protection',
-            value: '1; mode=block',
-          },
-          {
-            key: 'Referrer-Policy',
-            value: 'origin-when-cross-origin',
-          },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "X-XSS-Protection", value: "1; mode=block" },
+          { key: "Referrer-Policy", value: "origin-when-cross-origin" },
         ],
       },
-      {
-        source: '/sitemap.xml',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=3600, s-maxage=3600',
-          },
-        ],
-      },
-      {
-        source: '/robots.txt',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=86400, s-maxage=86400',
-          },
-        ],
-      },
-    ]
+      { source: "/sitemap.xml", headers: [{ key: "Cache-Control", value: "public, max-age=3600, s-maxage=3600" }] },
+      { source: "/robots.txt", headers: [{ key: "Cache-Control", value: "public, max-age=86400, s-maxage=86400" }] },
+    ];
   },
 
   // Redirects for SEO (add common redirects here)
   async redirects() {
     return [
-      {
-        source: '/home',
-        destination: '/',
-        permanent: true,
-      },
-      // Add more redirects as needed
-    ]
+      { source: "/home", destination: "/", permanent: true },
+      { source: "/knowledgebase", destination: "/acts", permanent: true },
+      { source: "/knowledgebase/acts", destination: "/acts", permanent: true },
+      { source: "/knowledgebase/guides", destination: "/guides", permanent: true },
+      { source: "/knowledgebase/drafts", destination: "/templates", permanent: true },
+      { source: "/knowledgebase/case-laws", destination: "/case-laws", permanent: true },
+      { source: "/knowledgebase/dictionary", destination: "/legal-dictionary", permanent: true },
+      { source: "/knowledgebase/faqs", destination: "/", permanent: true },
+      { source: "/knowledgebase/forums", destination: "/", permanent: true },
+      { source: "/faq", destination: "/", permanent: true },
+      { source: "/contacts", destination: "/contact", permanent: true },
+      { source: "/support", destination: "/contact", permanent: true },
+      { source: "/info/privacy-policy", destination: "/privacy-policy", permanent: true },
+      { source: "/info/terms-of-services", destination: "/terms-of-services", permanent: true },
+    ];
   },
 
-  // // Proxy API to backend to make cookies first-party
-  // async rewrites() {
-  //   const backend = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://qanoonmate-server.fly.dev'
-  //   return {
-  //     // Let Next's own routes (including /api/*) resolve first
-  //     beforeFiles: [],
-  //     // After filesystem routes, proxy any remaining /api/* to backend
-  //     afterFiles: [
-  //       {
-  //         source: '/api/:path*',
-  //         destination: `${backend}/api/:path*`,
-  //       },
-  //     ],
-  //     fallback: [],
-  //   }
-  // },
 };
 
 export default nextConfig;

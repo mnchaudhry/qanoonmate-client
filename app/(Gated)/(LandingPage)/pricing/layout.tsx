@@ -1,36 +1,27 @@
-import { Metadata } from 'next'
-import { ReactNode } from 'react'
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: 'Credit-Based Pricing - Pay Only for What You Use',
-  description: 'Revolutionary credit-based pricing for legal services. Pay only for what you use with Qanoon Credits (QC). No monthly subscriptions, no hidden fees. Transparent pricing for AI chatbot, document summarization, and legal consultations.',
-  keywords: 'credit-based pricing, Qanoon Credits, legal services pricing, pay per use, legal AI pricing, document summarization cost, lawyer consultation credits, transparent legal pricing',
+  title: "QanoonMate pricing: credits for legal AI in Pakistan",
+  description: "Buy QanoonMate credits once and use them for legal AI answers, document summaries and lawyer consultations. Reading Pakistani law is always free.",
+  alternates: { canonical: "https://qanoonmate.com/pricing" },
   openGraph: {
-    title: 'Credit-Based Pricing - Pay Only for What You Use | QanoonMate',
-    description: 'Revolutionary credit-based pricing for legal services. Pay only for what you use with Qanoon Credits (QC). No monthly subscriptions, no hidden fees.',
-    type: 'website',
-    url: 'https://qanoonmate.com/pricing',
-    images: [
-      {
-        url: '/Pictures/pricing-og.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'QanoonMate Credit-Based Pricing'
-      }
-    ]
+    title: "QanoonMate pricing: credits for legal AI in Pakistan",
+    description: "Buy credits once and use them for legal AI answers, document summaries and lawyer consultations. Reading the law is free.",
+    type: "website",
+    url: "https://qanoonmate.com/pricing",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Credit-Based Pricing - Pay Only for What You Use | QanoonMate',
-    description: 'Revolutionary credit-based pricing for legal services. Pay only for what you use with Qanoon Credits (QC).',
-    images: ['/Pictures/pricing-twitter.jpg']
-  }
-}
+    card: "summary_large_image",
+    title: "QanoonMate pricing: credits for legal AI in Pakistan",
+    description: "Buy credits once and use them for legal AI answers, document summaries and lawyer consultations. Reading the law is free.",
+  },
+};
 
 interface PricingLayoutProps {
-  children: ReactNode
+  children: ReactNode;
 }
 
 export default function PricingLayout({ children }: PricingLayoutProps) {
-  return children
+  return children;
 }
