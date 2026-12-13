@@ -18,15 +18,6 @@ const HERO = {
   note: "Reading the Ordinance on QanoonMate is free. Rates change with the Finance Act. If you are not sure which section applies, ask in plain words.",
   primary: { label: "Find a section", href: "#chapters" },
   secondary: { label: "Ask which section applies", href: ASK_HREF },
-  quickLinksLabel: "Most read sections",
-  quickLinks: [
-    { label: "4", href: section("4") },
-    { label: "12", href: section("12") },
-    { label: "114", href: section("114") },
-    { label: "149", href: section("149") },
-    { label: "153", href: section("153") },
-    { label: "111", href: section("111") },
-  ] satisfies SiteLink[],
   image: { src: "/home/features-summarizer.webp", alt: "A stack of judgment pages turning into a one-page summary card" },
   facts: [
     { label: "Ordinance", value: "XLIX of 2001" },

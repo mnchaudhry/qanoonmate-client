@@ -18,15 +18,6 @@ const HERO = {
   note: "Reading the Constitution on QanoonMate is free. If you are not sure which article covers your question, ask in plain words.",
   primary: { label: "Find an article", href: "#chapters" },
   secondary: { label: "Ask which article applies", href: ASK_HREF },
-  quickLinksLabel: "Most read articles",
-  quickLinks: [
-    { label: "8", href: article("8") },
-    { label: "9", href: article("9") },
-    { label: "10-A", href: article("10a") },
-    { label: "25", href: article("25") },
-    { label: "184", href: article("184") },
-    { label: "199", href: article("199") },
-  ] satisfies SiteLink[],
   image: { src: "/features/legal-ai-chat/hero.webp", alt: "A woman reading a green chat reply on her phone, beside a law book with a green ribbon" },
   facts: [
     { label: "Passed", value: "10 April 1973" },

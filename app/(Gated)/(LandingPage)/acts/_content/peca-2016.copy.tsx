@@ -18,15 +18,6 @@ const HERO = {
   note: "Reading PECA on QanoonMate is free. The punishment shown on a section is the maximum that section sets. If you are not sure which section applies, ask in plain words.",
   primary: { label: "Find a section", href: "#chapters" },
   secondary: { label: "Ask which section applies", href: ASK_HREF },
-  quickLinksLabel: "Most read sections",
-  quickLinks: [
-    { label: "3", href: section("3") },
-    { label: "10", href: section("10") },
-    { label: "14", href: section("14") },
-    { label: "20", href: section("20") },
-    { label: "21", href: section("21") },
-    { label: "24", href: section("24") },
-  ] satisfies SiteLink[],
   image: { src: "/home/features-ask.webp", alt: "An illustrated phone with a question, a green reply, a law book and a small set of scales" },
   facts: [
     { label: "Act number", value: "XL of 2016" },

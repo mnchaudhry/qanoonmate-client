@@ -13,8 +13,6 @@ export interface ActHeroProps {
   note?: string;
   primary: Site.SiteLink;
   secondary?: Site.SiteLink;
-  quickLinksLabel: string;
-  quickLinks: Site.SiteLink[];
   image: Site.SiteImage;
   facts: ActFact[];
 }

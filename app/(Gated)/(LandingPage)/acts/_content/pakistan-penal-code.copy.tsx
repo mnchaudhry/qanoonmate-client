@@ -22,15 +22,6 @@ const PPC_HERO = {
   note: "Reading the PPC on QanoonMate is free. If you are not sure which section applies to your situation, ask in plain words.",
   primary: { label: "Find a section", href: "#chapters" },
   secondary: { label: "Ask which section applies", href: ASK_HREF },
-  quickLinksLabel: "Most read sections",
-  quickLinks: [
-    { label: "489-F", href: section("489-F") },
-    { label: "420", href: section("420") },
-    { label: "506", href: section("506") },
-    { label: "509", href: section("509") },
-    { label: "354", href: section("354") },
-    { label: "380", href: section("380") },
-  ] satisfies SiteLink[],
   image: { src: "/acts/ppc-hero.webp", alt: "An open green statute volume with index tabs and a green ribbon on a grey stone table, beside a pen and other law books" },
   facts: [
     { label: "Act number", value: "XLV of 1860" },

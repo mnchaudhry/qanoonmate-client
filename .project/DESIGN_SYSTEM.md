@@ -169,7 +169,7 @@ Every public page is built from the shared kit in `app/(Gated)/(LandingPage)/_co
 | Section | Component | Notes |
 |---|---|---|
 | Feature page | `feature-page` | The shared feature template: hero, z-fold, how it works, audience carousel, full-width call to action, pricing, FAQ, blog, explore. A new feature page is a content file in `features/_content` plus one line in `feature-pages.ts`. |
-| Act page | `act-page` | The shared Act template: its own hero (badge with the Act number, most read sections, a photo with a fact sheet), a grid of key sections, the full chapter index, then z-fold, how it works, use cases, call to action, pricing, FAQ (with Legislation, FAQPage and BreadcrumbList data), blog and explore. A new Act is a content file in `acts/_content` plus one line in `act-pages.ts`. |
+| Act page | `act-page` | The shared Act template: its own hero (badge with the Act number, a photo with a fact sheet), a grid of key sections, the full chapter index, then z-fold, how it works, use cases, call to action, pricing, FAQ (with Legislation, FAQPage and BreadcrumbList data), blog and explore. A new Act is a content file in `acts/_content` plus one line in `act-pages.ts`. |
 | Hero | `site-hero` | Split hero with breadcrumb, a short note under the lead, and a sample question with its reply. The home page keeps its own hero; never copy it onto another page. |
 | Z-fold | `site-z-fold` | Alternating image and text rows, numbered, with inline links. Carries the page's secondary keywords. |
 | How it works | `site-how-it-works` | Three numbered steps, each with an illustration. |

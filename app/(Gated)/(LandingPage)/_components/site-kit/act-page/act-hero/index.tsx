@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { reveal } from "../../site-kit.utils";
 import type { ActHeroProps } from "../act-page.types";
 
-const ActHero = ({ breadcrumbs, badge, title, lead, note, primary, secondary, quickLinksLabel, quickLinks, image, facts }: ActHeroProps) => (
+const ActHero = ({ breadcrumbs, badge, title, lead, note, primary, secondary, image, facts }: ActHeroProps) => (
   <section className="bg-background px-4 pb-24 pt-28 md:px-6 md:pb-32 md:pt-32">
     <div className="mx-auto max-w-6xl">
       <motion.nav {...reveal()} aria-label="Breadcrumb">
@@ -53,18 +53,6 @@ const ActHero = ({ breadcrumbs, badge, title, lead, note, primary, secondary, qu
                 <Link href={secondary.href}>{secondary.label}</Link>
               </Button>
             )}
-          </div>
-          <div className="flex flex-col gap-3 border-t border-border pt-6">
-            <p className="text-sm font-medium text-muted-foreground">{quickLinksLabel}</p>
-            <ul className="flex flex-wrap gap-2">
-              {quickLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="inline-flex rounded-full border border-border bg-background px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
         </motion.div>
 

@@ -18,15 +18,6 @@ const HERO = {
   note: "Reading the Companies Act on QanoonMate is free. If you are not sure which section covers the step you are on, ask in plain words.",
   primary: { label: "Find a section", href: "#chapters" },
   secondary: { label: "Ask which section applies", href: ASK_HREF },
-  quickLinksLabel: "Most read sections",
-  quickLinks: [
-    { label: "9", href: section("9") },
-    { label: "16", href: section("16") },
-    { label: "17", href: section("17") },
-    { label: "27", href: section("27") },
-    { label: "100", href: section("100") },
-    { label: "286", href: section("286") },
-  ] satisfies SiteLink[],
   image: { src: "/home/features-drafting.webp", alt: "A laptop, a signed document, a rubber stamp and green sticky notes on a desk" },
   facts: [
     { label: "Act number", value: "XIX of 2017" },

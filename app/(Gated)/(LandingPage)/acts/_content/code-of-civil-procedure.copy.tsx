@@ -18,15 +18,6 @@ const HERO = {
   note: "Reading the CPC on QanoonMate is free. If you are not sure which section or Order covers your suit, ask in plain words.",
   primary: { label: "Find a section", href: "#chapters" },
   secondary: { label: "Ask which section applies", href: ASK_HREF },
-  quickLinksLabel: "Most read provisions",
-  quickLinks: [
-    { label: "9", href: section("9") },
-    { label: "11", href: section("11") },
-    { label: "20", href: section("20") },
-    { label: "Order VII", href: section("order-7") },
-    { label: "Order XXXVII", href: section("order-37") },
-    { label: "Order XXXIX", href: section("order-39") },
-  ] satisfies SiteLink[],
   image: { src: "/home/features-library.webp", alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
   facts: [
     { label: "Act number", value: "V of 1908" },

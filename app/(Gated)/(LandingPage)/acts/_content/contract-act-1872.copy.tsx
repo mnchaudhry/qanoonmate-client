@@ -18,15 +18,6 @@ const HERO = {
   note: "Reading the Contract Act on QanoonMate is free. If you are not sure which section covers your agreement, ask in plain words.",
   primary: { label: "Find a section", href: "#chapters" },
   secondary: { label: "Ask which section applies", href: ASK_HREF },
-  quickLinksLabel: "Most read sections",
-  quickLinks: [
-    { label: "10", href: section("10") },
-    { label: "11", href: section("11") },
-    { label: "23", href: section("23") },
-    { label: "73", href: section("73") },
-    { label: "126", href: section("126") },
-    { label: "182", href: section("182") },
-  ] satisfies SiteLink[],
   image: { src: "/home/library-acts.webp", alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
   facts: [
     { label: "Act number", value: "IX of 1872" },

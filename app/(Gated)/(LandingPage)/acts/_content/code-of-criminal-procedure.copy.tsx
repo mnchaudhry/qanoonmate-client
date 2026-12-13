@@ -18,15 +18,6 @@ const HERO = {
   note: "Reading the CrPC on QanoonMate is free. If you are not sure which section covers the step you are on, ask in plain words.",
   primary: { label: "Find a section", href: "#chapters" },
   secondary: { label: "Ask which section applies", href: ASK_HREF },
-  quickLinksLabel: "Most read sections",
-  quickLinks: [
-    { label: "154", href: section("154") },
-    { label: "144", href: section("144") },
-    { label: "22-A", href: section("22a") },
-    { label: "167", href: section("167") },
-    { label: "173", href: section("173") },
-    { label: "497", href: section("497") },
-  ] satisfies SiteLink[],
   image: { src: "/home/cta-court.webp", alt: "Lawyers walking up the marble steps of a high court in the morning" },
   facts: [
     { label: "Act number", value: "V of 1898" },
