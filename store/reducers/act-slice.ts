@@ -123,7 +123,6 @@ const actSlice = createSlice({
       })
       .addCase(updateAct.fulfilled, (state, action) => {
         state.isLoading = false;
-        // @ts-expect-error 123 - TODO: fix this
         state.acts = state.acts.map((act) => (act._id === action.payload?._id ? action.payload : act));
       })
       .addCase(updateAct.rejected, (state, action) => {

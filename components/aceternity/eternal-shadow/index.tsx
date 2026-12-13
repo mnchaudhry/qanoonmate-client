@@ -17,7 +17,7 @@ export function Component({ sizing = "fill", color = "rgba(128, 128, 128, 1)", a
                 <feTurbulence
                   result="undulation"
                   numOctaves="2"
-                  baseFrequency={`${mapRange(animation.scale, 0, 100, 0.001, 0.0005)},${mapRange(animation.scale, 0, 100, 0.004, 0.002)}`}
+                  baseFrequency={`${mapRange(animation?.scale ?? 0, 0, 100, 0.001, 0.0005)},${mapRange(animation?.scale ?? 0, 0, 100, 0.004, 0.002)}`}
                   seed="0"
                   type="turbulence"
                 />

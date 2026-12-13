@@ -145,8 +145,8 @@ const AddCaseLawModal: React.FC<AddCaseLawModalProps> = ({ open, onClose, caseLa
             <label className="text-sm font-medium" htmlFor="addcaselawmodal-2">
               Court <Required />
             </label>
-            <Select value={form.court} onValueChange={(value) => setForm((pre) => ({ ...pre, court: value }))} required id="addcaselawmodal-2">
-              <SelectTrigger>
+            <Select value={form.court} onValueChange={(value) => setForm((pre) => ({ ...pre, court: value }))}>
+              <SelectTrigger id="addcaselawmodal-2">
                 <SelectValue placeholder="Select a court" />
               </SelectTrigger>
               <SelectContent>
@@ -180,8 +180,8 @@ const AddCaseLawModal: React.FC<AddCaseLawModalProps> = ({ open, onClose, caseLa
             <label className="text-sm font-medium" htmlFor="addcaselawmodal-6">
               Law Category <Required />
             </label>
-            <Select value={form.lawCategory} onValueChange={(value) => setForm((pre) => ({ ...pre, lawCategory: value }))} required id="addcaselawmodal-6">
-              <SelectTrigger>
+            <Select value={form.lawCategory} onValueChange={(value) => setForm((pre) => ({ ...pre, lawCategory: value }))}>
+              <SelectTrigger id="addcaselawmodal-6">
                 <SelectValue placeholder="Select a category" />
               </SelectTrigger>
               <SelectContent>
@@ -203,8 +203,8 @@ const AddCaseLawModal: React.FC<AddCaseLawModalProps> = ({ open, onClose, caseLa
             <label className="text-sm font-medium" htmlFor="addcaselawmodal-8">
               Status <Required />
             </label>
-            <Select value={form.status} onValueChange={(value: CaseLawStatus) => setForm((pre) => ({ ...pre, status: value }))} required id="addcaselawmodal-8">
-              <SelectTrigger>
+            <Select value={form.status} onValueChange={(value: CaseLawStatus) => setForm((pre) => ({ ...pre, status: value }))}>
+              <SelectTrigger id="addcaselawmodal-8">
                 <SelectValue placeholder="Select a status" />
               </SelectTrigger>
               <SelectContent>

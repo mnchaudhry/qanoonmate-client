@@ -117,8 +117,8 @@ const AddActModal: React.FC<AddActModalProps> = ({ open, onClose, act, onActSave
           <label className="text-sm font-medium" htmlFor="addactmodal-3">
             Law Category <span className="text-red-500">*</span>
           </label>
-          <Select value={lawCategory} onValueChange={setLawCategory} required id="addactmodal-3">
-            <SelectTrigger>
+          <Select value={lawCategory} onValueChange={setLawCategory}>
+            <SelectTrigger id="addactmodal-3">
               <SelectValue placeholder="Select a category" />
             </SelectTrigger>
             <SelectContent>

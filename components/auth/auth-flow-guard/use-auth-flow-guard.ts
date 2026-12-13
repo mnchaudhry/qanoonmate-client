@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { UserRole } from "@/lib/enums";
 import type { AppDispatch, RootState } from "@/store/store";
 
-export const useAuthFlowGuard = ({ allowedRoles, requireAuthFlow }) => {
+export const useAuthFlowGuard = ({ allowedRoles = [UserRole.CLIENT, UserRole.LAWYER], requireAuthFlow }: { allowedRoles?: UserRole[]; requireAuthFlow?: boolean }) => {
 const dispatch = useDispatch<AppDispatch>();
 const router = useRouter();
 const pathname = usePathname();

@@ -3,8 +3,6 @@ import { type TypedUseSelectorHook, useDispatch, useSelector } from "react-redux
 import { persistReducer, persistStore } from "redux-persist";
 import storage from "redux-persist/lib/storage";
 import rootReducer from "./reducers";
-import type { RootState, AppDispatch } from "./store.types";
-export type { RootState, AppDispatch } from "./store.types";
 
 
 // Create persisted reducer
@@ -21,6 +19,9 @@ const store = configureStore({
   reducer: persistedReducer,
   middleware: (getDefaultMiddleware) => getDefaultMiddleware({ serializableCheck: { ignoredActions: ["persist/PERSIST", "persist/REHYDRATE"] } }),
 });
+
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;
 
 export const persistor = persistStore(store);
 

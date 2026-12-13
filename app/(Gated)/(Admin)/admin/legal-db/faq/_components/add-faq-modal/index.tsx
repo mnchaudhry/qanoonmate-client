@@ -101,8 +101,8 @@ const AddFaqModal: React.FC<AddFaqModalProps> = ({ open, onClose, onSubmit, init
           </div>
           <div className="flex flex-col gap-2">
             <label className="text-sm font-medium" htmlFor="addfaqmodal-3">Category</label>
-            <Select value={form.category} onValueChange={(value) => setForm((pre) => ({ ...pre, category: value }))} id="addfaqmodal-3">
-              <SelectTrigger>
+            <Select value={form.category} onValueChange={(value) => setForm((pre) => ({ ...pre, category: value }))}>
+              <SelectTrigger id="addfaqmodal-3">
                 <SelectValue placeholder="Select a category" />
               </SelectTrigger>
               <SelectContent>
