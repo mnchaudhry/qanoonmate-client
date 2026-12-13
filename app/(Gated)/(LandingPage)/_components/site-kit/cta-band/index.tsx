@@ -17,7 +17,7 @@ const CtaBand = ({ tone = 'background', title, body, primary, secondary, image, 
     <SiteSection tone={tone}>
       <motion.div {...reveal()} className="grid overflow-hidden rounded-3xl bg-primary-dark md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div className="flex flex-col justify-center gap-6 p-8 md:p-12">
-          <h2 className="text-balance text-3xl font-semibold tracking-tight text-white md:text-4xl">{title}</h2>
+          <h2 className="text-balance text-3xl font-medium tracking-tight text-white md:text-4xl">{title}</h2>
           <p className="max-w-md text-base leading-relaxed text-white/70">{body}</p>
           <div className="flex flex-wrap gap-3">
             <Button asChild>

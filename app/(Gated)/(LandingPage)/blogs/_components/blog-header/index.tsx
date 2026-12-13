@@ -5,59 +5,50 @@ import { BLOG_HUB_PATH } from "../../_content/blog-posts/blog-posts.constants";
 import type { BlogPost } from "../../_content/blog-posts/blog-posts.types";
 import { formatBlogDate, readingTimeMinutes } from "../../_content/blog-posts/blog-posts.utils";
 
-type BlogHeaderProps = {
-  post: BlogPost;
-};
-
-const BlogHeader = ({ post }: BlogHeaderProps) => {
-  const minutes = readingTimeMinutes(post.body);
-
-  return (
-    <header className="mx-auto w-full max-w-6xl px-4 pt-28 md:px-6 md:pt-32">
+const BlogHeader = ({ post }: { post: BlogPost }) => (
+  <header className="bg-background px-4 pb-10 pt-24 md:px-6 md:pb-12 md:pt-28">
+    <div className="mx-auto flex max-w-6xl flex-col gap-10">
       <nav aria-label="Breadcrumb">
-        <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
-          <li>
+        <ol className="flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
+          <li className="shrink-0">
+            <Link href="/" className="hover:text-foreground">
+              Home
+            </Link>
+          </li>
+          <li aria-hidden className="flex shrink-0 items-center">
+            <ChevronRight className="size-3.5" />
+          </li>
+          <li className="shrink-0">
             <Link href={BLOG_HUB_PATH} className="hover:text-foreground">
               Blog
             </Link>
           </li>
-          <li aria-hidden className="flex items-center">
+          <li aria-hidden className="flex shrink-0 items-center">
             <ChevronRight className="size-3.5" />
           </li>
-          <li>
-            <span aria-current="page" className="text-foreground">
+          <li className="min-w-0">
+            <span aria-current="page" className="block truncate text-foreground">
               {post.title}
             </span>
           </li>
         </ol>
       </nav>
-      <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-        <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
-        <span aria-hidden="true">·</span>
-        <span>{minutes} min read</span>
-        <span aria-hidden="true">·</span>
-        <Link href={`${BLOG_HUB_PATH}#${post.category.slug}`} className="text-foreground underline-offset-4 hover:underline">
-          {post.category.title}
-        </Link>
+      <div className="flex max-w-4xl flex-col gap-6">
+        <h1 className="text-balance text-4xl font-medium leading-[1.1] tracking-tight text-foreground sm:text-5xl md:text-6xl">{post.title}</h1>
+        <div className="flex items-center gap-3">
+          <span className="relative size-10 shrink-0 overflow-hidden rounded-full border border-border bg-background">
+            <Image src="/general/mini-logo.png" alt="" fill sizes="40px" className="object-contain p-1.5" />
+          </span>
+          <p className="text-sm text-muted-foreground">
+            <span className="font-medium text-foreground">{post.authorName}</span> · Updated <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time> · {readingTimeMinutes(post.body)} min read
+          </p>
+        </div>
       </div>
-      <h1 className="mt-5 max-w-3xl font-heading text-4xl font-semibold leading-tight tracking-tight text-foreground md:text-5xl">{post.title}</h1>
-      <p className="mt-7 flex items-center gap-2.5 text-sm font-medium text-foreground">
-        <span className="flex size-9 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary" aria-hidden>
-          Q
-        </span>
-        <span>{post.authorName}</span>
-      </p>
-      <Image
-        src={post.image.src}
-        alt={post.image.alt}
-        width={post.image.width}
-        height={post.image.height}
-        priority
-        sizes="(max-width: 1152px) 100vw, 1152px"
-        className="mt-10 aspect-video w-full rounded-xl border border-border object-cover"
-      />
-    </header>
-  );
-};
+      <div className="relative aspect-video overflow-hidden rounded-2xl bg-secondary md:aspect-[21/9]">
+        <Image src={post.image.src} alt={post.image.alt} fill priority sizes="(min-width: 1152px) 1152px, 100vw" className="object-cover" />
+      </div>
+    </div>
+  </header>
+);
 
 export default BlogHeader;

@@ -1,54 +1,30 @@
-import Link from "next/link";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import BlogAuthor from "../blog-author";
+import BlogMarkdown from "../blog-markdown";
+import { splitIntro } from "../blog-markdown/blog-markdown.utils";
 import BlogToc from "../blog-toc";
-import { extractHeadings } from "../blog-toc/blog-toc.utils";
 
-type BlogBodyProps = {
-  markdown: string;
-};
-
-const BlogBody = ({ markdown }: BlogBodyProps) => {
-  const headings = extractHeadings(markdown);
-  let headingIndex = 0;
+const BlogBody = ({ markdown, authorName }: { markdown: string; authorName: string }) => {
+  const { intro, body } = splitIntro(markdown);
 
   return (
-    <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 pb-16 pt-8 md:px-6 md:pb-24 md:pt-12 lg:grid-cols-12 lg:gap-x-12">
-      <div className="prose prose-neutral min-w-0 max-w-none lg:col-span-8 prose-headings:scroll-mt-24 prose-headings:font-heading prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground prose-p:text-foreground prose-li:text-foreground prose-a:text-primary prose-strong:text-foreground">
-        <ReactMarkdown
-          remarkPlugins={[remarkGfm]}
-          components={{
-            h2: ({ children }) => {
-              const id = headings[headingIndex]?.id;
-              headingIndex += 1;
-              return (
-                <h2 id={id} className="scroll-mt-24">
-                  {children}
-                </h2>
-              );
-            },
-            a: ({ href, children }) => {
-              if (!href) return <span>{children}</span>;
-              if (href.startsWith("/")) {
-                return (
-                  <Link href={href} className="text-primary underline decoration-border underline-offset-4 hover:decoration-primary">
-                    {children}
-                  </Link>
-                );
-              }
-              return <a href={href}>{children}</a>;
-            },
-          }}
-        >
-          {markdown}
-        </ReactMarkdown>
+    <section className="bg-background px-4 pb-16 pt-2 md:px-6 md:pb-20 md:pt-4">
+      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12">
+        <aside className="hidden lg:col-span-3 lg:block">
+          <div className="sticky top-28">
+            <BlogToc markdown={markdown} />
+          </div>
+        </aside>
+        <article className="flex min-w-0 flex-col lg:col-span-8 lg:col-start-5">
+          {intro && (
+            <div className="mb-2">
+              <BlogMarkdown markdown={intro} lead />
+            </div>
+          )}
+          <BlogMarkdown markdown={body} />
+          <BlogAuthor name={authorName} />
+        </article>
       </div>
-      <aside className="lg:col-span-4">
-        <div className="border-t border-border pt-6 lg:sticky lg:top-28 lg:border-t-0 lg:pt-0">
-          <BlogToc markdown={markdown} />
-        </div>
-      </aside>
-    </div>
+    </section>
   );
 };
 

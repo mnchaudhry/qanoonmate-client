@@ -18,7 +18,7 @@ const SiteCta = ({ title, body, primary, secondary, image, analyticsSection }: S
         <Image src={image.src} alt={image.alt} fill sizes="100vw" className="object-cover" />
         <div aria-hidden className="absolute inset-0 bg-primary-dark/55" />
         <motion.div {...reveal()} className="relative mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-24 md:px-6 md:py-36">
-          <h2 className="max-w-xl text-balance text-3xl font-semibold tracking-tight text-white md:text-5xl">{title}</h2>
+          <h2 className="max-w-xl text-balance text-3xl font-medium tracking-tight text-white md:text-5xl">{title}</h2>
           <p className="max-w-lg text-base leading-relaxed text-white/80 md:text-lg">{body}</p>
           <div className="flex flex-wrap gap-3">
             <Button size="lg" asChild>

@@ -1,26 +1,20 @@
+import Image from "next/image";
 import Link from "next/link";
-import { blogPostPath, formatBlogDate } from "../../_content/blog-posts/blog-posts.utils";
 import type { BlogPost } from "../../_content/blog-posts/blog-posts.types";
-import BlogHubCardMeta from "../blog-hub-card-meta";
+import { blogPostPath, formatBlogDate, readingTimeMinutes } from "../../_content/blog-posts/blog-posts.utils";
 
-type BlogHubCardProps = {
-  post: BlogPost;
-  badge: string;
-};
-
-const BlogHubCard = ({ post, badge }: BlogHubCardProps) => (
-  <article className="h-full">
-    <Link href={blogPostPath(post.slug)} className="flex h-full flex-col gap-2 rounded-lg border border-border bg-background p-4 transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
-      <time dateTime={post.publishedAt} className="text-[11px] text-muted-foreground">
-        {formatBlogDate(post.publishedAt)}
-      </time>
-      <h3 className="font-heading text-lg font-semibold leading-snug tracking-tight text-foreground">{post.title}</h3>
-      <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">{post.description}</p>
-      <div className="mt-auto pt-3">
-        <BlogHubCardMeta badge={badge} authorName={post.authorName} />
-      </div>
-    </Link>
-  </article>
+const BlogHubCard = ({ post }: { post: BlogPost }) => (
+  <Link href={blogPostPath(post.slug)} className="group flex h-fit flex-col gap-4">
+    <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-2xl bg-secondary">
+      <Image src={post.image.src} alt={post.image.alt} fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+    </div>
+    <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+      <p className="text-sm text-muted-foreground">
+        <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time> · {readingTimeMinutes(post.body)} min read
+      </p>
+      <h3 className="line-clamp-2 text-balance text-lg font-medium leading-snug tracking-tight text-foreground">{post.title}</h3>
+    </div>
+  </Link>
 );
 
 export default BlogHubCard;

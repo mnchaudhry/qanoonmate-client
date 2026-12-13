@@ -26,7 +26,7 @@ const HomeLawLibrary = () => {
             className="flex flex-col gap-4"
           >
             <span className="text-sm font-semibold uppercase tracking-wider text-primary">{LAW_LIBRARY_COPY.eyebrow}</span>
-            <h2 className="text-balance text-3xl font-semibold tracking-tight text-foreground md:text-4xl lg:text-5xl">
+            <h2 className="text-balance text-3xl font-medium tracking-tight text-foreground md:text-4xl lg:text-5xl">
               {LAW_LIBRARY_COPY.titleStart} <span className="text-primary">{LAW_LIBRARY_COPY.titleAccent}</span>
             </h2>
             <p className="text-base leading-relaxed text-muted-foreground md:text-lg">{LAW_LIBRARY_COPY.description}</p>

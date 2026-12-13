@@ -1,6 +1,6 @@
 import type { TocHeading } from "./blog-toc.types";
 
-const slugifyHeading = (value: string) =>
+export const slugifyHeading = (value: string) =>
   value
     .toLowerCase()
     .trim()

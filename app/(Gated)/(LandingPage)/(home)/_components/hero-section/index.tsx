@@ -15,7 +15,7 @@ const HeroSection: React.FC = () => {
 
       <div className="container h-full relative z-10 px-4 mx-auto flex gap-6 md:gap-10 items-center flex-col md:flex-row">
         <div className="flex-[6] w-full">
-          <h1 className="flex flex-col gap-4 md:gap-8 text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground leading-tight md:leading-loose mb-4 md:mb-6">
+          <h1 className="flex flex-col gap-4 md:gap-8 text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-foreground leading-tight md:leading-loose mb-4 md:mb-6">
             <span className="leading-tight md:leading-[4rem] block">Legal Access Simplified</span>
             <span className="leading-tight md:leading-[4rem] text-primary drop-shadow-md">AI Meets Law in Pakistan</span>
           </h1>

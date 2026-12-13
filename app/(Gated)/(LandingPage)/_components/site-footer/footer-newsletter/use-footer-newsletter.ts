@@ -7,24 +7,20 @@ import { useAnalytics } from '@/hooks/use-analytics';
 import { subscribeNewsletter } from '@/store/reducers/newsletter-slice';
 import type { AppDispatch } from '@/store/store';
 
-export const useSiteNewsletter = () => {
+export const useFooterNewsletter = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { trackNewsletterSubscribe, trackCTA } = useAnalytics();
+  const { trackNewsletterSubscribe } = useAnalytics();
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const submit = useCallback((event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setIsSubmitting(true);
-    trackNewsletterSubscribe({ sourceSection: 'landing_newsletter_card' });
+    trackNewsletterSubscribe({ sourceSection: 'footer_newsletter' });
     dispatch(subscribeNewsletter({ email }))
       .then(() => setEmail(''))
       .finally(() => setIsSubmitting(false));
   }, [dispatch, email, trackNewsletterSubscribe]);
 
-  const onAskClick = useCallback((destination: string) => {
-    trackCTA({ section: 'newsletter', ctaName: 'ask_legal_question', destination });
-  }, [trackCTA]);
-
-  return { email, setEmail, isSubmitting, submit, onAskClick };
+  return { email, setEmail, isSubmitting, submit };
 };

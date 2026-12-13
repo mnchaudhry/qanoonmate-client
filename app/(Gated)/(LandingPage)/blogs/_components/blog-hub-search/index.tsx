@@ -14,7 +14,7 @@ const BlogHubSearch = ({ entries }: BlogHubSearchProps) => {
       <label htmlFor="blog-search" className="sr-only">
         Search articles
       </label>
-      <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+      <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
       <Input
         id="blog-search"
         type="search"
@@ -28,20 +28,20 @@ const BlogHubSearch = ({ entries }: BlogHubSearchProps) => {
         onKeyDown={search.handleKeyDown}
         aria-expanded={search.showResults}
         aria-controls="blog-search-results"
-        className="h-11 cursor-text rounded-md border-border bg-background pl-10 pr-10 text-base shadow-none placeholder:text-muted-foreground md:text-sm [&::-webkit-search-cancel-button]:appearance-none"
+        className="h-12 cursor-text rounded-full border-border bg-background pl-11 pr-11 text-base shadow-none placeholder:text-muted-foreground md:text-sm [&::-webkit-search-cancel-button]:appearance-none"
       />
       {search.query ? (
-        <button type="button" onClick={search.clearSearch} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" aria-label="Clear search">
+        <button type="button" onClick={search.clearSearch} className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" aria-label="Clear search">
           <X className="size-4" />
         </button>
       ) : null}
       {search.showResults ? (
-        <div id="blog-search-results" className="absolute left-0 top-[calc(100%+6px)] z-50 w-full overflow-hidden rounded-lg border border-border bg-background text-left shadow-sm">
+        <div id="blog-search-results" className="absolute left-0 top-[calc(100%+6px)] z-50 w-full overflow-hidden rounded-2xl border border-border bg-background p-1.5 text-left">
           {search.results.length > 0 ? (
             <ul>
               {search.results.map((result) => (
-                <li key={result.slug} className="border-b border-border last:border-b-0">
-                  <Link href={result.href} onClick={search.closeResults} className="block px-4 py-3 hover:bg-secondary focus-visible:bg-secondary focus-visible:outline-none">
+                <li key={result.slug}>
+                  <Link href={result.href} onClick={search.closeResults} className="block rounded-xl px-3 py-2.5 hover:bg-secondary focus-visible:bg-secondary focus-visible:outline-none">
                     <span className="block truncate text-sm font-medium text-foreground">{result.title}</span>
                     <span className="mt-1 block text-xs text-muted-foreground">{result.categoryTitle}</span>
                   </Link>

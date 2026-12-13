@@ -26,7 +26,7 @@ export default function CommentsSection({ comments }: CommentsSectionProps) {
 
   return (
     <section className="mt-12">
-      <h2 className="text-2xl font-bold mb-4">Comments</h2>
+      <h2 className="text-2xl font-medium mb-4">Comments</h2>
       <form onSubmit={handleAddComment} className="flex gap-2 mb-6">
         <input
           type="text"
