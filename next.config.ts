@@ -42,7 +42,19 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/home", destination: "/", permanent: true },
-      // Add more redirects as needed
+      { source: "/knowledgebase", destination: "/acts", permanent: true },
+      { source: "/knowledgebase/acts", destination: "/acts", permanent: true },
+      { source: "/knowledgebase/guides", destination: "/guides", permanent: true },
+      { source: "/knowledgebase/drafts", destination: "/templates", permanent: true },
+      { source: "/knowledgebase/case-laws", destination: "/case-laws", permanent: true },
+      { source: "/knowledgebase/dictionary", destination: "/legal-dictionary", permanent: true },
+      { source: "/knowledgebase/faqs", destination: "/", permanent: true },
+      { source: "/knowledgebase/forums", destination: "/", permanent: true },
+      { source: "/faq", destination: "/", permanent: true },
+      { source: "/contacts", destination: "/contact", permanent: true },
+      { source: "/support", destination: "/contact", permanent: true },
+      { source: "/info/privacy-policy", destination: "/privacy-policy", permanent: true },
+      { source: "/info/terms-of-services", destination: "/terms-of-services", permanent: true },
     ];
   },
 

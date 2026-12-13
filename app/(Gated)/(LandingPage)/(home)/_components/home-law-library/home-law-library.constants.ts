@@ -28,14 +28,14 @@ export const LIBRARY_COLLECTIONS: LibraryCollection[] = [
     href: H.templates,
     imageSrc: '/home/library-templates.webp',
     analyticsSection: 'drafts',
-    popularHrefs: [H.rentAgreement, H.affidavit, H.resignationLetter, H.legalNotice],
+    popularHrefs: [H.templates, H.templates, H.templates, H.templates],
   },
   {
     id: 'dictionary',
     href: H.legalDictionary,
     imageSrc: '/home/library-dict.webp',
     analyticsSection: 'dictionary',
-    popularHrefs: ['/legal-dictionary/bail', '/legal-dictionary/fir', '/legal-dictionary/khula', '/legal-dictionary/stay-order'],
+    popularHrefs: [H.legalDictionary, H.legalDictionary, H.legalDictionary, H.legalDictionary],
   },
 ];
 

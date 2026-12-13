@@ -57,10 +57,10 @@ export const RelatedLinks: React.FC<RelatedLinksProps> = ({ links, title = "Rela
 // Contextual navigation for legal content
 export const LegalContentNavigation: React.FC<LegalNavigation> = ({ acts = [], caseLaws = [], guides = [], faqs = [] }) => {
   const sections = [
-    { title: "Related Acts", links: acts, href: "/knowledgebase/acts" },
-    { title: "Related Case Laws", links: caseLaws, href: "/knowledgebase/case-laws" },
-    { title: "Helpful Guides", links: guides, href: "/knowledgebase/guides" },
-    { title: "Common Questions", links: faqs, href: "/knowledgebase/faqs" },
+    { title: "Related Acts", links: acts, href: "/acts" },
+    { title: "Related Case Laws", links: caseLaws, href: "/case-laws" },
+    { title: "Helpful Guides", links: guides, href: "/guides" },
+    { title: "Common Questions", links: faqs, href: "/" },
   ].filter((section) => section.links.length > 0);
 
   if (sections.length === 0) return null;
@@ -148,7 +148,7 @@ export const QuickNavigation: React.FC = () => {
   const quickLinks = [
     { href: "/lawyers", title: "Find Lawyers", description: "Connect with qualified legal professionals" },
     { href: "/chatbot", title: "AI Assistant", description: "Get instant legal guidance" },
-    { href: "/knowledgebase", title: "Legal Database", description: "Access laws, cases, and documents" },
+    { href: "/acts", title: "Legal Database", description: "Access laws, cases, and documents" },
     { href: "/blogs", title: "Legal Blog", description: "Latest news and insights" },
   ];
 

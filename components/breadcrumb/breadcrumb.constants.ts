@@ -6,19 +6,17 @@ export const commonBreadcrumbs = {
 
   knowledgebase: [
     { label: "Home", href: "/" },
-    { label: "Knowledge Base", href: "/knowledgebase", current: true },
+    { label: "Acts", href: "/acts", current: true },
   ],
 
   acts: [
     { label: "Home", href: "/" },
-    { label: "Knowledge Base", href: "/knowledgebase" },
-    { label: "Acts", href: "/knowledgebase/acts", current: true },
+    { label: "Acts", href: "/acts", current: true },
   ],
 
   caseLaws: [
     { label: "Home", href: "/" },
-    { label: "Knowledge Base", href: "/knowledgebase" },
-    { label: "Case Laws", href: "/knowledgebase/case-laws", current: true },
+    { label: "Case Laws", href: "/case-laws", current: true },
   ],
 
   blogs: [

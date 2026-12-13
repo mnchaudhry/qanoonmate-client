@@ -1,1 +1,1 @@
-export const SITE_PRICING_WALLET_HREF = '/wallet';
+export const SITE_PRICING_WALLET_HREF = '/client/wallet';

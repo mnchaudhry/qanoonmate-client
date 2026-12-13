@@ -89,4 +89,4 @@ export const PRICING_FAQS: SiteFaqItem[] = [
   { question: 'How do lawyer consultations work?', answer: 'You choose a verified lawyer from the directory and either pay their hourly rate or agree a fixed price for a piece of work before it starts.' },
 ];
 
-export const PRICING_WALLET_HREF = '/wallet';
+export const PRICING_WALLET_HREF = '/client/wallet';

@@ -494,11 +494,11 @@ export default function BookingForm() {
               <div className="space-y-1 leading-none">
                 <Label htmlFor="terms" className="text-sm font-normal cursor-pointer">
                   I agree to the{" "}
-                  <a href="/terms" target="_blank" className="text-primary underline" rel="noopener">
+                  <a href="/terms-of-services" target="_blank" className="text-primary underline" rel="noopener">
                     Terms & Conditions
                   </a>{" "}
                   and{" "}
-                  <a href="/cancellation-policy" target="_blank" className="text-primary underline" rel="noopener">
+                  <a href="/terms-of-services#payments" target="_blank" className="text-primary underline" rel="noopener">
                     Cancellation Policy
                   </a>
                   <span className="text-red-500"> *</span>
