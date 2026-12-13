@@ -33,7 +33,7 @@ const Logo: React.FC<LogoProps> = ({ size = "md", type = "green", containerClass
           </span>
         </span>
       ) : (
-        <Image src="/general/logo.png" alt="QanoonMate" width={1598} height={227} className={cn("w-auto shrink-0 object-contain", size === "sm" ? "h-7" : size === "lg" ? "h-10" : "h-8")} />
+        <Image src="/general/logo.png" alt="QanoonMate" width={1598} height={227} className={cn("w-auto shrink-0 object-contain", size === "sm" ? "h-7" : size === "lg" ? "h-10" : "h-8", className)} />
       )}
     </Link>
   );
