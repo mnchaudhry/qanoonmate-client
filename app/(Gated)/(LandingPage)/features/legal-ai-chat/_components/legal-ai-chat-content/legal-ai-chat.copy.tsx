@@ -22,11 +22,11 @@ export const LEGAL_AI_CHAT_HERO = {
   primary: { label: "Ask a legal question", href: ASK_HREF },
   secondary: { label: "Read the law", href: SITE_HREFS.acts },
   image: HERO_IMAGE,
-  points: [
-    { title: "Ask in plain words", body: "Type the question the way you would ask a friend. You do not need the name of an Act to start." },
-    { title: "The law is named", body: "The reply names the statute or the judgment, so you can open that source and read it." },
-    { title: "Reading is free", body: "A credit is used when the AI writes the answer. Opening the statute or the judgment is free." },
-  ],
+  example: {
+    question: "What does the law say if a cheque I was given bounces?",
+    detail: "The answer names the section. You open it and read the wording yourself.",
+    source: { label: "Pakistan Penal Code, section 489-F", href: SITE_HREFS.ppc },
+  },
 };
 
 export const LEGAL_AI_CHAT_Z_FOLD = {
@@ -45,7 +45,7 @@ export const LEGAL_AI_CHAT_ROWS: SiteZFoldRow[] = [
       ["The reply comes back in a few short points. The same chat opens from the ", { text: "home page", href: SITE_HREFS.home }, ", so you can begin there or here."],
     ],
     points: [["Plain English is enough."], ["You can ask about family, property, work, tax or a criminal matter."], ["The answer stays tied to the source it used."]],
-    image: HERO_IMAGE,
+    image: { src: "/home/features-ask.webp", alt: "An illustrated phone with a question, a green reply, a law book and a small set of scales" },
     link: { label: "Ask a question", href: ASK_HREF },
   },
   {
@@ -89,7 +89,7 @@ export const LEGAL_AI_CHAT_ROWS: SiteZFoldRow[] = [
       ],
     ],
     points: [["It explains the law."], ["It does not advise on your facts."], ["A booked lawyer can use the named source as the starting point."]],
-    image: { src: "/home/use-lawyers.webp", alt: "An advocate reviewing files on a laptop in a court bar room" },
+    image: { src: "/home/features-lawyers.webp", alt: "An advocate in a black coat talking with a client across a desk, a green plant by the window" },
     link: { label: "Find a lawyer", href: SITE_HREFS.lawyers },
   },
 ];
@@ -157,7 +157,7 @@ export const LEGAL_AI_CHAT_CTA = {
   body: "Type it in plain words. The answer names the statute or the judgment, and reading that law is free.",
   primary: { label: "Ask a legal question", href: ASK_HREF } satisfies SiteLink,
   secondary: { label: "Read the law", href: SITE_HREFS.acts } satisfies SiteLink,
-  image: { src: "/home/cta-court.webp", alt: "Lawyers walking up the marble steps of a high court in the morning" },
+  image: { src: "/home/newsletter-rooftop.webp", alt: "A man on a rooftop at dusk, reading a green screen on his phone" },
 };
 
 export const LEGAL_AI_CHAT_PRICING = {
@@ -188,7 +188,7 @@ export const LEGAL_AI_CHAT_POSTS: SiteBlogPost[] = [
     topic: "Legal advice",
     title: "Free legal advice in Pakistan: your real options",
     excerpt: "What you can learn from the law for free, and why advice on your own case still needs a lawyer.",
-    image: { src: "/home/use-lawyers.webp", alt: "An advocate reviewing files on a laptop in a court bar room" },
+    image: { src: "/home/blog-fir.webp", alt: "A police station desk at night, a register open and a paper being handed over" },
   },
   {
     href: "/blogs/how-to-read-case-citations",
@@ -202,7 +202,7 @@ export const LEGAL_AI_CHAT_POSTS: SiteBlogPost[] = [
     topic: "Case law",
     title: "How to find case law in Pakistan",
     excerpt: "How to go from a question to the judgment, then read the decision yourself.",
-    image: { src: "/home/cta-court.webp", alt: "Lawyers walking up the marble steps of a high court in the morning" },
+    image: { src: "/home/features-library.webp", alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
   },
 ];
 
@@ -217,16 +217,16 @@ export const LEGAL_AI_CHAT_EXPLORE_TITLE = "More ways to use the law";
 
 export const LEGAL_AI_CHAT_EXPLORE: SiteExploreLink[] = [
   {
-    title: "Read the Acts",
-    body: "Open the statute the answer named and read the section for free.",
-    href: SITE_HREFS.acts,
-    image: { src: "/home/library-acts.webp", alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
-  },
-  {
     title: "Search case law",
     body: "Look up the judgment behind an answer and read the decision.",
     href: SITE_HREFS.caseLawSearch,
-    image: { src: "/home/cta-court.webp", alt: "Lawyers walking up the marble steps of a high court in the morning" },
+    image: { src: "/home/library-guides.webp", alt: "An illustrated path of five steps leading to a courthouse and a signed paper" },
+  },
+  {
+    title: "Legal templates",
+    body: "Letters, deeds and notices in the usual Pakistani format.",
+    href: SITE_HREFS.templates,
+    image: { src: "/home/library-templates.webp", alt: "Illustrated letters and a certificate held with green paper clips" },
   },
   {
     title: "Summarize a document",

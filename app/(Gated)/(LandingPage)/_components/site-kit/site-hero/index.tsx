@@ -6,11 +6,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import type { SiteHeroProps } from "../site-kit.types";
 import { reveal } from "../site-kit.utils";
 
-const SiteHero = ({ breadcrumbs, title, lead, primary, secondary, image, points }: SiteHeroProps) => (
+const SiteHero = ({ breadcrumbs, title, lead, primary, secondary, image, example }: SiteHeroProps) => (
   <section className="bg-background px-4 pb-16 pt-28 md:px-6 md:pb-20 md:pt-32">
     <div className="mx-auto max-w-6xl">
       <motion.div {...reveal()}>
@@ -57,15 +56,17 @@ const SiteHero = ({ breadcrumbs, title, lead, primary, secondary, image, points 
           </div>
         </div>
       </motion.div>
-      {points && points.length > 0 && (
-        <motion.ul {...reveal(0.1)} className="mt-12 grid overflow-hidden rounded-xl border border-border sm:grid-cols-3">
-          {points.map((point, index) => (
-            <li key={point.title} className={cn("p-6", index > 0 && "border-t border-border sm:border-l sm:border-t-0")}>
-              <p className="text-base font-semibold text-foreground">{point.title}</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{point.body}</p>
-            </li>
-          ))}
-        </motion.ul>
+      {example && (
+        <motion.div {...reveal(0.1)} className="mt-14 grid gap-4 border-t border-border pt-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.7fr)] md:items-end md:gap-16">
+          <p className="text-balance text-xl font-semibold tracking-tight text-foreground md:text-2xl">{example.question}</p>
+          <div>
+            <p className="text-sm leading-relaxed text-muted-foreground">{example.detail}</p>
+            <Link href={example.source.href} className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline">
+              {example.source.label}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </motion.div>
       )}
     </div>
   </section>

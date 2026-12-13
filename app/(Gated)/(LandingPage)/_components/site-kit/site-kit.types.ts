@@ -41,9 +41,10 @@ export interface SiteSectionProps {
   children: ReactNode;
 }
 
-export interface SiteHeroPoint {
-  title: string;
-  body: string;
+export interface SiteHeroExample {
+  question: string;
+  detail: string;
+  source: SiteLink;
 }
 
 export interface SiteHeroProps {
@@ -53,7 +54,7 @@ export interface SiteHeroProps {
   primary: SiteLink;
   secondary?: SiteLink;
   image: SiteImage;
-  points?: SiteHeroPoint[];
+  example?: SiteHeroExample;
 }
 
 export interface SiteZFoldRow {
