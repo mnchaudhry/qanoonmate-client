@@ -4,9 +4,9 @@ import { Textarea } from '@/components/ui/textarea'
 import React, { Dispatch, SetStateAction, useState, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { AppDispatch, RootState } from '@/store/store'
-import { uploadDocument, createSummary, clearError } from '@/store/reducers/summarySlice'
-import { useSocketContext } from '@/context/useSocketContext'
-import { useAnalytics } from '@/hooks/useAnalytics'
+import { uploadDocument, createSummary, clearError } from '@/store/reducers/summary-slice'
+import { useSocketContext } from '@/context/use-socket-context'
+import { useAnalytics } from '@/hooks/use-analytics'
 import toast from 'react-hot-toast'
 
 interface DropboxProps {
@@ -211,7 +211,7 @@ const Dropbox = ({ selectedType, isGenerating, setIsGenerating, initialExample }
                     <Button
                         onClick={handleGenerate}
                         disabled={isGenerating || (!input.trim() && !file)}
-                        className="w-full bg-primary hover:bg-primary/90 text-white py-3 px-6 text-sm rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-primary hover:bg-primary/90 text-white py-3 px-6 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {isGenerating ? (
                             <div className="flex items-center gap-2">

@@ -1,37 +1,30 @@
 "use client";
 
+import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "next/navigation";
-import { AppDispatch, RootState } from "@/store/store";
-import { getLawyerByUsername } from "@/store/reducers/lawyerSlice";
-import BookingHeader from "./_components/BookingHeader";
-import BookingForm from "./_components/BookingForm";
-import BookingSummary from "./_components/BookingSummary";
+import { getLawyerByUsername } from "@/store/reducers/lawyer-slice";
+import type { AppDispatch, RootState } from "@/store/store";
+import BookingForm from "./_components/booking-form";
+import BookingHeader from "./_components/booking-header";
+import BookingSummary from "./_components/booking-summary";
 
 export default function BookConsultationPage() {
-
-  //////////////////////////////////////////////// VARIABLES /////////////////////////////////////////
   const { username } = useParams();
   const dispatch = useDispatch<AppDispatch>();
   const { selectedLawyer: lawyer } = useSelector((state: RootState) => state.lawyer);
-  console.log('lawyer', lawyer);
 
-  //////////////////////////////////////////////// STATES ///////////////////////////////////////////
   const [loading, setLoading] = useState(false);
 
-  //////////////////////////////////////////////// USE EFFECTS ///////////////////////////////////////
   useEffect(() => {
     if (!lawyer?._id && username) {
       setLoading(true);
-      dispatch(getLawyerByUsername({ username: username as string }))
-        .finally(() => {
-          setLoading(false);
-        });
+      dispatch(getLawyerByUsername({ username: username as string })).finally(() => {
+        setLoading(false);
+      });
     }
   }, [dispatch, username, lawyer?._id]);
 
-  //////////////////////////////////////////////// RENDER ///////////////////////////////////////
   if (loading) {
     return (
       <div className="container mx-auto px-4 py-16 max-w-6xl text-center pt-28">

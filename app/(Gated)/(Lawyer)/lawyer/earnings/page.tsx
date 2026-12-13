@@ -1,30 +1,21 @@
 "use client";
 
-import React from 'react';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import EarningsStatsStrip from './_components/EarningsStatsStrip';
-import EarningsChart from './_components/EarningsChart';
-import EarningsBreakdownTable from './_components/EarningsBreakdownTable';
-import WithdrawalRequestsTable from './_components/WithdrawalRequestsTable';
-import DashboardPageHeader from '@/components/DashboardPageHeader';
-import ComingSoon from '@/components/ComingSoon';
+import ComingSoon from "@/components/coming-soon";
+import DashboardPageHeader from "@/components/dashboard-page-header";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import EarningsBreakdownTable from "./_components/earnings-breakdown-table";
+import EarningsChart from "./_components/earnings-chart";
+import EarningsStatsStrip from "./_components/earnings-stats-strip";
+import WithdrawalRequestsTable from "./_components/withdrawal-requests-table";
 
 export default function Earnings() {
-
   const isComingSoon = true;
 
-  if (isComingSoon) return <ComingSoon
-    title='Earnings Overview'
-    description='This page is currently under construction. Stay tuned for updates!'
-  />;
+  if (isComingSoon) return <ComingSoon title="Earnings Overview" description="This page is currently under construction. Stay tuned for updates!" />;
 
   return (
     <div className="space-y-6 pb-8">
-
-      <DashboardPageHeader
-        title="Earnings Overview"
-        description="Track your earnings, withdrawals, and financial activity at a glance."
-      />
+      <DashboardPageHeader title="Earnings Overview" description="Track your earnings, withdrawals, and financial activity at a glance." />
 
       <EarningsStatsStrip />
 

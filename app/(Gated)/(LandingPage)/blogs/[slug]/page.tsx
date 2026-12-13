@@ -1,17 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
 import Link from "next/link";
-import BlogDetails from "../_components/BlogDetails";
-import AuthorInfo from "../_components/AuthorInfo";
-import EngagementBar from "../_components/EngagementBar";
-import CommentsSection from "../_components/CommentsSection";
-import Breadcrumb from "@/components/Breadcrumb";
-import { useAnalytics } from "@/hooks/useAnalytics";
+import { useParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import Breadcrumb from "@/components/breadcrumb";
+import { useAnalytics } from "@/hooks/use-analytics";
+import AuthorInfo from "../_components/author-info";
+import BlogDetails from "../_components/blog-details";
+import CommentsSection from "../_components/comments-section";
+import EngagementBar from "../_components/engagement-bar";
 
 export default function BlogDetailPage() {
-
   const { slug } = useParams();
 
   const [blog, setBlog] = useState<any | null>(null);
@@ -28,11 +27,7 @@ export default function BlogDetailPage() {
         if (data.error) throw new Error(data.error);
         const blogData = data.data || data;
         setBlog(blogData);
-        trackBlogRead({
-          slug: String(slug),
-          title: blogData?.title,
-          author: blogData?.author?.name || blogData?.author,
-        });
+        trackBlogRead({ slug: String(slug), title: blogData?.title, author: blogData?.author?.name || blogData?.author });
         setError(null);
       })
       .catch((err) => setError(err.message))
@@ -65,10 +60,7 @@ export default function BlogDetailPage() {
             <div className="text-6xl mb-4">📄</div>
             <h1 className="text-2xl font-bold text-foreground mb-2">Unable to Load Blog</h1>
             <p className="text-muted-foreground mb-6">{error}</p>
-            <button
-              onClick={() => window.location.reload()}
-              className="px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
-            >
+            <button onClick={() => window.location.reload()} className="px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors" type="button">
               Try Again
             </button>
           </div>
@@ -83,10 +75,7 @@ export default function BlogDetailPage() {
           <div className="text-6xl mb-4">🔍</div>
           <h1 className="text-2xl font-bold text-foreground mb-2">Blog Not Found</h1>
           <p className="text-muted-foreground mb-6">The blog post you&apos;re looking for doesn&apos;t exist or has been removed.</p>
-          <Link
-            href="/blogs"
-            className="px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors inline-block"
-          >
+          <Link href="/blogs" className="px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors inline-block">
             Browse All Blogs
           </Link>
         </div>
@@ -95,9 +84,9 @@ export default function BlogDetailPage() {
   }
 
   const breadcrumbItems = [
-    { label: 'Home', href: '/' },
-    { label: 'Blogs', href: '/blogs' },
-    { label: blog.title, href: `/blogs/${blog.slug}`, current: true }
+    { label: "Home", href: "/" },
+    { label: "Blogs", href: "/blogs" },
+    { label: blog.title, href: `/blogs/${blog.slug}`, current: true },
   ];
 
   return (
@@ -111,4 +100,4 @@ export default function BlogDetailPage() {
       </div>
     </main>
   );
-} 
+}

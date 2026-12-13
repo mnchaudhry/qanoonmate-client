@@ -1,0 +1,17 @@
+export const publicRoutes = [
+  "/",
+  "/blogs",
+  "/chatbot",
+  "/knowledgebase",
+  "/about",
+  "/contact",
+  "/terms",
+  "/privacy",
+  "/pricing",
+  "/auth",
+  "/auth/sign-in",
+  "/auth/sign-up",
+  "/auth/forgot-password",
+  "/auth/verify-otp",
+  "/auth/new-password",
+];

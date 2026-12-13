@@ -1,13 +1,9 @@
-import { PageHeader } from '@/app/(Gated)/(Admin)/_components/PageHeader';
-import React from 'react';
+import { PageHeader } from "@/app/(Gated)/(Admin)/_components/page-header";
 
 const BulkUploadCaseLawsPage = () => (
   <div className="space-y-6">
-    <PageHeader
-      title="Bulk Upload Case Laws"
-      description="Upload case laws in bulk."
-    />
+    <PageHeader title="Bulk Upload Case Laws" description="Upload case laws in bulk." />
   </div>
 );
 
-export default BulkUploadCaseLawsPage; 
+export default BulkUploadCaseLawsPage;

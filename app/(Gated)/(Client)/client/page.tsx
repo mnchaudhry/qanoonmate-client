@@ -1,18 +1,15 @@
-"use client"
-import { useRouter } from 'next/navigation'
-import React, { useEffect } from 'react'
+"use client";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 const ClientPage = () => {
-
   const router = useRouter();
 
   useEffect(() => {
-    router.push('/client/dashboard')
-  }, [router])
+    router.push("/client/dashboard");
+  }, [router]);
 
-  return (
-    <div></div>
-  )
-}
+  return <div></div>;
+};
 
-export default ClientPage
+export default ClientPage;

@@ -32,4 +32,4 @@ I would like to book my consultation with you to discuss this matter further. I 
 
 Now, you are ready to generate summaries on consultation for legal matters. The chat you need to address is:
 
-`
+`;

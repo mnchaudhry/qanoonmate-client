@@ -1,5 +1,5 @@
-import { Currency, PaymentMethod, PaymentStatus, PaymentType, UserRole } from "@/lib/enums";
-import { APIResponse, PaginationMeta } from "./api";
+import type { Currency, PaymentMethod, PaymentStatus, PaymentType, UserRole } from "@/lib/enums";
+import type { APIResponse, PaginationMeta } from "./api.types";
 
 export interface IPayment extends Document {
   // Basic Information
@@ -25,13 +25,7 @@ export interface IPayment extends Document {
 
   // Payment Gateway Information
   gateway: string;
-  gatewayResponse?: {
-    success: boolean;
-    transactionId?: string;
-    errorCode?: string;
-    errorMessage?: string;
-    rawResponse?: any;
-  };
+  gatewayResponse?: { success: boolean; transactionId?: string; errorCode?: string; errorMessage?: string; rawResponse?: any };
 
   // Metadata
   description: string;
@@ -45,12 +39,7 @@ export interface IPayment extends Document {
   expiresAt?: Date;
 
   // Audit Trail
-  statusHistory: Array<{
-    status: PaymentStatus;
-    timestamp: Date;
-    reason?: string;
-    updatedBy?: string;
-  }>;
+  statusHistory: Array<{ status: PaymentStatus; timestamp: Date; reason?: string; updatedBy?: string }>;
 
   // Security
   ipAddress?: string;
@@ -65,29 +54,27 @@ export interface IPayment extends Document {
   updatedAt?: Date;
 }
 
-// ========================= SERVICE METHOD REQUEST/RESPONSE TYPES =========================
-// getPaymentById
-export type GetPaymentByIdRequest = { paymentId: string; };
+// ========================= SERVICE METHOD REQUEST/RESPONSE TYPES ========================= getPaymentById
+export type GetPaymentByIdRequest = { paymentId: string };
 export type GetPaymentByIdResponse = APIResponse<IPayment>;
 
 // getPayments
-export type GetPaymentsRequest = { filters: PaymentFilters; page?: number; limit?: number; };
-export type GetPaymentsResponse = APIResponse<{ payments: IPayment[]; meta: PaginationMeta; }>;
+export type GetPaymentsRequest = { filters: PaymentFilters; page?: number; limit?: number };
+export type GetPaymentsResponse = APIResponse<{ payments: IPayment[]; meta: PaginationMeta }>;
 
 // getPaymentStats
-export type GetPaymentStatsRequest = { userId?: string; dateRange?: { start: Date; end: Date; }; };
+export type GetPaymentStatsRequest = { userId?: string; dateRange?: { start: Date; end: Date } };
 export type GetPaymentStatsResponse = APIResponse<PaymentStats>;
 
 // handleWebhook
-export type HandleWebhookRequest = { gateway: string; event: SafepayWebhookPayload | unknown; };
+export type HandleWebhookRequest = { gateway: string; event: SafepayWebhookPayload | unknown };
 export type HandleWebhookResponse = APIResponse<void>;
 
 // cleanupExpiredPayments
-export type CleanupExpiredPaymentsRequest = void;
+export type CleanupExpiredPaymentsRequest = undefined;
 export type CleanupExpiredPaymentsResponse = APIResponse<number>;
 
 // ========================= EXISTING REQUEST/RESPONSE TYPES =========================
-
 export interface PaymentGatewayResponse {
   success: boolean;
   paymentId: string;
@@ -120,10 +107,9 @@ export interface PaymentFilters {
   limit?: number;
 }
 
-
 // Notification Types
 export interface PaymentNotification {
-  type: 'payment_success' | 'payment_failed' | 'payment_refunded' | 'payment_expired';
+  type: "payment_success" | "payment_failed" | "payment_refunded" | "payment_expired";
   paymentId: string;
   userId: string;
   amount: number;
@@ -142,7 +128,6 @@ export interface PaymentAuditLog {
   ipAddress?: string;
   userAgent?: string;
 }
-
 
 export interface PaymentStats {
   total: number;

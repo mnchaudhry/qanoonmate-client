@@ -1,26 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { AlertCircle, ArrowLeft } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
-import { useAppDispatch, useAppSelector } from "@/store/store";
-import { getConsultationById, confirmConsultation, startConsultation, completeConsultation, cancelConsultation, addNote, uploadDocument, } from "@/store/reducers/consultationSlice";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowLeft, AlertCircle } from "lucide-react";
-import ConsultationHeader from "./_components/ConsultationHeader";
-import ConsultationDetails from "./_components/ConsultationDetails";
-import Documents from "./_components/Documents";
-import Notes from "./_components/Notes";
-import Timeline from "./_components/Timeline";
-import { Card, CardContent } from "@/components/ui/card";
-import { ConsultationStatus } from "@/lib/enums";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import AlertModal from "@/components/alert-modal";
-import { useAnalytics } from "@/hooks/useAnalytics";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useAnalytics } from "@/hooks/use-analytics";
+import { ConsultationStatus } from "@/lib/enums";
+import { addNote, cancelConsultation, completeConsultation, confirmConsultation, getConsultationById, startConsultation, uploadDocument } from "@/store/reducers/consultation-slice";
+import { useAppDispatch, useAppSelector } from "@/store/store";
+import ConsultationDetails from "./_components/consultation-details";
+import ConsultationHeader from "./_components/consultation-header";
+import Documents from "./_components/documents";
+import Notes from "./_components/notes";
+import Timeline from "./_components/timeline";
 
 export default function ConsultationDetailPage() {
-
-  /////////////////////////////////////////////// VARIABLES /////////////////////////////////////////////// 
   const params = useParams();
   const router = useRouter();
   const dispatch = useAppDispatch();
@@ -29,28 +27,23 @@ export default function ConsultationDetailPage() {
   const { selectedLawyer } = useAppSelector((state) => state.lawyer);
   const { trackConsultationAction } = useAnalytics();
 
-  /////////////////////////////////////////////// STATES /////////////////////////////////////////////// 
   const [actionLoading, setActionLoading] = useState(false);
   const [showCancelDialog, setShowCancelDialog] = useState(false);
   const [cancelNote, setCancelNote] = useState("");
 
-  /////////////////////////////////////////////// EFFECTS /////////////////////////////////////////////// 
   useEffect(() => {
     if (consultationId) {
       dispatch(getConsultationById({ id: consultationId }));
     }
   }, [consultationId, dispatch]);
 
-  /////////////////////////////////////////////// FUNCTIONS /////////////////////////////////////////////// 
   const handleConfirm = async () => {
     if (!selectedConsultation || !selectedLawyer) return;
 
     setActionLoading(true);
     try {
-      await dispatch(
-        confirmConsultation({ id: consultationId, updates: { status: ConsultationStatus.SCHEDULED } })
-      ).unwrap();
-      trackConsultationAction({ action: 'confirm', consultationId });
+      await dispatch(confirmConsultation({ id: consultationId, updates: { status: ConsultationStatus.SCHEDULED } })).unwrap();
+      trackConsultationAction({ action: "confirm", consultationId });
       toast.success("Consultation confirmed successfully");
       dispatch(getConsultationById({ id: consultationId }));
     } catch (err: any) {
@@ -65,13 +58,8 @@ export default function ConsultationDetailPage() {
 
     setActionLoading(true);
     try {
-      await dispatch(
-        startConsultation({
-          id: consultationId,
-          updates: { status: ConsultationStatus.IN_PROGRESS }
-        })
-      ).unwrap();
-      trackConsultationAction({ action: 'start', consultationId });
+      await dispatch(startConsultation({ id: consultationId, updates: { status: ConsultationStatus.IN_PROGRESS } })).unwrap();
+      trackConsultationAction({ action: "start", consultationId });
       toast.success("Consultation started");
       dispatch(getConsultationById({ id: consultationId }));
     } catch (err: any) {
@@ -86,13 +74,8 @@ export default function ConsultationDetailPage() {
 
     setActionLoading(true);
     try {
-      await dispatch(
-        completeConsultation({
-          id: consultationId,
-          updates: { status: ConsultationStatus.COMPLETED }
-        })
-      ).unwrap();
-      trackConsultationAction({ action: 'complete', consultationId });
+      await dispatch(completeConsultation({ id: consultationId, updates: { status: ConsultationStatus.COMPLETED } })).unwrap();
+      trackConsultationAction({ action: "complete", consultationId });
       toast.success("Consultation marked as complete");
       dispatch(getConsultationById({ id: consultationId }));
     } catch (err: any) {
@@ -107,16 +90,8 @@ export default function ConsultationDetailPage() {
 
     setActionLoading(true);
     try {
-      await dispatch(
-        cancelConsultation({
-          id: consultationId,
-          request: {
-            reason: "lawyer_unavailable" as any,
-            note: cancelNote,
-          }
-        })
-      ).unwrap();
-      trackConsultationAction({ action: 'cancel', consultationId, reason: cancelNote });
+      await dispatch(cancelConsultation({ id: consultationId, request: { reason: "lawyer_unavailable" as any, note: cancelNote } })).unwrap();
+      trackConsultationAction({ action: "cancel", consultationId, reason: cancelNote });
       toast.success("Consultation cancelled");
       setShowCancelDialog(false);
       setCancelNote("");
@@ -132,12 +107,7 @@ export default function ConsultationDetailPage() {
     if (!selectedConsultation || !selectedLawyer) return;
 
     try {
-      await dispatch(
-        addNote({
-          id: consultationId,
-          request: { content, isPrivate }
-        })
-      ).unwrap();
+      await dispatch(addNote({ id: consultationId, request: { content, isPrivate } })).unwrap();
       toast.success("Note added successfully");
       dispatch(getConsultationById({ id: consultationId }));
     } catch (err: any) {
@@ -149,21 +119,10 @@ export default function ConsultationDetailPage() {
     if (!selectedConsultation || !selectedLawyer) return;
 
     try {
-      // In a real app, you would upload to a file storage service first
-      // For now, we'll simulate with a placeholder URL
+      // In a real app, you would upload to a file storage service first For now, we'll simulate with a placeholder URL
       const mockUrl = URL.createObjectURL(file);
 
-      await dispatch(
-        uploadDocument({
-          id: consultationId,
-          request: {
-            name: file.name,
-            url: mockUrl,
-            fileType: file.type,
-            fileSize: file.size,
-          }
-        })
-      ).unwrap();
+      await dispatch(uploadDocument({ id: consultationId, request: { name: file.name, url: mockUrl, fileType: file.type, fileSize: file.size } })).unwrap();
       toast.success("Document uploaded successfully");
       dispatch(getConsultationById({ id: consultationId }));
     } catch (err: any) {
@@ -171,7 +130,6 @@ export default function ConsultationDetailPage() {
     }
   };
 
-  /////////////////////////////////////////////// RENDER /////////////////////////////////////////////// 
   // Loading state
   if (isLoading && !selectedConsultation) {
     return (
@@ -199,20 +157,14 @@ export default function ConsultationDetailPage() {
         <Card className="border-border">
           <CardContent className="p-12 text-center">
             <AlertCircle className="h-16 w-16 text-destructive mx-auto mb-4" />
-            <h2 className="text-2xl font-semibold text-foreground mb-2">
-              Failed to Load Consultation
-            </h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-2">Failed to Load Consultation</h2>
             <p className="text-muted-foreground mb-6">{error}</p>
             <div className="flex gap-3 justify-center">
               <Button onClick={() => router.back()} variant="outline">
                 <ArrowLeft className="h-4 w-4 mr-2" />
                 Go Back
               </Button>
-              <Button
-                onClick={() => dispatch(getConsultationById({ id: consultationId }))}
-              >
-                Try Again
-              </Button>
+              <Button onClick={() => dispatch(getConsultationById({ id: consultationId }))}>Try Again</Button>
             </div>
           </CardContent>
         </Card>
@@ -227,12 +179,8 @@ export default function ConsultationDetailPage() {
         <Card className="border-border">
           <CardContent className="p-12 text-center">
             <AlertCircle className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
-            <h2 className="text-2xl font-semibold text-foreground mb-2">
-              Consultation Not Found
-            </h2>
-            <p className="text-muted-foreground mb-6">
-              The consultation you&apos;re looking for doesn&apos;t exist or has been removed.
-            </p>
+            <h2 className="text-2xl font-semibold text-foreground mb-2">Consultation Not Found</h2>
+            <p className="text-muted-foreground mb-6">The consultation you&apos;re looking for doesn&apos;t exist or has been removed.</p>
             <Button onClick={() => router.back()} variant="outline">
               <ArrowLeft className="h-4 w-4 mr-2" />
               Go Back
@@ -246,11 +194,7 @@ export default function ConsultationDetailPage() {
   return (
     <div className="container mx-auto pb-6 space-y-6">
       {/* Back Button */}
-      <Button
-        variant="ghost"
-        onClick={() => router.back()}
-        className="mb-2"
-      >
+      <Button variant="ghost" onClick={() => router.back()} className="mb-2">
         <ArrowLeft className="h-4 w-4 mr-2" />
         Back to Consultations
       </Button>
@@ -270,16 +214,8 @@ export default function ConsultationDetailPage() {
         {/* Left Column */}
         <div className="lg:col-span-2 space-y-6">
           <ConsultationDetails consultation={selectedConsultation} />
-          <Documents
-            consultation={selectedConsultation}
-            onUpload={handleUploadDocument}
-            loading={actionLoading}
-          />
-          <Notes
-            consultation={selectedConsultation}
-            onAddNote={handleAddNote}
-            loading={actionLoading}
-          />
+          <Documents consultation={selectedConsultation} onUpload={handleUploadDocument} loading={actionLoading} />
+          <Notes consultation={selectedConsultation} onAddNote={handleAddNote} loading={actionLoading} />
         </div>
 
         {/* Right Column */}
