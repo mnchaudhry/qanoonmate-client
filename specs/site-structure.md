@@ -1,253 +1,216 @@
 # Public site structure
 
-Researched 13 December 2026 (Asia/Karachi). No pages were built. Blog clusters are not in this file. They wait until this structure is approved.
+QanoonMate's public pages, built one by one from this file. Keywords are Ahrefs, Pakistan, 12-month average volume, pulled 12 to 13 December 2026. KD is keyword difficulty, TP is traffic potential; a blank means Ahrefs returned none. The blog plan is in `blog-cluster-plan.md`.
 
-Search numbers are from Ahrefs. Volume is the 12-month average (`volume`). "Latest month" is `volume_monthly`. KD is keyword difficulty. TP is traffic potential. A blank KD or TP means Ahrefs did not return one. Site Explorer figures use 12 December 2026. Keyword and SERP dates are the `serp_last_update` on each row. Country is Pakistan unless a row says US. Ahrefs `org_cost` is US cents, shown here in dollars.
-
-QanoonMate had 0 organic keywords and 0 organic traffic in Pakistan on 12 December 2026. Nothing already ranks, so existing URLs are kept for continuity, not because Google is sending them visits.
-
-## Promise
-
-Ask a question about Pakistani law and get an answer that names the statute or the judgment. Pay with credits for the AI steps.
-
-The smallest set that delivers that:
-
-1. Ask in plain language and get an answer that cites the statute or the judgment.
-2. Open the Act or the judgment the answer used.
-3. Summarize a document you upload.
-4. Start a common draft from the facts you give.
-5. Credits pay for those AI steps. Reading the public texts can stay open.
-6. The lawyer list stays on the site. It is not the front door and it is not the headline.
-
-Audience is a lay person or a lawyer. The same pages serve both. A lawyer page and a lay page for the same question would split one intent.
-
-## Competitors
-
-Direct, Pakistan first.
-
-| Site | What they offer | Who it is for | Price, as published | Search, Pakistan, 12 Dec 2026 | What the numbers show |
-| --- | --- | --- | --- | --- | --- |
-| DigiLawyer, digilawyer.org | Cited research, judgment search, drafting, chat with a judgment. Credits. | Advocates. The public line is "Find the citation you need. In 30 seconds." | Free is PKR 0, with 200 one-time credits for search and one matter. AI features are not on the free plan. Paid credit prices were not on the part of the pricing page that loaded. | 9 keywords, 594 visits, value $109.96 | Almost all of that is the brand: "digilawyer" and "digi lawyer". Statute URLs had about 0 visits. |
-| Pakistan Law Site, pakistanlawsite.com | Reporter database since 2002 (PLD, SCMR, and the other named journals). | Anyone who pays for the library. | Their site: quarterly Rs 9,000, registration Rs 2,000, annual Rs 36,000, international annual $700. | 57 keywords, 2,485 visits, value $339.27 | The only page with traffic is the homepage. Top keyword is their own name (volume 1,800, KD 5, TP 2,500). |
-| Pakistan Law Bot, pakistanlawbot.com | Cited research, drafts, document review, and a lawyer marketplace. English and Urdu. | Lay people and lawyers. | Not collected. | 62 keywords, 89 visits, value $3.67 | The visits are explainers: nikah nama, section 420, 489-F, PPC full form. The homepage's top keyword was "easy law.ai" at volume 10. |
-| QanoonAI, qanoonai.pk | Cited research and a large tool list. | Judges, lawyers, and citizens. | Free, Research PKR 120,000 per year, Chambers PKR 25,000 per month. Not credits. | 7 keywords, 4 visits | A subscription product with almost no search traffic. |
-| LawGPT, lawgpt.pk | Chat, judgments, statutes, drafting, case management. | Pakistan. | Their pricing page said the listed plans are future pricing and the beta is temporary. Current beta terms were not taken as a price. | 0 keywords, 0 visits | No measurable organic search. |
-| QanoonX, qanoonx.com | Chat, judgments, drafting, citations. | Pakistan. | Not collected. | 1 keyword, 0 visits | No measurable traffic. |
-| FAI Legal, failegal.site | Pakistan-only research with statute text and citations. | Pakistan. | Their compare page (their own figures, dated 2 Oct 2026): Student Rs 9,900/year to Professional Rs 29,850/year. | 0 keywords, 0 visits | No measurable organic search. |
-
-International, for product ideas only. These are too big to copy as a site, and their keywords are not Pakistan law.
-
-| Site | Search | What to take |
-| --- | --- | --- |
-| Harvey, harvey.ai | US, 12 Dec 2026: 1,018 organic keywords, 33,237 organic visits, value $186,887. Paid traffic 27,257. | Enterprise legal AI. Their visible search is mostly the brand, careers, and login. Not a model for a Pakistan public site. |
-| Legora, legora.com | US, 12 Dec 2026: 119 organic keywords, 2,022 organic visits, value $9,442. Paid traffic 10,173. | Same class of product. Heavy paid search. Top pages were not pulled. |
-
-Open source is not a Pakistan competitor. CourtListener is a US court archive. Indian Kanoon, courtsandcases.com, and the AWS Indian-judgment corpus cover Indian law. They show that a readable public statute or judgment page can exist. They are not a source of Pakistan keywords.
-
-## Keywords that were dropped
-
-| Keyword | Volume | Why it is not a page |
-| --- | --- | --- |
-| cyber crime pakistan | 1,300, KD 9, TP 9,200 | SERP on 11 Dec 2026 is NCCIA, FIA, and news. Parent topic is "nccia". |
-| how to report cyber crime in pakistan | 50, KD 25, TP 3,900 | SERP on 9 Dec 2026 is complaint portals: NCCIA, FIA, PKCERT. The traffic potential belongs to those sites. |
-| pakistan law | 150, KD 23, TP 2,100 | Parent topic is "pakistan law site". That is the incumbent's name. |
-| pakistan law site, digilawyer | 1,800 and 2,400 | Branded navigational queries. Their homepages already rank. A comparison URL is below, with no keyword assigned. |
-| how to file a lawsuit, small claims court, tenant rights, ai lawyer, ai contract review | US volumes from 2,700 to 20,000 | US procedure or US product queries. Wrong jurisdiction for this site. |
-| legal advice pakistan, pakistan case law, how to file fir, rent law, cheque bounce, writ petition format | Volume 0, or KD not returned | No search reason to open a page. |
+Promise: ask a question about Pakistani law and get an answer that names the statute or the judgment. The law itself is free to read. Credits pay for the AI steps (answers, summaries, drafts).
 
 ## Tree
 
-Existing URLs stay. New URLs are the ones with a search reason, plus two product pages that the footer already implies. No `/best`, no `/for`, no `/features` (the feature URLs already exist), no app download, no separate use-case hub.
-
 ```
-/                                          home, product
-/chatbot                                   ask a question
-/knowledgebase                             library home
-  /knowledgebase/acts                      act index
-    /knowledgebase/acts/pakistan-penal-code
-    /knowledgebase/acts/contract-act-1872
-  /knowledgebase/case-laws
-  /knowledgebase/dictionary
-  /knowledgebase/drafts
-    /knowledgebase/drafts/legal-notice
-  /knowledgebase/faqs
-  /knowledgebase/guides
-    /knowledgebase/guides/nikah-nama
-    /knowledgebase/guides/divorce
-    /knowledgebase/guides/inheritance
-    /knowledgebase/guides/section-420
-    /knowledgebase/guides/minimum-wage
-  /knowledgebase/forums                    exists, not in the sitemap
-/blogs                                     articles wait for the cluster plan
-/summarizers
-/pricing                                   credits
-/lawyers                                   available, not the headline
-  /lawyers/[username]
-  /lawyers/[username]/book
+/
+
+/features
+/features/legal-ai-chat
+/features/document-summarizer
+/features/legal-drafting
+/features/case-law-search
+
+/acts                                        every Act in the library, A to Z
+/acts/[act]                                  one page per Act, built from the data
+/acts/[act]/[section]                        one page per section, built from the data
+  Acts with their own keyword, written first:
+/acts/pakistan-penal-code                    ppc 5,800 KD 13
+/acts/pakistan-penal-code/section-489-f
+/acts/pakistan-penal-code/section-420
+/acts/pakistan-penal-code/section-295-c
+/acts/pakistan-penal-code/section-506
+/acts/pakistan-penal-code/section-354
+/acts/pakistan-penal-code/section-509
+/acts/pakistan-penal-code/section-380
+/acts/code-of-criminal-procedure             crpc 800 KD 3
+/acts/code-of-criminal-procedure/section-144
+/acts/code-of-criminal-procedure/section-154
+/acts/code-of-criminal-procedure/section-22a
+/acts/code-of-criminal-procedure/section-497
+/acts/code-of-civil-procedure                cpc 1,400 KD 0
+/acts/constitution-of-pakistan               2,000 KD 18
+/acts/income-tax-ordinance-2001              1,800 KD 17
+/acts/companies-act-2017                     1,300 KD 0
+/acts/contract-act-1872                      200 KD 0
+/acts/peca-2016                              peca 400 KD 9
+
+/guides
+/guides/nikah-nama                           5,400 KD 0
+/guides/e-stamp-paper                        3,700 KD 8
+/guides/bail                                 1,700 KD 3
+/guides/succession-certificate               1,500 KD 0
+/guides/minimum-wage                         1,400 KD 1
+/guides/ntn-registration                     900 KD 3
+/guides/company-registration                 800 KD 7
+/guides/labour-laws                          250 KD 1
+/guides/divorce-and-khula                    khula 150 KD 0
+/guides/property-transfer                    mutation 150 KD 0
+/guides/inheritance                          100 KD 1
+
+/templates
+/templates/resignation-letter                12,000 KD 9
+/templates/experience-letter                 5,000 KD 0
+/templates/talaq-nama                        900 KD 0
+/templates/authority-letter                  800 KD 0
+/templates/affidavit                         600 KD 0
+/templates/partnership-deed                  600 KD 0
+/templates/rent-agreement                    400 KD 0
+/templates/sale-deed                         350 KD 0
+/templates/appointment-letter                250 KD 0
+/templates/power-of-attorney                 200 KD 0
+/templates/gift-deed                         150 KD 0
+/templates/legal-notice                      80 KD 0
+
+/tools
+/tools/salary-tax-calculator                 19,000 KD 1
+/tools/inheritance-calculator                2,000 KD 3
+/tools/gratuity-calculator                   700 KD 3
+/tools/zakat-calculator                      OPTIONAL 8,900 KD 5 (religious finance, your call)
+
+/case-laws
+/case-laws/[slug]
+
+/legal-dictionary
+/legal-dictionary/[term]
+
+/use-cases
+/use-cases/lawyers
+/use-cases/law-students
+/use-cases/businesses
+/use-cases/individuals
+
+/compare
+/compare/digilawyer
+/compare/pakistan-law-site
+/compare/pakistan-law-bot
+/compare/qanoonai
+/compare/chatgpt
+
+/blogs
+/blogs/[slug]                                62 posts in 14 clusters, see blog-cluster-plan.md
+/blogs/author/[slug]
+
+/lawyers
+/lawyers/[username]
+/lawyers/[username]/book                     kept, not the headline
+
+/pricing
+/about
 /contact
-/about                                     new, footer already links /about
-/compare                                   new, no search keyword
-  /compare/digilawyer
-  /compare/pakistan-law-site
 /privacy-policy
 /terms-of-services
 ```
 
-Redirects already live: `/home` → `/`.
+## Not public
 
-Redirects to add later, not built here:
+App screens: `/chatbot` and `/summarizers`. Their public pages are `/features/legal-ai-chat` and `/features/document-summarizer`.
 
-- `/contacts` → `/contact` (footer uses the plural; the page is `/contact`)
-- `/faq` → `/knowledgebase/faqs`
+Removed: `/knowledgebase/faqs` (questions move into each page's FAQ), `/knowledgebase/forums`, `/coming-soon-example`, `/blogs/write`.
+
+## Redirects
+
+Live: `/home` → `/`.
+
+Add when each hub ships:
+
+- `/knowledgebase` → `/acts`
+- `/knowledgebase/acts` → `/acts`
+- `/knowledgebase/guides` → `/guides`
+- `/knowledgebase/drafts` → `/templates`
+- `/knowledgebase/case-laws` → `/case-laws`
+- `/knowledgebase/dictionary` → `/legal-dictionary`
+- `/knowledgebase/faqs`, `/faq` → `/`
+- `/knowledgebase/forums` → `/`
+- `/contacts` → `/contact`
 - `/support` → `/contact`
 - `/info/privacy-policy` → `/privacy-policy`
 - `/info/terms-of-services` → `/terms-of-services`
 
-`/chat` is the signed-in chat. It stays. The public page is `/chatbot`.
+## Page templates
 
-New templates, if this is approved: an act page, a guide page, a draft page, a compare page, and an about page. That is 5. The existing home, chatbot, knowledge-base index, summarizer, pricing, lawyer directory, blog, contact, and legal pages stay as they are.
+Home, feature, Act, section, guide, template, tool, case law, legal dictionary term, use case, compare, blog post, pricing, lawyer, about, contact and legal pages.
 
 ## Pages with a keyword
 
-One keyword per page. Secondaries are queries whose parent topic is this page, or a narrower phrase the SERP treats as the same question. Volume is the 12-month average.
+One main keyword per page; no two pages share one. Titles and descriptions are written when each page is designed, following `.project/guides/public-page-seo.md` (title 30 to 60 characters, description 70 to 160).
 
-### `/knowledgebase/acts/pakistan-penal-code`
+| URL | Main keyword | Volume | KD | TP | Secondary keywords | Notes |
+|---|---|---|---|---|---|---|
+| `/tools/salary-tax-calculator` | tax calculator | 19,000 | 1 | 38,000 | tax calculator 2026-27 (12,000), income tax calculator (11,000), tax calculator pakistan (5,900), salary tax calculator (5,500), fbr tax calculator (1,600) | Biggest single opportunity. Top results are DR 0 to 39. Must update every budget (June). |
+| `/templates/resignation-letter` | resignation letter | 12,000 | 9 | 2,300 | resignation letter format (3,700) | Template page. Global intent; mention the notice period. |
+| `/acts/pakistan-penal-code` | ppc | 5,800 | 13 | 2,100 | pakistan penal code (700), ppc 1860 (300), ppc full form (250) |  |
+| `/guides/nikah-nama` | nikah nama | 5,400 | 0 | 2,400 | nikah nama form (4,400), nikah nama pdf (1,400), nikah nama form pdf (800) |  |
+| `/templates/experience-letter` | experience letter | 5,000 | 0 | 500 | experience letter format (3,100) | Template page. |
+| `/guides/e-stamp-paper` | e stamp paper | 3,700 | 8 | 5,500 | stamp paper (3,500), e stamping (4,400), stamp paper pakistan (600) | 'e stamp' (26,000) and 'e stamp punjab' (6,600) are portal queries; do not target them. |
+| `/tools/inheritance-calculator` | inheritance calculator | 2,000 | 3 | 2,000 | islamic inheritance calculator (1,600) | Tool page. Top results are DR 13 to 34. |
+| `/acts/constitution-of-pakistan` | constitution of pakistan | 2,000 | 18 | 1,500 | constitution of pakistan 1973 (1,200) |  |
+| `/acts/code-of-criminal-procedure/section-144` | section 144 | 1,900 | 1 | 60 | dafa 144 (400), section 144 meaning (150) | Section page. |
+| `/acts/income-tax-ordinance-2001` | income tax ordinance 2001 | 1,800 | 17 | 2,600 |  | Act page. |
+| `/guides/bail` | bail | 1,700 | 3 | 40 | bail in pakistan | Guide page. |
+| `/guides/succession-certificate` | succession certificate | 1,500 | 0 | 800 | succession certificate nadra (1,200), heirship certificate (400), letter of administration (100) | SERP: NADRA, MOFA, law-firm blogs at DR 0. |
+| `/guides/minimum-wage` | minimum wage in pakistan | 1,400 | 1 | 700 | minimum wage pakistan (100) | Guide page. Update each budget. |
+| `/acts/code-of-civil-procedure` | cpc | 1,400 | 0 | 150 |  | Act page. Check 'cpc' SERP: may mix other meanings. |
+| `/acts/companies-act-2017` | companies act 2017 | 1,300 | 0 | 350 | corporate law in pakistan (70) | Act page. |
+| `/templates/talaq-nama` | talaq nama | 900 | 0 | 150 |  | Template page, not a blog post. |
+| `/guides/ntn-registration` | ntn registration | 900 | 3 | 6,600 |  | Guide page. 'ntn number' (5,000) is KD 29; secondary only. |
+| `/acts/code-of-criminal-procedure` | crpc | 800 | 3 | 350 | crpc pakistan |  |
+| `/guides/company-registration` | how to register a company in pakistan | 800 | 7 | 2,000 | company registration in pakistan (500), secp company registration (350) |  |
+| `/templates/authority-letter` | authority letter format | 800 | 0 | 400 |  | Template page. |
+| `/tools/gratuity-calculator` | gratuity calculator | 700 | 3 | 40 |  | Tool page. |
+| `/templates/affidavit` | affidavit form | 600 | 0 | 40 | affidavit format (250) | Template page. |
+| `/acts/pakistan-penal-code/section-489-f` | 489 f ppc | 600 | 0 | 150 | 489f punishment (150), 489-f ppc (60) | Section page. |
+| `/templates/partnership-deed` | partnership deed | 600 | 0 | 10 | partnership deed format (150), partnership deed pakistan (20) | Template page. |
+| `/acts/pakistan-penal-code/section-295-c` | 295 c | 450 | 0 | 100 | 295c law in pakistan (80) | Section page. Sensitive; statute text and neutral summary only. |
+| `/templates/rent-agreement` | rent agreement | 400 | 0 | 200 | rent agreement format (350) | Template page. |
+| `/acts/pakistan-penal-code/section-420` | 420 ppc | 400 | 0 |  | section 420 (100), 420 case in pakistan (150) | Section page. |
+| `/acts/peca-2016` | peca | 400 | 9 | 70 | prevention of electronic crimes act 2016 (60), peca 2016 (100), cyber laws in pakistan (90), cyber crime law in pakistan (70) | Act page. Complaint-portal queries (FIA, NCCIA) are left out. |
+| `/templates/sale-deed` | sale deed | 350 | 0 | 70 | sale deed format (80) | Template page. |
+| `/guides/labour-laws` | labor laws in pakistan | 250 | 1 | 400 | labour laws in pakistan (250), labour laws in pakistan for private companies (150), employment laws in pakistan (60) |  |
+| `/templates/appointment-letter` | appointment letter format | 250 | 0 | 450 |  | Template page. |
+| `/templates/power-of-attorney` | general power of attorney | 200 | 0 | 150 | power of attorney for property (150), power of attorney format (50) | Template page. |
+| `/acts/pakistan-penal-code/section-506` | 506 ppc | 200 | 0 | 10 |  | Section page. |
+| `/acts/pakistan-penal-code/section-354` | 354 ppc | 200 | 0 | 40 |  | Section page. |
+| `/acts/pakistan-penal-code/section-509` | 509 ppc | 200 | 0 | 50 |  | Section page. |
+| `/guides/divorce-and-khula` | khula procedure in pakistan | 150 | 0 | 90 | divorce procedure in pakistan (80), khula (350), divorce law in pakistan (70) |  |
+| `/guides/property-transfer` | what is mutation in property | 150 | 0 | 200 | inteqal (300), mutation of property (150), property transfer (30) |  |
+| `/templates/gift-deed` | gift deed | 150 | 0 | 60 | gift deed format (70), hiba nama (20) | Template page. |
+| `/acts/pakistan-penal-code/section-380` | 380 ppc | 150 | 0 | 20 |  | Section page. |
+| `/acts/code-of-criminal-procedure/section-22a` | 22a crpc | 150 | 0 | 150 | 22a 22b crpc (60) | Section page. |
+| `/acts/code-of-criminal-procedure/section-154` | 154 crpc | 150 | 0 | 30 | section 154 crpc pakistan (90) | Section page. |
+| `/guides/inheritance` | inheritance law in pakistan | 100 | 1 | 40 | succession act 1925 (80) |  |
+| `/acts/code-of-criminal-procedure/section-497` | 497 crpc | 90 | 0 | 0 | post arrest bail (90), section 497 crpc pakistan (30) | Section page. |
+| `/templates/legal-notice` | legal notice format pakistan | 80 | 0 | 100 | legal notice (350), legal notice format (200) | Template page. |
+| `/features/legal-ai-chat` | ai lawyer pakistan | 20 |  |  | legal advice (70, KD 18) | Feature page. Almost no search volume; for conversion and internal links. |
+| `/tools/zakat-calculator` (optional) | zakat calculator | 8,900 | 5 | 6,200 | zakat calculator pakistan (1,300), gold zakat calculator (500) | Religious finance, not law. Build only if you want it. |
 
-Readable statute, not an essay. The SERP for "pakistan penal code" on 29 Nov 2026 is the official PDF, Pakistan Code, and copies of the Act. "ppc" was not pulled as its own SERP. It is the parent topic of "pakistan penal code", so this page is the one that should hold both.
+## Pages without a search keyword
 
-| | |
-| --- | --- |
-| Main keyword | ppc |
-| Volume / latest month | 5,800 / 5,813 |
-| KD / TP | 13 / 2,100 |
-| Secondary | pakistan penal code (700, KD 14, TP 1,900); ppc full form (250, KD 0, TP 2,100, parent "ppc") |
-| Title (45) | Pakistan Penal Code (PPC), section by section |
-| Meta (114) | Read the Pakistan Penal Code in plain language, section by section, with the official text beside the explanation. |
-| H1 | Pakistan Penal Code |
+| URL | Why it exists |
+|---|---|
+| `/` | Brand and conversion. |
+| `/features`, `/features/document-summarizer`, `/features/legal-drafting`, `/features/case-law-search` | Explain each AI step; guides and templates link to them. |
+| `/case-laws/*`, `/legal-dictionary/*` | Library pages built from data; long-tail search. |
+| `/use-cases/*` | Conversion and internal links. No Pakistan query has volume. |
+| `/compare/*` | Sales pages. Competitor brand queries belong to the competitors. |
+| `/pricing`, `/lawyers/*`, `/about`, `/contact`, legal pages | Conversion, trust and required pages. |
 
-### `/knowledgebase/guides/section-420`
+## Not targeted
 
-SERP on 11 Dec 2026 is explainers (Galaxy, Pakistan Law Bot, cheating write-ups) plus the statute. A short guide that quotes the section matches. TP was not returned.
+- Government-portal queries (fbr, e challan, cnic, eobi, frc, plra, pta tax check, e stamp punjab, fia and nccia complaints): the official sites own them.
+- Competitor brand names (digilawyer, pakistan law site): their homepages own them.
+- PTA mobile tax, school application letters, US law and US product queries: not Pakistani law.
 
-| | |
-| --- | --- |
-| Main keyword | 420 ppc |
-| Volume / latest month | 400 / 399 |
-| KD / TP | 0 / not returned |
-| Secondary | section 420 (100, KD 0, TP 70, parent "420 case in pakistan"); section 420 ppc (200, KD and TP not returned) |
-| Title (37) | Section 420 PPC: cheating in Pakistan |
-| Meta (120) | What section 420 of the Pakistan Penal Code covers, the punishment, and how a cheating case is described in the statute. |
-| H1 | Section 420 of the Pakistan Penal Code |
+## Before writing each page
 
-### `/knowledgebase/guides/nikah-nama`
+Check the live Google results for its keyword first. Only the tax calculator, inheritance calculator, succession certificate and the first eight pages have been checked.
 
-SERP on 10 Dec 2026 is column-by-column explainers and registration guides. Position 4 is a template pinboard, so the page should explain the columns, not offer a blank decorative form.
+## What the competitor research showed
 
-| | |
-| --- | --- |
-| Main keyword | nikah nama |
-| Volume / latest month | 5,400 / 5,462 |
-| KD / TP | 0 / 2,400 |
-| Secondary | haq mehr (100, KD 0, TP 300). Parent is "haq mehar in islam", which is wider than the form. Mention it on this page. Do not open a second page for it yet. |
-| Title (40) | Nikah nama in Pakistan, column by column |
-| Meta (105) | What the nikah nama columns ask for, how haq mehr is written, and how the form is registered in Pakistan. |
-| H1 | The nikah nama in Pakistan |
-
-### `/knowledgebase/guides/divorce`
-
-SERP on 5 Dec 2026 is procedure articles, and several of them cover khula in the same piece. Khula gets its own section on this page, not its own URL.
-
-| | |
-| --- | --- |
-| Main keyword | divorce procedure in pakistan |
-| Volume / latest month | 80 / 84 |
-| KD / TP | 1 / 300 |
-| Secondary | khula procedure in pakistan (150, KD 0, TP 90); khula (350, KD 0, TP 20, parent is the procedure query); divorce in pakistan (40, KD 1, TP 30) |
-| Title (39) | Divorce and khula procedure in Pakistan |
-| Meta (106) | How talaq and khula proceed in Pakistan, which papers are involved, and which statute the steps come from. |
-| H1 | Divorce and khula in Pakistan |
-
-The khula procedure SERP was not pulled on its own. It is folded in because the divorce SERP already mixes the two.
-
-### `/knowledgebase/guides/inheritance`
-
-SERP on 30 Nov 2026 is law-firm explainers plus the Succession Act PDF. The page explains who inherits and cites the Act.
-
-| | |
-| --- | --- |
-| Main keyword | inheritance law in pakistan |
-| Volume / latest month | 100 / 113 |
-| KD / TP | 1 / 40 |
-| Secondary | succession act 1925 (80, KD and TP not returned) |
-| Title (41) | Inheritance law in Pakistan after a death |
-| Meta (99) | Who inherits under Pakistani law, how shares are described, and where the Succession Act 1925 fits. |
-| H1 | Inheritance in Pakistan |
-
-### `/knowledgebase/drafts/legal-notice`
-
-SERP on 18 Nov 2026 is sample PDFs and one format explainer. That is a draft, so it lives under drafts rather than guides.
-
-| | |
-| --- | --- |
-| Main keyword | legal notice format pakistan |
-| Volume / latest month | 80 / 48 |
-| KD / TP | 0 / 100 |
-| Secondary | legal notice (350, KD 0, TP 100, parent "legal notice format") |
-| Title (36) | Legal notice format used in Pakistan |
-| Meta (95) | A legal notice format for Pakistan, what the notice should say, and a draft you can start from. |
-| H1 | Legal notice format |
-
-### `/knowledgebase/guides/minimum-wage`
-
-SERP on 4 Dec 2026 is rate pages, a calculator, the Punjab notification, and the Minimum Wages Ordinance. The page should lead with the rate and the notification. It is not a long essay.
-
-| | |
-| --- | --- |
-| Main keyword | minimum wage in pakistan |
-| Volume / latest month | 1,400 / 1,320 |
-| KD / TP | 1 / 700 |
-| Secondary | minimum wage pakistan (100, KD 3, TP 700, parent is the longer query) |
-| Title (37) | Minimum wage in Pakistan, by province |
-| Meta (110) | The current minimum wage figures used in Pakistan, the official notification, and the Minimum Wages Ordinance. |
-| H1 | Minimum wage in Pakistan |
-
-### `/knowledgebase/acts/contract-act-1872`
-
-SERP on 24 Nov 2026 is Pakistan Code, the Punjab Code PDF, and other copies of the Act. Same kind of page as the Penal Code.
-
-| | |
-| --- | --- |
-| Main keyword | contract act 1872 |
-| Volume / latest month | 200 / 210 |
-| KD / TP | 0 / 70 |
-| Secondary | none assigned |
-| Title (42) | Contract Act, 1872, as applied in Pakistan |
-| Meta (103) | Read the Contract Act, 1872 in plain language, with the official text, for agreements made in Pakistan. |
-| H1 | The Contract Act, 1872 |
-
-These eight pages are the search bet. Combined 12-month volume of the eight main keywords is 13,460. That sum double-counts people who search more than one of them, so it is not a traffic forecast. The two large, low-difficulty queries are "nikah nama" (KD 0, TP 2,400) and "minimum wage in pakistan" (KD 1, TP 700). "ppc" is the head term (KD 13, TP 2,100) and has to be a real statute page because that is what the SERP is.
-
-## Pages kept, no new keyword
-
-Ahrefs did not return a Pakistan query whose SERP is this product. "ai lawyer pakistan" is volume 20, latest month 9, and KD and TP were not returned. It is not assigned. US "ai lawyer" is volume 5,600, KD 29, and the SERP is US products. It is not assigned either.
-
-| URL | Keep | Note |
-| --- | --- | --- |
-| `/` | Yes | Current title is "QanoonMate - AI-Powered Legal Platform for Pakistan" (51 characters). Current description leads with lawyers and says "Pakistan's largest legal database". That claim is not verified. Proposed title, 41 characters: "QanoonMate, cited answers on Pakistan law". Proposed meta, 158 characters: "Search Pakistan's statutes and judgments, ask a question, and get an answer that cites the source. Credits pay for the AI steps. Booking a lawyer is optional." Proposed H1: "Ask about Pakistani law and see the source". |
-| `/chatbot` | Yes | Current title claims "instant legal advice". Advice is a stronger claim than a cited answer. Leave the URL. Rewrite the title when the page is edited. No separate keyword. |
-| `/pricing` | Yes | Current title already says pay only for what you use, and the description says no subscription. That matches credits. No search keyword. |
-| `/knowledgebase` and the six index URLs | Yes | Indexes for the pages above. No keyword of their own. |
-| `/blogs` | Yes | Cluster plan is the next phase. No keyword on the index. |
-| `/summarizers` | Yes | Product page for document summary. No keyword assigned. |
-| `/lawyers` | Yes | Stays available. Do not point the home H1 or the main nav at it. |
-| `/contact`, `/privacy-policy`, `/terms-of-services` | Yes | No keyword. |
-| `/about` | New | Footer already links here and the page does not exist. No keyword. Title, 36 characters: "About QanoonMate and what it answers". Meta, 129 characters: "QanoonMate answers questions on Pakistani law and cites the statute or judgment. You pay with credits. A lawyer list is optional." H1: "About QanoonMate". |
-| `/compare`, `/compare/digilawyer`, `/compare/pakistan-law-site` | New | Sales pages. The brand queries belong to those sites, so no keyword is assigned. Do not expect these URLs to outrank their homepages. |
-
-## What this does not include
-
-- No US law pages. US numbers were used to see which product phrases are American, then dropped.
-- No use-case hub. Rent, FIR, and cheque queries came back at volume 0 or without a difficulty score. Cheque questions that do have volume sit on the section 420 guide.
-- No blog articles yet. If this structure is approved, the next plan is one cluster per guide above, plus the two Acts. That is 7 clusters, well under 150 articles, and it does not add a template.
-- AI citations were not pulled. Brand Radar was not run.
-- DigiLawyer's paid credit prices, LawGPT's live beta terms, Pakistan Law Bot's prices, and Legora's top pages were not collected.
+- Pakistani legal AI sites (DigiLawyer, Pakistan Law Site, Pakistan Law Bot, QanoonAI, LawGPT) get almost all their search traffic from their own brand names. Nobody owns the legal-help keywords.
+- Small sites rank with tools and short procedure guides: a Karachi law firm's top page is its inheritance calculator, and tax calculator sites at Domain Rating 0 to 20 get 20,000 to 35,000 visits a month.
+- Thin blog posts on statute topics barely rank. An Act or section page plus a guide does better.
