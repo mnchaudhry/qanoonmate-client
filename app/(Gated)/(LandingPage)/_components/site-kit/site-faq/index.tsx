@@ -11,7 +11,7 @@ const SiteFaq = ({ tone = "surface", eyebrow = SITE_FAQ_COPY.eyebrow, title, des
   const { openIndex, toggle } = useSiteFaq();
 
   return (
-    <section className={cn("px-4 py-24 md:px-6 md:py-36", SECTION_TONE_CLASSES[tone])}>
+    <section className={cn("px-6 py-24 md:px-10 md:py-32", SECTION_TONE_CLASSES[tone])}>
       <div className="mx-auto max-w-3xl">
         <div className="mb-12 flex flex-col gap-4 text-center md:mb-16">
           <span className="text-sm font-semibold uppercase tracking-wider text-primary">{eyebrow}</span>
