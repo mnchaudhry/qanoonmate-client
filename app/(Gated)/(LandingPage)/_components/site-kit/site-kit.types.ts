@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
-export type SectionTone = 'background' | 'surface' | 'dark';
+export type SectionTone = "background" | "surface" | "dark";
 
-export type SiteIconName = 'message' | 'book' | 'file' | 'scroll' | 'user' | 'scale' | 'calculator' | 'sparkles';
+export type SiteIconName = "message" | "book" | "file" | "scroll" | "user" | "scale" | "calculator" | "sparkles";
 
 export interface SiteImage {
   src: string;
@@ -41,15 +41,21 @@ export interface SiteSectionProps {
   children: ReactNode;
 }
 
+export interface SiteHeroExample {
+  question: string;
+  paragraphs: string[];
+  source: SiteLink;
+}
+
 export interface SiteHeroProps {
   breadcrumbs: SiteLink[];
-  eyebrow: string;
   title: string;
   lead: string;
+  note?: string;
   primary: SiteLink;
   secondary?: SiteLink;
   image: SiteImage;
-  imageLabel?: string;
+  example?: SiteHeroExample;
 }
 
 export interface SiteZFoldRow {
@@ -101,6 +107,7 @@ export interface SiteUseCasesProps {
   description?: string;
   items: SiteUseCase[];
   linkLabel: string;
+  carousel?: boolean;
 }
 
 export interface SitePricingPlan {
@@ -160,6 +167,16 @@ export interface SiteBlogsProps {
   description?: string;
   posts: SiteBlogPost[];
   guides?: SiteLink[];
+  showCta?: boolean;
+}
+
+export interface SiteCtaProps {
+  title: string;
+  body: string;
+  primary: SiteLink;
+  secondary?: SiteLink;
+  image: SiteImage;
+  analyticsSection: string;
 }
 
 export interface SiteBlogPostCardProps {

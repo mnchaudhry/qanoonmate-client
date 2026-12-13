@@ -10,6 +10,7 @@ import CtaBand from "../_components/site-kit/cta-band"
 import SiteBlogs from "../_components/site-kit/site-blogs"
 import SiteExploreMore from "../_components/site-kit/site-explore-more"
 import SiteFaq from "../_components/site-kit/site-faq"
+import { toFaqStructuredData } from "../_components/site-kit/site-faq/site-faq.utils"
 import SiteHowItWorks from "../_components/site-kit/site-how-it-works"
 import SitePricing from "../_components/site-kit/site-pricing"
 import SiteUseCases from "../_components/site-kit/site-use-cases"
@@ -70,6 +71,7 @@ export default function Home() {
         <CtaBand tone="background" {...HOME_CTA_BAND} analyticsSection="home_cta_band" />
         <SitePricing tone="surface" />
         <SiteBlogs tone="background" {...HOME_BLOG_COPY} posts={HOME_BLOG_POSTS} guides={HOME_POPULAR_GUIDES} />
+        <StructuredData data={toFaqStructuredData(HOME_FAQ_ITEMS)} />
         <SiteFaq tone="surface" {...HOME_FAQ_COPY} items={HOME_FAQ_ITEMS} />
         <SiteExploreMore tone="background" title={HOME_EXPLORE_TITLE} links={HOME_EXPLORE_LINKS} />
         {/* <ChatBotButton /> */}

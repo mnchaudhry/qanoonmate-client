@@ -113,7 +113,7 @@ Tailwind's scale only; no one-off pixel values.
 | 4, 8 | Inside controls and tight stacks |
 | 12, 16 | Related text, form fields |
 | 24, 32 | Between blocks inside a section |
-| 64, 96 | Between sections (`py-16 md:py-24`) |
+| 96, 144 | Between sections (`py-24 md:py-36`) |
 
 - Content sits in one centred column: `max-w-6xl` with `px-4 md:px-6`. Reading text is capped at `max-w-2xl` or `max-w-3xl`.
 - Article headings keep modest space above them: about 32px above an H2 and 16px above an H3.
@@ -121,7 +121,7 @@ Tailwind's scale only; no one-off pixel values.
 
 ## Navigation
 
-- Navbar: logo, Features, Law library, Resources (menus), Blog, Lawyers, Pricing, then Sign in (`outline`) and Get started (`default`). Below `lg` it becomes a menu button with expandable sections.
+- Navbar: a fixed white bar with a hairline. Logo, then Features, Law library, and Resources. Those three open one panel under the menu, sized to the links, on hover or click. The panel closes when the pointer leaves or Escape is pressed. Blog, Lawyers, and Pricing are links. Sign in is `outline` and Get started is `default`. Below `lg`, a menu button opens a white sheet with the same sections.
 - Footer: `--surface` band with a hairline top border, logo and one line, contact links, then link columns for every hub.
 - Links come from `app/(Gated)/(LandingPage)/_components/site-links/`. Add a page there, not in the component.
 
@@ -151,6 +151,7 @@ Tailwind's scale only; no one-off pixel values.
 - The headline names the page in plain language.
 - The lead is one sentence about what the visitor can do or get.
 - One straight sentence; no mirrored or rhythmic pairs.
+- Say the specific thing. Name the person, the document, or the action. A heading that could mean two things is wrong: "The same chat, different questions" does not say who asks or what they ask.
 - No em dash in user-facing copy (`preferences/no-em-dash.md`).
 - No invented numbers, ratings, user counts or testimonials. Show a figure only when it is real and current.
 - Do not link the product name to the home page in body copy.
@@ -167,17 +168,23 @@ Every public page is built from the shared kit in `app/(Gated)/(LandingPage)/_co
 
 | Section | Component | Notes |
 |---|---|---|
-| Hero | `site-hero` | Split hero with breadcrumb for inner pages. The home page keeps its own hero; never copy it onto another page. |
+| Feature page | `feature-page` | The shared feature template: hero, z-fold, how it works, audience carousel, full-width call to action, pricing, FAQ, blog, explore. A new feature page is a content file in `features/_content` plus one line in `feature-pages.ts`. |
+| Use case page | `use-case-page` | Its own page: breadcrumb hero with a photo and a citation badge, a numbered task grid, a dark join band, then FAQ on white. A new use case is a content file in `use-cases/_content`. The hub uses the same type, scale and cards. |
+| Compare page | `compare-page` | Its own page: centered hero with a QanoonMate card and a competitor card, a side-by-side table, a verdict, then FAQ on white. A new comparison is a content file in `compare/_content`. |
+| Guide page | `guide-page` | Its own page: breadcrumb and a large title, a photo with a fact sheet, numbered steps, a four-column card grid, a checklist beside related links, then FAQ on white. A new guide is a content file in `guides/_content`. |
+| Tool page | `salary-tax-page` | The salary tax calculator's layout: breadcrumb, a large title, a two-column calculator with a dark results panel, a worked example, then FAQ on white. The inheritance and gratuity calculators use that same layout. |
+| Act page | `act-page` | The shared Act template: its own hero (badge with the Act number, a photo with a fact sheet), a grid of key sections, the full chapter index, then z-fold, how it works, use cases, call to action, pricing, FAQ (with Legislation, FAQPage and BreadcrumbList data), blog and explore. A new Act is a content file in `acts/_content` plus one line in `act-pages.ts`. |
+| Hero | `site-hero` | Split hero with breadcrumb, a short note under the lead, and a sample question with its reply. The home page keeps its own hero; never copy it onto another page. |
 | Z-fold | `site-z-fold` | Alternating image and text rows, numbered, with inline links. Carries the page's secondary keywords. |
 | How it works | `site-how-it-works` | Three numbered steps, each with an illustration. |
-| Call to action | `cta-band` | Dark band mid-page with one image. Not at the very end: the newsletter block already sits above the footer. |
-| Use cases | `site-use-cases` | Audience cards with photos, linking to `/use-cases/*`. |
+| Call to action | `site-cta` | Full-width band with a background photo, above pricing. `cta-band` remains the card version. Not at the very end: the newsletter block already sits above the footer. |
+| Use cases | `site-use-cases` | Audience cards with photos, linking to `/use-cases/*`. As a carousel, the card shows the title, and the description fades in on hover. |
 | Pricing | `site-pricing` | The three credit packages. |
-| FAQ | `site-faq` | Pinned heading with a help card, numbered rows, `FAQPage` structured data. |
+| FAQ | `site-faq` | Heading and numbered rows, `FAQPage` structured data. |
 | Blog | `site-blogs` | One featured post and four smaller ones, plus popular guides. |
 | Explore more | `site-explore-more` | Internal links with thumbnails. Always the last section before the newsletter and footer. |
 
 - A page type may own a different version of a section (the home page has its own hero, answer demo, law library, summaries and lawyers sections). Add it to the kit when a second page needs it.
-- Pass `tone` (`background`, `surface`, `dark`) so backgrounds alternate down the page. The newsletter is `surface` and the footer is `background`, so the last kit section should be `background`.
+- Keep the page on `background` (white). Do not stripe sections between `background` and `surface`. Use `surface` only when one band needs to sit apart, and keep `dark` for the mid-page call to action card. The newsletter is `surface` and the footer is `background`, so the last kit section stays `background`.
 - Almost every section carries an image that shows what the section says. Photos by default; illustrations for how-it-works steps. Every image has a small touch of brand green.
 - Each page has one primary keyword (H1, title, first lead) and 4 to 6 secondary keywords used in z-fold titles, FAQ and body copy.

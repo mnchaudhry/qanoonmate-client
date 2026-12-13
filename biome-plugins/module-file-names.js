@@ -26,6 +26,7 @@ const RESERVED = new Set([
 const KEBAB = "[a-z0-9]+(?:-[a-z0-9]+)*";
 const SUFFIXES = ["types", "constants", "utils", "test"];
 const COMPONENT_FILE = /^index(?:\.test)?\.tsx$/;
+const COPY_FILE = new RegExp(`^${KEBAB}\\.copy\\.tsx$`);
 const HOOK_FILE = new RegExp(`^use-${KEBAB}(?:\\.test)?\\.ts$`);
 const TS_FILE = new RegExp(`^${KEBAB}(?:\\.(?:${SUFFIXES.join("|")}))?\\.ts$`);
 
@@ -46,7 +47,7 @@ export const moduleFileNames = defineRule({
     if (name.startsWith("use-")) {
       if (!HOOK_FILE.test(name)) message = "Hooks are use-<name>.ts, for example use-sign-in.ts.";
     } else if (name.endsWith(".tsx")) {
-      if (!COMPONENT_FILE.test(name)) {
+      if (!COMPONENT_FILE.test(name) && !COPY_FILE.test(name)) {
         message = `Every component lives in its own folder as <name>/index.tsx. Move it to ${name.replace(/\.tsx$/, "/index.tsx")}.`;
       }
     } else if (!TS_FILE.test(name)) {
