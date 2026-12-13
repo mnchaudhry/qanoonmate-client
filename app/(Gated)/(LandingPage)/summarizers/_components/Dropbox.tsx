@@ -211,7 +211,7 @@ const Dropbox = ({ selectedType, isGenerating, setIsGenerating, initialExample }
                     <Button
                         onClick={handleGenerate}
                         disabled={isGenerating || (!input.trim() && !file)}
-                        className="w-full bg-primary hover:bg-primary/90 text-white py-3 px-6 text-sm rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-primary hover:bg-primary/90 text-white py-3 px-6 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {isGenerating ? (
                             <div className="flex items-center gap-2">

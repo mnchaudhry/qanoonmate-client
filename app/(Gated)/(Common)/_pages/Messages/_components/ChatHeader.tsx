@@ -203,7 +203,7 @@ const ChatHeader: React.FC<ChatHeaderProps> = ({ otherUser, isOtherUserOnline, t
               <Button
                 variant="default"
                 size="sm"
-                className="rounded-lg"
+                className=""
                 disabled={nextStepCTA.disabled}
                 onClick={nextStepCTA.onClick}
                 title={nextStepCTA.tooltip}
@@ -215,7 +215,7 @@ const ChatHeader: React.FC<ChatHeaderProps> = ({ otherUser, isOtherUserOnline, t
               onClick={onToggleRightbar}
               variant="ghost"
               size="icon"
-              className="hover:bg-accent rounded-xl"
+              className="hover:bg-accent"
             >
               {showRightbar ? (
                 <PanelRightClose

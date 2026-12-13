@@ -77,7 +77,7 @@ export default function ChatControls({ handleLanguageToggle, selectedLanguage, f
             size="sm"
             type="submit"
             disabled={!isConnected || isLoading}
-            className={`group h-10 w-10 p-0 rounded-xl transition-all duration-200 hover:shadow-lg hover:scale-105 ${isStreaming
+            className={`group h-10 w-10 p-0 transition-all duration-200 hover:shadow-lg hover:scale-105 ${isStreaming
               ? "bg-destructive hover:bg-destructive/90 text-destructive-foreground"
               : "bg-surface hover:bg-primary text-primary-foreground"
               }`}

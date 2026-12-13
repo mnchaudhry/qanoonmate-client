@@ -10,7 +10,7 @@ const SiteFooter = () => {
   const { year, onLinkClick } = useSiteFooter();
 
   return (
-    <footer className="mt-16 w-full border-t border-border bg-surface text-foreground">
+    <footer className="w-full border-t border-border bg-surface text-foreground">
       <div className="mx-auto max-w-6xl px-4 py-16 md:px-6">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">

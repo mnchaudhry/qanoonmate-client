@@ -1,11 +1,13 @@
 # Clear design
 
-Public pages are a clear design. Keep every color token in `app/globals.css`. The full look is `.project/DESIGN_SYSTEM.md`. This file is the short rule.
+Public pages are a clear design. The full system is `.project/DESIGN_SYSTEM.md`. This file is the short rule.
 
-- Page background is pure white (`--background`).
-- Do not add a decorative gradient, a mesh, or a tinted page wash.
-- Separate surfaces with whitespace, a hairline border, or `--surface`. Do not rely on shadow stacks.
-- Use `--radius` (`0.5rem`) for cards, inputs, and buttons. Keep one radius per surface type.
-- Spacing comes from the Tailwind scale. Sections use `py-16 md:py-24` and a `max-w-6xl` column.
-- Headlines say what the page is, in one plain sentence. No slogan pairs. No em dashes.
-- Images show the section's subject. They are real product or real photography, with alt text, sized for the slot.
+- Page background is pure white. No decorative gradient, mesh, glow or tinted wash on new work.
+- Colours come from the tokens in `app/globals.css`. Green marks the main action and one highlight per region.
+- Corners use `--radius` (`0.75rem`): buttons and inputs `rounded-md`, cards `rounded-lg`, large panels and images `rounded-xl`.
+- Buttons come from `components/ui/button.tsx`. The standard height is 44px, the same as the navbar's "Get started". Buttons are flat.
+- Hover lightens or tints the fill and never recolours text. Outline and ghost buttons hover to `--secondary`.
+- Separate surfaces with whitespace, a hairline border or `--surface`, not shadows.
+- Spacing comes from the Tailwind scale. Sections use `py-16 md:py-24` in a `max-w-6xl` column.
+- Headlines say what the page is in plain words. No slogan pairs, no em dashes, no invented numbers.
+- Images show the section's subject: real product screens or real photography, with alt text, sized for the slot. One sample first.

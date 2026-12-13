@@ -1,8 +1,10 @@
 @import "tailwindcss";
 @import "highlight.js/styles/github-dark.css";
 
-section {
-  padding: 180px 0px;
+@layer base {
+  section {
+    padding: 180px 0px;
+  }
 }
 
 :root {
@@ -29,7 +31,7 @@ section {
   --surface-foreground: hsl(140 40% 12%);
   --border: hsl(220 10% 85%);
   --input: hsl(214.3 31.8% 91.4%);
-  --ring: hsl(221.2 83.2% 53.3%);
+  --ring: rgb(25, 163, 81);
 
   --chart-1: hsl(12 76% 61%);
   --chart-2: hsl(173 58% 39%);
@@ -46,7 +48,7 @@ section {
   --sidebar-border: hsl(150 10% 85%);
   --sidebar-ring: hsl(144 73% 37%);
 
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 }
 
 @theme inline {
@@ -141,7 +143,7 @@ section {
   --sidebar-border: hsl(140 20% 10%);
   --sidebar-ring: hsl(144 73% 37%);
 
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 }
 
 @layer base {

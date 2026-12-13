@@ -1,16 +1,15 @@
 import { Metadata } from 'next'
 import About from "./_components/About"
-import Contact from "./_components/Contact"
 // import ChatBotButton from "./_components/ChatBotButton"
-import { LegalChatbotDemo } from "./_components/LegalChatbotDemo"
-import BlogNewsTeaser from "./_components/LegalBlogs"
-import ConsultationMarketplace from "./_components/ConsultationMarketPlace"
-import CoreFeatures from "./_components/CoreFeatures"
-import { CTA } from "./_components/CTA"
-import LegalKnowledgeBase from "./_components/LegalKnowledgeBase"
-import LegalSummaries from "./_components/LegalSummaries"
+import HomeAnswerDemo from "./_components/home-answer-demo"
+import HomeBlog from "./_components/home-blog"
+import HomeLawyers from "./_components/home-lawyers"
+import CoreFeatures from "./_components/core-features"
+import HomeFaq from "./_components/home-faq"
+import HomeLawLibrary from "./_components/home-law-library"
+import HomeSummaries from "./_components/home-summaries"
 import { HeroGeometric } from "./_components/HeroGeometric"
-import { Pricing } from "./_components/Pricing"
+import HomePricing from "./_components/home-pricing"
 import StructuredData, { organizationStructuredData, websiteStructuredData, legalServiceStructuredData } from "@/components/StructuredData"
 
 export const metadata: Metadata = {
@@ -54,14 +53,13 @@ export default function Home() {
         <HeroGeometric />
         <About />
         <CoreFeatures />
-        <LegalChatbotDemo />
-        <LegalKnowledgeBase />
-        <LegalSummaries />
-        <ConsultationMarketplace />
-        <BlogNewsTeaser />
-        <Pricing />
-        <CTA />
-        <Contact />
+        <HomeAnswerDemo />
+        <HomeLawLibrary />
+        <HomeSummaries />
+        <HomeLawyers />
+        <HomePricing />
+        <HomeBlog />
+        <HomeFaq />
         {/* <ChatBotButton /> */}
       </main>
     </>
