@@ -3,14 +3,12 @@
 import Link from 'next/link';
 import { ArrowRight, Mail, MessageCircleQuestion } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import StructuredData from '@/components/structured-data';
 import { cn } from '@/lib/utils';
 import { SECTION_TONE_CLASSES } from '../site-kit.constants';
 import type { SiteFaqProps } from '../site-kit.types';
 import FaqRow from './faq-row';
 import { SITE_FAQ_CHAT_HREF, SITE_FAQ_EMAIL_HREF } from './site-faq.constants';
 import { SITE_FAQ_COPY } from './site-faq.copy';
-import { toFaqStructuredData } from './site-faq.utils';
 import { useSiteFaq } from './use-site-faq';
 
 const SiteFaq = ({ tone = 'surface', eyebrow = SITE_FAQ_COPY.eyebrow, title, description, items }: SiteFaqProps) => {
@@ -18,7 +16,6 @@ const SiteFaq = ({ tone = 'surface', eyebrow = SITE_FAQ_COPY.eyebrow, title, des
 
   return (
     <section className={cn('px-4 py-16 md:px-6 md:py-24', SECTION_TONE_CLASSES[tone])}>
-      <StructuredData data={toFaqStructuredData(items)} />
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-20">
         <div className="flex flex-col gap-8 self-start lg:sticky lg:top-28">
           <div className="flex flex-col gap-4">
