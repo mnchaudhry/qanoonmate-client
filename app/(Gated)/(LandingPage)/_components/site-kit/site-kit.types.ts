@@ -107,6 +107,7 @@ export interface SiteUseCasesProps {
   description?: string;
   items: SiteUseCase[];
   linkLabel: string;
+  carousel?: boolean;
 }
 
 export interface SitePricingPlan {

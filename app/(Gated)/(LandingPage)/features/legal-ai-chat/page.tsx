@@ -42,7 +42,7 @@ const LegalAiChatPage = () => {
       <SiteHero {...LEGAL_AI_CHAT.hero} />
       <SiteZFold id="legal-ai-chat" tone="background" {...LEGAL_AI_CHAT.zFold} rows={LEGAL_AI_CHAT.rows} />
       <SiteHowItWorks tone="background" {...LEGAL_AI_CHAT.howItWorks} steps={LEGAL_AI_CHAT.steps} />
-      <SiteUseCases tone="background" {...LEGAL_AI_CHAT.useCases} items={LEGAL_AI_CHAT.useCaseItems} />
+      <SiteUseCases carousel tone="background" {...LEGAL_AI_CHAT.useCases} items={LEGAL_AI_CHAT.useCaseItems} />
       <SiteCta {...LEGAL_AI_CHAT.cta} analyticsSection="legal_ai_chat_cta" />
       <SitePricing tone="background" {...LEGAL_AI_CHAT.pricing} />
       <SiteFaq tone="background" {...LEGAL_AI_CHAT.faq} items={LEGAL_AI_CHAT.faqItems} />

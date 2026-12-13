@@ -34,9 +34,9 @@ export const LEGAL_AI_CHAT_HERO = {
 };
 
 export const LEGAL_AI_CHAT_Z_FOLD = {
-  eyebrow: "What you get",
-  title: "An answer you can check against the law",
-  description: "Ask a question about Pakistani law. The reply points at the statute or the judgment, and you can open that source and read it.",
+  eyebrow: "The reply",
+  title: "The reply names the statute or the judgment",
+  description: "You ask a question about Pakistani law. The reply names the Act, section or judgment. You open that page and read it.",
   footerLink: { label: "See all features", href: SITE_HREFS.features } satisfies SiteLink,
 };
 
@@ -46,9 +46,9 @@ export const LEGAL_AI_CHAT_ROWS: SiteZFoldRow[] = [
     title: "Ask in plain words",
     paragraphs: [
       ["Type the question the way you would ask a friend. A cheque that bounced, a rent dispute, a nikah, or a problem at work. You do not need the name of an Act, or a section number, to start."],
-      ["The reply comes back in a few short points. The same chat opens from the ", { text: "home page", href: SITE_HREFS.home }, ", so you can begin there or here."],
+      ["The reply comes back in a few short points. This chat also opens from the ", { text: "home page", href: SITE_HREFS.home }, ", so you can start there or on this page."],
     ],
-    points: [["Plain English is enough."], ["You can ask about family, property, work, tax or a criminal matter."], ["The answer stays tied to the source it used."]],
+    points: [["Plain English is enough."], ["You can ask about family, property, work, tax or a criminal matter."], ["The reply names the statute or judgment it used."]],
     image: { src: "/home/features-ask.webp", alt: "An illustrated phone with a question, a green reply, a law book and a small set of scales" },
     link: { label: "Ask a question", href: ASK_HREF },
   },
@@ -65,7 +65,7 @@ export const LEGAL_AI_CHAT_ROWS: SiteZFoldRow[] = [
         { text: "Constitution", href: SITE_HREFS.constitution },
         ".",
       ],
-      ["Open that section in the ", { text: "law library", href: SITE_HREFS.acts }, " and read the wording yourself. The summary is a way in. The section is the law."],
+      ["Open that section in the ", { text: "law library", href: SITE_HREFS.acts }, " and read the wording yourself. The reply only summarizes that section."],
     ],
     points: [["The Act and the section are named."], ["The source opens on its own page."], ["Reading a statute does not use a credit."]],
     image: { src: "/home/library-acts.webp", alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
@@ -75,9 +75,9 @@ export const LEGAL_AI_CHAT_ROWS: SiteZFoldRow[] = [
     title: "The answer names the judgment",
     paragraphs: [
       ["When a court decision is the source, the answer names that judgment. You can see which case the point rests on, instead of a general claim about what the courts do."],
-      ["Open it in ", { text: "case law", href: SITE_HREFS.caseLaws }, " and read the decision. The chat is a way to find it. The judgment is what the court said."],
+      ["Open it in ", { text: "case law", href: SITE_HREFS.caseLaws }, " and read the decision the court wrote."],
     ],
-    points: [["The case is named, not only described."], ["You can open the decision and read it."], ["Use the answer as the way in, then read the source."]],
+    points: [["The case is named, not only described."], ["You can open the decision and read it."], ["Read the judgment the reply names."]],
     image: { src: "/home/cta-court.webp", alt: "Lawyers walking up the marble steps of a high court in the morning" },
     link: { label: "Browse case law", href: SITE_HREFS.caseLaws },
   },
@@ -85,7 +85,7 @@ export const LEGAL_AI_CHAT_ROWS: SiteZFoldRow[] = [
     id: "advice",
     title: "It is not legal advice on your case",
     paragraphs: [
-      ["Legal advice applies the law to your own facts. This chat does not do that. It explains what the statute or the judgment says, and it says so when a question needs a person."],
+      ["Legal advice applies the law to your own facts. This chat does not do that. It explains what the statute or the judgment says, and it says so when you need a lawyer."],
       [
         "When the question is about your own case, ",
         { text: "talk to a lawyer", href: SITE_HREFS.lawyers },
@@ -124,35 +124,47 @@ export const LEGAL_AI_CHAT_STEPS: SiteStep[] = [
 
 export const LEGAL_AI_CHAT_USE_CASES = {
   eyebrow: "Who asks",
-  title: "The same chat, different questions",
-  description: "Lawyers, students, businesses and individuals ask in plain words and follow the answer back to the law.",
-  linkLabel: "See how",
+  title: "Lawyers, students, businesses and families",
+  description: "Lawyers ask about a hearing. Students ask about an Act. Families ask about property, a nikah or unpaid wages.",
+  linkLabel: "See questions",
 };
 
 export const LEGAL_AI_CHAT_USE_CASE_ITEMS: SiteUseCase[] = [
   {
     title: "Lawyers",
-    body: "Ask for the section or judgment you need, then open the source before you rely on it.",
+    body: "Ask for the section or judgment for a hearing, then open that source before you cite it.",
     href: SITE_HREFS.forLawyers,
     image: { src: "/home/use-lawyers.webp", alt: "An advocate reviewing files on a laptop in a court bar room" },
   },
   {
     title: "Law students",
-    body: "Ask a study question and read the Act or judgment the answer names.",
+    body: "Ask which Act or judgment covers a topic in class, then read that source.",
     href: SITE_HREFS.forLawStudents,
     image: { src: "/home/use-students.webp", alt: "Two law students studying together with law books and a laptop" },
   },
   {
-    title: "Businesses",
-    body: "Ask what a contract, tax or labour rule says, then read that rule yourself.",
+    title: "Business owners",
+    body: "Ask what a contract, tax notice or labour rule says, then read that rule.",
     href: SITE_HREFS.forBusinesses,
     image: { src: "/home/use-business.webp", alt: "A business owner reading a contract in her office" },
   },
   {
-    title: "Individuals",
-    body: "Ask about a family, property or police matter before you decide what to do.",
+    title: "Families",
+    body: "Ask about property, inheritance or a police matter, then read the section the reply names.",
     href: SITE_HREFS.forIndividuals,
     image: { src: "/home/use-individuals.webp", alt: "A father and his daughter going through property papers at home" },
+  },
+  {
+    title: "Couples",
+    body: "Ask what a nikah nama records, then open the rule and read it yourself.",
+    href: SITE_HREFS.forIndividuals,
+    image: { src: "/home/blog-mehr.webp", alt: "A red bridal dress, a gold ring and a nikah nama on a white bedspread" },
+  },
+  {
+    title: "Employees",
+    body: "Ask about gratuity, a warning or unpaid wages, then read the labour rule the reply names.",
+    href: SITE_HREFS.forIndividuals,
+    image: { src: "/home/blog-gratuity.webp", alt: "A factory worker shaking hands with a woman who is handing him an envelope" },
   },
 ];
 
@@ -176,14 +188,14 @@ export const LEGAL_AI_CHAT_FAQ_ITEMS: SiteFaqItem[] = [
   { question: "Is this legal advice?", answer: "No. The chat explains the statute or judgment it used. Legal advice on your own case comes from a lawyer you book." },
   { question: "What does the answer include?", answer: "It names the Act, section or judgment behind the reply, so you can open that source and read it." },
   { question: "Do I pay to read the law?", answer: "No. Reading a statute or a judgment is free. A credit is used when the AI writes an answer." },
-  { question: "What if I need a person?", answer: "Book a lawyer and take the answer and its sources to the meeting, so you can start from the right part of the law." },
+  { question: "When do I still need a lawyer?", answer: "When the question is about your own case. Book a lawyer and take the reply and its sources to the meeting." },
   { question: "How should I ask?", answer: "Type the question in plain words, the way you would ask a friend. You do not need a section number to start." },
   { question: "Which law does it use?", answer: "Pakistani statutes and judgments in the library. The answer names the ones it used." },
 ];
 
 export const LEGAL_AI_CHAT_BLOG = {
-  title: "How to ask, and how to read the source",
-  description: "Short articles on legal advice, case citations and finding a judgment. Each one links back to this chat or the library.",
+  title: "How to ask a question and how to read the judgment",
+  description: "Three guides: what free legal advice covers, how to read a citation, and how to find a judgment.",
 };
 
 export const LEGAL_AI_CHAT_POSTS: SiteBlogPost[] = [
@@ -210,7 +222,7 @@ export const LEGAL_AI_CHAT_POSTS: SiteBlogPost[] = [
   },
 ];
 
-export const LEGAL_AI_CHAT_EXPLORE_TITLE = "More ways to use the law";
+export const LEGAL_AI_CHAT_EXPLORE_TITLE = "Case law, templates, summaries and drafts";
 
 export const LEGAL_AI_CHAT_EXPLORE: SiteExploreLink[] = [
   {

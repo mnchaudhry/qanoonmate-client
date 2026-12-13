@@ -151,6 +151,7 @@ Tailwind's scale only; no one-off pixel values.
 - The headline names the page in plain language.
 - The lead is one sentence about what the visitor can do or get.
 - One straight sentence; no mirrored or rhythmic pairs.
+- Say the specific thing. Name the person, the document, or the action. A heading that could mean two things is wrong: "The same chat, different questions" does not say who asks or what they ask.
 - No em dash in user-facing copy (`preferences/no-em-dash.md`).
 - No invented numbers, ratings, user counts or testimonials. Show a figure only when it is real and current.
 - Do not link the product name to the home page in body copy.
@@ -171,7 +172,7 @@ Every public page is built from the shared kit in `app/(Gated)/(LandingPage)/_co
 | Z-fold | `site-z-fold` | Alternating image and text rows, numbered, with inline links. Carries the page's secondary keywords. |
 | How it works | `site-how-it-works` | Three numbered steps, each with an illustration. |
 | Call to action | `site-cta` | Full-width band with a background photo, above pricing. `cta-band` remains the card version. Not at the very end: the newsletter block already sits above the footer. |
-| Use cases | `site-use-cases` | Audience cards with photos, linking to `/use-cases/*`. |
+| Use cases | `site-use-cases` | Audience cards with photos, linking to `/use-cases/*`. As a carousel, the card shows the title, and the description fades in on hover. |
 | Pricing | `site-pricing` | The three credit packages. |
 | FAQ | `site-faq` | Heading and numbered rows, `FAQPage` structured data. |
 | Blog | `site-blogs` | One featured post and four smaller ones, plus popular guides. |
