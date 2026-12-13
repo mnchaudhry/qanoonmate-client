@@ -2,8 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type React from "react";
 import { cn } from "@/lib/utils";
-import { SIZE_MAP, COLOR_MAP } from "./logo.constants";
-
+import { COLOR_MAP, SIZE_MAP } from "./logo.constants";
 
 interface LogoProps {
   size?: "lg" | "md" | "sm";
@@ -34,7 +33,7 @@ const Logo: React.FC<LogoProps> = ({ size = "md", type = "green", containerClass
           </span>
         </span>
       ) : (
-        <Image src={"/general/logo.png"} alt="logo" width={100} height={140} className={cn("h-8 object-contain shrink-0", size === "sm" ? "w-[11rem]" : size === "md" ? "w-[12rem]" : "w-[13rem]")} />
+        <Image src="/general/logo.png" alt="QanoonMate" width={1598} height={227} className={cn("w-auto shrink-0 object-contain", size === "sm" ? "h-7" : size === "lg" ? "h-10" : "h-8")} />
       )}
     </Link>
   );
