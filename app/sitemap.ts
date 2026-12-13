@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { blogAuthorPath, getBlogAuthors } from "./(Gated)/(LandingPage)/blogs/_content/blog-authors/blog-authors.utils";
 import { getBlogPosts } from "./(Gated)/(LandingPage)/blogs/_content/blog-posts/blog-posts.utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -37,5 +38,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...blogRoutes];
+  const authorRoutes = getBlogAuthors().map((author) => ({
+    url: `${baseUrl}${blogAuthorPath(author.slug)}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.4,
+  }));
+
+  return [...staticRoutes, ...blogRoutes, ...authorRoutes];
 }

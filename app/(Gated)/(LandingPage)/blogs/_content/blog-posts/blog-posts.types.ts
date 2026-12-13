@@ -24,6 +24,7 @@ export type BlogPost = {
   description: string;
   publishedAt: string;
   category: BlogPostCategory;
+  authorSlug: string;
   authorName: string;
   image: BlogPostImage;
   body: string;

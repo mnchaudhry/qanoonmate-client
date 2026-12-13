@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BLOG_HUB_DESCRIPTION, BLOG_HUB_TITLE } from "../../_components/blog-hub-hero/blog-hub-hero.copy";
 import { BLOG_AUTHOR_NAME, BLOG_HUB_PATH, BLOG_POST_META, BLOG_POST_ORDER } from "./blog-posts.constants";
+import { BLOG_AUTHORS } from "../blog-authors/blog-authors.copy";
 import { BLOG_POST_COPY } from "./blog-posts.copy";
 import type { BlogCategorySection, BlogPost, BlogPostSlug, BlogSearchEntry } from "./blog-posts.types";
 
@@ -15,7 +16,8 @@ const posts: BlogPost[] = BLOG_POST_ORDER.map((slug) => {
     description: copy.description,
     publishedAt: meta.publishedAt,
     category: meta.category,
-    authorName: BLOG_AUTHOR_NAME,
+    authorSlug: meta.authorSlug,
+    authorName: BLOG_AUTHORS.find((author) => author.slug === meta.authorSlug)?.name ?? BLOG_AUTHOR_NAME,
     image: meta.image,
     body: copy.body,
   };
@@ -139,7 +141,7 @@ export const blogPostStructuredData = (post: BlogPost) => {
     image: absoluteUrl(post.image.src),
     datePublished: `${post.publishedAt}T00:00:00.000Z`,
     dateModified: `${post.publishedAt}T00:00:00.000Z`,
-    author: { "@type": "Organization", name: post.authorName },
+    author: { "@type": "Person", name: post.authorName, url: absoluteUrl(`/blogs/author/${post.authorSlug}`) },
     publisher: {
       "@type": "Organization",
       name: BLOG_AUTHOR_NAME,

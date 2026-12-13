@@ -10,7 +10,7 @@ const BlogPostView = ({ post, related }: { post: BlogPost; related: BlogPost[] }
     <StructuredData data={blogPostStructuredData(post)} />
     <StructuredData data={blogBreadcrumbStructuredData({ name: post.title, path: blogPostPath(post.slug) })} />
     <BlogHeader post={post} />
-    <BlogBody markdown={post.body} authorName={post.authorName} />
+    <BlogBody markdown={post.body} authorSlug={post.authorSlug} />
     <RelatedBlogs posts={related} />
   </div>
 );

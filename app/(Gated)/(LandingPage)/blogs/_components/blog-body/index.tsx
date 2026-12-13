@@ -3,7 +3,7 @@ import BlogMarkdown from "../blog-markdown";
 import { splitIntro } from "../blog-markdown/blog-markdown.utils";
 import BlogToc from "../blog-toc";
 
-const BlogBody = ({ markdown, authorName }: { markdown: string; authorName: string }) => {
+const BlogBody = ({ markdown, authorSlug }: { markdown: string; authorSlug: string }) => {
   const { intro, body } = splitIntro(markdown);
 
   return (
@@ -21,7 +21,7 @@ const BlogBody = ({ markdown, authorName }: { markdown: string; authorName: stri
             </div>
           )}
           <BlogMarkdown markdown={body} />
-          <BlogAuthor name={authorName} />
+          <BlogAuthor authorSlug={authorSlug} />
         </article>
       </div>
     </section>
