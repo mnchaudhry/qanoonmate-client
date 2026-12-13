@@ -1,11 +1,10 @@
-'use client';
+"use client";
 
-import { cn } from '@/lib/utils';
-import { SALARY_PERIODS } from '../salary-tax.constants';
-import { SALARY_TAX_COPY } from '../salary-tax.copy';
-import { describeSlab, formatRate, formatRupees } from '../salary-tax.utils';
-import { useTaxCalculator } from './use-tax-calculator';
-
+import { cn } from "@/lib/utils";
+import { SALARY_PERIODS } from "../salary-tax.constants";
+import { SALARY_TAX_COPY } from "../salary-tax.copy";
+import { describeSlab, formatRate, formatRupees } from "../salary-tax.utils";
+import { useTaxCalculator } from "./use-tax-calculator";
 
 const TaxCalculator = () => {
   const calc = useTaxCalculator();
@@ -15,20 +14,26 @@ const TaxCalculator = () => {
     <div className="grid overflow-hidden rounded-3xl border border-border lg:grid-cols-2">
       <div className="flex flex-col gap-6 p-6 md:p-10">
         <div className="flex items-center justify-between gap-4">
-          <label htmlFor="salary" className="text-sm font-medium text-foreground">{copy.salaryLabel}</label>
-          <div className="flex rounded-full bg-secondary p-1" role="group" aria-label="Salary period">
+          <label htmlFor="salary" className="text-sm font-medium text-foreground">
+            {copy.salaryLabel}
+          </label>
+          <fieldset className="m-0 flex min-w-0 rounded-full border-0 bg-secondary p-1">
+            <legend className="sr-only">Salary period</legend>
             {SALARY_PERIODS.map((item) => (
               <button
                 key={item}
                 type="button"
                 aria-pressed={calc.period === item}
                 onClick={() => calc.setPeriod(item)}
-                className={cn('rounded-full px-4 py-1.5 text-sm font-medium transition-colors', { 'bg-background text-foreground': calc.period === item, 'text-muted-foreground hover:text-foreground': calc.period !== item })}
+                className={cn("rounded-full px-4 py-1.5 text-sm font-medium transition-colors", {
+                  "bg-background text-foreground": calc.period === item,
+                  "text-muted-foreground hover:text-foreground": calc.period !== item,
+                })}
               >
                 {copy.periods[item]}
               </button>
             ))}
-          </div>
+          </fieldset>
         </div>
         <div className="flex items-baseline gap-3 border-b-2 border-foreground pb-3 focus-within:border-primary">
           <span className="text-2xl font-medium text-muted-foreground">Rs</span>

@@ -1,10 +1,10 @@
-import StructuredData from '@/components/structured-data';
-import SiteFaq from '../../../_components/site-kit/site-faq';
-import { toFaqStructuredData } from '../../../_components/site-kit/site-faq/site-faq.utils';
-import type { UseCaseContent } from '../../_content/use-cases.types';
-import UseCaseHero from './use-case-hero';
-import UseCaseJoin from './use-case-join';
-import UseCaseTasks from './use-case-tasks';
+import StructuredData from "@/components/structured-data";
+import SiteFaq from "../../../_components/site-kit/site-faq";
+import { toFaqStructuredData } from "../../../_components/site-kit/site-faq/site-faq.utils";
+import type { UseCaseContent } from "../../_content/audience.types";
+import UseCaseHero from "./use-case-hero";
+import UseCaseJoin from "./use-case-join";
+import UseCaseTasks from "./use-case-tasks";
 
 const UseCasePage = ({ content }: { content: UseCaseContent }) => (
   <>

@@ -1,6 +1,6 @@
-import type { SalaryPeriod, TaxSlab } from './salary-tax.types';
+import type { SalaryPeriod, TaxSlab } from "./salary-tax.types";
 
-export const TAX_YEAR_LABEL = '2026-27';
+export const TAX_YEAR_LABEL = "2026-27";
 
 export const SALARY_TAX_SLABS: TaxSlab[] = [
   { from: 0, to: 600_000, fixed: 0, rate: 0 },
@@ -15,4 +15,4 @@ export const SALARY_TAX_SLABS: TaxSlab[] = [
 
 export const DEFAULT_MONTHLY_SALARY = 150_000;
 
-export const SALARY_PERIODS: SalaryPeriod[] = ['monthly', 'yearly'];
+export const SALARY_PERIODS: SalaryPeriod[] = ["monthly", "yearly"];

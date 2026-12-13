@@ -1,10 +1,10 @@
-import { ArrowRight, Check } from 'lucide-react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import type { UseCaseContent } from '../../../_content/use-cases.types';
+import { ArrowRight, Check } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import type { UseCaseContent } from "../../../_content/audience.types";
 
-const UseCaseJoin = ({ join }: { join: UseCaseContent['join'] }) => (
+const UseCaseJoin = ({ join }: { join: UseCaseContent["join"] }) => (
   <section className="bg-background px-6 pb-24 md:px-10 md:pb-32">
     <div className="mx-auto grid max-w-6xl overflow-hidden rounded-3xl bg-primary-dark text-white lg:grid-cols-2">
       <div className="flex flex-col gap-6 p-8 md:p-12">

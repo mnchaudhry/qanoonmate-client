@@ -1,13 +1,15 @@
-import { ChevronRight } from 'lucide-react';
-import Image from 'next/image';
-import Link from 'next/link';
-import type { GuideContent } from '../../../_content/guides.types';
+import { ChevronRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import type { GuideContent } from "../../../_content/guides.types";
 
-const GuideHero = ({ hero }: { hero: GuideContent['hero'] }) => (
+const GuideHero = ({ hero }: { hero: GuideContent["hero"] }) => (
   <section className="bg-background px-6 pb-16 pt-28 md:px-10 md:pb-20 md:pt-36">
     <div className="mx-auto flex max-w-6xl flex-col gap-10">
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Link href="/" className="transition-colors hover:text-foreground">Home</Link>
+        <Link href="/" className="transition-colors hover:text-foreground">
+          Home
+        </Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden />
         <span>Guides</span>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden />

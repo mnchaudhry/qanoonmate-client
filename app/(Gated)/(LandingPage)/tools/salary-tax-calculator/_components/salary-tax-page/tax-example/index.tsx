@@ -1,7 +1,7 @@
-import { ArrowRight } from 'lucide-react';
-import Link from 'next/link';
-import SiteSection from '../../../../../_components/site-kit/site-section';
-import { SALARY_TAX_COPY } from '../salary-tax.copy';
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import SiteSection from "../../../../../_components/site-kit/site-section";
+import { SALARY_TAX_COPY } from "../salary-tax.copy";
 
 const TaxExample = () => (
   <SiteSection className="pt-0 md:pt-0">

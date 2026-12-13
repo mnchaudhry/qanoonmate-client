@@ -164,12 +164,16 @@ Tailwind's scale only; no one-off pixel values.
 
 ## Page sections (site kit)
 
-Feature pages use the shared kit in `app/(Gated)/(LandingPage)/_components/site-kit`. An Act page does not. Most feature pages include these sections, in roughly this order:
+Every public page is built from the shared kit in `app/(Gated)/(LandingPage)/_components/site-kit`. Most pages include all of these, in roughly this order:
 
 | Section | Component | Notes |
 |---|---|---|
 | Feature page | `feature-page` | The shared feature template: hero, z-fold, how it works, audience carousel, full-width call to action, pricing, FAQ, blog, explore. A new feature page is a content file in `features/_content` plus one line in `feature-pages.ts`. |
-| Act page | `act-statute` | Not the feature template. A white statute page: the short name in large green type, one definition, two actions, then a section index. No photos, no z-fold, no carousel, no pricing band. |
+| Use case page | `use-case-page` | Its own page: breadcrumb hero with a photo and a citation badge, a numbered task grid, a dark join band, then FAQ on white. A new use case is a content file in `use-cases/_content`. The hub uses the same type, scale and cards. |
+| Compare page | `compare-page` | Its own page: centered hero with a QanoonMate card and a competitor card, a side-by-side table, a verdict, then FAQ on white. A new comparison is a content file in `compare/_content`. |
+| Guide page | `guide-page` | Its own page: breadcrumb and a large title, a photo with a fact sheet, numbered steps, a four-column card grid, a checklist beside related links, then FAQ on white. A new guide is a content file in `guides/_content`. |
+| Tool page | `salary-tax-page` | The salary tax calculator's layout: breadcrumb, a large title, a two-column calculator with a dark results panel, a worked example, then FAQ on white. The inheritance and gratuity calculators use that same layout. |
+| Act page | `act-page` | The shared Act template: its own hero (badge with the Act number, a photo with a fact sheet), a grid of key sections, the full chapter index, then z-fold, how it works, use cases, call to action, pricing, FAQ (with Legislation, FAQPage and BreadcrumbList data), blog and explore. A new Act is a content file in `acts/_content` plus one line in `act-pages.ts`. |
 | Hero | `site-hero` | Split hero with breadcrumb, a short note under the lead, and a sample question with its reply. The home page keeps its own hero; never copy it onto another page. |
 | Z-fold | `site-z-fold` | Alternating image and text rows, numbered, with inline links. Carries the page's secondary keywords. |
 | How it works | `site-how-it-works` | Three numbered steps, each with an illustration. |

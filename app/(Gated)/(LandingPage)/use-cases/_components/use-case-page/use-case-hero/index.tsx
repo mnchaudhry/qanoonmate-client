@@ -1,14 +1,16 @@
-import { ArrowRight, ChevronRight, Scale } from 'lucide-react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import type { UseCaseContent } from '../../../_content/use-cases.types';
+import { ArrowRight, ChevronRight, Scale } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import type { UseCaseContent } from "../../../_content/audience.types";
 
-const UseCaseHero = ({ hero }: { hero: UseCaseContent['hero'] }) => (
+const UseCaseHero = ({ hero }: { hero: UseCaseContent["hero"] }) => (
   <section className="bg-background px-6 pb-20 pt-28 md:px-10 md:pb-28 md:pt-36">
     <div className="mx-auto flex max-w-6xl flex-col gap-10">
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Link href="/" className="transition-colors hover:text-foreground">Home</Link>
+        <Link href="/" className="transition-colors hover:text-foreground">
+          Home
+        </Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden />
         <span className="text-muted-foreground">Use cases</span>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden />

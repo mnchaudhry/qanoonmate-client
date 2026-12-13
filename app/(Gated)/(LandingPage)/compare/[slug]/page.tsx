@@ -1,8 +1,8 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import ComparePage from '../_components/compare-page';
-import { compareMetadata, getCompare, getCompares } from '../_content/compare.utils';
-import type { CompareRouteProps } from './page.types';
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import ComparePage from "../_components/compare-page";
+import { compareMetadata, getCompare, getCompares } from "../_content/compare.utils";
+import type { CompareRouteProps } from "./page.types";
 
 export const dynamicParams = false;
 

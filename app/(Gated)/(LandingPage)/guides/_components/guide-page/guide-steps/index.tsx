@@ -1,7 +1,7 @@
-import SiteSection from '../../../../_components/site-kit/site-section';
-import type { GuideContent } from '../../../_content/guides.types';
+import SiteSection from "../../../../_components/site-kit/site-section";
+import type { GuideContent } from "../../../_content/guides.types";
 
-const GuideSteps = ({ title, steps }: { title: string; steps: GuideContent['steps'] }) => (
+const GuideSteps = ({ title, steps }: { title: string; steps: GuideContent["steps"] }) => (
   <SiteSection className="pt-0 md:pt-0">
     <div className="grid gap-10 lg:grid-cols-12">
       <h2 className="text-balance text-4xl font-medium leading-tight tracking-tighter text-foreground md:text-5xl lg:sticky lg:top-28 lg:col-span-4 lg:self-start">{title}</h2>

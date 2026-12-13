@@ -1,5 +1,5 @@
-import SiteSection from '../../../../_components/site-kit/site-section';
-import type { GuideContent } from '../../../_content/guides.types';
+import SiteSection from "../../../../_components/site-kit/site-section";
+import type { GuideContent } from "../../../_content/guides.types";
 
 const GuideColumns = ({ guide }: { guide: GuideContent }) => (
   <SiteSection className="pt-0 md:pt-0">
@@ -10,8 +10,8 @@ const GuideColumns = ({ guide }: { guide: GuideContent }) => (
       </div>
       <ul className="grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
         {guide.columns.map((column) => (
-          <li key={column.number} className="flex flex-col gap-3 bg-background p-6">
-            <span className="text-sm font-medium text-primary">Column {column.number}</span>
+          <li key={column.kicker} className="flex flex-col gap-3 bg-background p-6">
+            <span className="text-sm font-medium text-primary">{column.kicker}</span>
             <h3 className="text-lg font-medium leading-snug tracking-tight text-foreground">{column.label}</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">{column.why}</p>
           </li>

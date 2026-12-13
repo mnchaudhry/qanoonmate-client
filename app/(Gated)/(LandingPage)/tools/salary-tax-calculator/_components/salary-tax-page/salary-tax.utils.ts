@@ -1,5 +1,5 @@
-import { SALARY_TAX_SLABS } from './salary-tax.constants';
-import type { TaxResult } from './salary-tax.types';
+import { SALARY_TAX_SLABS } from "./salary-tax.constants";
+import type { TaxResult } from "./salary-tax.types";
 
 export const calculateSalaryTax = (annualIncome: number): TaxResult => {
   const income = Math.max(0, annualIncome);
@@ -16,13 +16,13 @@ export const calculateSalaryTax = (annualIncome: number): TaxResult => {
   };
 };
 
-export const formatRupees = (value: number) => `Rs ${Math.round(value).toLocaleString('en-PK')}`;
+export const formatRupees = (value: number) => `Rs ${Math.round(value).toLocaleString("en-PK")}`;
 
 export const formatRate = (rate: number) => `${Number.parseFloat((rate * 100).toFixed(1))}%`;
 
 export const describeSlab = (index: number) => {
   const slab = SALARY_TAX_SLABS[index];
-  if (slab.rate === 0) return 'No tax';
+  if (slab.rate === 0) return "No tax";
   if (slab.fixed === 0) return `${formatRate(slab.rate)} of income above ${formatRupees(slab.from)}`;
   return `${formatRupees(slab.fixed)} + ${formatRate(slab.rate)} of income above ${formatRupees(slab.from)}`;
 };

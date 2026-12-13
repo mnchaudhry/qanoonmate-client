@@ -1,8 +1,8 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import GuidePage from '../_components/guide-page';
-import { getGuide, getGuides, guideMetadata } from '../_content/guides.utils';
-import type { GuideRouteProps } from './page.types';
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import GuidePage from "../_components/guide-page";
+import { getGuide, getGuides, guideMetadata } from "../_content/guides.utils";
+import type { GuideRouteProps } from "./page.types";
 
 export const dynamicParams = false;
 

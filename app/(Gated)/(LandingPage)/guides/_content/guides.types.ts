@@ -1,6 +1,6 @@
 export type GuideStep = { title: string; body: string };
 
-export type GuideColumn = { number: string; label: string; why: string };
+export type GuideColumn = { kicker: string; label: string; why: string };
 
 export type GuideContent = {
   slug: string;

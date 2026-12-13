@@ -1,10 +1,10 @@
-import { ArrowUpRight } from 'lucide-react';
-import Image from 'next/image';
-import Link from 'next/link';
-import SiteSection from '../../../../_components/site-kit/site-section';
-import type { UseCaseContent } from '../../../_content/use-cases.types';
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import SiteSection from "../../../../_components/site-kit/site-section";
+import type { UseCaseContent } from "../../../_content/audience.types";
 
-const UseCaseTasks = ({ title, tasks }: { title: string; tasks: UseCaseContent['tasks'] }) => (
+const UseCaseTasks = ({ title, tasks }: { title: string; tasks: UseCaseContent["tasks"] }) => (
   <SiteSection className="pt-0 md:pt-0">
     <div className="flex flex-col gap-12">
       <h2 className="max-w-2xl text-balance text-4xl font-medium leading-tight tracking-tighter text-foreground md:text-5xl">{title}</h2>
