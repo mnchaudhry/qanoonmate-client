@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 import { UserRole } from "@/lib/enums";
 import type { RootState } from "@/store/store";
 
-export const useAuthGuard = ({ requiredRole, redirectTo }) => {
+export const useAuthGuard = ({ requiredRole, redirectTo = "/auth/login" }: { requiredRole?: UserRole; redirectTo?: string }) => {
 const { isAuthenticated, user, isLoading } = useSelector((state: RootState) => state.auth);
 const router = useRouter();
 const pathname = usePathname();

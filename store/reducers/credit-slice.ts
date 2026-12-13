@@ -212,7 +212,7 @@ const creditsSlice = createSlice({
       .addCase(getQCTransactionHistory.fulfilled, (state, action) => {
         state.loading.transactions = false;
         state.transactionHistory = action.payload.data!;
-        state.transactions = action.payload.data?.transactions;
+        state.transactions = action.payload.data?.transactions ?? [];
       })
       .addCase(getQCTransactionHistory.rejected, (state, action) => {
         state.loading.transactions = false;
@@ -242,8 +242,9 @@ const creditsSlice = createSlice({
       })
       .addCase(deductQC.fulfilled, (state, action) => {
         state.loading.deduction = false;
-        if (state.balance) {
-          state.balance.balance = action.payload.data?.remainingBalance;
+        const remainingBalance = action.payload.data?.remainingBalance;
+        if (state.balance && remainingBalance !== undefined) {
+          state.balance.balance = remainingBalance;
         }
       })
       .addCase(deductQC.rejected, (state, action) => {

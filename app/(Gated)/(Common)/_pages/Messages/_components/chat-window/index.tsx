@@ -301,7 +301,11 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile }) =>
                                   Open
                                 </button>
                                 <button
-                                  onClick={() => handleDownloadFile(message.fileAttachment?.url, message.fileAttachment?.name)}
+                                  onClick={() => {
+                                    const url = message.fileAttachment?.url;
+                                    const name = message.fileAttachment?.name;
+                                    if (url && name) handleDownloadFile(url, name);
+                                  }}
                                   className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-background/20 hover:bg-background/30 transition-colors"
                                  type="button">
                                   <Download className="w-3.5 h-3.5" />

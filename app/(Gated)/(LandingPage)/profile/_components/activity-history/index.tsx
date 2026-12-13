@@ -270,8 +270,8 @@ export default function ActivityHistory({ user }: ActivityHistoryProps) {
 
             <div className="space-y-2">
               <label className="text-sm font-medium text-slate-700" htmlFor="activityhistory-2">Activity Type</label>
-              <Select value={filterType} onValueChange={setFilterType} id="activityhistory-2">
-                <SelectTrigger>
+              <Select value={filterType} onValueChange={setFilterType}>
+                <SelectTrigger id="activityhistory-2">
                   <SelectValue placeholder="All types" />
                 </SelectTrigger>
                 <SelectContent>
@@ -288,8 +288,8 @@ export default function ActivityHistory({ user }: ActivityHistoryProps) {
 
             <div className="space-y-2">
               <label className="text-sm font-medium text-slate-700" htmlFor="activityhistory-3">Status</label>
-              <Select value={filterStatus} onValueChange={setFilterStatus} id="activityhistory-3">
-                <SelectTrigger>
+              <Select value={filterStatus} onValueChange={setFilterStatus}>
+                <SelectTrigger id="activityhistory-3">
                   <SelectValue placeholder="All statuses" />
                 </SelectTrigger>
                 <SelectContent>
