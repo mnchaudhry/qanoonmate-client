@@ -1,6 +1,6 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { NextResponse } from "next/server";
-import { PROMPT } from "../../constants/prompt";
+import { PROMPT } from "../../constants/PROMPT";
 
 export async function POST(request: Request) {
   if (!process.env.NEXT_PUBLIC_GEMINI_API_KEY!) {
