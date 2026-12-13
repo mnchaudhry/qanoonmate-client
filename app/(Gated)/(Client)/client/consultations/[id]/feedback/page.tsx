@@ -1,20 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { AlertCircle, ChevronLeft } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { RootState } from "@/store/store";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, AlertCircle } from "lucide-react";
-
+import type { RootState } from "@/store/store";
+import type { IConsultation } from "@/store/types/consultation.types";
+import AttachmentsUpload from "./_components/attachments-upload";
 // Import Components
-import ConsultationSummary from "./_components/ConsultationSummary";
-import RatingSection from "./_components/RatingSection";
-import ReviewTextArea from "./_components/ReviewTextArea";
-import PrivacyAndConsent from "./_components/PrivacyAndConsent";
-import AttachmentsUpload from "./_components/AttachmentsUpload";
-import SubmitButton from "./_components/SubmitButton";
-import { IConsultation } from "@/store/types/consultation.types";
+import ConsultationSummary from "./_components/consultation-summary";
+import PrivacyAndConsent from "./_components/privacy-and-consent";
+import RatingSection from "./_components/rating-section";
+import ReviewTextArea from "./_components/review-text-area";
+import SubmitButton from "./_components/submit-button";
 
 export default function ConsultationFeedbackPage() {
   const params = useParams();
@@ -36,38 +35,32 @@ export default function ConsultationFeedbackPage() {
   useEffect(() => {
     if (params.id) {
       // First check if we have it in Redux state
-      const foundConsultation = consultations.find(c => c._id === params.id);
-      
+      const foundConsultation = consultations.find((c) => c._id === params.id);
+
       if (foundConsultation) {
         setConsultation(foundConsultation);
       } else {
-        // Use sample data if not found
-        // const sampleConsultation = getSampleConsultation(params.id as string);
-        // setConsultation(sampleConsultation);
+        // Use sample data if not found const sampleConsultation = getSampleConsultation(params.id as string); setConsultation(sampleConsultation);
       }
     }
   }, [params.id, consultations]);
 
   // Check if form is valid for submission
   const isFormValid = () => {
-    return (
-      rating > 0 && 
-      review.length >= 10 && 
-      consentChecked
-    );
+    return rating > 0 && review.length >= 10 && consentChecked;
   };
 
   // Handle form submission
   const handleSubmit = async () => {
     if (!isFormValid() || isSubmitting) return;
-    
+
     setIsSubmitting(true);
-    
+
     try {
       // Mock API call delay
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      const feedbackData = {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+
+      const _feedbackData = {
         consultationId: consultation?._id,
         rating,
         feedbackAttributes,
@@ -75,11 +68,9 @@ export default function ConsultationFeedbackPage() {
         review,
         publishConsent: publishChecked,
         // Handle file uploads in real implementation
-        attachmentIds: []
+        attachmentIds: [],
       };
-      
-      console.log("Submitting feedback:", feedbackData);
-      
+
       // Mock successful submission
       router.push(`/client/consultations/${params.id}?feedbackSubmitted=true`);
     } catch (error) {
@@ -128,24 +119,18 @@ export default function ConsultationFeedbackPage() {
     <div className="container py-6 max-w-4xl">
       {/* Back button */}
       <div className="mb-6">
-        <Button 
-          variant="outline" 
-          onClick={() => router.back()}
-          className="flex items-center"
-        >
+        <Button variant="outline" onClick={() => router.back()} className="flex items-center">
           <ChevronLeft className="mr-2 h-4 w-4" />
           Back to Consultation
         </Button>
       </div>
-      
+
       {/* Page Title */}
-      <h1 className="text-2xl font-semibold mb-8">
-        Provide Feedback for Your Consultation
-      </h1>
-      
+      <h1 className="text-2xl font-semibold mb-8">Provide Feedback for Your Consultation</h1>
+
       {/* Consultation Summary */}
       <ConsultationSummary consultation={consultation} />
-      
+
       {/* Rating Section */}
       <RatingSection
         rating={rating}
@@ -155,33 +140,18 @@ export default function ConsultationFeedbackPage() {
         otherFeedback={otherFeedback}
         setOtherFeedback={setOtherFeedback}
       />
-      
+
       {/* Review Text Area */}
-      <ReviewTextArea 
-        review={review}
-        setReview={setReview}
-      />
-      
+      <ReviewTextArea review={review} setReview={setReview} />
+
       {/* Privacy & Consent */}
-      <PrivacyAndConsent
-        consentChecked={consentChecked}
-        setConsentChecked={setConsentChecked}
-        publishChecked={publishChecked}
-        setPublishChecked={setPublishChecked}
-      />
-      
+      <PrivacyAndConsent consentChecked={consentChecked} setConsentChecked={setConsentChecked} publishChecked={publishChecked} setPublishChecked={setPublishChecked} />
+
       {/* Attachments Upload */}
-      <AttachmentsUpload
-        attachments={attachments}
-        setAttachments={setAttachments}
-      />
-      
+      <AttachmentsUpload attachments={attachments} setAttachments={setAttachments} />
+
       {/* Submit Button */}
-      <SubmitButton
-        isValid={isFormValid()}
-        isSubmitting={isSubmitting}
-        onSubmit={handleSubmit}
-      />
+      <SubmitButton isValid={isFormValid()} isSubmitting={isSubmitting} onSubmit={handleSubmit} />
     </div>
   );
 }

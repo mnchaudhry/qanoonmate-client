@@ -1,13 +1,9 @@
 # No re-exports
 
-Do not re-export values. Import from the file that defines the symbol.
+Do not re-export values. Import from the file that defines the symbol. Enforced by Biome `noBarrelFile` and `noReExportAll`.
 
 ```ts
-import { Widget } from "@/components/widget/widget";
+import { useAuthorization } from "@/hooks/use-authorization";
 ```
 
-`export *` is warned by ESLint (`no-restricted-syntax` on `ExportAllDeclaration`). Existing barrels stay until that file is edited. Do not add a new one.
-
-Type-only re-exports (`export type { … } from`) are allowed.
-
-A thin `app/` page may re-export a default from its module when the page file is only the route entry. Prefer rendering the module directly when the page is already that component.
+A type-only re-export (`export type { ... } from`) is allowed.

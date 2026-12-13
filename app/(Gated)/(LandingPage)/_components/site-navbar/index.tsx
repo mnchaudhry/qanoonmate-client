@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import ProfileButton from '@/components/profile-button';
-import NotificationDropdown from '@/components/NotificationDropdown';
-import Logo from '@/components/Logo';
-import { cn } from '@/lib/utils';
-import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle } from '@/components/ui/navigation-menu';
-import { NAV_ACTIONS, NAV_LINKS, NAV_MENUS } from '../site-links/site-links.copy';
-import NavMenuPanel from './nav-menu-panel';
-import MobileNav from './mobile-nav';
-import { useSiteNavbar } from './use-site-navbar';
+import { Menu, X } from "lucide-react";
+import Link from "next/link";
+import Logo from "@/components/logo";
+import NotificationDropdown from "@/components/notification-dropdown";
+import ProfileButton from "@/components/profile-button";
+import { Button } from "@/components/ui/button";
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle } from "@/components/ui/navigation-menu";
+import { cn } from "@/lib/utils";
+import { NAV_ACTIONS, NAV_LINKS, NAV_MENUS } from "../site-links/site-links.copy";
+import MobileNav from "./mobile-nav";
+import NavMenuPanel from "./nav-menu-panel";
+import { useSiteNavbar } from "./use-site-navbar";
 
 const SiteNavbar = () => {
   const { isScrolled, isAuthenticated, user, isBeta, isAdmin, mobileOpen, toggleMobile, closeMobile, isLinkActive, isMenuActive, onNavigate, onAction } = useSiteNavbar();
@@ -20,7 +20,12 @@ const SiteNavbar = () => {
     <>
       {isBeta && (
         <div className="hidden bg-indigo-500 p-2 text-center text-white md:block">
-          <p className="text-sm">You are using the beta version of QanoonMate. Please report any issues to <a href="mailto:support@qanoonmate.com" className="underline">support@qanoonmate.com</a></p>
+          <p className="text-sm">
+            You are using the beta version of QanoonMate. Please report any issues to{" "}
+            <a href="mailto:support@qanoonmate.com" className="underline">
+              support@qanoonmate.com
+            </a>
+          </p>
         </div>
       )}
       {isAdmin && (
@@ -29,15 +34,21 @@ const SiteNavbar = () => {
         </div>
       )}
       <nav
-        className={cn('fixed top-0 z-[60] w-full transition-all duration-300 ease-in-out', {
-          'md:pt-16': (isBeta || isAdmin) && !isScrolled,
-          'h-[80px] border-b border-border bg-background': isScrolled || mobileOpen,
-          'h-[100px] bg-transparent': !isScrolled && !mobileOpen,
+        className={cn("fixed top-0 z-[60] w-full transition-all duration-300 ease-in-out", {
+          "md:pt-16": (isBeta || isAdmin) && !isScrolled,
+          "h-[80px] border-b border-border bg-background": isScrolled || mobileOpen,
+          "h-[100px] bg-transparent": !isScrolled && !mobileOpen,
         })}
       >
         <div className="mx-auto flex h-full w-full max-w-7xl items-center justify-between gap-2 px-4 md:px-6">
           <div className="flex items-center gap-2">
-            <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-background lg:hidden" onClick={toggleMobile} aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen}>
+            <button
+              type="button"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-background lg:hidden"
+              onClick={toggleMobile}
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+            >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
             <Logo size="sm" containerClassName="sm:hidden" />
@@ -48,7 +59,7 @@ const SiteNavbar = () => {
             <NavigationMenuList>
               {NAV_MENUS.map((menu) => (
                 <NavigationMenuItem key={menu.id}>
-                  <NavigationMenuTrigger className={cn({ 'bg-secondary': isMenuActive(menu), 'bg-transparent': !isMenuActive(menu) })}>{menu.label}</NavigationMenuTrigger>
+                  <NavigationMenuTrigger className={cn({ "bg-secondary": isMenuActive(menu), "bg-transparent": !isMenuActive(menu) })}>{menu.label}</NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <NavMenuPanel menu={menu} onNavigate={(label, href) => onNavigate(label, href, { isSubLink: true })} />
                   </NavigationMenuContent>
@@ -56,7 +67,11 @@ const SiteNavbar = () => {
               ))}
               {NAV_LINKS.map((link) => (
                 <NavigationMenuItem key={link.href}>
-                  <Link href={link.href} className={cn(navigationMenuTriggerStyle(), { 'bg-secondary': isLinkActive(link.href), 'bg-transparent': !isLinkActive(link.href) })} onClick={() => onNavigate(link.label, link.href)}>
+                  <Link
+                    href={link.href}
+                    className={cn(navigationMenuTriggerStyle(), { "bg-secondary": isLinkActive(link.href), "bg-transparent": !isLinkActive(link.href) })}
+                    onClick={() => onNavigate(link.label, link.href)}
+                  >
                     {link.label}
                   </Link>
                 </NavigationMenuItem>
@@ -72,10 +87,14 @@ const SiteNavbar = () => {
           ) : (
             <div className="flex items-center gap-2">
               <Button variant="outline" asChild className="hidden sm:inline-flex">
-                <Link href={NAV_ACTIONS.signIn.href} onClick={() => onAction('sign_in', NAV_ACTIONS.signIn.href)}>{NAV_ACTIONS.signIn.label}</Link>
+                <Link href={NAV_ACTIONS.signIn.href} onClick={() => onAction("sign_in", NAV_ACTIONS.signIn.href)}>
+                  {NAV_ACTIONS.signIn.label}
+                </Link>
               </Button>
               <Button variant="default" asChild>
-                <Link href={NAV_ACTIONS.signUp.href} onClick={() => onAction('sign_up', NAV_ACTIONS.signUp.href)}>{NAV_ACTIONS.signUp.label}</Link>
+                <Link href={NAV_ACTIONS.signUp.href} onClick={() => onAction("sign_up", NAV_ACTIONS.signUp.href)}>
+                  {NAV_ACTIONS.signUp.label}
+                </Link>
               </Button>
             </div>
           )}

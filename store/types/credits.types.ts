@@ -1,8 +1,7 @@
-import { QCServiceType, QCTransactionType, Currency } from "@/lib/enums";
-import { APIResponse } from "./api";
+import type { Currency, QCServiceType, QCTransactionType } from "@/lib/enums";
+import type { APIResponse } from "./api.types";
 
 // ========================= SHARED DATA TYPES =========================
-
 export interface IQCTransaction {
   id: string;
   userId: string;
@@ -77,49 +76,31 @@ export interface ServiceUsageStat {
   averagePerTransaction: number;
 }
 
-// ========================= API REQUEST/RESPONSE TYPES =========================
-
-// getQCPackages
-export type GetQCPackagesRequest = void;
+// ========================= API REQUEST/RESPONSE TYPES ========================= getQCPackages
+export type GetQCPackagesRequest = undefined;
 export type GetQCPackagesResponse = APIResponse<IQCPackage[]>;
 
 // getQCServiceRates
-export type GetQCServiceRatesRequest = void;
+export type GetQCServiceRatesRequest = undefined;
 export type GetQCServiceRatesResponse = APIResponse<IQCServiceRate[]>;
 
 // getQCBalance
-export type GetQCBalanceRequest = void;
-export type GetQCBalanceResponse = APIResponse<{ balance: number; currency: string; }>;
+export type GetQCBalanceRequest = undefined;
+export type GetQCBalanceResponse = APIResponse<{ balance: number; currency: string }>;
 
 // purchaseQC
 export interface PurchaseQCRequest {
   planId: string;
 }
-export type PurchaseQCResponse = APIResponse<{
-  transactionId: string;
-  paymentUrl?: string;
-  qcAmount: number;
-  price: number;
-  message: string;
-}>;
+export type PurchaseQCResponse = APIResponse<{ transactionId: string; paymentUrl?: string; qcAmount: number; price: number; message: string }>;
 
 // deductQC
 export interface DeductQCRequest {
   service: QCServiceType;
   quantity?: number;
-  metadata?: {
-    consultationId?: string;
-    documentId?: string;
-    blogId?: string;
-    [key: string]: any;
-  };
+  metadata?: { consultationId?: string; documentId?: string; blogId?: string; [key: string]: any };
 }
-export type DeductQCResponse = APIResponse<{
-  transactionId?: string;
-  remainingBalance: number;
-  deductedAmount: number;
-  message: string;
-}>;
+export type DeductQCResponse = APIResponse<{ transactionId?: string; remainingBalance: number; deductedAmount: number; message: string }>;
 
 // refundQC
 export interface RefundQCRequest {
@@ -127,11 +108,7 @@ export interface RefundQCRequest {
   reason: string;
   partialAmount?: number;
 }
-export type RefundQCResponse = APIResponse<{
-  transactionId: string;
-  refundedAmount: number;
-  message: string;
-}>;
+export type RefundQCResponse = APIResponse<{ transactionId: string; refundedAmount: number; message: string }>;
 
 // getQCTransactionHistory
 export interface GetQCTransactionHistoryRequest {

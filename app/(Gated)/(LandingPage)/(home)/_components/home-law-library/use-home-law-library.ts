@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useAnalytics } from '@/hooks/useAnalytics';
+import { useAnalytics } from '@/hooks/use-analytics';
 import { LIBRARY_COLLECTIONS } from './home-law-library.constants';
 import type { LibraryCollectionId } from './home-law-library.types';
 

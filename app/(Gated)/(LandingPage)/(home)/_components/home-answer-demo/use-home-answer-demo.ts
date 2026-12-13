@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useReducedMotion } from 'framer-motion';
-import { useAnalytics } from '@/hooks/useAnalytics';
+import { useAnalytics } from '@/hooks/use-analytics';
 import { DEMO_CHAT_HREF, DEMO_WORD_INTERVAL_MS } from './home-answer-demo.constants';
 import { DEMO_ANSWERS } from './home-answer-demo.copy';
 

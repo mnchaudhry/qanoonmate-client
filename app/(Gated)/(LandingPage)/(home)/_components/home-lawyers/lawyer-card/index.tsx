@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, MapPin, Star } from 'lucide-react';
-import { useAnalytics } from '@/hooks/useAnalytics';
+import { useAnalytics } from '@/hooks/use-analytics';
 import { enumToLabel } from '@/lib/utils';
 import { LAWYERS_COPY } from '../home-lawyers.copy';
 import type { LawyerCardProps } from '../home-lawyers.types';

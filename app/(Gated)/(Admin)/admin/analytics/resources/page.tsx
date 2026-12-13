@@ -1,9 +1,9 @@
 "use client";
-import { PageHeader } from '@/app/(Gated)/(Admin)/_components/PageHeader';
-import React, { useEffect, useState } from 'react';
-import { APIClient } from '@/store/api/axios';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
+import { useEffect, useState } from "react";
+import { PageHeader } from "@/app/(Gated)/(Admin)/_components/page-header";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { APIClient } from "@/store/api/axios";
 
 const MostViewedResourcesAnalyticsPage = () => {
   const [loading, setLoading] = useState(true);
@@ -12,10 +12,9 @@ const MostViewedResourcesAnalyticsPage = () => {
   useEffect(() => {
     const fetchResources = async () => {
       try {
-        const res = await APIClient.get('/analytics/resources');
+        const res = await APIClient.get("/analytics/resources");
         setData(res.data?.data);
-      } catch (e) {
-        console.log(e)
+      } catch (_e) {
         // noop
       } finally {
         setLoading(false);
@@ -47,7 +46,7 @@ const MostViewedResourcesAnalyticsPage = () => {
         </CardContent>
       </Card>
     </div>
-  )
-}
+  );
+};
 
-export default MostViewedResourcesAnalyticsPage; 
+export default MostViewedResourcesAnalyticsPage;

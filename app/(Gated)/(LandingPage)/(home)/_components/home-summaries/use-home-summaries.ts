@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAnalytics } from '@/hooks/useAnalytics';
+import { useAnalytics } from '@/hooks/use-analytics';
 import { SUMMARIZER_HREF } from './home-summaries.constants';
 import type { SummaryModeId } from './home-summaries.types';
 

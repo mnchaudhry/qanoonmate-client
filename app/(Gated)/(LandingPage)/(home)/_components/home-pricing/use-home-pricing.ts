@@ -2,7 +2,7 @@
 
 import { useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAnalytics } from '@/hooks/useAnalytics';
+import { useAnalytics } from '@/hooks/use-analytics';
 import { PRICING_PACKAGE_COPY } from './home-pricing.copy';
 import { WALLET_HREF } from './home-pricing.constants';
 import type { PricingPackage } from './home-pricing.types';

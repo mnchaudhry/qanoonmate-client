@@ -1,31 +1,29 @@
-"use client"
+"use client";
 
-import React, { useEffect, useState } from "react";
+import { CheckCircle, Edit2, PlusCircle, Trash2 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { RootState, AppDispatch } from "@/store/store";
-import { fetchAdminDictionaryTerms, createAdminDictionaryTerm, updateAdminDictionaryTerm, deleteAdminDictionaryTerm, verifyAdminDictionaryTerm, } from "@/store/reducers/dictionarySlice";
-import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { PageHeader } from "@/app/(Gated)/(Admin)/_components/page-header";
+import AlertModal from "@/components/alert-modal";
+import SearchBar from "@/components/search-bar";
 import { Badge } from "@/components/ui/badge";
-import { Trash2, PlusCircle, CheckCircle, Edit2 } from "lucide-react";
-import AddDictionaryTermModal from './_components/AddDictionaryTermModal';
-import AlertModal from '@/components/alert-modal';
-import { Pagination } from '@/components/ui/pagination';
-import { LawCategory } from '@/lib/enums';
-import { PageHeader } from '@/app/(Gated)/(Admin)/_components/PageHeader';
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
-import { enumToLabel } from '@/lib/utils'
-import SearchBar from '@/components/SearchBar'
+import { Button } from "@/components/ui/button";
+import { Pagination } from "@/components/ui/pagination";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { LawCategory } from "@/lib/enums";
+import { enumToLabel } from "@/lib/utils";
+import { createAdminDictionaryTerm, deleteAdminDictionaryTerm, fetchAdminDictionaryTerms, updateAdminDictionaryTerm, verifyAdminDictionaryTerm } from "@/store/reducers/dictionary-slice";
+import type { AppDispatch, RootState } from "@/store/store";
+import AddDictionaryTermModal from "./_components/add-dictionary-term-modal";
 
 const LETTERS = Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i));
 const PAGE_SIZE = 20;
 
 const AdminDictionaryPage = () => {
-  //////////////////////////////////////////////////// VARIABLES ////////////////////////////////////////////////
   const dispatch = useDispatch<AppDispatch>();
   const { terms, loading, currentPage: totalPages, totalCount: total } = useSelector((state: RootState) => state.dictionary);
 
-  //////////////////////////////////////////////////// STATES ////////////////////////////////////////////////
   const [search, setSearch] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
@@ -33,26 +31,28 @@ const AdminDictionaryPage = () => {
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
   const [localPage, setLocalPage] = useState(1);
-  const [category, setCategory] = useState('all');
+  const [category, setCategory] = useState("all");
   const [sort, setSort] = useState("latest");
   const [letter, setLetter] = useState<string>("");
 
-  //////////////////////////////////////////////////// USE EFFECTS /////////////////////////////////////////////
   useEffect(() => {
-    dispatch(fetchAdminDictionaryTerms({
-      search: search ? search : undefined,
-      page: localPage,
-      limit: PAGE_SIZE,
-      sort: sort === "alphabetical" ? "alphabetical" : undefined,
-      letter: letter || undefined,
-      category: category !== 'all' ? category : undefined,
-    }));
+    dispatch(
+      fetchAdminDictionaryTerms({
+        search: search ? search : undefined,
+        page: localPage,
+        limit: PAGE_SIZE,
+        sort: sort === "alphabetical" ? "alphabetical" : undefined,
+        letter: letter || undefined,
+        category: category !== "all" ? category : undefined,
+      }),
+    );
   }, [dispatch, search, localPage, sort, letter, category]);
 
   // Reset page to 1 when filters/search/letter change
-  useEffect(() => { setLocalPage(1); }, [search, sort, letter, category]);
+  useEffect(() => {
+    setLocalPage(1);
+  }, []);
 
-  //////////////////////////////////////////////////// FUNCTIONS /////////////////////////////////////////////
   const openAddModal = () => {
     setEditId(null);
     setModalInitialData(null);
@@ -91,10 +91,8 @@ const AdminDictionaryPage = () => {
     dispatch(fetchAdminDictionaryTerms({ search, page: localPage, limit: PAGE_SIZE, sort, letter, category }));
   };
 
-  //////////////////////////////////////////////////// RENDER /////////////////////////////////////////////
   return (
     <div className="space-y-6">
-
       <PageHeader
         title="Dictionary"
         description="View and manage dictionary terms."
@@ -107,12 +105,7 @@ const AdminDictionaryPage = () => {
 
       <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4 gap-2">
         <div className="flex gap-2 justify-between items-center w-full">
-          <SearchBar
-            placeholder="Search dictionary..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            containerClassName='mx-0 mb-0 w-1/3'
-          />
+          <SearchBar placeholder="Search dictionary..." value={search} onChange={(e) => setSearch(e.target.value)} containerClassName="mx-0 mb-0 w-1/3" />
 
           <div className="flex gap-4">
             <Select value={category} onValueChange={setCategory}>
@@ -121,8 +114,10 @@ const AdminDictionaryPage = () => {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Categories</SelectItem>
-                {Object.values(LawCategory).map(area => (
-                  <SelectItem key={area} value={area}>{enumToLabel(area)}</SelectItem>
+                {Object.values(LawCategory).map((area) => (
+                  <SelectItem key={area} value={area}>
+                    {enumToLabel(area)}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -137,40 +132,29 @@ const AdminDictionaryPage = () => {
               </SelectContent>
             </Select>
 
-            <Select value={letter || ''} onValueChange={setLetter}>
+            <Select value={letter || ""} onValueChange={setLetter}>
               <SelectTrigger className="min-w-[100px] bg-white">
                 <SelectValue placeholder="Letter" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All</SelectItem>
-                {LETTERS.map(l => (
-                  <SelectItem key={l} value={l}>{l}</SelectItem>
+                {LETTERS.map((l) => (
+                  <SelectItem key={l} value={l}>
+                    {l}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
           </div>
-
         </div>
       </div>
 
       {/* Modal */}
-      <AddDictionaryTermModal
-        open={modalOpen}
-        onClose={() => setModalOpen(false)}
-        onSubmit={handleModalSubmit}
-        initialData={modalInitialData}
-        loading={loading}
-      />
+      <AddDictionaryTermModal open={modalOpen} onClose={() => setModalOpen(false)} onSubmit={handleModalSubmit} initialData={modalInitialData} loading={loading} />
 
       {/* Table */}
       <Table>
-        <TableCaption>
-          {loading
-            ? "Loading terms..."
-            : terms.length
-              ? `Showing ${terms.length} of ${total} terms`
-              : "No terms found"}
-        </TableCaption>
+        <TableCaption>{loading ? "Loading terms..." : terms.length ? `Showing ${terms.length} of ${total} terms` : "No terms found"}</TableCaption>
         <TableHeader>
           <TableRow>
             <TableHead>Term</TableHead>
@@ -186,7 +170,7 @@ const AdminDictionaryPage = () => {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {terms && terms.map((term) => (
+          {terms?.map((term) => (
             <TableRow key={term._id}>
               <TableCell className="font-medium">{term.term}</TableCell>
               <TableCell className="max-w-xs truncate">{term.formalDefinition}</TableCell>
@@ -197,44 +181,24 @@ const AdminDictionaryPage = () => {
               <TableCell>
                 {term.relatedTerms && term.relatedTerms.length > 0
                   ? term.relatedTerms.map((t) => (
-                    <Badge key={t} variant="secondary" className="mr-1 mb-1 text-xs">
-                      {t}
-                    </Badge>
-                  ))
+                      <Badge key={t} variant="secondary" className="mr-1 mb-1 text-xs">
+                        {t}
+                      </Badge>
+                    ))
                   : "-"}
               </TableCell>
-              <TableCell>
-                {term.isApproved ? (
-                  <Badge variant="secondary">Verified</Badge>
-                ) : (
-                  <Badge variant="outline">Pending</Badge>
-                )}
-              </TableCell>
-              <TableCell>
-                {term.createdAt ? new Date(term.createdAt).toLocaleDateString() : "-"}
-              </TableCell>
+              <TableCell>{term.isApproved ? <Badge variant="secondary">Verified</Badge> : <Badge variant="outline">Pending</Badge>}</TableCell>
+              <TableCell>{term.createdAt ? new Date(term.createdAt).toLocaleDateString() : "-"}</TableCell>
               <TableCell>
                 <div className="flex items-center gap-2">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => openEditModal(term)}
-                  >
+                  <Button variant="ghost" size="icon" onClick={() => openEditModal(term)}>
                     <Edit2 size={16} />
                   </Button>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => setDeleteId(term._id!)}
-                  >
+                  <Button variant="ghost" size="icon" onClick={() => setDeleteId(term._id!)}>
                     <Trash2 size={16} className="text-red-500" />
                   </Button>
                   {!term.isApproved && (
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => handleVerify(term._id!)}
-                    >
+                    <Button variant="ghost" size="icon" onClick={() => handleVerify(term._id!)}>
                       <CheckCircle size={16} className="text-green-600" />
                     </Button>
                   )}
@@ -244,11 +208,7 @@ const AdminDictionaryPage = () => {
           ))}
         </TableBody>
       </Table>
-      <Pagination
-        currentPage={localPage}
-        onPageChange={setLocalPage}
-        totalPages={totalPages || 1}
-      />
+      <Pagination currentPage={localPage} onPageChange={setLocalPage} totalPages={totalPages || 1} />
       <AlertModal
         title="Delete Term"
         description="Are you sure you want to delete this term? This action cannot be undone."

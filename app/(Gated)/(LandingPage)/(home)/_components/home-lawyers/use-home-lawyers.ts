@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useAnalytics } from '@/hooks/useAnalytics';
+import { useAnalytics } from '@/hooks/use-analytics';
 import * as api from '@/store/api';
 import type { ILawyer } from '@/store/types/lawyer.types';
 import { LAWYERS_QUERY, LAWYERS_SHOWN } from './home-lawyers.constants';

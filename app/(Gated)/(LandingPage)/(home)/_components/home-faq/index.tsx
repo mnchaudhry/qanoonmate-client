@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { ArrowRight, Mail, MessageCircleQuestion } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import StructuredData from '@/components/StructuredData';
+import StructuredData from '@/components/structured-data';
 import FaqRow from './faq-row';
 import { FAQ_CHAT_HREF, FAQ_EMAIL_HREF } from './home-faq.constants';
 import { FAQ_COPY, FAQ_ITEMS } from './home-faq.copy';

@@ -10,7 +10,7 @@ import HomeLawLibrary from "./_components/home-law-library"
 import HomeSummaries from "./_components/home-summaries"
 import { HeroGeometric } from "./_components/HeroGeometric"
 import HomePricing from "./_components/home-pricing"
-import StructuredData, { organizationStructuredData, websiteStructuredData, legalServiceStructuredData } from "@/components/StructuredData"
+import StructuredData, { organizationStructuredData, websiteStructuredData, legalServiceStructuredData } from "@/components/structured-data"
 
 export const metadata: Metadata = {
   title: 'QanoonMate - AI-Powered Legal Platform for Pakistan',

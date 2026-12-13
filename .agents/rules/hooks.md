@@ -1,7 +1,9 @@
 # Hooks
 
-Logic for a component lives in a colocated hook named `use-{component}.ts`.
+Logic for a component lives in a colocated `use-<name>.ts`.
 
-The component file renders markup and calls the hook. State, effects, and event handlers do not accumulate in the component when they are more than a couple of lines.
+`useState`, `useReducer`, `useEffect`, `useLayoutEffect`, `useMemo`, `useCallback`, `useMutation`, `useForm`, `useTransition`, `useActionState`, and `useOptimistic` do not belong in a `.tsx`. Enforced by `biome-plugins/logic-in-hooks.grit`.
 
-Name the hook after the component: `faq-section.tsx` uses `use-faq-section.ts`.
+A `.tsx` file in `components/` or `wrappers/` calls at most one hook. If it needs more, wrap them in that `use-<name>.ts` and call the wrapper once. Enforced by `biome-plugins/max-one-hook-call.js`.
+
+The component file renders markup.

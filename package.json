@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "lint:biome": "biome lint .",
     "pipeline": "node scripts/pipeline.mjs",
     "pipeline:status": "node scripts/pipeline.mjs status",
     "pipeline:sync": "node scripts/pipeline.mjs sync",
@@ -122,6 +123,7 @@
     "zod": "^4.0.14"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4.1.11",
     "@types/node": "^20",

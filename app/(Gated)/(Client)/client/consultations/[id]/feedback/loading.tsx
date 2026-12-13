@@ -1,6 +1,5 @@
-import React from 'react';
-import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function LoadingFeedbackPage() {
   return (
@@ -9,10 +8,10 @@ export default function LoadingFeedbackPage() {
       <div className="mb-6">
         <Skeleton className="h-10 w-32" />
       </div>
-      
+
       {/* Page Title skeleton */}
       <Skeleton className="h-8 w-3/4 mb-8" />
-      
+
       {/* Consultation Summary skeleton */}
       <Card className="mb-6">
         <CardHeader className="bg-gray-50 border-b">
@@ -33,7 +32,7 @@ export default function LoadingFeedbackPage() {
           </div>
         </CardContent>
       </Card>
-      
+
       {/* Rating Section skeleton */}
       <Card className="mb-6">
         <CardHeader className="bg-gray-50 border-b">
@@ -58,7 +57,7 @@ export default function LoadingFeedbackPage() {
           </div>
         </CardContent>
       </Card>
-      
+
       {/* Review Text Area skeleton */}
       <Card className="mb-6">
         <CardHeader className="bg-gray-50 border-b">
@@ -72,7 +71,7 @@ export default function LoadingFeedbackPage() {
           </div>
         </CardContent>
       </Card>
-      
+
       {/* Other components skeletons */}
       <Card className="mb-6">
         <CardHeader className="bg-gray-50 border-b">
@@ -97,7 +96,7 @@ export default function LoadingFeedbackPage() {
           </div>
         </CardContent>
       </Card>
-      
+
       {/* Submit Button skeleton */}
       <Card className="mb-6">
         <CardContent className="p-4 flex flex-col sm:flex-row justify-between items-center gap-4">

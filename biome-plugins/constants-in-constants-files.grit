@@ -1,0 +1,25 @@
+// Module-level constants live in a colocated <name>.constants.ts; values created inside a function are fine.
+or {
+  `const $name = $value` where {
+    $value <: or {
+      `[$_]`,
+      `{ $_ }`,
+      `$_ as const`
+    }
+  },
+  `const $name = $value` where { $name <: r"^[A-Z][A-Z0-9_]+$" }
+} as $decl where {
+  not $decl <: within or {
+    `function $f($p) { $b }`,
+    `function $f() { $b }`,
+    `export default function $f($p) { $b }`,
+    `export default function $f() { $b }`,
+    `($p) => { $b }`,
+    `() => { $b }`,
+    `($p) => $b`,
+    `() => $b`,
+    `function ($p) { $b }`,
+    `function () { $b }`
+  },
+  register_diagnostic(span=$decl, message="Move module-level constants (lists, maps, UPPER_CASE values) to a colocated <name>.constants.ts.")
+}

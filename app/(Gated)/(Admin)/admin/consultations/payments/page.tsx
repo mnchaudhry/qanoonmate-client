@@ -1,15 +1,11 @@
-import { PageHeader } from '@/app/(Gated)/(Admin)/_components/PageHeader';
-import React from 'react';
+import { PageHeader } from "@/app/(Gated)/(Admin)/_components/page-header";
 
 const ConsultationPaymentsPage = () => {
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Consultation Payments"
-        description="View and manage consultation payments."
-      />
+      <PageHeader title="Consultation Payments" description="View and manage consultation payments." />
     </div>
-  )
-}
+  );
+};
 
-export default ConsultationPaymentsPage; 
+export default ConsultationPaymentsPage;

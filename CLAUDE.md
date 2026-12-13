@@ -18,6 +18,8 @@ Canonical product and process notes live in `.project/` and `AGENTS.md`. Do not 
 ## Structural rules
 
 @AGENTS.md
+@.agents/rules/frontend.md
+@.agents/rules/shadcn.md
 @.agents/rules/comments.md
 @.agents/rules/code-style.md
 @.agents/rules/file-size.md

@@ -41,7 +41,7 @@ export enum ConsultationType {
   SPECIALIST = "specialist",
   FOLLOW_UP = "follow_up",
   EMERGENCY = "emergency",
-  INITIAL = "initial"
+  INITIAL = "initial",
 }
 
 export enum ConsultationStatus {
@@ -51,14 +51,14 @@ export enum ConsultationStatus {
   COMPLETED = "completed",
   CANCELLED = "cancelled",
   NO_SHOW = "no_show",
-  RESCHEDULED = "rescheduled"
+  RESCHEDULED = "rescheduled",
 }
 export enum CancellationReason {
   CLIENT_REQUEST = "client_request",
   LAWYER_UNAVAILABLE = "lawyer_unavailable",
   EMERGENCY = "emergency",
   TECHNICAL_ISSUE = "technical_issue",
-  OTHER = "other"
+  OTHER = "other",
 }
 
 export enum PaymentStatus {
@@ -95,7 +95,7 @@ export enum TimeZone {
   IST = "Asia/Kolkata",
   JST = "Asia/Tokyo",
   AEST = "Australia/Sydney",
-  PKT = "Asia/Karachi" // Added for Pakistan
+  PKT = "Asia/Karachi", // Added for Pakistan
 }
 
 export enum CaseLawStatus {
@@ -110,7 +110,6 @@ export enum ActStatus {
   AMENDED = "amended",
 }
 
-
 export enum Courts {
   SUPREME_COURT_OF_PAKISTAN = "supreme_court_of_pakistan",
   // ISLAMABAD_HIGH_COURT = "islamabad_high_court",
@@ -120,24 +119,8 @@ export enum Courts {
   BALOCHISTAN_HIGH_COURT = "balochistan_high_court",
   // AZAD_KASHMIR_SUPREME_COURT = "azad_kashmir_supreme_court",
   SHARIA_COURT = "sharia_court",
-  // GILGIT_BALTISTAN_CHIEF_COURT = "gilgit_baltistan_chief_court",
-  // GILGIT_BALTISTAN_SUPREME_APPELLATE_COURT = "gilgit_baltistan_supreme_appeal_court",
-  // CUSTOMS_APPELLATE_TRIBUNAL = "customs_appeal_tribunal",
-  // ANTI_TERRORISM_COURT = "anti_terrorism_court",
-  // ACCOUNTABILITY_COURT = "accountability_court",
-  // FAMILY_COURT = "family_court",
-  // BANKING_COURT = "banking_court",
-  // CONSUMER_COURT = "consumer_court",
-  // LABOUR_COURT = "labour_court",
-  // SERVICE_TRIBUNAL = "service_tribunal",
-  // DRUG_COURT = "drug_court",
-  // ELECTION_TRIBUNAL = "election_tribunal",
-  // ENVIRONMENTAL_TRIBUNAL = "environmental_tribunal",
-  // MILITARY_COURT = "military_court",
-  // CIVIL_COURT = "civil_court",
-  // SESSIONS_COURT = "sessions_court",
-  // DISTRICT_COURT = "district_court",
-  OTHER = "Other"
+  // GILGIT_BALTISTAN_CHIEF_COURT = "gilgit_baltistan_chief_court", GILGIT_BALTISTAN_SUPREME_APPELLATE_COURT = "gilgit_baltistan_supreme_appeal_court", CUSTOMS_APPELLATE_TRIBUNAL = "customs_appeal_tribunal", ANTI_TERRORISM_COURT = "anti_terrorism_court", ACCOUNTABILITY_COURT = "accountability_court", FAMILY_COURT = "family_court", BANKING_COURT = "banking_court", CONSUMER_COURT = "consumer_court", LABOUR_COURT = "labour_court", SERVICE_TRIBUNAL = "service_tribunal", DRUG_COURT = "drug_court", ELECTION_TRIBUNAL = "election_tribunal", ENVIRONMENTAL_TRIBUNAL = "environmental_tribunal", MILITARY_COURT = "military_court", CIVIL_COURT = "civil_court", SESSIONS_COURT = "sessions_court", DISTRICT_COURT = "district_court",
+  OTHER = "Other",
 }
 
 export enum Languages {
@@ -148,7 +131,7 @@ export enum Languages {
   SINDHI = "sindhi",
   BALOCHI = "balochi",
   ARABIC = "arabic",
-  PERSIAN = "persian"
+  PERSIAN = "persian",
 }
 
 export enum Days {
@@ -158,7 +141,7 @@ export enum Days {
   THURSDAY = "thursday",
   FRIDAY = "friday",
   SATURDAY = "saturday",
-  SUNDAY = "sunday"
+  SUNDAY = "sunday",
 }
 
 export enum BarCouncils {
@@ -168,30 +151,29 @@ export enum BarCouncils {
   BalochistanBarCouncil = "Balochistan Bar Council",
   IslamabadBarCouncil = "Islamabad Bar Council",
   AzadJammuAndKashmirBarCouncil = "Azad Jammu and Kashmir Bar Council",
-  GilgitBaltistanBarCouncil = "Gilgit Baltistan Bar Council"
+  GilgitBaltistanBarCouncil = "Gilgit Baltistan Bar Council",
 }
-
 
 export enum Ratings {
   FIVE = "5",
   FOUR = "4",
   THREE = "3",
   TWO = "2",
-  ONE = "1"
+  ONE = "1",
 }
 
 export enum LawyerFeeRange {
   UNDER_2000 = "0-2000",
   FROM_2000_TO_5000 = "2000-5000",
   FROM_5000_TO_10000 = "5000-10000",
-  ABOVE_10000 = "10000-999999"
+  ABOVE_10000 = "10000-999999",
 }
 
 export enum LawyerExperienceRange {
   ZERO_TO_TWO = "0-2",
   THREE_TO_FIVE = "3-5",
   SIX_TO_TEN = "6-10",
-  ABOVE_TEN = "10-999"
+  ABOVE_TEN = "10-999",
 }
 
 export enum PaymentMethod {
@@ -206,7 +188,7 @@ export enum UserTheme {
 
 export enum UserLanguagePreference {
   ENGLISH = "english",
-  URDU = "urdu"
+  URDU = "urdu",
 }
 
 export enum PakistanCities {
@@ -230,7 +212,7 @@ export enum PakistanCities {
   NAWABSHAH = "nawabshah",
   LARKANA = "larkana",
   JACOBABAD = "jacobabad",
-  OTHER = "other"
+  OTHER = "other",
 }
 
 export enum PakistanProvinces {
@@ -239,9 +221,8 @@ export enum PakistanProvinces {
   SINDH = "sindh",
   BALOCHISTAN = "balochistan",
   GILGIT_BALTISTAN = "gilgit_baltistan",
-  AZAD_JAMMU_AND_KASHMIR = "azad_jammu_and_kashmir"
+  AZAD_JAMMU_AND_KASHMIR = "azad_jammu_and_kashmir",
 }
-
 
 export enum Timezone {
   UTC = "UTC",
@@ -254,7 +235,7 @@ export enum Timezone {
   IST = "Asia/Kolkata",
   JST = "Asia/Tokyo",
   AEST = "Australia/Sydney",
-  PKT = "Asia/Karachi"
+  PKT = "Asia/Karachi",
 }
 
 export enum DateFormat {
@@ -267,28 +248,28 @@ export enum DateFormat {
 }
 
 export enum NotificationType {
-  SYSTEM = 'system',
-  CHAT = 'chat',
-  CONSULTATION = 'consultation',
-  CONSULTATION_REMINDER_24H = 'consultation_reminder_24h',
-  CONSULTATION_REMINDER_1H = 'consultation_reminder_1h',
-  CONSULTATION_REMINDER_15M = 'consultation_reminder_15m',
-  PAYMENT = 'payment',
-  REMINDER = 'reminder',
-  CUSTOM = 'custom',
+  SYSTEM = "system",
+  CHAT = "chat",
+  CONSULTATION = "consultation",
+  CONSULTATION_REMINDER_24H = "consultation_reminder_24h",
+  CONSULTATION_REMINDER_1H = "consultation_reminder_1h",
+  CONSULTATION_REMINDER_15M = "consultation_reminder_15m",
+  PAYMENT = "payment",
+  REMINDER = "reminder",
+  CUSTOM = "custom",
 }
 export enum NotificationContextType {
-  CHAT = 'chat',
-  CONSULTATION = 'consultation',
-  PAYMENT = 'payment',
-  SYSTEM = 'system',
-  OTHER = 'other',
+  CHAT = "chat",
+  CONSULTATION = "consultation",
+  PAYMENT = "payment",
+  SYSTEM = "system",
+  OTHER = "other",
 }
 
 export enum NotificationDeliveryChannel {
-  IN_APP = 'in_app',
-  PUSH = 'push',
-  EMAIL = 'email',
+  IN_APP = "in_app",
+  PUSH = "push",
+  EMAIL = "email",
 }
 export enum FontSize {
   SMALL = "sm",
@@ -343,10 +324,10 @@ export enum Gender {
 
 export enum AccountStatus {
   PENDING_ACTIVATION = "pending_activation", // Registered but awaiting admin review/verification
-  ACTIVE = "active",                         // Fully approved and verified
-  SUSPENDED = "suspended",                   // Temporarily disabled
-  BLOCKED = "blocked",                       // Permanently disabled after being active
-  REJECTED = "rejected"                      // Denied at onboarding stage
+  ACTIVE = "active", // Fully approved and verified
+  SUSPENDED = "suspended", // Temporarily disabled
+  BLOCKED = "blocked", // Permanently disabled after being active
+  REJECTED = "rejected", // Denied at onboarding stage
 }
 
 export enum ReleaseChannel {
@@ -358,28 +339,28 @@ export enum ReleaseChannel {
 
 // QC Transaction Types
 export enum QCTransactionType {
-  PURCHASE = 'purchase',
-  DEDUCTION = 'deduction',
-  REFUND = 'refund',
-  BONUS = 'bonus',
-  ADJUSTMENT = 'adjustment'
+  PURCHASE = "purchase",
+  DEDUCTION = "deduction",
+  REFUND = "refund",
+  BONUS = "bonus",
+  ADJUSTMENT = "adjustment",
 }
 
 // QC Service Types
 export enum QCServiceType {
-  CHATBOT = 'chatbot',
-  SUMMARIZER = 'summary',
-  KNOWLEDGEBASE = 'knowledgebase',
-  CONSULTATION = 'consultation',
-  BLOG_PUBLISHING = 'blog_publishing',
-  OTHER = 'other'
+  CHATBOT = "chatbot",
+  SUMMARIZER = "summary",
+  KNOWLEDGEBASE = "knowledgebase",
+  CONSULTATION = "consultation",
+  BLOG_PUBLISHING = "blog_publishing",
+  OTHER = "other",
 }
 
 // Payment Type Enum
 export enum PaymentType {
-  CONSULTATION = 'consultation',
-  SUBSCRIPTION = 'subscription',
-  DOCUMENT_GENERATION = 'document_generation',
-  PREMIUM_FEATURES = 'premium_features',
-  REFUND = 'refund'
+  CONSULTATION = "consultation",
+  SUBSCRIPTION = "subscription",
+  DOCUMENT_GENERATION = "document_generation",
+  PREMIUM_FEATURES = "premium_features",
+  REFUND = "refund",
 }

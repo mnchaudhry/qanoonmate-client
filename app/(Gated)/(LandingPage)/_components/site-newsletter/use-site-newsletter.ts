@@ -3,8 +3,8 @@
 import { useCallback, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useDispatch } from 'react-redux';
-import { useAnalytics } from '@/hooks/useAnalytics';
-import { subscribeNewsletter } from '@/store/reducers/newsletterSlice';
+import { useAnalytics } from '@/hooks/use-analytics';
+import { subscribeNewsletter } from '@/store/reducers/newsletter-slice';
 import type { AppDispatch } from '@/store/store';
 
 export const useSiteNewsletter = () => {

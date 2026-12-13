@@ -7,7 +7,7 @@ import Link from "next/link";
 import ElegantShape from "@/components/ui/elegant-shape";
 import { FloatingIcon } from "@/components/floating-icon";
 import { useEffect, useMemo, useState } from "react";
-import { useAnalytics } from "@/hooks/useAnalytics";
+import { useAnalytics } from "@/hooks/use-analytics";
 
 function HeroGeometric() {
 

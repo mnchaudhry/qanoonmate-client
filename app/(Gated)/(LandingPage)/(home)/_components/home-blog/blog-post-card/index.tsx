@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { useAnalytics } from '@/hooks/useAnalytics';
+import { useAnalytics } from '@/hooks/use-analytics';
 import { cn } from '@/lib/utils';
 import { BLOG_COPY, BLOG_POST_COPY } from '../home-blog.copy';
 import type { BlogPostCardProps } from '../home-blog.types';

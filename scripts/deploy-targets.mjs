@@ -16,18 +16,9 @@ const ACTIVE_PROFILE_FILE = join(__dirname, ".active-deploy-profile");
  *   npm run pipeline -- set-deploy personal
  * Or set QANOONMATE_DEPLOY_PROFILE=personal
  */
-export const PRIMARY = {
-  key: "mnchaudhry",
-  remote: "origin",
-  user: "mnchaudhry",
-  repo: "mnchaudhry/qanoonmate-client",
-  sshUrl: "git@mnc.github.com:mnchaudhry/qanoonmate-client.git",
-};
+export const PRIMARY = { key: "mnchaudhry", remote: "origin", user: "mnchaudhry", repo: "mnchaudhry/qanoonmate-client", sshUrl: "git@mnc.github.com:mnchaudhry/qanoonmate-client.git" };
 
-export const RELEASE_AUTHOR = {
-  name: "mnchaudhry",
-  email: "254150676+mnchaudhry@users.noreply.github.com",
-};
+export const RELEASE_AUTHOR = { name: "mnchaudhry", email: "254150676+mnchaudhry@users.noreply.github.com" };
 
 export const DEPLOY_PROFILES = {
   personal: {
@@ -51,9 +42,7 @@ export function resolveActiveDeployKey() {
   const fromEnv = process.env.QANOONMATE_DEPLOY_PROFILE?.trim();
   if (fromEnv) {
     if (!DEPLOY_PROFILES[fromEnv]) {
-      throw new Error(
-        `Unknown QANOONMATE_DEPLOY_PROFILE="${fromEnv}". Valid: ${listDeployProfiles().join(", ")}`
-      );
+      throw new Error(`Unknown QANOONMATE_DEPLOY_PROFILE="${fromEnv}". Valid: ${listDeployProfiles().join(", ")}`);
     }
     return fromEnv;
   }
@@ -62,9 +51,7 @@ export function resolveActiveDeployKey() {
     const fromFile = readFileSync(ACTIVE_PROFILE_FILE, "utf-8").trim();
     if (fromFile) {
       if (!DEPLOY_PROFILES[fromFile]) {
-        throw new Error(
-          `Unknown profile in scripts/.active-deploy-profile ("${fromFile}"). Valid: ${listDeployProfiles().join(", ")}`
-        );
+        throw new Error(`Unknown profile in scripts/.active-deploy-profile ("${fromFile}"). Valid: ${listDeployProfiles().join(", ")}`);
       }
       return fromFile;
     }
@@ -79,9 +66,7 @@ export function getActiveDeployProfile() {
 
 export function setActiveDeployProfile(key) {
   if (!DEPLOY_PROFILES[key]) {
-    throw new Error(
-      `Unknown deploy profile "${key}". Valid: ${listDeployProfiles().join(", ")}`
-    );
+    throw new Error(`Unknown deploy profile "${key}". Valid: ${listDeployProfiles().join(", ")}`);
   }
   writeFileSync(ACTIVE_PROFILE_FILE, `${key}\n`, "utf-8");
   return DEPLOY_PROFILES[key];
