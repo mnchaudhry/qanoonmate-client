@@ -23,6 +23,7 @@ export const useSiteNavbar = () => {
   const hoverOpenedAt = useRef(0);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const isBeta = user?.releaseChannel === ReleaseChannel.BETA;
   const isAdmin = user?.role === UserRole.ADMIN;
@@ -94,6 +95,13 @@ export const useSiteNavbar = () => {
   );
 
   useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
     if (pathname.length === 0) return;
     setOpenMenuId(null);
     setMobileOpen(false);
@@ -148,7 +156,7 @@ export const useSiteNavbar = () => {
 
   const openMenu = NAV_MENUS.find((menu) => menu.id === openMenuId) ?? null;
 
-  return {
+  return { isScrolled,
     wrapRef,
     reduceMotion: Boolean(reduceMotion),
     isAuthenticated,

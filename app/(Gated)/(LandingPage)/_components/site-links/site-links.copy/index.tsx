@@ -10,10 +10,10 @@ export const NAV_MENUS: SiteNavMenu[] = [
       {
         title: "What QanoonMate does",
         links: [
-          { label: "Legal AI chat", href: H.legalAiChat, description: "Ask about Pakistani law and get an answer that names the law." },
-          { label: "Document summarizer", href: H.documentSummarizer, description: "Upload a judgment or contract and read a short summary." },
-          { label: "Legal drafting", href: H.legalDrafting, description: "Draft letters, deeds and notices from your details." },
-          { label: "Case law search", href: H.caseLawSearch, description: "Find judgments by topic, court or citation." },
+          { label: "Legal AI chat", href: H.legalAiChat, description: "Ask about the law in plain words" },
+          { label: "Document summarizer", href: H.documentSummarizer, description: "A short summary of any judgment" },
+          { label: "Legal drafting", href: H.legalDrafting, description: "Letters, deeds and notices" },
+          { label: "Case law search", href: H.caseLawSearch, description: "Judgments by topic or citation" },
         ],
       },
       {
@@ -37,9 +37,9 @@ export const NAV_MENUS: SiteNavMenu[] = [
       {
         title: "Read the law",
         links: [
-          { label: "Acts", href: H.acts, description: "Every Act in the library, section by section." },
-          { label: "Case laws", href: H.caseLaws, description: "Judgments from the Supreme Court and High Courts." },
-          { label: "Legal dictionary", href: H.legalDictionary, description: "Legal terms explained in plain words." },
+          { label: "Acts", href: H.acts, description: "Every Act, section by section" },
+          { label: "Case laws", href: H.caseLaws, description: "Supreme Court and High Courts" },
+          { label: "Legal dictionary", href: H.legalDictionary, description: "Legal terms in plain words" },
         ],
       },
       {
@@ -104,6 +104,8 @@ export const NAV_LINKS: SiteLink[] = [
 ];
 
 export const NAV_ACTIONS = { signIn: { label: "Sign in", href: H.signIn }, signUp: { label: "Get started", href: H.signUp } };
+
+export const FOOTER_STATEMENT = "Know where you stand under Pakistani law.";
 
 export const FOOTER_DESCRIPTION = "Answers on Pakistani law that name the Act or the judgment, with the law itself free to read.";
 
@@ -179,11 +181,11 @@ export const FOOTER_COLUMNS: SiteLinkColumn[] = [
     title: "Compare",
     href: H.compare,
     links: [
-      { label: "QanoonMate vs DigiLawyer", href: H.vsDigilawyer },
-      { label: "QanoonMate vs Pakistan Law Site", href: H.vsPakistanLawSite },
-      { label: "QanoonMate vs Pakistan Law Bot", href: H.vsPakistanLawBot },
-      { label: "QanoonMate vs QanoonAI", href: H.vsQanoonai },
-      { label: "QanoonMate vs ChatGPT", href: H.vsChatgpt },
+      { label: "vs DigiLawyer", href: H.vsDigilawyer },
+      { label: "vs Pakistan Law Site", href: H.vsPakistanLawSite },
+      { label: "vs Pakistan Law Bot", href: H.vsPakistanLawBot },
+      { label: "vs QanoonAI", href: H.vsQanoonai },
+      { label: "vs ChatGPT", href: H.vsChatgpt },
     ],
   },
   {

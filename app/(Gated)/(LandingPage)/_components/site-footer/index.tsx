@@ -2,81 +2,72 @@
 
 import Link from "next/link";
 import Logo from "@/components/logo";
-import { FOOTER_COLUMNS, FOOTER_CONTACT, FOOTER_DESCRIPTION } from "../site-links/site-links.copy";
-import { CONTACT_ICONS, FOOTER_SOCIALS } from "./site-footer.constants";
+import { Button } from "@/components/ui/button";
+import { FOOTER_COLUMNS, FOOTER_STATEMENT, NAV_ACTIONS } from "../site-links/site-links.copy";
+import FooterNewsletter from "./footer-newsletter";
+import { FOOTER_SOCIALS } from "./site-footer.constants";
 import { useSiteFooter } from "./use-site-footer";
 
 const SiteFooter = () => {
   const { year, onLinkClick } = useSiteFooter();
 
   return (
-    <footer className="w-full border-t border-border bg-background text-foreground">
-      <div className="mx-auto max-w-6xl px-4 py-16 md:px-6">
-        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
-          <div className="max-w-sm">
-            <Logo size="md" containerClassName="-ml-3" />
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{FOOTER_DESCRIPTION}</p>
-            <ul className="mt-5 flex gap-2">
-              {FOOTER_SOCIALS.map(({ id, label, href, icon: Icon }) => (
-                <li key={id}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors hover:bg-secondary"
-                    onClick={() => onLinkClick("social", label, href)}
-                  >
-                    <Icon className="h-4 w-4" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <ul className="space-y-3 text-sm">
-            {FOOTER_CONTACT.map(({ kind, text, href }) => {
-              const Icon = CONTACT_ICONS[kind];
-              return (
-                <li key={kind} className="flex items-center gap-2 text-muted-foreground">
-                  <Icon className="h-4 w-4 shrink-0" />
-                  {href ? (
-                    <a href={href} className="underline-offset-4 hover:underline" onClick={() => onLinkClick("contact", text, href)}>
-                      {text}
-                    </a>
-                  ) : (
-                    <address className="not-italic">{text}</address>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-
-        <nav aria-label="Footer" className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-border pt-12 sm:grid-cols-3 lg:grid-cols-4">
-          {FOOTER_COLUMNS.map((column) => (
-            <div key={column.title}>
-              {column.href ? (
-                <Link href={column.href} className="text-sm font-semibold underline-offset-4 hover:underline" onClick={() => onLinkClick(column.title, column.title, column.href ?? "/")}>
-                  {column.title}
+    <footer className="w-full bg-primary-dark text-white">
+      <div className="mx-auto flex max-w-6xl flex-col gap-16 px-6 pb-10 pt-20 md:px-10 md:pt-24">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="flex flex-col gap-7 lg:col-span-4">
+            <Logo size="md" className="brightness-0 invert" containerClassName="-ml-3" />
+            <p className="max-w-xs text-3xl font-medium leading-tight tracking-tight text-white">{FOOTER_STATEMENT}</p>
+            <div className="flex items-center gap-2">
+              <Button asChild>
+                <Link href={NAV_ACTIONS.signUp.href} onClick={() => onLinkClick("cta", NAV_ACTIONS.signUp.label, NAV_ACTIONS.signUp.href)}>
+                  {NAV_ACTIONS.signUp.label}
                 </Link>
-              ) : (
-                <p className="text-sm font-semibold">{column.title}</p>
-              )}
-              <ul className="mt-4 space-y-2.5">
-                {column.links.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className="text-sm text-muted-foreground underline-offset-4 hover:underline" onClick={() => onLinkClick(column.title, link.label, link.href)}>
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              </Button>
+              <Link
+                href={NAV_ACTIONS.signIn.href}
+                onClick={() => onLinkClick("cta", NAV_ACTIONS.signIn.label, NAV_ACTIONS.signIn.href)}
+                className="rounded-full px-5 py-3 text-sm font-medium text-white transition-opacity hover:opacity-70"
+              >
+                {NAV_ACTIONS.signIn.label}
+              </Link>
             </div>
-          ))}
-        </nav>
-
-        <div className="mt-12 border-t border-border pt-6 text-sm text-muted-foreground">
+          </div>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:col-span-8 lg:grid-cols-4">
+            {FOOTER_COLUMNS.map((column) => (
+              <div key={column.title} className="flex flex-col gap-4">
+                {column.href ? (
+                  <Link href={column.href} className="text-sm font-semibold text-white transition-opacity hover:opacity-70" onClick={() => onLinkClick(column.title, column.title, column.href ?? "/")}>
+                    {column.title}
+                  </Link>
+                ) : (
+                  <p className="text-sm font-semibold text-white">{column.title}</p>
+                )}
+                <ul className="flex flex-col gap-2.5">
+                  {column.links.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} className="text-sm text-white/60 transition-colors hover:text-white" onClick={() => onLinkClick(column.title, link.label, link.href)}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </div>
+        <FooterNewsletter />
+        <div className="flex flex-col gap-4 border-t border-white/10 pt-8 text-sm text-white/60 md:flex-row md:items-center md:justify-between">
           <p>&copy; {year} QanoonMate. All rights reserved.</p>
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {FOOTER_SOCIALS.map((social) => (
+              <li key={social.id}>
+                <a href={social.href} target="_blank" rel="noopener noreferrer" className="text-white transition-opacity hover:opacity-70" onClick={() => onLinkClick("social", social.label, social.href)}>
+                  {social.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

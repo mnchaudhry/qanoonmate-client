@@ -3,24 +3,24 @@
 import React, { ReactNode } from 'react'
 import SiteNavbar from './_components/site-navbar'
 import SiteFooter from './_components/site-footer'
-import SiteNewsletter from './_components/site-newsletter'
-import { NEWSLETTER_HIDDEN_SEGMENT } from './_components/site-newsletter/site-newsletter.constants'
+import SiteClosing from './_components/site-closing'
+import { CLOSING_HIDDEN_SEGMENT } from './_components/site-closing/site-closing.constants'
 import { usePathname } from 'next/navigation'
 
 const LandingPageLayout = ({ children }: { children: ReactNode }) => {
 
   const pathname = usePathname();
-  const exludedNewsletter = pathname.includes(NEWSLETTER_HIDDEN_SEGMENT)
+  const hideClosing = pathname.includes(CLOSING_HIDDEN_SEGMENT)
 
   return (
-    <div className='flex min-h-screen w-screen flex-col overflow-x-clip'>
+    <div className='site flex min-h-screen w-screen flex-col overflow-x-clip bg-background text-foreground'>
       <SiteNavbar />
       <div className="min-h-[50vh]">
         {children}
       </div>
       {
-        !exludedNewsletter &&
-        <SiteNewsletter />
+        !hideClosing &&
+        <SiteClosing />
       }
       <SiteFooter />
     </div>

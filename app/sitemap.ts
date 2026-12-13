@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { blogAuthorPath, getBlogAuthors } from "./(Gated)/(LandingPage)/blogs/_content/blog-authors/blog-authors.utils";
+import { getBlogPosts } from "./(Gated)/(LandingPage)/blogs/_content/blog-posts/blog-posts.utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://qanoonmate.com";
@@ -61,5 +63,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/terms-of-services`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.3 },
   ];
 
-  return staticRoutes;
+  const blogRoutes = getBlogPosts().map((post) => ({
+    url: `${baseUrl}/blogs/${post.slug}`,
+    lastModified: new Date(`${post.publishedAt}T00:00:00.000Z`),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  const authorRoutes = getBlogAuthors().map((author) => ({
+    url: `${baseUrl}${blogAuthorPath(author.slug)}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.4,
+  }));
+
+
+  return [...staticRoutes, ...blogRoutes, ...authorRoutes];
 }

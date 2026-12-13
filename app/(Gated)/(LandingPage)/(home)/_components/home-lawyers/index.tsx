@@ -16,7 +16,7 @@ const HomeLawyers = () => {
 
   return (
     <section className="bg-surface py-16 md:py-24">
-      <div className="mx-auto max-w-6xl px-4 md:px-6">
+      <div className="mx-auto max-w-6xl px-6 md:px-10">
         <SectionHeading eyebrow={LAWYERS_COPY.eyebrow} title={LAWYERS_COPY.title} description={LAWYERS_COPY.description} />
 
         <div role="group" aria-label={LAWYERS_COPY.filtersLabel} className="mb-8 flex flex-wrap justify-center gap-2">
@@ -39,7 +39,7 @@ const HomeLawyers = () => {
 
       <div className="mx-auto max-w-6xl">
         {isLoading ? (
-          <div className="flex gap-4 overflow-hidden px-4 md:px-6">
+          <div className="flex gap-4 overflow-hidden px-6 md:px-10">
             {Array.from({ length: LAWYERS_SHOWN }).map((_, index) => (
               <div key={index} className="w-64 shrink-0 animate-pulse rounded-2xl border border-border sm:w-72">
                 <div className="aspect-[4/5] rounded-t-2xl bg-secondary" />
@@ -63,7 +63,7 @@ const HomeLawyers = () => {
         )}
       </div>
 
-      <div className="mx-auto mt-10 flex max-w-6xl flex-col items-center gap-4 px-4 md:px-6">
+      <div className="mx-auto mt-10 flex max-w-6xl flex-col items-center gap-4 px-6 md:px-10">
         <Button asChild>
           <Link href={LAWYERS_HREF} onClick={() => onCtaClick('view_all_lawyers', LAWYERS_HREF)}>
             {LAWYERS_COPY.findLawyer}

@@ -13,7 +13,7 @@ Short version: `preferences/clear-design.md`.
 
 ## Colour tokens
 
-Defined in `app/globals.css` (light in `:root`, dark in `.dark`). Use the Tailwind class for the token (`bg-primary`, `text-muted-foreground`, `border-border`). No raw hex or rgb in components, no default Tailwind palette colours (`bg-blue-500`), no second `:root` block.
+Defined in `app/globals.css` (light in `:root`, dark in `.dark`). Use the Tailwind class for the token (`bg-primary`, `text-muted-foreground`, `border-border`). No raw hex or rgb in components, no default Tailwind palette colours (`bg-blue-500`), no second `:root` block. The public site overrides the neutrals in `.site` with Brinn's warm greys: text `rgb(10 10 10)`, secondary text the same ink at 65%, surface `rgb(239 240 231)`, borders `rgb(236 235 230)`.
 
 | Token | Light value | Use |
 | --- | --- | --- |
@@ -90,12 +90,12 @@ Buttons are flat: no shadows, no gradients, no scale-on-hover. A pair of actions
 
 ## Type
 
-Fonts are loaded in `app/layout.tsx`: Inter for interface and body, Poppins for headings (`h1` to `h3` pick it up from `globals.css`). Do not add a third family.
+The public site (everything under the `.site` wrapper in the landing layout) uses the Brinn design system with QanoonMate's green as the only brand colour. Fonts are loaded in `app/layout.tsx`: Nunito for body text and Figtree for headings, applied by the `.site` rules in `globals.css`. Dashboards keep Inter and Poppins. Do not add another family.
 
 | Role | Classes | Rules |
 | --- | --- | --- |
-| Page title (H1) | `text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight` | One per page. The home hero may go larger |
-| Section title (H2) | `text-3xl md:text-4xl font-semibold tracking-tight` | Clearly smaller than the H1 |
+| Page title (H1) | `text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight` | One per page. The home hero may go larger |
+| Section title (H2) | `text-4xl md:text-5xl font-medium leading-tight tracking-tighter` | Clearly smaller than the H1 |
 | Card title (H3) | `text-lg font-semibold` | |
 | Lead | `text-base sm:text-lg text-muted-foreground` | One sentence under the H1. Not under every section |
 | Body | `text-base leading-relaxed` | |
@@ -113,9 +113,9 @@ Tailwind's scale only; no one-off pixel values.
 | 4, 8 | Inside controls and tight stacks |
 | 12, 16 | Related text, form fields |
 | 24, 32 | Between blocks inside a section |
-| 96, 144 | Between sections (`py-24 md:py-36`) |
+| 96, 128 | Between sections (`py-24 md:py-32`) |
 
-- Content sits in one centred column: `max-w-6xl` with `px-4 md:px-6`. Reading text is capped at `max-w-2xl` or `max-w-3xl`.
+- Content sits in one centred column: `max-w-6xl` with `px-6 md:px-10`. Reading text is capped at `max-w-2xl` or `max-w-3xl`.
 - Article headings keep modest space above them: about 32px above an H2 and 16px above an H3.
 - The navbar is fixed; the first section on a page leaves room for it.
 

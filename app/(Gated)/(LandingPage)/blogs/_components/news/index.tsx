@@ -65,7 +65,7 @@ const News = () => {
     <section className="bg-popover py-2! px-4! rounded-lg border border-border max-h-screen overflow-y-auto " onScroll={handleScroll}>
       <div style={{ display: "flex", alignItems: "center", marginBottom: "16px" }}>
         <Newspaper className="text-green-600 w-5 h-5" />
-        <h2 className="text-2xl font-semibold ml-2 text-foreground/90">Legal News</h2>
+        <h2 className="text-2xl font-medium ml-2 text-foreground/90">Legal News</h2>
       </div>
       <div className="grid gap-6" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))" }}>
         {newsItems.slice(0, visibleCount).map((item) => (

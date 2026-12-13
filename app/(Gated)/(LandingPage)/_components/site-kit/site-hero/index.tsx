@@ -35,7 +35,7 @@ const SiteHero = ({ breadcrumbs, title, lead, note, primary, secondary, image, e
         </nav>
         <div className="mt-8 grid items-end gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
           <div className="flex flex-col gap-6">
-            <h1 className="max-w-xl text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl md:text-6xl">{title}</h1>
+            <h1 className="max-w-xl text-balance text-4xl font-medium tracking-tight text-foreground sm:text-5xl md:text-6xl">{title}</h1>
             <div className="flex max-w-lg flex-col gap-3">
               <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">{lead}</p>
               {note && <p className="text-base leading-relaxed text-muted-foreground">{note}</p>}

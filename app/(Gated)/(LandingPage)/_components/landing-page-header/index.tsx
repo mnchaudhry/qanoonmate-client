@@ -9,7 +9,7 @@ const LandingPageHeader = ({ title, description }: { title: string; description:
 
       {/* Text content */}
       <div className="relative z-10 container flex flex-col items-start justify-center h-full px-4 mx-auto md:px-6">
-        <h1 className="text-4xl text-foreground font-bold md:text-5xl lg:text-6xl mb-2">{title}</h1>
+        <h1 className="text-4xl text-foreground font-medium md:text-5xl lg:text-6xl mb-2">{title}</h1>
         <p className="text-xl text-muted-foreground max-w-5xl ">{description}</p>
       </div>
 

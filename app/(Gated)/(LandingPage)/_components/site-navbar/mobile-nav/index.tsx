@@ -26,7 +26,7 @@ const MobileNav = ({ open, reduceMotion, isLinkActive, showSignIn, onNavigate }:
           animate={{ opacity: 1, y: 0 }}
           exit={reduceMotion ? undefined : { opacity: 0, y: -12 }}
           transition={{ duration: reduceMotion ? 0 : 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-x-0 bottom-0 top-16 z-[70] overflow-y-auto border-t border-border bg-background lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-16 z-[70] overflow-y-auto bg-background lg:hidden"
         >
           <nav className="flex min-h-full flex-col gap-1 px-4 pb-10 pt-4" aria-label="Mobile">
             {NAV_MENUS.map((menu) => {

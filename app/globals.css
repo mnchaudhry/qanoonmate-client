@@ -52,6 +52,28 @@
   --radius: 0.75rem;
 }
 
+/* NOTE: public site uses the Brinn design system (fonts, neutrals, text colours); only the brand colour differs */
+.site {
+  --foreground: rgb(10 10 10);
+  --card-foreground: rgb(10 10 10);
+  --popover-foreground: rgb(10 10 10);
+  --secondary: rgb(247 248 241);
+  --secondary-foreground: rgb(10 10 10);
+  --muted: rgb(236 235 230);
+  --muted-foreground: rgb(10 10 10 / 0.65);
+  --accent-foreground: rgb(10 10 10);
+  --surface: rgb(239 240 231);
+  --surface-foreground: rgb(10 10 10);
+  --canvas: rgb(236 245 238);
+  --border: rgb(236 235 230);
+  --input: rgb(236 235 230);
+  font-family: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+}
+
+.site :is(h1, h2, h3, h4, h5, h6, .font-heading) {
+  font-family: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
