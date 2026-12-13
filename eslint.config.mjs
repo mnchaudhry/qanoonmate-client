@@ -13,7 +13,15 @@ const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
     rules: {
-      '@typescript-eslint/no-explicit-any': 'off',
+      "@typescript-eslint/no-explicit-any": "off",
+      "no-restricted-syntax": [
+        "warn",
+        {
+          selector: "ExportAllDeclaration",
+          message:
+            "Do not re-export with export *. Import from the defining module. See .agents/rules/no-reexports.md.",
+        },
+      ],
     }
   }
 ];
