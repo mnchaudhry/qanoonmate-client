@@ -37,7 +37,7 @@ const SiteNavbar = () => {
       ) : null}
       <div ref={nav.wrapRef} className="relative z-50" onPointerEnter={nav.keepMenusOpen} onPointerLeave={nav.scheduleCloseMenus}>
         <div className={cn("border-b transition-colors duration-300", { "border-border bg-background/90 backdrop-blur-md": nav.isScrolled || nav.openMenu !== null, "border-transparent bg-background": !nav.isScrolled && nav.openMenu === null })}>
-          <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-8">
+          <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-8 px-6 md:px-0">
             <Logo size="sm" className="h-6" containerClassName="sm:hidden" />
             <Logo size="md" className="h-6" containerClassName="hidden sm:flex" />
             <nav aria-label="Main" className="relative hidden items-center gap-0.5 lg:flex">
