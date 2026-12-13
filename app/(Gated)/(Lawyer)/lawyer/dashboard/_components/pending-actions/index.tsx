@@ -1,47 +1,55 @@
-"use client"
+"use client";
 
-import { useAppSelector } from "@/store/store"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { AlertCircle, Calendar, FileText, CheckCircle, ChevronRight } from "lucide-react"
-import Link from "next/link"
+import { AlertCircle, Calendar, CheckCircle, ChevronRight, FileText } from "lucide-react";
+import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useAppSelector } from "@/store/store";
 
 const getPriorityColor = (priority: string) => {
   switch (priority) {
-    case "high": return "bg-red-50 text-red-700 border-red-200"
-    case "medium": return "bg-amber-50 text-amber-700 border-amber-200"
-    case "low": return "bg-emerald-50 text-emerald-700 border-emerald-200"
-    default: return "bg-muted text-muted-foreground !border-border"
+    case "high":
+      return "bg-red-50 text-red-700 border-red-200";
+    case "medium":
+      return "bg-amber-50 text-amber-700 border-amber-200";
+    case "low":
+      return "bg-emerald-50 text-emerald-700 border-emerald-200";
+    default:
+      return "bg-muted text-muted-foreground !border-border";
   }
-}
+};
 
 const getIconColor = (priority: string) => {
   switch (priority) {
-    case "high": return "text-red-600"
-    case "medium": return "text-amber-600"
-    case "low": return "text-emerald-600"
-    default: return "text-muted-foreground"
+    case "high":
+      return "text-red-600";
+    case "medium":
+      return "text-amber-600";
+    case "low":
+      return "text-emerald-600";
+    default:
+      return "text-muted-foreground";
   }
-}
+};
 
 export default function PendingActions() {
-  const { dashboardStats } = useAppSelector(state => state.lawyer)
+  const { dashboardStats } = useAppSelector((state) => state.lawyer);
 
   // Create dynamic pending actions based on dashboard stats
-  const actions = []
+  const actions = [];
 
   // Add pending consultation requests action if there are any
   if (dashboardStats && dashboardStats.pendingRequests > 0) {
     actions.push({
       id: 1,
       title: "Review Consultation Requests",
-      description: `${dashboardStats.pendingRequests} pending consultation${dashboardStats.pendingRequests !== 1 ? 's' : ''} need${dashboardStats.pendingRequests === 1 ? 's' : ''} your attention`,
+      description: `${dashboardStats.pendingRequests} pending consultation${dashboardStats.pendingRequests !== 1 ? "s" : ""} need${dashboardStats.pendingRequests === 1 ? "s" : ""} your attention`,
       priority: dashboardStats.pendingRequests > 5 ? "high" : "medium",
       icon: AlertCircle,
       dueDate: dashboardStats.newRequestsToday > 0 ? "New Today" : "Pending",
-      link: "/lawyer/consultations?status=pending"
-    })
+      link: "/lawyer/consultations?status=pending",
+    });
   }
 
   // Add calendar setup reminder if no pending actions
@@ -53,8 +61,8 @@ export default function PendingActions() {
       priority: "medium",
       icon: Calendar,
       dueDate: "Recommended",
-      link: "/lawyer/settings/availability"
-    })
+      link: "/lawyer/settings/availability",
+    });
   }
 
   // Add template upload reminder
@@ -65,8 +73,8 @@ export default function PendingActions() {
     priority: "low",
     icon: FileText,
     dueDate: "Optional",
-    link: "/lawyer/uploads"
-  })
+    link: "/lawyer/uploads",
+  });
 
   // Add profile completion reminder if needed
   if (dashboardStats && dashboardStats.totalClients === 0) {
@@ -77,8 +85,8 @@ export default function PendingActions() {
       priority: "high",
       icon: CheckCircle,
       dueDate: "Important",
-      link: "/lawyer/settings/profile"
-    })
+      link: "/lawyer/settings/profile",
+    });
   }
 
   return (
@@ -119,6 +127,5 @@ export default function PendingActions() {
         </div>
       </CardContent>
     </Card>
-  )
+  );
 }
-

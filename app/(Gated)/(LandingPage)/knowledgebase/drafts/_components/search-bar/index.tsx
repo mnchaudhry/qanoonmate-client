@@ -1,6 +1,6 @@
 import { Search } from "lucide-react";
 
-export default function SearchBar({ search, setSearch }: { search: string; setSearch: (value: string) => void; }) {
+export default function SearchBar({ search, setSearch }: { search: string; setSearch: (value: string) => void }) {
   return (
     <div className="relative w-full md:w-80">
       <Search className="absolute left-3 top-3.5 text-gray-500" size={18} />

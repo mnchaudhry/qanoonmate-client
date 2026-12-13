@@ -1,32 +1,28 @@
 "use client";
 
+import { Calendar, CheckCircle, Clock, DollarSign, MapPin, MessageCircle, Shield, Star } from "lucide-react";
+import { useParams, useRouter } from "next/navigation";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Star, MapPin, Clock, Shield, MessageCircle, Calendar, DollarSign, CheckCircle } from "lucide-react";
-import { LawyerProfile } from "@/lib/types/profile.types";
-import { useAppSelector } from "@/store/store";
 import { PlaceholderLawyer } from "@/constants/images";
+import type { LawyerProfile } from "@/lib/types/profile.types";
 import { enumToLabel } from "@/lib/utils";
-import { useRouter, useParams } from "next/navigation";
+import { useAppSelector } from "@/store/store";
 
 interface LawyerProfileHeaderProps {
   lawyer: LawyerProfile;
 }
 
 export function LawyerProfileHeader({ lawyer }: LawyerProfileHeaderProps) {
-
-  ////////////////////////////////////////////// VARIABLES //////////////////////////////////////////////
   const router = useRouter();
   const params = useParams();
   const username = params.username as string;
-  console.log('username', username)
-  const { user } = useAppSelector(state => state.auth);
-  const { selectedLawyer } = useAppSelector(state => state.lawyer);
+  const { user } = useAppSelector((state) => state.auth);
+  const { selectedLawyer } = useAppSelector((state) => state.lawyer);
   const isOwnProfile = user?.email === lawyer.personalInfo.email;
 
-  ////////////////////////////////////////////// FUNCTIONS //////////////////////////////////////////////
   const handleSendMessage = () => {
     if (isOwnProfile) return;
 
@@ -46,7 +42,7 @@ export function LawyerProfileHeader({ lawyer }: LawyerProfileHeaderProps) {
 
   const handleVerifyIdentity = () => {
     // Navigate to verification page (assuming it exists at /lawyer/settings or /lawyer/verification)
-    router.push('/lawyer/settings?tab=verification');
+    router.push("/lawyer/settings?tab=verification");
   };
 
   const getVerificationBadge = () => {
@@ -79,9 +75,6 @@ export function LawyerProfileHeader({ lawyer }: LawyerProfileHeaderProps) {
     return null;
   };
 
-  console.log('lawer', lawyer)
-
-  ////////////////////////////////////////////// RENDER //////////////////////////////////////////////
   return (
     <Card className="mb-6">
       <CardContent className="p-6">
@@ -91,16 +84,15 @@ export function LawyerProfileHeader({ lawyer }: LawyerProfileHeaderProps) {
               <Avatar className="w-full h-full border-2 border-border shadow-sm relative ">
                 <AvatarImage src={lawyer.personalInfo.profilePicture || PlaceholderLawyer} alt="Profile" />
                 <AvatarFallback className="capitalize text-lg bg-gradient-to-br from-primary/20 to-primary/10 text-primary font-semibold">
-                  {lawyer.personalInfo.firstname[0]}{lawyer.personalInfo.lastname[0]}
+                  {lawyer.personalInfo.firstname[0]}
+                  {lawyer.personalInfo.lastname[0]}
                 </AvatarFallback>
               </Avatar>
               <div className="absolute bottom-1 right-1">
                 <div className="relative w-4 h-4 bg-primary border-2 border-background rounded-full"></div>
               </div>
             </div>
-            <span className="text-sm text-primary underline cursor-pointer hover:text-primary/80">
-              Update Profile Photo
-            </span>
+            <span className="text-sm text-primary underline cursor-pointer hover:text-primary/80">Update Profile Photo</span>
           </div>
 
           <div className="flex-1">
@@ -108,38 +100,32 @@ export function LawyerProfileHeader({ lawyer }: LawyerProfileHeaderProps) {
               <div className="flex-1">
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-2">
                   <div className="flex items-center justify-start gap-4">
-                    <h1 className="capitalize text-2xl font-semibold text-foreground">
-                      {lawyer.personalInfo.fullName || `${lawyer.personalInfo.firstname} ${lawyer.personalInfo.lastname}`}
-                    </h1>
+                    <h1 className="capitalize text-2xl font-semibold text-foreground">{lawyer.personalInfo.fullName || `${lawyer.personalInfo.firstname} ${lawyer.personalInfo.lastname}`}</h1>
                     {/* Verification Prompt for Unverified Users */}
                     {!lawyer.verification.identityVerified && isOwnProfile && (
                       <div className="flex items-center gap-1">
                         <CheckCircle className="w-4 h-4 text-primary" />
-                        <span
-                          className="text-sm text-primary underline cursor-pointer hover:text-primary/80"
-                          onClick={handleVerifyIdentity}
-                        >
+                        <button className="border-none text-sm text-primary underline cursor-pointer hover:text-primary/80" onClick={handleVerifyIdentity} type="button">
                           Verify your Identity
-                        </span>
+                        </button>
                       </div>
                     )}
                   </div>
                   {getVerificationBadge()}
                 </div>
 
-
                 {/* Pricing Display */}
                 <div className="flex items-center mb-4">
                   <DollarSign className="w-4 h-4 text-primary" />
-                  <span className="text-sm font-semibold text-primary">
-                    {lawyer.services.hourlyRate} PKR/hour
-                  </span>
+                  <span className="text-sm font-semibold text-primary">{lawyer.services.hourlyRate} PKR/hour</span>
                 </div>
 
                 <div className="flex flex-wrap gap-4 text-sm text-muted-foreground mb-4">
                   <div className="flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5" />
-                    <span>{enumToLabel(lawyer.personalInfo.location.city)}, {enumToLabel(lawyer.personalInfo.location.province)}</span>
+                    <span>
+                      {enumToLabel(lawyer.personalInfo.location.city)}, {enumToLabel(lawyer.personalInfo.location.province)}
+                    </span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5" />
@@ -179,21 +165,11 @@ export function LawyerProfileHeader({ lawyer }: LawyerProfileHeaderProps) {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-2 w-full lg:w-auto">
-                  <Button
-                    size="sm"
-                    className="bg-primary hover:bg-primary/90 text-primary-foreground"
-                    onClick={handleSendMessage}
-                    disabled={isOwnProfile}
-                  >
+                  <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground" onClick={handleSendMessage} disabled={isOwnProfile}>
                     <MessageCircle className="w-3.5 h-3.5 mr-1.5" />
                     Send Message
                   </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={handleBookConsultation}
-                    disabled={isOwnProfile}
-                  >
+                  <Button size="sm" variant="outline" onClick={handleBookConsultation} disabled={isOwnProfile}>
                     <Calendar className="w-3.5 h-3.5 mr-1.5" />
                     Book Consultation
                   </Button>
@@ -207,27 +183,19 @@ export function LawyerProfileHeader({ lawyer }: LawyerProfileHeaderProps) {
         <div className="mt-6 pt-6 border-t border-border">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="text-center">
-              <div className="text-xl font-semibold text-foreground">
-                {lawyer.professionalOverview.yearsOfExperience}+
-              </div>
+              <div className="text-xl font-semibold text-foreground">{lawyer.professionalOverview.yearsOfExperience}+</div>
               <div className="text-xs text-muted-foreground">Years Experience</div>
             </div>
             <div className="text-center">
-              <div className="text-xl font-semibold text-foreground">
-                {lawyer.portfolio.notableCases.length}+
-              </div>
+              <div className="text-xl font-semibold text-foreground">{lawyer.portfolio.notableCases.length}+</div>
               <div className="text-xs text-muted-foreground">Cases Handled</div>
             </div>
             <div className="text-center">
-              <div className="text-xl font-semibold text-foreground">
-                {lawyer.legalExpertise.secondarySpecializations.length + 1}
-              </div>
+              <div className="text-xl font-semibold text-foreground">{lawyer.legalExpertise.secondarySpecializations.length + 1}</div>
               <div className="text-xs text-muted-foreground">Specializations</div>
             </div>
             <div className="text-center">
-              <div className="text-xl font-semibold text-foreground">
-                {lawyer.legalExpertise.languages.length}
-              </div>
+              <div className="text-xl font-semibold text-foreground">{lawyer.legalExpertise.languages.length}</div>
               <div className="text-xs text-muted-foreground">Languages</div>
             </div>
           </div>

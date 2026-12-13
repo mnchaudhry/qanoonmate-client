@@ -1,27 +1,10 @@
 "use client";
-import { useEffect } from 'react';
-import { flush, initGlobalErrorHandlers, startHeartbeat, trackPageView } from '@/utils/analytics';
-import { usePathname } from 'next/navigation';
+
+import { useAnalyticsProvider } from "./use-analytics-provider";
 
 export default function AnalyticsProvider({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+  const { pathname } = useAnalyticsProvider();
 
-  useEffect(() => {
-    initGlobalErrorHandlers();
-    const stop = startHeartbeat();
-    return () => {
-      stop();
-      void flush();
-    };
-  }, []);
-
-  useEffect(() => {
-    if (pathname) {
-      trackPageView(pathname);
-    }
-  }, [pathname]);
 
   return <>{children}</>;
 }
-
-

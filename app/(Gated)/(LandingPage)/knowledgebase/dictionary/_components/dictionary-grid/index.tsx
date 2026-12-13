@@ -1,8 +1,10 @@
-import React from 'react';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
-import { DictionaryTerm } from '@/store/types/api';
-import Hint from '@/components/hint';
+import type React from "react";
+import Hint from "@/components/hint";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import type { DictionaryTerm } from "@/store/types/api.types";
+import { listKey } from "@/utils/list-key";
+
 
 interface DictionaryGridProps {
   terms: DictionaryTerm[];
@@ -21,67 +23,61 @@ const DictionaryGrid: React.FC<DictionaryGridProps> = ({ terms, onRelatedTermCli
                 <h3 className="text-lg font-semibold mb-2 text-primary">{term.term}</h3>
                 <div className="flex items-center gap-2 mb-3">
                   {term.isApproved !== undefined && (
-                    <Hint 
-                      label={term.isApproved ? "This term has been verified by our legal experts" : "This term is pending verification by our legal experts"}
-                      side="top"
-                    >
-                      <Badge 
-                        variant={term.isApproved ? "default" : "secondary"} 
-                        className="text-xs"
-                      >
-                        {term.isApproved ? 'Verified' : 'Unverified'}
+                    <Hint label={term.isApproved ? "This term has been verified by our legal experts" : "This term is pending verification by our legal experts"} side="top">
+                      <Badge variant={term.isApproved ? "default" : "secondary"} className="text-xs">
+                        {term.isApproved ? "Verified" : "Unverified"}
                       </Badge>
                     </Hint>
                   )}
                   {term.category && (
-                    <Badge 
-                      variant="outline" 
-                      className={`text-xs ${onCategoryClick ? 'cursor-pointer hover:underline hover:bg-secondary/80 transition-colors' : ''}`}
+                    <Badge
+                      variant="outline"
+                      className={`text-xs ${onCategoryClick ? "cursor-pointer hover:underline hover:bg-secondary/80 transition-colors" : ""}`}
                       onClick={onCategoryClick ? () => onCategoryClick(term.category!) : undefined}
                     >
-                      {term.category.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                      {term.category.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())}
                     </Badge>
                   )}
                 </div>
               </div>
-              
+
               {term.formalDefinition && (
                 <div>
                   <p className="text-sm font-semibold text-muted-foreground mb-1">Formal Definition</p>
                   <p className="text-sm text-muted-foreground line-clamp-3">{term.formalDefinition}</p>
                 </div>
               )}
-              
+
               {term.commonExplanation && (
                 <div>
                   <p className="text-sm font-semibold text-muted-foreground mb-1">Common Explanation</p>
                   <p className="text-sm text-muted-foreground line-clamp-3">{term.commonExplanation}</p>
                 </div>
               )}
-              
+
               {term.urduTranslation && (
                 <div>
                   <p className="text-sm font-semibold text-muted-foreground mb-1">Urdu Translation</p>
                   <p className="text-sm text-muted-foreground">{term.urduTranslation}</p>
                 </div>
               )}
-              
+
               {term.usageExample && (
                 <div>
                   <p className="text-sm font-semibold text-muted-foreground mb-1">Example</p>
                   <p className="text-sm text-muted-foreground line-clamp-2 italic">{`"${term.usageExample}"`}</p>
                 </div>
               )}
-              
+
               {term.relatedTerms && term.relatedTerms.length > 0 && (
                 <div>
                   <p className="text-sm font-semibold text-muted-foreground mb-1">Related Terms</p>
                   <div className="flex flex-wrap gap-1">
-                    {term.relatedTerms.slice(0, 3).map((relatedTerm, index) => (
-                      <Badge 
-                        key={index} 
-                        variant="secondary" 
-                        className={`text-xs ${onRelatedTermClick ? 'cursor-pointer hover:underline hover:bg-secondary/80 transition-colors' : ''}`}
+                    {term.relatedTerms.slice(0, 3).map((relatedTerm) => (
+                      <Badge
+                        key={listKey(relatedTerm)}
+                        variant="secondary"
+                        className={`text-xs ${onRelatedTermClick ? "cursor-pointer hover:underline hover:bg-secondary/80 transition-colors" : ""}`}
                         onClick={onRelatedTermClick ? () => onRelatedTermClick(relatedTerm) : undefined}
                       >
                         {relatedTerm}
@@ -103,4 +99,4 @@ const DictionaryGrid: React.FC<DictionaryGridProps> = ({ terms, onRelatedTermCli
   );
 };
 
-export default DictionaryGrid; 
+export default DictionaryGrid;

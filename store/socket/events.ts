@@ -1,11 +1,10 @@
-import { addAIMessage, finalizeStreamingMessage, incrementInteractionCount, setCurrentSessionId, setIsStreaming, setIsMetadataLoading, setStreamingMessage, updateBotMessage, updateLastModified, } from "../reducers/ai-session-slice";
-import { addMessage, setOnlineStatus, setTypingStatus, setUnreadCount, updateRoomState, } from "../reducers/chat-slice";
-import { handleSummaryComplete, handleSummaryError, handleSummaryProgress, handleSummaryStream, } from "../reducers/summary-slice";
-import { socketNewNotification, socketMarkRead, socketMarkUnread, socketDeleteNotification, } from "../reducers/notification-slice";
-import store, { AppDispatch } from "../store";
-import type { AuthAuthenticateEmit, ChatError, ChatJoinRoomEmit, ChatLeaveRoomEmit, ChatMarkReadEmit, ChatMessageRead, ChatNewMessage, ChatSendMessageEmit, ChatStopTypingEmit, ChatTypingEmit, ChatUserJoined, ChatUserStopTyping, ChatUserTyping, ModelChatMessageEmit, ModelMessageReceived, ModelMessageStream, ModelSessionStarted, ModelStartChatEmit, ModelUpdateTitleEmit, SummaryComplete, SummaryError, SummaryProgress, SummarySubmitEmit, } from "../types/socket";
+import { addAIMessage, finalizeStreamingMessage, incrementInteractionCount, setCurrentSessionId, setIsMetadataLoading, setIsStreaming, setStreamingMessage, updateBotMessage, updateLastModified } from "../reducers/ai-session-slice";
+import { addMessage, setOnlineStatus, setTypingStatus, setUnreadCount, updateRoomState } from "../reducers/chat-slice";
+import { socketDeleteNotification, socketMarkRead, socketMarkUnread, socketNewNotification } from "../reducers/notification-slice";
+import { handleSummaryComplete, handleSummaryError, handleSummaryProgress, handleSummaryStream } from "../reducers/summary-slice";
+import store, { type AppDispatch } from "../store";
+import type { AuthAuthenticateEmit, ChatError, ChatJoinRoomEmit, ChatLeaveRoomEmit, ChatMarkReadEmit, ChatMessageRead, ChatNewMessage, ChatSendMessageEmit, ChatStopTypingEmit, ChatTypingEmit, ChatUserJoined, ChatUserStopTyping, ChatUserTyping, ModelChatMessageEmit, ModelMessageReceived, ModelMessageStream, ModelSessionStarted, ModelStartChatEmit, ModelUpdateTitleEmit, SummaryComplete, SummaryError, SummaryProgress, SummarySubmitEmit } from "../types/socket.types";
 
-///////////////////////////////////////////////// EMITTING EVENTS (Client to Server) /////////////////////////////////////////////////
 
 export const socketEvents = {
   auth: {
@@ -48,10 +47,7 @@ export const socketEvents = {
         socket.emit("chat_message", data);
       }
     },
-    regenerateResponse: (
-      socket: any,
-      data: { sessionId: string; userMessageId: string; history: any[]; mode: "chat" | "summarizer" | "drafting"; }
-    ) => {
+    regenerateResponse: (socket: any, data: { sessionId: string; userMessageId: string; history: any[]; mode: "chat" | "summarizer" | "drafting" }) => {
       if (socket) {
         socket.emit("regenerate_response", data);
       }
@@ -91,7 +87,6 @@ export const socketEvents = {
   },
 };
 
-///////////////////////////////////////////////// LISTENING EVENTS (Server to Client) /////////////////////////////////////////////////
 export const listenOnSocketEvents = (socket: any, dispatch: AppDispatch) => {
   // Test event to verify socket is working
   socket.on("test", () => {
@@ -110,7 +105,6 @@ export const listenOnSocketEvents = (socket: any, dispatch: AppDispatch) => {
     return;
   });
 
-  ///////////////////////////////////////////// SUMMARY EVENTS /////////////////////////////////////////////
   socket.on("summary:progress", (data: SummaryProgress) => {
     dispatch(handleSummaryProgress(data));
   });
@@ -118,20 +112,12 @@ export const listenOnSocketEvents = (socket: any, dispatch: AppDispatch) => {
     dispatch(handleSummaryComplete(data));
   });
   socket.on("summary:error", (data: SummaryError) => {
-    dispatch(
-      handleSummaryError({
-        summaryId: data.summaryId || "",
-        error: data.error || data.message || "Unknown error",
-      })
-    );
+    dispatch(handleSummaryError({ summaryId: data.summaryId || "", error: data.error || data.message || "Unknown error" }));
   });
-  socket.on("summary:stream",
-    (data: { summaryId: string; content: string }) => {
-      dispatch(handleSummaryStream(data));
-    }
-  );
+  socket.on("summary:stream", (data: { summaryId: string; content: string }) => {
+    dispatch(handleSummaryStream(data));
+  });
 
-  ///////////////////////////////////////////// MODEL EVENTS /////////////////////////////////////////////
   socket.on("model:message-received", (data: ModelMessageReceived) => {
     dispatch(addAIMessage(data));
     dispatch(incrementInteractionCount());
@@ -168,20 +154,12 @@ export const listenOnSocketEvents = (socket: any, dispatch: AppDispatch) => {
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
         session: null,
-      })
+      }),
     );
 
     if (data.done) {
       dispatch(
-        setStreamingMessage({
-          _id: data.id,
-          content: streamingBuffer,
-          isStreaming: false,
-          sender: "bot",
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-          session: null,
-        })
+        setStreamingMessage({ _id: data.id, content: streamingBuffer, isStreaming: false, sender: "bot", createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), session: null }),
       );
       dispatch(finalizeStreamingMessage());
       dispatch(setIsStreaming(false));
@@ -200,7 +178,7 @@ export const listenOnSocketEvents = (socket: any, dispatch: AppDispatch) => {
         session: null,
         updatedAt: new Date().toISOString(),
         isStreaming: false,
-      })
+      }),
     );
     dispatch(setIsStreaming(false));
   });
@@ -209,17 +187,10 @@ export const listenOnSocketEvents = (socket: any, dispatch: AppDispatch) => {
     dispatch(updateBotMessage(data));
   });
 
-  ///////////////////////////////////////////// CHAT EVENTS /////////////////////////////////////////////
-  socket.on("chat:join-room-ack", () => { });
-  socket.on("chat:leave-room-ack", () => { });
+  socket.on("chat:join-room-ack", () => {});
+  socket.on("chat:leave-room-ack", () => {});
   socket.on("chat:user-joined", (data: ChatUserJoined) => {
-    dispatch(
-      setOnlineStatus({
-        roomId: data.roomId,
-        userId: data.userId,
-        isOnline: true,
-      })
-    );
+    dispatch(setOnlineStatus({ roomId: data.roomId, userId: data.userId, isOnline: true }));
   });
   socket.on("chat:new-message", (data: ChatNewMessage) => {
     // Check if this message is already in our state to prevent duplicates
@@ -229,12 +200,7 @@ export const listenOnSocketEvents = (socket: any, dispatch: AppDispatch) => {
 
     if (!messageExists) {
       dispatch(addMessage(data));
-      dispatch(
-        updateRoomState({
-          roomId: data.chatRoomId,
-          updates: { lastActivity: Date.now() },
-        })
-      );
+      dispatch(updateRoomState({ roomId: data.chatRoomId, updates: { lastActivity: Date.now() } }));
     }
 
     // Handle unread count logic
@@ -247,9 +213,7 @@ export const listenOnSocketEvents = (socket: any, dispatch: AppDispatch) => {
 
     if (!isFromCurrentUser && !isInCurrentRoom) {
       const currentCount = state.chat.unreadCounts[data.chatRoomId] || 0;
-      dispatch(
-        setUnreadCount({ roomId: data.chatRoomId, count: currentCount + 1 })
-      );
+      dispatch(setUnreadCount({ roomId: data.chatRoomId, count: currentCount + 1 }));
     } else {
       return;
     }
@@ -260,14 +224,10 @@ export const listenOnSocketEvents = (socket: any, dispatch: AppDispatch) => {
   });
 
   socket.on("chat:user-typing", (data: ChatUserTyping) => {
-    dispatch(
-      setTypingStatus({ roomId: data.roomId, userId: data.userId, isTyping: true, })
-    );
+    dispatch(setTypingStatus({ roomId: data.roomId, userId: data.userId, isTyping: true }));
   });
   socket.on("chat:user-stop-typing", (data: ChatUserStopTyping) => {
-    dispatch(
-      setTypingStatus({ roomId: data.roomId, userId: data.userId, isTyping: false, })
-    );
+    dispatch(setTypingStatus({ roomId: data.roomId, userId: data.userId, isTyping: false }));
   });
   socket.on("chat:message-read", (data: ChatMessageRead) => {
     dispatch(setUnreadCount({ roomId: data.roomId, count: 0 }));
@@ -276,63 +236,45 @@ export const listenOnSocketEvents = (socket: any, dispatch: AppDispatch) => {
     console.error("chat:error", data);
   });
   socket.on("user-online", (data: any) => {
-    dispatch(
-      setOnlineStatus({ roomId: data.roomId || "global", userId: data.userId, isOnline: true, })
-    );
+    dispatch(setOnlineStatus({ roomId: data.roomId || "global", userId: data.userId, isOnline: true }));
   });
   socket.on("user-offline", (data: any) => {
-    dispatch(
-      setOnlineStatus({ roomId: data.roomId || "global", userId: data.userId, isOnline: false, })
-    );
+    dispatch(setOnlineStatus({ roomId: data.roomId || "global", userId: data.userId, isOnline: false }));
   });
   socket.on("chat:online-status", (data: any) => {
     if (data.onlineUserIds && Array.isArray(data.onlineUserIds)) {
-      dispatch(
-        updateRoomState({
-          roomId: data.roomId,
-          updates: { onlineUsers: data.onlineUserIds, lastActivity: Date.now(), },
-        })
-      );
+      dispatch(updateRoomState({ roomId: data.roomId, updates: { onlineUsers: data.onlineUserIds, lastActivity: Date.now() } }));
     }
   });
 
-  ///////////////////////////////////////////// CONSULTATION RESCHEDULE EVENTS /////////////////////////////////////////////
   socket.on("consultation:reschedule-requested", () => {
-    // toast.success(data.message); // Assuming toast is available globally or imported
-    // You can dispatch an action to update consultation state if needed
+    // toast.success(data.message); // Assuming toast is available globally or imported You can dispatch an action to update consultation state if needed
     return;
   });
 
   socket.on("consultation:reschedule-approved", () => {
-    // toast.success(data.message); // Assuming toast is available globally or imported
-    // You can dispatch an action to update consultation state if needed
+    // toast.success(data.message); // Assuming toast is available globally or imported You can dispatch an action to update consultation state if needed
     return;
   });
 
   socket.on("consultation:reschedule-rejected", () => {
     return;
-    // toast.error(data.message); // Assuming toast is available globally or imported
-    // You can dispatch an action to update consultation state if needed
+    // toast.error(data.message); // Assuming toast is available globally or imported You can dispatch an action to update consultation state if needed
   });
 
-  ///////////////////////////////////////////// NOTIFICATION EVENTS /////////////////////////////////////////////
   socket.on("notification:new", (data: any) => {
-    console.log("New notification received:", data);
     dispatch(socketNewNotification(data.notification));
   });
 
   socket.on("notification:mark-read", (data: any) => {
-    console.log("Notification marked as read:", data);
     dispatch(socketMarkRead(data.notificationId));
   });
 
   socket.on("notification:mark-unread", (data: any) => {
-    console.log("Notification marked as unread:", data);
     dispatch(socketMarkUnread(data.notificationId));
   });
 
   socket.on("notification:delete", (data: any) => {
-    console.log("Notification deleted:", data);
     dispatch(socketDeleteNotification(data.notificationId));
   });
 

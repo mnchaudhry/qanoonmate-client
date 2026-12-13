@@ -1,26 +1,13 @@
-'use client';
+"use client";
 
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { 
-  ArrowRight, 
-  Calendar, 
-  Zap, 
-  Star,
-  Users,
-  TrendingUp
-} from 'lucide-react';
+import { ArrowRight, Calendar, Star, TrendingUp, Users, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 
 export default function CTABanner() {
-  const handleBookDemo = () => {
-    // Handle demo booking
-    console.log('Book demo clicked');
-  };
+  const handleBookDemo = () => {};
 
-  const handleExploreFeatures = () => {
-    // Handle explore features
-    console.log('Explore features clicked');
-  };
+  const handleExploreFeatures = () => {};
 
   return (
     <section className="py-20 bg-background">
@@ -29,7 +16,7 @@ export default function CTABanner() {
           <CardContent className="p-12">
             {/* Background Pattern */}
             <div className="absolute inset-0 bg-grid-pattern opacity-5" />
-            
+
             {/* Floating Elements */}
             <div className="absolute top-8 right-8 w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center animate-pulse">
               <Star className="h-8 w-8 text-primary" />
@@ -42,38 +29,24 @@ export default function CTABanner() {
               <div className="mb-6">
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full mb-4">
                   <Users className="h-4 w-4 text-primary" />
-                  <span className="text-sm font-medium text-primary">
-                    Join 50,000+ Fitness Professionals
-                  </span>
+                  <span className="text-sm font-medium text-primary">Join 50,000+ Fitness Professionals</span>
                 </div>
-                
-                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-4">
-                  Ready to elevate your fitness business?
-                </h2>
-                
+
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-4">Ready to elevate your fitness business?</h2>
+
                 <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                  Take the next step towards transforming your fitness journey. 
-                  Book a personalized demo or explore our comprehensive features.
+                  Take the next step towards transforming your fitness journey. Book a personalized demo or explore our comprehensive features.
                 </p>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
-                <Button 
-                  onClick={handleBookDemo}
-                  size="lg" 
-                  className="group min-w-[200px] h-12"
-                >
+                <Button onClick={handleBookDemo} size="lg" className="group min-w-[200px] h-12">
                   <Calendar className="mr-2 h-5 w-5" />
                   Book Demo
                   <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                 </Button>
-                
-                <Button 
-                  onClick={handleExploreFeatures}
-                  variant="outline" 
-                  size="lg"
-                  className="group min-w-[200px] h-12 bg-background/50 hover:bg-background"
-                >
+
+                <Button onClick={handleExploreFeatures} variant="outline" size="lg" className="group min-w-[200px] h-12 bg-background/50 hover:bg-background">
                   <Zap className="mr-2 h-5 w-5" />
                   Explore Features
                   <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />

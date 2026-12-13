@@ -2,22 +2,11 @@
 
 import { execSync } from "node:child_process";
 import process from "node:process";
-import {
-  PRIMARY,
-  DEPLOY_PROFILES,
-  getActiveDeployProfile,
-  listDeployProfiles,
-  resolveActiveDeployKey,
-  setActiveDeployProfile,
-} from "./deploy-targets.mjs";
+import { getActiveDeployProfile, PRIMARY, resolveActiveDeployKey, setActiveDeployProfile } from "./deploy-targets.mjs";
 
 function run(cmd, env = {}) {
   try {
-    return execSync(cmd, {
-      stdio: "pipe",
-      encoding: "utf-8",
-      env: { ...process.env, ...env },
-    }).trim();
+    return execSync(cmd, { stdio: "pipe", encoding: "utf-8", env: { ...process.env, ...env } }).trim();
   } catch (error) {
     const stderr = error.stderr?.trim() || "";
     const stdout = error.stdout?.trim() || "";
@@ -30,9 +19,7 @@ function getGhToken(user) {
   try {
     return run(`gh auth token --user ${user}`);
   } catch {
-    throw new Error(
-      `Could not retrieve GitHub token for account "${user}". Run: gh auth login / gh auth switch -u ${user}`
-    );
+    throw new Error(`Could not retrieve GitHub token for account "${user}". Run: gh auth login / gh auth switch -u ${user}`);
   }
 }
 
@@ -40,11 +27,8 @@ function ensureGhUser(user) {
   try {
     run(`gh auth switch -u ${user}`);
   } catch (error) {
-    throw new Error(
-      `Could not switch gh to "${user}". Run: gh auth login\n${error.message}`
-    );
+    throw new Error(`Could not switch gh to "${user}". Run: gh auth login\n${error.message}`);
   }
-  console.log(`   gh auth switch -> ${user}`);
 }
 
 function ghAs(user, ghArgs) {
@@ -56,9 +40,7 @@ function ghAs(user, ghArgs) {
 function checkCleanTree() {
   const status = run("git status --porcelain");
   if (status.length > 0) {
-    throw new Error(
-      "Working tree has uncommitted changes. Commit or stash before running the pipeline."
-    );
+    throw new Error("Working tree has uncommitted changes. Commit or stash before running the pipeline.");
   }
 }
 
@@ -141,20 +123,11 @@ function ensureRemotes() {
   } else {
     ensureSinglePushUrl(deploy.remote, deploy.sshUrl);
   }
-
-  console.log(
-    `Remotes: ${PRIMARY.remote} -> ${PRIMARY.repo} | ${deploy.remote} -> ${deploy.repo} (profile: ${deploy.key})`
-  );
   return deploy;
 }
 
 function authorEnvForDeploy(deploy) {
-  return {
-    GIT_AUTHOR_NAME: deploy.authorName,
-    GIT_AUTHOR_EMAIL: deploy.authorEmail,
-    GIT_COMMITTER_NAME: deploy.authorName,
-    GIT_COMMITTER_EMAIL: deploy.authorEmail,
-  };
+  return { GIT_AUTHOR_NAME: deploy.authorName, GIT_AUTHOR_EMAIL: deploy.authorEmail, GIT_COMMITTER_NAME: deploy.authorName, GIT_COMMITTER_EMAIL: deploy.authorEmail };
 }
 
 function shortSha(refCmd) {
@@ -167,7 +140,6 @@ function shortSha(refCmd) {
 
 function verifySyncStatus() {
   const deploy = ensureRemotes();
-  console.log("\nVerifying repository sync across primary + active deploy...");
   const branches = ["main", "dev"];
   const rows = [];
 
@@ -179,45 +151,22 @@ function verifySyncStatus() {
       localSha = "missing";
     }
 
-    const primarySha = shortSha(
-      `git ls-remote ${PRIMARY.remote} refs/heads/${branch}`
-    );
-    const deploySha = shortSha(
-      `git ls-remote ${deploy.remote} refs/heads/${branch}`
-    );
+    const primarySha = shortSha(`git ls-remote ${PRIMARY.remote} refs/heads/${branch}`);
+    const deploySha = shortSha(`git ls-remote ${deploy.remote} refs/heads/${branch}`);
 
-    const inSync =
-      localSha === primarySha &&
-      primarySha === deploySha &&
-      localSha !== "missing" &&
-      primarySha !== "error" &&
-      deploySha !== "error";
+    const inSync = localSha === primarySha && primarySha === deploySha && localSha !== "missing" && primarySha !== "error" && deploySha !== "error";
 
-    rows.push({
-      branch,
-      local: localSha,
-      [PRIMARY.key]: primarySha,
-      [deploy.key]: deploySha,
-      status: inSync ? "SYNCED" : "OUT OF SYNC",
-    });
+    rows.push({ branch, local: localSha, [PRIMARY.key]: primarySha, [deploy.key]: deploySha, status: inSync ? "SYNCED" : "OUT OF SYNC" });
   }
-
-  console.table(rows);
 }
 
 function syncAll() {
   checkCleanTree();
   const deploy = ensureRemotes();
-
-  console.log(`Fetching from ${PRIMARY.remote} and ${deploy.remote}...`);
   run(`git fetch ${PRIMARY.remote}`);
   run(`git fetch ${deploy.remote}`);
-
-  console.log("Syncing local branches to primary + deploy...");
   run(`git push ${PRIMARY.remote} --all`);
   run(`git push ${deploy.remote} --all`);
-
-  console.log("Syncing all tags to primary + deploy...");
   run(`git push ${PRIMARY.remote} --tags`);
   run(`git push ${deploy.remote} --tags`);
 
@@ -236,34 +185,14 @@ function release(versionArg, bumpType = "patch") {
   } else if (!targetVersion.startsWith("v")) {
     targetVersion = `v${targetVersion}`;
   }
-
-  console.log(
-    `\nStarting release pipeline for ${targetVersion} (current: ${currentVersion}, deploy: ${deploy.key})`
-  );
-
-  console.log("1. Fetching latest refs...");
   run(`git fetch ${PRIMARY.remote}`);
   run(`git fetch ${deploy.remote}`);
-
-  console.log("2. Preparing dev branch...");
   run("git checkout dev");
   run(`git pull ${PRIMARY.remote} dev`);
-
-  console.log(`3. Creating and merging release PR on ${PRIMARY.repo}...`);
   try {
-    const prUrl = ghAs(
-      PRIMARY.user,
-      `pr create -R ${PRIMARY.repo} --base main --head dev --title "Release ${targetVersion}" --body "Release ${targetVersion}"`
-    );
-    console.log(`   PR created: ${prUrl}`);
+    const _prUrl = ghAs(PRIMARY.user, `pr create -R ${PRIMARY.repo} --base main --head dev --title "Release ${targetVersion}" --body "Release ${targetVersion}"`);
   } catch (err) {
-    if (
-      err.message.includes("No commits between") ||
-      err.message.includes("already exists")
-    ) {
-      console.log(
-        "   dev is already even with main or PR already open, proceeding..."
-      );
+    if (err.message.includes("No commits between") || err.message.includes("already exists")) {
     } else {
       throw err;
     }
@@ -271,61 +200,23 @@ function release(versionArg, bumpType = "patch") {
 
   try {
     ghAs(PRIMARY.user, `pr merge dev -R ${PRIMARY.repo} --merge`);
-    console.log("   PR merged into main.");
-  } catch (err) {
-    console.log(`   Merge step note: ${err.message.split("\n")[0]}`);
-  }
-
-  console.log("4. Updating local main branch...");
+  } catch (_err) {}
   run("git checkout main");
   run(`git pull ${PRIMARY.remote} main`);
-
-  console.log(
-    `5. Adding deployment author commit for ${deploy.authorName} <${deploy.authorEmail}>...`
-  );
-  run(
-    `git commit --allow-empty -m "Release ${targetVersion}"`,
-    authorEnvForDeploy(deploy)
-  );
-
-  console.log(`6. Tagging ${targetVersion}...`);
+  run(`git commit --allow-empty -m "Release ${targetVersion}"`, authorEnvForDeploy(deploy));
   run(`git tag ${targetVersion}`);
-
-  console.log("7. Pushing main and tags to primary + deploy...");
   run(`git push ${PRIMARY.remote} main`);
   run(`git push ${deploy.remote} main`);
   run(`git push ${PRIMARY.remote} ${targetVersion}`);
   run(`git push ${deploy.remote} ${targetVersion}`);
-
-  console.log(`8. Creating GitHub release on ${PRIMARY.repo}...`);
   try {
-    ghAs(
-      PRIMARY.user,
-      `release create ${targetVersion} -R ${PRIMARY.repo} --title "Release ${targetVersion}" --generate-notes`
-    );
-    console.log(
-      `   Created: https://github.com/${PRIMARY.repo}/releases/tag/${targetVersion}`
-    );
-  } catch (err) {
-    console.log(`   Note: ${err.message.split("\n")[0]}`);
-  }
-
-  console.log(`9. Creating GitHub release on ${deploy.repo}...`);
+    ghAs(PRIMARY.user, `release create ${targetVersion} -R ${PRIMARY.repo} --title "Release ${targetVersion}" --generate-notes`);
+  } catch (_err) {}
   try {
-    ghAs(
-      deploy.user,
-      `release create ${targetVersion} -R ${deploy.repo} --title "Release ${targetVersion}" --generate-notes`
-    );
-    console.log(
-      `   Created: https://github.com/${deploy.repo}/releases/tag/${targetVersion}`
-    );
-  } catch (err) {
-    console.log(`   Note: ${err.message.split("\n")[0]}`);
-  }
+    ghAs(deploy.user, `release create ${targetVersion} -R ${deploy.repo} --title "Release ${targetVersion}" --generate-notes`);
+  } catch (_err) {}
 
   ensureGhUser(PRIMARY.user);
-
-  console.log("10. Syncing dev back with main...");
   run("git checkout dev");
   run(`git pull ${PRIMARY.remote} dev`);
   run("git merge main -m 'Merge main into dev after release'");
@@ -333,50 +224,29 @@ function release(versionArg, bumpType = "patch") {
   run(`git push ${deploy.remote} dev`);
 
   verifySyncStatus();
-  console.log(`\nRelease ${targetVersion} completed.`);
 }
 
 function mergeFeature(branchName) {
   if (!branchName) {
-    throw new Error(
-      "Usage: node scripts/pipeline.mjs merge-feature <branch-name>"
-    );
+    throw new Error("Usage: node scripts/pipeline.mjs merge-feature <branch-name>");
   }
 
   checkCleanTree();
   const deploy = ensureRemotes();
-  console.log(`\nMerging feature branch "${branchName}" into dev...`);
-
-  console.log("1. Pushing branch to primary + deploy...");
   run(`git push ${PRIMARY.remote} ${branchName}`);
   run(`git push ${deploy.remote} ${branchName}`);
-
-  console.log(`2. Creating PR against dev on ${PRIMARY.repo}...`);
-  const commitMsg = run(`git log -1 --pretty=%B ${branchName}`)
-    .trim()
-    .split("\n")[0];
+  const commitMsg = run(`git log -1 --pretty=%B ${branchName}`).trim().split("\n")[0];
   const prTitle = commitMsg || `Merge ${branchName} into dev`;
 
   try {
-    const prUrl = ghAs(
-      PRIMARY.user,
-      `pr create -R ${PRIMARY.repo} --base dev --head ${branchName} --title "${prTitle}" --body "${prTitle}"`
-    );
-    console.log(`   PR created: ${prUrl}`);
-  } catch (err) {
-    console.log(`   Note: ${err.message.split("\n")[0]}`);
-  }
-
-  console.log("3. Merging PR into dev...");
+    const _prUrl = ghAs(PRIMARY.user, `pr create -R ${PRIMARY.repo} --base dev --head ${branchName} --title "${prTitle}" --body "${prTitle}"`);
+  } catch (_err) {}
   ghAs(PRIMARY.user, `pr merge ${branchName} -R ${PRIMARY.repo} --merge`);
-
-  console.log("4. Syncing local dev and remotes...");
   run("git checkout dev");
   run(`git pull ${PRIMARY.remote} dev`);
   run(`git push ${deploy.remote} dev`);
 
   verifySyncStatus();
-  console.log(`\nFeature branch "${branchName}" merged into dev.`);
 }
 
 function hotfix(branchName) {
@@ -386,90 +256,47 @@ function hotfix(branchName) {
 
   checkCleanTree();
   const deploy = ensureRemotes();
-  console.log(`\nProcessing hotfix "${branchName}"...`);
 
   const currentVersion = getLatestSemver();
   const nextVersion = bumpVersion(currentVersion, "patch");
-
-  console.log("1. Pushing hotfix branch to primary + deploy...");
   run(`git push ${PRIMARY.remote} ${branchName}`);
   run(`git push ${deploy.remote} ${branchName}`);
 
-  const commitMsg = run(`git log -1 --pretty=%B ${branchName}`)
-    .trim()
-    .split("\n")[0];
-  const hotfixTitle = commitMsg.startsWith("Hotfix")
-    ? commitMsg
-    : `Hotfix ${commitMsg}`;
-
-  console.log("2. Opening and merging hotfix PR against main...");
-  ghAs(
-    PRIMARY.user,
-    `pr create -R ${PRIMARY.repo} --base main --head ${branchName} --title "Release ${nextVersion}" --body "${hotfixTitle}"`
-  );
+  const commitMsg = run(`git log -1 --pretty=%B ${branchName}`).trim().split("\n")[0];
+  const hotfixTitle = commitMsg.startsWith("Hotfix") ? commitMsg : `Hotfix ${commitMsg}`;
+  ghAs(PRIMARY.user, `pr create -R ${PRIMARY.repo} --base main --head ${branchName} --title "Release ${nextVersion}" --body "${hotfixTitle}"`);
   ghAs(PRIMARY.user, `pr merge ${branchName} -R ${PRIMARY.repo} --merge`);
-
-  console.log("3. Opening and merging hotfix PR against dev...");
-  ghAs(
-    PRIMARY.user,
-    `pr create -R ${PRIMARY.repo} --base dev --head ${branchName} --title "${hotfixTitle}" --body "${hotfixTitle}"`
-  );
+  ghAs(PRIMARY.user, `pr create -R ${PRIMARY.repo} --base dev --head ${branchName} --title "${hotfixTitle}" --body "${hotfixTitle}"`);
   ghAs(PRIMARY.user, `pr merge ${branchName} -R ${PRIMARY.repo} --merge`);
-
-  console.log("4. Tagging release and pushing to primary + deploy...");
   run("git checkout main");
   run(`git pull ${PRIMARY.remote} main`);
 
-  run(
-    `git commit --allow-empty -m "Hotfix release ${nextVersion}"`,
-    authorEnvForDeploy(deploy)
-  );
+  run(`git commit --allow-empty -m "Hotfix release ${nextVersion}"`, authorEnvForDeploy(deploy));
 
   run(`git tag ${nextVersion}`);
   run(`git push ${PRIMARY.remote} main`);
   run(`git push ${deploy.remote} main`);
   run(`git push ${PRIMARY.remote} ${nextVersion}`);
   run(`git push ${deploy.remote} ${nextVersion}`);
-
-  console.log("5. Creating GitHub releases on both repositories...");
-  ghAs(
-    PRIMARY.user,
-    `release create ${nextVersion} -R ${PRIMARY.repo} --title "Release ${nextVersion}" --generate-notes`
-  );
-  ghAs(
-    deploy.user,
-    `release create ${nextVersion} -R ${deploy.repo} --title "Release ${nextVersion}" --generate-notes`
-  );
+  ghAs(PRIMARY.user, `release create ${nextVersion} -R ${PRIMARY.repo} --title "Release ${nextVersion}" --generate-notes`);
+  ghAs(deploy.user, `release create ${nextVersion} -R ${deploy.repo} --title "Release ${nextVersion}" --generate-notes`);
   ensureGhUser(PRIMARY.user);
-
-  console.log("6. Updating local dev...");
   run("git checkout dev");
   run(`git pull ${PRIMARY.remote} dev`);
   run(`git push ${deploy.remote} dev`);
 
   verifySyncStatus();
-  console.log(`\nHotfix release ${nextVersion} completed.`);
 }
 
 function setDeploy(profileKey) {
   if (!profileKey) {
-    const active = resolveActiveDeployKey();
-    const deploy = getActiveDeployProfile();
-    console.log(`Active deploy profile: ${active}`);
-    console.log(`  remote: ${deploy.remote}`);
-    console.log(`  repo:   ${deploy.repo}`);
-    console.log(`  user:   ${deploy.user}`);
-    console.log(`  author: ${deploy.authorName} <${deploy.authorEmail}>`);
-    console.log(`\nAvailable: ${listDeployProfiles().join(", ")}`);
-    console.log("Switch with: npm run pipeline -- set-deploy <profile>");
+    const _active = resolveActiveDeployKey();
+    const _deploy = getActiveDeployProfile();
     return;
   }
 
-  const deploy = setActiveDeployProfile(profileKey);
+  const _deploy = setActiveDeployProfile(profileKey);
   ensureRemotes();
-  console.log(`\nActive deploy profile set to "${deploy.key}"`);
-  console.log(`   ${deploy.remote} -> ${deploy.sshUrl}`);
-  console.log(`   Release author -> ${deploy.authorName} <${deploy.authorEmail}>`);
 }
 
 function main() {
@@ -488,9 +315,7 @@ function main() {
         setDeploy(args[1]);
         break;
       case "release": {
-        const typeFlag = args.find(
-          (a) => a === "--minor" || a === "--major" || a === "--patch"
-        );
+        const typeFlag = args.find((a) => a === "--minor" || a === "--major" || a === "--patch");
         const bumpType = typeFlag ? typeFlag.slice(2) : "patch";
         const explicitVer = args.find((a) => /^v?\d+\.\d+\.\d+$/.test(a));
         release(explicitVer, bumpType);
@@ -503,28 +328,6 @@ function main() {
         hotfix(args[1]);
         break;
       default:
-        console.log(`
-QanoonMate client pipeline
-
-Primary is always ${PRIMARY.repo}.
-Deploy remote follows the active profile.
-
-Usage:
-  node scripts/pipeline.mjs status               Verify sync (primary + active deploy)
-  node scripts/pipeline.mjs sync                 Push all branches/tags to primary + deploy
-  node scripts/pipeline.mjs set-deploy           Show active deploy profile
-  node scripts/pipeline.mjs set-deploy <name>    Toggle deploy profile (${listDeployProfiles().join(" | ")})
-  node scripts/pipeline.mjs merge-feature <br>   Merge feature branch into dev
-  node scripts/pipeline.mjs release              Send patch release
-  node scripts/pipeline.mjs release --minor      Send minor release
-  node scripts/pipeline.mjs release --major      Send major release
-  node scripts/pipeline.mjs release v1.2.3       Send specific semver release
-  node scripts/pipeline.mjs hotfix <br>          Hotfix pipeline (main + dev + release)
-
-Env override: QANOONMATE_DEPLOY_PROFILE=${listDeployProfiles().join("|")}
-
-npm scripts: pipeline, pipeline:status, pipeline:sync, release, release:patch, release:minor
-`);
         break;
     }
   } catch (err) {

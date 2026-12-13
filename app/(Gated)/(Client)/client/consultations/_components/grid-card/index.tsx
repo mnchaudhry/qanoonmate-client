@@ -1,19 +1,19 @@
 "use client";
 
 import { format } from "date-fns";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Calendar, CalendarClock, Clock, CreditCard, FileText, MessageSquare, RotateCcw, Tag, Video, XCircle } from "lucide-react";
+import Link from "next/link";
+import { useDispatch } from "react-redux";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Calendar, Clock, Tag, XCircle, MessageSquare, RotateCcw, CalendarClock, FileText, Video, CreditCard } from "lucide-react";
-import { ILawyer } from "@/store/types/lawyer.types";
-import { ConsultationStatus, CancellationReason } from "@/lib/enums";
-import Link from "next/link";
-import { IConsultation } from "@/store/types/consultation.types";
-import { useDispatch } from "react-redux";
-import { AppDispatch } from "@/store/store";
-import { cancelConsultation } from "@/store/reducers/consultation-slice";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { CancellationReason, ConsultationStatus } from "@/lib/enums";
+import { cancelConsultation } from "@/store/reducers/consultation-slice";
+import type { AppDispatch } from "@/store/store";
+import type { IConsultation } from "@/store/types/consultation.types";
+import type { ILawyer } from "@/store/types/lawyer.types";
 
 interface ConsultationCardGridProps {
   consultation: IConsultation;
@@ -22,19 +22,47 @@ interface ConsultationCardGridProps {
 function getStatusBadge(status: ConsultationStatus) {
   switch (status) {
     case ConsultationStatus.SCHEDULED:
-      return <Badge variant="outline" className="bg-green-100 text-green-800 border-green-200">Confirmed</Badge>;
+      return (
+        <Badge variant="outline" className="bg-green-100 text-green-800 border-green-200">
+          Confirmed
+        </Badge>
+      );
     case ConsultationStatus.COMPLETED:
-      return <Badge variant="outline" className="bg-blue-100 text-blue-800 border-blue-200">Completed</Badge>;
+      return (
+        <Badge variant="outline" className="bg-blue-100 text-blue-800 border-blue-200">
+          Completed
+        </Badge>
+      );
     case ConsultationStatus.CANCELLED:
-      return <Badge variant="outline" className="bg-red-100 text-red-800 border-red-200">Cancelled</Badge>;
+      return (
+        <Badge variant="outline" className="bg-red-100 text-red-800 border-red-200">
+          Cancelled
+        </Badge>
+      );
     case ConsultationStatus.RESCHEDULED:
-      return <Badge variant="outline" className="bg-yellow-100 text-yellow-800 border-yellow-200">Rescheduled</Badge>;
+      return (
+        <Badge variant="outline" className="bg-yellow-100 text-yellow-800 border-yellow-200">
+          Rescheduled
+        </Badge>
+      );
     case ConsultationStatus.PENDING:
-      return <Badge variant="outline" className="bg-gray-100 text-gray-800 border-gray-200">Pending</Badge>;
+      return (
+        <Badge variant="outline" className="bg-gray-100 text-gray-800 border-gray-200">
+          Pending
+        </Badge>
+      );
     case ConsultationStatus.IN_PROGRESS:
-      return <Badge variant="outline" className="bg-blue-100 text-blue-800 border-blue-200">In Progress</Badge>;
+      return (
+        <Badge variant="outline" className="bg-blue-100 text-blue-800 border-blue-200">
+          In Progress
+        </Badge>
+      );
     case ConsultationStatus.NO_SHOW:
-      return <Badge variant="outline" className="bg-red-100 text-red-800 border-red-200">No Show</Badge>;
+      return (
+        <Badge variant="outline" className="bg-red-100 text-red-800 border-red-200">
+          No Show
+        </Badge>
+      );
     default:
       return <Badge variant="outline">Unknown</Badge>;
   }
@@ -45,10 +73,7 @@ const ConsultationCardGrid = ({ consultation }: ConsultationCardGridProps) => {
 
   const handleCancel = () => {
     if (confirm("Are you sure you want to cancel this consultation?")) {
-      dispatch(cancelConsultation({
-        id: consultation._id,
-        request: { reason: CancellationReason.CLIENT_REQUEST },
-      }));
+      dispatch(cancelConsultation({ id: consultation._id, request: { reason: CancellationReason.CLIENT_REQUEST } }));
     }
   };
 
@@ -56,9 +81,7 @@ const ConsultationCardGrid = ({ consultation }: ConsultationCardGridProps) => {
     <Card className="flex flex-col border border-border bg-background rounded-lg shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden h-full">
       {/* Header with Status Badge */}
       <div className="relative">
-        <div className="absolute top-3 right-3 z-10">
-          {getStatusBadge(consultation.status)}
-        </div>
+        <div className="absolute top-3 right-3 z-10">{getStatusBadge(consultation.status)}</div>
       </div>
 
       <CardContent className="flex-1 p-5 space-y-4">
@@ -93,9 +116,7 @@ const ConsultationCardGrid = ({ consultation }: ConsultationCardGridProps) => {
               <Calendar className="h-4 w-4 text-primary" />
               <span className="text-xs">Date</span>
             </div>
-            <span className="font-medium text-foreground">
-              {consultation.scheduledDate ? format(new Date(consultation.scheduledDate), "dd MMM") : "N/A"}
-            </span>
+            <span className="font-medium text-foreground">{consultation.scheduledDate ? format(new Date(consultation.scheduledDate), "dd MMM") : "N/A"}</span>
           </div>
 
           <div className="flex items-center justify-between text-sm">
@@ -133,9 +154,7 @@ const ConsultationCardGrid = ({ consultation }: ConsultationCardGridProps) => {
         {/* Description */}
         {consultation.description && (
           <div className="pt-2">
-            <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-              {consultation.description}
-            </p>
+            <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">{consultation.description}</p>
           </div>
         )}
 
@@ -188,12 +207,7 @@ const ConsultationCardGrid = ({ consultation }: ConsultationCardGridProps) => {
                 <CalendarClock className="h-4 w-4 mr-1" />
                 Reschedule
               </Button>
-              <Button
-                size="sm"
-                variant="outline"
-                className="text-destructive border-destructive hover:bg-destructive/10 hover:text-destructive"
-                onClick={handleCancel}
-              >
+              <Button size="sm" variant="outline" className="text-destructive border-destructive hover:bg-destructive/10 hover:text-destructive" onClick={handleCancel}>
                 <XCircle className="h-4 w-4 mr-1" />
                 Cancel
               </Button>
@@ -255,4 +269,4 @@ const ConsultationCardGrid = ({ consultation }: ConsultationCardGridProps) => {
   );
 };
 
-export default ConsultationCardGrid; 
+export default ConsultationCardGrid;

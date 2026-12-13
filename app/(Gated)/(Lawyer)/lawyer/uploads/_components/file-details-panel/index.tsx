@@ -1,24 +1,12 @@
-import React from "react";
-import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Calendar, Download, Edit, Eye, File, FileText, Folder, Globe, Lock, Share, Tag, Trash2, User } from "lucide-react";
+import type React from "react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import {
-  File,
-  Folder,
-  Download,
-  Eye,
-  Trash2,
-  Share,
-  Calendar,
-  User,
-  Tag,
-  FileText,
-  Lock,
-  Globe,
-  Edit,
-} from "lucide-react";
-import { FileItem } from "../../page";
+import type { FileItem } from "../../page";
+import { listKey } from "@/utils/list-key";
+
 
 interface FileDetailsPanelProps {
   file: FileItem;
@@ -30,16 +18,7 @@ interface FileDetailsPanelProps {
   onEditMetadata?: (file: FileItem) => void;
 }
 
-const FileDetailsPanel: React.FC<FileDetailsPanelProps> = ({
-  file,
-  formatFileSize,
-  onDelete,
-  onDownload,
-  onView,
-  onShare,
-  onEditMetadata,
-}) => {
-  //////////////////////////////////////////////// FUNCTIONS //////////////////////////////////////////////////////
+const FileDetailsPanel: React.FC<FileDetailsPanelProps> = ({ file, formatFileSize, onDelete, onDownload, onView, onShare, onEditMetadata }) => {
   const getFileIcon = (file: FileItem) => {
     if (file.type === "folder") {
       return <Folder className="w-12 h-12 text-primary" />;
@@ -76,19 +55,13 @@ const FileDetailsPanel: React.FC<FileDetailsPanelProps> = ({
     switch (uploadedBy) {
       case "client":
         return (
-          <Badge
-            variant="secondary"
-            className="bg-accent text-accent-foreground"
-          >
+          <Badge variant="secondary" className="bg-accent text-accent-foreground">
             Client
           </Badge>
         );
       case "lawyer":
         return (
-          <Badge
-            variant="secondary"
-            className="bg-primary text-primary-foreground"
-          >
+          <Badge variant="secondary" className="bg-primary text-primary-foreground">
             Lawyer
           </Badge>
         );
@@ -107,10 +80,7 @@ const FileDetailsPanel: React.FC<FileDetailsPanelProps> = ({
     switch (visibility) {
       case "client":
         return (
-          <Badge
-            variant="outline"
-            className="text-accent-foreground border-accent"
-          >
+          <Badge variant="outline" className="text-accent-foreground border-accent">
             Client Shared
           </Badge>
         );
@@ -122,10 +92,7 @@ const FileDetailsPanel: React.FC<FileDetailsPanelProps> = ({
         );
       case "private":
         return (
-          <Badge
-            variant="outline"
-            className="text-muted-foreground border-muted"
-          >
+          <Badge variant="outline" className="text-muted-foreground border-muted">
             Private
           </Badge>
         );
@@ -135,13 +102,7 @@ const FileDetailsPanel: React.FC<FileDetailsPanelProps> = ({
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    return new Date(dateString).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" });
   };
 
   const handleAction = (action: string) => {
@@ -169,7 +130,6 @@ const FileDetailsPanel: React.FC<FileDetailsPanelProps> = ({
     }
   };
 
-  //////////////////////////////////////////////// RENDER //////////////////////////////////////////////////////
   return (
     <div className="h-full flex flex-col">
       {/* Header */}
@@ -178,9 +138,7 @@ const FileDetailsPanel: React.FC<FileDetailsPanelProps> = ({
           {getFileIcon(file)}
           <div className="flex-1 min-w-0">
             <div className="font-semibold text-lg truncate">{file.name}</div>
-            <div className="text-sm text-muted-foreground font-normal truncate">
-              {file.path}
-            </div>
+            <div className="text-sm text-muted-foreground font-normal truncate">{file.path}</div>
           </div>
         </CardTitle>
       </CardHeader>
@@ -193,40 +151,24 @@ const FileDetailsPanel: React.FC<FileDetailsPanelProps> = ({
               <Eye className="w-4 h-4 mr-2" />
               Open
             </Button>
-            <Button
-              onClick={() => handleAction("download")}
-              variant="outline"
-              className="flex-1"
-            >
+            <Button onClick={() => handleAction("download")} variant="outline" className="flex-1">
               <Download className="w-4 h-4 mr-2" />
               Download
             </Button>
           </div>
           <div className="flex gap-3">
-            <Button
-              onClick={() => handleAction("share")}
-              variant="outline"
-              className="flex-1"
-            >
+            <Button onClick={() => handleAction("share")} variant="outline" className="flex-1">
               <Share className="w-4 h-4 mr-2" />
               Share
             </Button>
             {file.type === "file" && onEditMetadata && (
-              <Button
-                onClick={() => onEditMetadata(file)}
-                variant="outline"
-                className="flex-1"
-              >
+              <Button onClick={() => onEditMetadata(file)} variant="outline" className="flex-1">
                 <Edit className="w-4 h-4 mr-2" />
                 Edit
               </Button>
             )}
           </div>
-          <Button
-            onClick={() => handleAction("delete")}
-            variant="outline"
-            className="w-full text-destructive"
-          >
+          <Button onClick={() => handleAction("delete")} variant="outline" className="w-full text-destructive">
             <Trash2 className="w-4 h-4 mr-2" />
             Delete
           </Button>
@@ -236,18 +178,14 @@ const FileDetailsPanel: React.FC<FileDetailsPanelProps> = ({
 
         {/* File Details */}
         <div className="space-y-4">
-          <h4 className="font-semibold text-sm text-muted-foreground uppercase tracking-wide">
-            File Information
-          </h4>
+          <h4 className="font-semibold text-sm text-muted-foreground uppercase tracking-wide">File Information</h4>
 
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <Calendar className="w-5 h-5 text-muted-foreground flex-shrink-0" />
               <div className="flex-1 min-w-0">
                 <div className="text-sm font-medium">Uploaded</div>
-                <div className="text-sm text-muted-foreground">
-                  {formatDate(file.uploadedAt)}
-                </div>
+                <div className="text-sm text-muted-foreground">{formatDate(file.uploadedAt)}</div>
               </div>
             </div>
 
@@ -264,9 +202,7 @@ const FileDetailsPanel: React.FC<FileDetailsPanelProps> = ({
                 <FileText className="w-5 h-5 text-muted-foreground flex-shrink-0" />
                 <div className="flex-1 min-w-0">
                   <div className="text-sm font-medium">Size</div>
-                  <div className="text-sm text-muted-foreground">
-                    {formatFileSize(file.size)}
-                  </div>
+                  <div className="text-sm text-muted-foreground">{formatFileSize(file.size)}</div>
                 </div>
               </div>
             )}
@@ -275,9 +211,7 @@ const FileDetailsPanel: React.FC<FileDetailsPanelProps> = ({
               {getVisibilityIcon(file.visibility)}
               <div className="flex-1 min-w-0">
                 <div className="text-sm font-medium">Visibility</div>
-                <div className="mt-1">
-                  {getVisibilityBadge(file.visibility)}
-                </div>
+                <div className="mt-1">{getVisibilityBadge(file.visibility)}</div>
               </div>
             </div>
           </div>
@@ -290,13 +224,11 @@ const FileDetailsPanel: React.FC<FileDetailsPanelProps> = ({
             <div className="space-y-3">
               <div className="flex items-center gap-2">
                 <Tag className="w-5 h-5 text-muted-foreground" />
-                <span className="font-semibold text-sm text-muted-foreground uppercase tracking-wide">
-                  Tags
-                </span>
+                <span className="font-semibold text-sm text-muted-foreground uppercase tracking-wide">Tags</span>
               </div>
               <div className="flex flex-wrap gap-2">
-                {file.tags.map((tag, index) => (
-                  <Badge key={index} variant="secondary" className="text-xs">
+                {file.tags.map((tag) => (
+                  <Badge key={listKey(tag)} variant="secondary" className="text-xs">
                     {tag}
                   </Badge>
                 ))}
@@ -312,14 +244,10 @@ const FileDetailsPanel: React.FC<FileDetailsPanelProps> = ({
             <div className="space-y-3">
               <div className="flex items-center gap-2">
                 <FileText className="w-5 h-5 text-muted-foreground" />
-                <span className="font-semibold text-sm text-muted-foreground uppercase tracking-wide">
-                  Notes
-                </span>
+                <span className="font-semibold text-sm text-muted-foreground uppercase tracking-wide">Notes</span>
               </div>
               <div className="bg-muted/30 p-4 rounded-lg">
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {file.notes}
-                </p>
+                <p className="text-sm text-muted-foreground leading-relaxed">{file.notes}</p>
               </div>
             </div>
           </>

@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import { User, Camera, X, Upload, Image as ImageIcon } from "lucide-react";
-import { toast } from "react-hot-toast";
+import { Camera, Image as ImageIcon, Upload, User, X } from "lucide-react";
 import Image from "next/image";
-import { IUser as UserType } from "@/store/types/user.types";
+import { useEffect, useRef, useState } from "react";
+import { toast } from "react-hot-toast";
+import { Button } from "@/components/ui/button";
+import type { IUser as UserType } from "@/store/types/user.types";
 
 interface ProfilePhotoProps {
   user: UserType | null;
@@ -52,14 +52,14 @@ export default function ProfilePhoto({ user, onPhotoUpdate }: ProfilePhotoProps)
     setDragActive(false);
 
     const files = e.dataTransfer.files;
-    if (files && files[0]) {
+    if (files?.[0]) {
       await processFile(files[0]);
     }
   };
 
   const processFile = async (file: File) => {
     // Validate file type
-    const validTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+    const validTypes = ["image/jpeg", "image/png", "image/gif", "image/webp"];
     if (!validTypes.includes(file.type)) {
       toast.error("Please select a valid image file (JPEG, PNG, GIF, or WebP)");
       return;
@@ -124,18 +124,13 @@ export default function ProfilePhoto({ user, onPhotoUpdate }: ProfilePhotoProps)
       {/* Profile Picture */}
       <div className="relative w-40 h-40 mb-6">
         {profileImage ? (
-          <Image
-            src={profileImage}
-            alt="Profile"
-            fill
-            className="rounded-full object-cover border-4 border-slate-200 shadow-lg"
-          />
+          <Image src={profileImage} alt="Profile" fill className="rounded-full object-cover border-4 border-slate-200 shadow-lg" />
         ) : (
           <div className="w-full h-full rounded-full bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center border-4 border-slate-200">
             <User className="h-20 w-20 text-slate-400" />
           </div>
         )}
-        
+
         {/* Upload Button Overlay */}
         <Button
           size="sm"
@@ -150,56 +145,33 @@ export default function ProfilePhoto({ user, onPhotoUpdate }: ProfilePhotoProps)
 
       {/* Upload/Remove Buttons */}
       <div className="flex flex-col sm:flex-row gap-3 w-full">
-        <Button
-          onClick={handleUploadClick}
-          disabled={isUploading}
-          className="flex items-center gap-2 w-full sm:w-auto"
-          variant="default"
-        >
+        <Button onClick={handleUploadClick} disabled={isUploading} className="flex items-center gap-2 w-full sm:w-auto" variant="default">
           <Upload className="h-4 w-4" />
           {isUploading ? "Uploading..." : "Upload New Photo"}
         </Button>
 
-        <Button
-          onClick={handleRemovePhoto}
-          variant="outline"
-          disabled={isUploading || !profileImage}
-          className="flex items-center gap-2 w-full sm:w-auto"
-        >
+        <Button onClick={handleRemovePhoto} variant="outline" disabled={isUploading || !profileImage} className="flex items-center gap-2 w-full sm:w-auto">
           <X className="h-4 w-4" />
           Remove Photo
         </Button>
       </div>
 
       {/* Drag & Drop Zone */}
-      <div
-        className={`mt-4 w-full p-4 border-2 border-dashed rounded-lg text-center transition-colors ${
-          dragActive 
-            ? 'border-blue-400 bg-blue-50' 
-            : 'border-slate-200 hover:border-slate-300'
-        }`}
+      <section
+        aria-label="Profile photo"
+        className={`mt-4 w-full p-4 border-2 border-dashed rounded-lg text-center transition-colors ${dragActive ? "border-blue-400 bg-blue-50" : "border-slate-200 hover:border-slate-300"}`}
         onDragEnter={handleDrag}
         onDragLeave={handleDrag}
         onDragOver={handleDrag}
         onDrop={handleDrop}
       >
         <ImageIcon className="w-8 h-8 text-slate-400 mx-auto mb-2" />
-        <p className="text-sm text-slate-600 mb-1">
-          Drag and drop an image here, or click to browse
-        </p>
-        <p className="text-xs text-slate-500">
-          Supports JPEG, PNG, GIF, WebP up to 5MB
-        </p>
-      </div>
+        <p className="text-sm text-slate-600 mb-1">Drag and drop an image here, or click to browse</p>
+        <p className="text-xs text-slate-500">Supports JPEG, PNG, GIF, WebP up to 5MB</p>
+      </section>
 
       {/* File Input */}
-      <input
-        type="file"
-        ref={fileInputRef}
-        onChange={handleFileChange}
-        accept="image/jpeg,image/png,image/gif,image/webp"
-        className="hidden"
-      />
+      <input type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/jpeg,image/png,image/gif,image/webp" className="hidden" />
 
       {/* Photo Guidelines */}
       <div className="mt-6 w-full p-4 bg-slate-50 rounded-lg">

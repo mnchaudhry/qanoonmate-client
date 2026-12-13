@@ -1,148 +1,135 @@
-"use client"
+"use client";
 
-import { useEffect, useState } from "react"
-import { useAppDispatch, useAppSelector } from "@/store/store"
-import { getMyConsultations } from "@/store/reducers/consultation-slice"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Skeleton } from "@/components/ui/skeleton"
-import { ChevronRight, Clock, CheckCircle, AlertCircle, XCircle, Play, Check, Eye, Video } from "lucide-react"
-import { ConsultationStatus } from "@/lib/enums"
-import Link from "next/link"
-import { IUser } from "@/store/types/user.types"
-import { IConsultation } from "@/store/types/consultation.types"
-import { formatConsultationDate } from "@/lib/utils"
-import { useRouter } from "next/navigation"
+import { AlertCircle, Check, CheckCircle, ChevronRight, Clock, Eye, Play, Video, XCircle } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ConsultationStatus } from "@/lib/enums";
+import { formatConsultationDate } from "@/lib/utils";
+import { getMyConsultations } from "@/store/reducers/consultation-slice";
+import { useAppDispatch, useAppSelector } from "@/store/store";
+import type { IConsultation } from "@/store/types/consultation.types";
+import type { IUser } from "@/store/types/user.types";
 
 const getStatusColor = (status: ConsultationStatus) => {
   switch (status) {
-    case ConsultationStatus.SCHEDULED: return "bg-primary/10 text-primary border-primary/20"
-    case ConsultationStatus.COMPLETED: return "bg-emerald-50 text-emerald-700 border-emerald-200"
-    case ConsultationStatus.PENDING: return "bg-amber-50 text-amber-700 border-amber-200"
-    case ConsultationStatus.IN_PROGRESS: return "bg-purple-50 text-purple-700 border-purple-200"
-    case ConsultationStatus.CANCELLED: return "bg-red-50 text-red-700 border-red-200"
-    default: return "bg-muted text-muted-foreground !border-border"
+    case ConsultationStatus.SCHEDULED:
+      return "bg-primary/10 text-primary border-primary/20";
+    case ConsultationStatus.COMPLETED:
+      return "bg-emerald-50 text-emerald-700 border-emerald-200";
+    case ConsultationStatus.PENDING:
+      return "bg-amber-50 text-amber-700 border-amber-200";
+    case ConsultationStatus.IN_PROGRESS:
+      return "bg-purple-50 text-purple-700 border-purple-200";
+    case ConsultationStatus.CANCELLED:
+      return "bg-red-50 text-red-700 border-red-200";
+    default:
+      return "bg-muted text-muted-foreground !border-border";
   }
-}
+};
 
 const getStatusIcon = (status: ConsultationStatus) => {
   switch (status) {
-    case ConsultationStatus.SCHEDULED: return <Clock className="h-4 w-4" />
-    case ConsultationStatus.COMPLETED: return <CheckCircle className="h-4 w-4" />
-    case ConsultationStatus.PENDING: return <AlertCircle className="h-4 w-4" />
-    case ConsultationStatus.IN_PROGRESS: return <XCircle className="h-4 w-4" />
-    case ConsultationStatus.CANCELLED: return <XCircle className="h-4 w-4" />
-    default: return null
+    case ConsultationStatus.SCHEDULED:
+      return <Clock className="h-4 w-4" />;
+    case ConsultationStatus.COMPLETED:
+      return <CheckCircle className="h-4 w-4" />;
+    case ConsultationStatus.PENDING:
+      return <AlertCircle className="h-4 w-4" />;
+    case ConsultationStatus.IN_PROGRESS:
+      return <XCircle className="h-4 w-4" />;
+    case ConsultationStatus.CANCELLED:
+      return <XCircle className="h-4 w-4" />;
+    default:
+      return null;
   }
-}
+};
 
 const getClientName = (clientId: IUser | string): string => {
-  if (typeof clientId === 'string') return 'Client'
-  return `${clientId.firstname || ''} ${clientId.lastname || ''}`.trim() || 'Client'
-}
+  if (typeof clientId === "string") return "Client";
+  return `${clientId.firstname || ""} ${clientId.lastname || ""}`.trim() || "Client";
+};
 
 const getClientAvatar = (clientId: IUser | string): string | undefined => {
-  if (typeof clientId === 'string') return undefined
-  return clientId.profilePicture
-}
+  if (typeof clientId === "string") return undefined;
+  return clientId.profilePicture;
+};
 
 export default function ConsultationRequests() {
+  const dispatch = useAppDispatch();
+  const router = useRouter();
+  const { consultations, loading: isLoading, error } = useAppSelector((state) => state.consultation);
+  const [actionLoading, setActionLoading] = useState<string | null>(null);
 
-  ////////////////////////////////////////////////////// VARIABLES ////////////////////////////////////////////////////
-  const dispatch = useAppDispatch()
-  const router = useRouter()
-  const { consultations, loading: isLoading, error } = useAppSelector(state => state.consultation)
-  const [actionLoading, setActionLoading] = useState<string | null>(null)
-
-  ////////////////////////////////////////////////////// EFFECTS ////////////////////////////////////////////////////
   useEffect(() => {
-    dispatch(getMyConsultations({ filters: { limit: 4 } }))
-  }, [dispatch])
+    dispatch(getMyConsultations({ filters: { limit: 4 } }));
+  }, [dispatch]);
 
-  ////////////////////////////////////////////////////// FUNCTIONS ////////////////////////////////////////////////////
   const handleAction = async (e: React.MouseEvent, consultationId: string, action: string) => {
-    e.preventDefault()
-    e.stopPropagation()
-    setActionLoading(consultationId)
+    e.preventDefault();
+    e.stopPropagation();
+    setActionLoading(consultationId);
 
     try {
       // Navigate to appropriate page based on action
       switch (action) {
-        case 'start':
-          router.push(`/lawyer/consultations/${consultationId}?action=start`)
-          break
-        case 'complete':
-          router.push(`/lawyer/consultations/${consultationId}?action=complete`)
-          break
-        case 'confirm':
-          router.push(`/lawyer/consultations/${consultationId}?action=confirm`)
-          break
-        case 'join':
-          router.push(`/lawyer/consultations/${consultationId}/meeting`)
-          break
-        case 'view':
-          router.push(`/lawyer/consultations/${consultationId}`)
-          break
+        case "start":
+          router.push(`/lawyer/consultations/${consultationId}?action=start`);
+          break;
+        case "complete":
+          router.push(`/lawyer/consultations/${consultationId}?action=complete`);
+          break;
+        case "confirm":
+          router.push(`/lawyer/consultations/${consultationId}?action=confirm`);
+          break;
+        case "join":
+          router.push(`/lawyer/consultations/${consultationId}/meeting`);
+          break;
+        case "view":
+          router.push(`/lawyer/consultations/${consultationId}`);
+          break;
       }
     } catch (error) {
-      console.error('Action error:', error)
+      console.error("Action error:", error);
     } finally {
-      setActionLoading(null)
+      setActionLoading(null);
     }
-  }
+  };
 
   const getActionButtons = (consultation: IConsultation) => {
-    const buttons = []
+    const buttons = [];
 
     switch (consultation.status) {
       case ConsultationStatus.PENDING:
         buttons.push(
-          <Button
-            key="confirm"
-            size="sm"
-            variant="default"
-            className="h-8 px-3"
-            onClick={(e) => handleAction(e, consultation._id, 'confirm')}
-            disabled={actionLoading === consultation._id}
-          >
+          <Button key="confirm" size="sm" variant="default" className="h-8 px-3" onClick={(e) => handleAction(e, consultation._id, "confirm")} disabled={actionLoading === consultation._id}>
             <CheckCircle className="h-3.5 w-3.5 mr-1.5" />
             Confirm
-          </Button>
-        )
-        break
+          </Button>,
+        );
+        break;
 
       case ConsultationStatus.SCHEDULED:
         buttons.push(
-          <Button
-            key="start"
-            size="sm"
-            variant="default"
-            className="h-8 px-3"
-            onClick={(e) => handleAction(e, consultation._id, 'start')}
-            disabled={actionLoading === consultation._id}
-          >
+          <Button key="start" size="sm" variant="default" className="h-8 px-3" onClick={(e) => handleAction(e, consultation._id, "start")} disabled={actionLoading === consultation._id}>
             <Play className="h-3.5 w-3.5 mr-1.5" />
             Start
-          </Button>
-        )
+          </Button>,
+        );
         if (consultation.meetingLink) {
           buttons.push(
-            <Button
-              key="join"
-              size="sm"
-              variant="outline"
-              className="h-8 px-3"
-              onClick={(e) => handleAction(e, consultation._id, 'join')}
-              disabled={actionLoading === consultation._id}
-            >
+            <Button key="join" size="sm" variant="outline" className="h-8 px-3" onClick={(e) => handleAction(e, consultation._id, "join")} disabled={actionLoading === consultation._id}>
               <Video className="h-3.5 w-3.5 mr-1.5" />
               Join
-            </Button>
-          )
+            </Button>,
+          );
         }
-        break
+        break;
 
       case ConsultationStatus.IN_PROGRESS:
         buttons.push(
@@ -151,52 +138,37 @@ export default function ConsultationRequests() {
             size="sm"
             variant="default"
             className="h-8 px-3 bg-emerald-600 hover:bg-emerald-700"
-            onClick={(e) => handleAction(e, consultation._id, 'complete')}
+            onClick={(e) => handleAction(e, consultation._id, "complete")}
             disabled={actionLoading === consultation._id}
           >
             <Check className="h-3.5 w-3.5 mr-1.5" />
             Complete
-          </Button>
-        )
+          </Button>,
+        );
         if (consultation.meetingLink) {
           buttons.push(
-            <Button
-              key="join"
-              size="sm"
-              variant="outline"
-              className="h-8 px-3"
-              onClick={(e) => handleAction(e, consultation._id, 'join')}
-              disabled={actionLoading === consultation._id}
-            >
+            <Button key="join" size="sm" variant="outline" className="h-8 px-3" onClick={(e) => handleAction(e, consultation._id, "join")} disabled={actionLoading === consultation._id}>
               <Video className="h-3.5 w-3.5 mr-1.5" />
               Rejoin
-            </Button>
-          )
+            </Button>,
+          );
         }
-        break
+        break;
 
       case ConsultationStatus.COMPLETED:
       case ConsultationStatus.CANCELLED:
         buttons.push(
-          <Button
-            key="view"
-            size="sm"
-            variant="outline"
-            className="h-8 px-3"
-            onClick={(e) => handleAction(e, consultation._id, 'view')}
-            disabled={actionLoading === consultation._id}
-          >
+          <Button key="view" size="sm" variant="outline" className="h-8 px-3" onClick={(e) => handleAction(e, consultation._id, "view")} disabled={actionLoading === consultation._id}>
             <Eye className="h-3.5 w-3.5 mr-1.5" />
             View
-          </Button>
-        )
-        break
+          </Button>,
+        );
+        break;
     }
 
-    return buttons
-  }
+    return buttons;
+  };
 
-  ////////////////////////////////////////////////////// RENDER ////////////////////////////////////////////////////
   if (isLoading) {
     return (
       <Card className="border-border h-full">
@@ -233,7 +205,7 @@ export default function ConsultationRequests() {
           </div>
         </CardContent>
       </Card>
-    )
+    );
   }
 
   if (error) {
@@ -247,18 +219,13 @@ export default function ConsultationRequests() {
           <div className="p-8 text-center">
             <AlertCircle className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
             <p className="text-sm text-muted-foreground">Failed to load consultations</p>
-            <Button
-              variant="outline"
-              size="sm"
-              className="mt-4"
-              onClick={() => dispatch(getMyConsultations({ filters: { limit: 4 } }))}
-            >
+            <Button variant="outline" size="sm" className="mt-4" onClick={() => dispatch(getMyConsultations({ filters: { limit: 4 } }))}>
               Try Again
             </Button>
           </div>
         </CardContent>
       </Card>
-    )
+    );
   }
 
   if (!consultations || consultations.length === 0) {
@@ -276,7 +243,7 @@ export default function ConsultationRequests() {
           </div>
         </CardContent>
       </Card>
-    )
+    );
   }
 
   return (
@@ -298,28 +265,25 @@ export default function ConsultationRequests() {
       <CardContent>
         <div className="space-y-4">
           {consultations.slice(0, 4).map((consultation: IConsultation) => {
-            const clientName = getClientName(consultation?.client)
-            const clientAvatar = getClientAvatar(consultation?.client)
-            const actionButtons = getActionButtons(consultation)
+            const clientName = getClientName(consultation?.client);
+            const clientAvatar = getClientAvatar(consultation?.client);
+            const actionButtons = getActionButtons(consultation);
 
             return (
-              <div
-                key={consultation._id}
-                className="flex items-center justify-between p-4 bg-surface rounded-lg hover:bg-surface/80 transition-colors"
-              >
-                <Link
-                  href={`/lawyer/consultations/${consultation._id}`}
-                  className="flex items-center space-x-4 flex-1 min-w-0"
-                >
+              <div key={consultation._id} className="flex items-center justify-between p-4 bg-surface rounded-lg hover:bg-surface/80 transition-colors">
+                <Link href={`/lawyer/consultations/${consultation._id}`} className="flex items-center space-x-4 flex-1 min-w-0">
                   <Avatar className="h-10 w-10 flex-shrink-0">
                     <AvatarImage src={clientAvatar} alt={clientName} />
                     <AvatarFallback className="bg-primary/10 text-primary">
-                      {clientName.split(' ').map((n: string) => n[0]).join('')}
+                      {clientName
+                        .split(" ")
+                        .map((n: string) => n[0])
+                        .join("")}
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex-1 min-w-0">
                     <h4 className="font-medium text-foreground truncate">{clientName}</h4>
-                    <p className="text-sm text-muted-foreground capitalize truncate">{consultation.type.replace('_', ' ')}</p>
+                    <p className="text-sm text-muted-foreground capitalize truncate">{consultation.type.replace("_", " ")}</p>
                     <p className="text-xs text-muted-foreground">{formatConsultationDate(consultation.scheduledDate)}</p>
                   </div>
                 </Link>
@@ -329,24 +293,19 @@ export default function ConsultationRequests() {
                     <div className="flex items-center space-x-2">
                       <Badge className={`${getStatusColor(consultation.status)} whitespace-nowrap`}>
                         {getStatusIcon(consultation.status)}
-                        <span className="ml-1 capitalize">{consultation.status.replace('_', ' ')}</span>
+                        <span className="ml-1 capitalize">{consultation.status.replace("_", " ")}</span>
                       </Badge>
                       <span className="text-sm font-medium text-foreground whitespace-nowrap">PKR {consultation.fee.toLocaleString()}</span>
                     </div>
 
-                    {actionButtons.length > 0 && (
-                      <div className="flex items-center gap-2">
-                        {actionButtons}
-                      </div>
-                    )}
+                    {actionButtons.length > 0 && <div className="flex items-center gap-2">{actionButtons}</div>}
                   </div>
                 </div>
               </div>
-            )
+            );
           })}
         </div>
       </CardContent>
     </Card>
-  )
+  );
 }
-

@@ -1,9 +1,9 @@
-import React from 'react';
-import { Search, X, Loader2 } from 'lucide-react';
-import { LawCategory } from '@/lib/enums';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
+import { Loader2, Search, X } from "lucide-react";
+import type React from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { LawCategory } from "@/lib/enums";
 
 interface DraftSidebarProps {
   search: string;
@@ -21,34 +21,28 @@ interface DraftSidebarProps {
   isSearching?: boolean;
 }
 
-const DraftSidebar: React.FC<DraftSidebarProps> = ({ 
-  search, 
-  onSearch, 
-  category, 
-  onCategory, 
-  format, 
-  onFormat, 
-  isFree, 
-  onIsFree, 
-  sort, 
-  onSort, 
-  hasActiveFilters, 
-  onClearFilters, 
-  isSearching = false
+const DraftSidebar: React.FC<DraftSidebarProps> = ({
+  search,
+  onSearch,
+  category,
+  onCategory,
+  format,
+  onFormat,
+  isFree,
+  onIsFree,
+  sort,
+  onSort,
+  hasActiveFilters,
+  onClearFilters,
+  isSearching = false,
 }) => {
-
   return (
     <aside className="sticky top-24 max-h-[calc(100vh-6rem)] overflow-y-auto space-y-6 p-4 bg-card rounded-xl border shadow-sm">
       {/* Header with Clear Filters */}
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold">Filters</h2>
         {hasActiveFilters && (
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={onClearFilters}
-            className="text-xs text-muted-foreground hover:text-foreground"
-          >
+          <Button variant="ghost" size="sm" onClick={onClearFilters} className="text-xs text-muted-foreground hover:text-foreground">
             <X className="h-3 w-3 mr-1" />
             Clear
           </Button>
@@ -57,20 +51,8 @@ const DraftSidebar: React.FC<DraftSidebarProps> = ({
 
       {/* Search */}
       <div className="relative">
-        <Input
-          type="text"
-          placeholder="Search Drafts..."
-          className="pr-10"
-          value={search}
-          onChange={e => onSearch(e.target.value)}
-        />
-        <span className="absolute right-3 top-2.5 text-muted-foreground">
-          {isSearching ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Search size={16} />
-          )}
-        </span>
+        <Input type="text" placeholder="Search Drafts..." className="pr-10" value={search} onChange={(e) => onSearch(e.target.value)} />
+        <span className="absolute right-3 top-2.5 text-muted-foreground">{isSearching ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search size={16} />}</span>
       </div>
 
       {/* Category Filter */}
@@ -78,18 +60,18 @@ const DraftSidebar: React.FC<DraftSidebarProps> = ({
         <h3 className="text-sm font-semibold uppercase text-muted-foreground mb-2">Category</h3>
         <div className="flex flex-wrap gap-2">
           <button
-            className={`px-3 py-1 text-xs rounded-full border ${category === 'all' ? 'border-foreground text-foreground' : 'border-muted text-muted-foreground'} hover:border-foreground hover:text-foreground transition`}
-            onClick={() => onCategory('all')}
-          >
+            className={`px-3 py-1 text-xs rounded-full border ${category === "all" ? "border-foreground text-foreground" : "border-muted text-muted-foreground"} hover:border-foreground hover:text-foreground transition`}
+            onClick={() => onCategory("all")}
+           type="button">
             All Categories
           </button>
           {Object.values(LawCategory).map((cat) => (
             <button
               key={cat}
-              className={`px-3 py-1 text-xs rounded-full border ${category === cat ? 'border-foreground text-foreground' : 'border-muted text-muted-foreground'} hover:border-foreground hover:text-foreground transition`}
-              onClick={() => onCategory(category === cat ? 'all' : cat)}
-            >
-              {cat.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+              className={`px-3 py-1 text-xs rounded-full border ${category === cat ? "border-foreground text-foreground" : "border-muted text-muted-foreground"} hover:border-foreground hover:text-foreground transition`}
+              onClick={() => onCategory(category === cat ? "all" : cat)}
+             type="button">
+              {cat.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())}
             </button>
           ))}
         </div>
@@ -100,21 +82,21 @@ const DraftSidebar: React.FC<DraftSidebarProps> = ({
         <h3 className="text-sm font-semibold uppercase text-muted-foreground mb-2">Format</h3>
         <div className="flex flex-wrap gap-2">
           <button
-            className={`px-3 py-1 text-xs rounded-full border ${format === 'all' ? 'border-foreground text-foreground' : 'border-muted text-muted-foreground'} hover:border-foreground hover:text-foreground transition`}
-            onClick={() => onFormat('all')}
-          >
+            className={`px-3 py-1 text-xs rounded-full border ${format === "all" ? "border-foreground text-foreground" : "border-muted text-muted-foreground"} hover:border-foreground hover:text-foreground transition`}
+            onClick={() => onFormat("all")}
+           type="button">
             All Formats
           </button>
           <button
-            className={`px-3 py-1 text-xs rounded-full border ${format === 'pdf' ? 'border-foreground text-foreground' : 'border-muted text-muted-foreground'} hover:border-foreground hover:text-foreground transition`}
-            onClick={() => onFormat(format === 'pdf' ? 'all' : 'pdf')}
-          >
+            className={`px-3 py-1 text-xs rounded-full border ${format === "pdf" ? "border-foreground text-foreground" : "border-muted text-muted-foreground"} hover:border-foreground hover:text-foreground transition`}
+            onClick={() => onFormat(format === "pdf" ? "all" : "pdf")}
+           type="button">
             PDF
           </button>
           <button
-            className={`px-3 py-1 text-xs rounded-full border ${format === 'docx' ? 'border-foreground text-foreground' : 'border-muted text-muted-foreground'} hover:border-foreground hover:text-foreground transition`}
-            onClick={() => onFormat(format === 'docx' ? 'all' : 'docx')}
-          >
+            className={`px-3 py-1 text-xs rounded-full border ${format === "docx" ? "border-foreground text-foreground" : "border-muted text-muted-foreground"} hover:border-foreground hover:text-foreground transition`}
+            onClick={() => onFormat(format === "docx" ? "all" : "docx")}
+           type="button">
             DOCX
           </button>
         </div>
@@ -125,21 +107,21 @@ const DraftSidebar: React.FC<DraftSidebarProps> = ({
         <h3 className="text-sm font-semibold uppercase text-muted-foreground mb-2">Access</h3>
         <div className="flex flex-wrap gap-2">
           <button
-            className={`px-3 py-1 text-xs rounded-full border ${isFree === 'all' ? 'border-foreground text-foreground' : 'border-muted text-muted-foreground'} hover:border-foreground hover:text-foreground transition`}
-            onClick={() => onIsFree('all')}
-          >
+            className={`px-3 py-1 text-xs rounded-full border ${isFree === "all" ? "border-foreground text-foreground" : "border-muted text-muted-foreground"} hover:border-foreground hover:text-foreground transition`}
+            onClick={() => onIsFree("all")}
+           type="button">
             All Access
           </button>
           <button
-            className={`px-3 py-1 text-xs rounded-full border ${isFree === 'true' ? 'border-foreground text-foreground' : 'border-muted text-muted-foreground'} hover:border-foreground hover:text-foreground transition`}
-            onClick={() => onIsFree(isFree === 'true' ? 'all' : 'true')}
-          >
+            className={`px-3 py-1 text-xs rounded-full border ${isFree === "true" ? "border-foreground text-foreground" : "border-muted text-muted-foreground"} hover:border-foreground hover:text-foreground transition`}
+            onClick={() => onIsFree(isFree === "true" ? "all" : "true")}
+           type="button">
             Free
           </button>
           <button
-            className={`px-3 py-1 text-xs rounded-full border ${isFree === 'false' ? 'border-foreground text-foreground' : 'border-muted text-muted-foreground'} hover:border-foreground hover:text-foreground transition`}
-            onClick={() => onIsFree(isFree === 'false' ? 'all' : 'false')}
-          >
+            className={`px-3 py-1 text-xs rounded-full border ${isFree === "false" ? "border-foreground text-foreground" : "border-muted text-muted-foreground"} hover:border-foreground hover:text-foreground transition`}
+            onClick={() => onIsFree(isFree === "false" ? "all" : "false")}
+           type="button">
             Premium
           </button>
         </div>
@@ -164,4 +146,4 @@ const DraftSidebar: React.FC<DraftSidebarProps> = ({
   );
 };
 
-export default DraftSidebar; 
+export default DraftSidebar;

@@ -1,8 +1,8 @@
 "use client";
 
-import React from 'react';
-import { Card, CardContent } from '@/components/ui/card';
-import { TrendingUp, ArrowDownLeft } from 'lucide-react';
+import { ArrowDownLeft, TrendingUp } from "lucide-react";
+import type React from "react";
+import { Card, CardContent } from "@/components/ui/card";
 
 interface QuickStatsProps {
   totalPurchased: number;
@@ -18,9 +18,7 @@ export const QuickStats: React.FC<QuickStatsProps> = ({ totalPurchased, totalUse
             <TrendingUp className="h-4 w-4 text-green-500" />
             <span className="text-sm text-muted-foreground">Total Purchased</span>
           </div>
-          <div className="text-2xl font-semibold">
-            {totalPurchased} QC
-          </div>
+          <div className="text-2xl font-semibold">{totalPurchased} QC</div>
         </CardContent>
       </Card>
 
@@ -30,9 +28,7 @@ export const QuickStats: React.FC<QuickStatsProps> = ({ totalPurchased, totalUse
             <ArrowDownLeft className="h-4 w-4 text-red-500" />
             <span className="text-sm text-muted-foreground">Total Used</span>
           </div>
-          <div className="text-2xl font-semibold">
-            {totalUsed} QC
-          </div>
+          <div className="text-2xl font-semibold">{totalUsed} QC</div>
         </CardContent>
       </Card>
     </div>

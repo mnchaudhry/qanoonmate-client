@@ -1,6 +1,6 @@
-import React from "react";
 import { Clock } from "lucide-react";
 import Image from "next/image";
+import type React from "react";
 
 interface NewsCardProps {
   title: string;
@@ -11,11 +11,11 @@ interface NewsCardProps {
   image?: string;
 }
 
-const NewsCard: React.FC<NewsCardProps> = ({
-  title, summary, date, url, source, image
-}) => (
+const NewsCard: React.FC<NewsCardProps> = ({ title, summary, date, url, source, image }) => (
   <a
-    href={url} target="_blank" rel="noopener noreferrer"
+    href={url}
+    target="_blank"
+    rel="noopener noreferrer"
     className="
       block bg-white rounded-lg shadow-md hover:shadow-lg transition
       border border-gray-200 overflow-hidden
@@ -24,16 +24,7 @@ const NewsCard: React.FC<NewsCardProps> = ({
   >
     {image && (
       <div style={{ width: "100%", paddingTop: "56.25%", position: "relative" }}>
-        <Image
-          src={image}
-          alt={title}
-          fill
-          style={{
-            position: "absolute",
-            top: 0, left: 0, width: "100%", height: "100%",
-            objectFit: "cover"
-          }}
-        />
+        <Image src={image} alt={title} fill style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", objectFit: "cover" }} />
       </div>
     )}
     <div style={{ padding: "16px", flex: "1 0 auto" }}>
@@ -47,12 +38,8 @@ const NewsCard: React.FC<NewsCardProps> = ({
           </>
         )}
       </div>
-      <h3 style={{ fontSize: "20px", fontWeight: 600, color: "#111827", margin: "0 0 8px 0", lineHeight: 1.2 }}>
-        {title}
-      </h3>
-      <p style={{ fontSize: "16px", color: "#4b5563", margin: 0, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
-        {summary}
-      </p>
+      <h3 style={{ fontSize: "20px", fontWeight: 600, color: "#111827", margin: "0 0 8px 0", lineHeight: 1.2 }}>{title}</h3>
+      <p style={{ fontSize: "16px", color: "#4b5563", margin: 0, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{summary}</p>
     </div>
   </a>
 );

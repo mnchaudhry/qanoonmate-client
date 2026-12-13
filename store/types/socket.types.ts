@@ -1,11 +1,8 @@
 // ================= SOCKET EVENT TYPES =================
+import type { AgentInputItem } from "@openai/agents";
+import type { ChatParticipant } from "./api.types";
 
-import { AgentInputItem } from "@openai/agents";
-import { ChatParticipant } from "./api";
-
-// ----------- MODEL MODULE -----------
-
-// Client emits
+// ----------- MODEL MODULE ----------- Client emits
 export interface ModelStartChatEmit {
   userId: string | undefined;
   mode?: "chat" | "summarizer" | "drafting";
@@ -44,9 +41,7 @@ export interface ModelError {
   message: string;
 }
 
-// ----------- SUMMARY MODULE -----------
-
-// Client emits
+// ----------- SUMMARY MODULE ----------- Client emits
 export interface SummarySubmitEmit {
   type: "document" | "text" | "url" | "file";
   title: string;
@@ -86,9 +81,7 @@ export interface SummaryAbort {
   summaryId: string;
 }
 
-// ----------- CHAT MODULE -----------
-
-// Client emits
+// ----------- CHAT MODULE ----------- Client emits
 export interface ChatJoinRoomEmit {
   roomId: string;
 }

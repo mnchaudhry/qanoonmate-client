@@ -1,13 +1,13 @@
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Plus, Filter, SortAsc } from 'lucide-react';
-import { useState } from 'react';
+import { Filter, Plus, SortAsc } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
 
 const sortOptions = [
-  { label: 'Newest First', value: 'newest' },
-  { label: 'A-Z', value: 'az' },
-  { label: 'Recently Updated', value: 'updated' },
+  { label: "Newest First", value: "newest" },
+  { label: "A-Z", value: "az" },
+  { label: "Recently Updated", value: "updated" },
 ];
 
 interface DraftsHeaderProps {
@@ -19,11 +19,8 @@ interface DraftsHeaderProps {
   setSort: (s: string) => void;
 }
 export default function DraftsHeader({ search, setSearch, onNew, onFilter, sort, setSort }: DraftsHeaderProps) {
-
-  //////////////////////////////////////////////// STATES //////////////////////////////////////////////////////
   const [sortOpen, setSortOpen] = useState(false);
 
-  //////////////////////////////////////////////// RENDER //////////////////////////////////////////////////////
   return (
     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 w-full">
       {/* Search */}
@@ -31,7 +28,7 @@ export default function DraftsHeader({ search, setSearch, onNew, onFilter, sort,
         <Input
           placeholder="Search Drafts..."
           value={search}
-          onChange={e => setSearch(e.target.value)}
+          onChange={(e) => setSearch(e.target.value)}
           className="h-11 bg-background !border-border text-foreground placeholder-muted-foreground rounded-lg shadow-sm"
         />
       </div>
@@ -55,12 +52,21 @@ export default function DraftsHeader({ search, setSearch, onNew, onFilter, sort,
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            {sortOptions.map(opt => (
-              <DropdownMenuItem key={opt.value} onClick={() => { setSort(opt.value); setSortOpen(false); }} className={sort === opt.value ? 'font-semibold' : ''}>{opt.label}</DropdownMenuItem>
+            {sortOptions.map((opt) => (
+              <DropdownMenuItem
+                key={opt.value}
+                onClick={() => {
+                  setSort(opt.value);
+                  setSortOpen(false);
+                }}
+                className={sort === opt.value ? "font-semibold" : ""}
+              >
+                {opt.label}
+              </DropdownMenuItem>
             ))}
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
     </div>
   );
-} 
+}

@@ -1,25 +1,11 @@
-import React from "react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Download, Edit, Eye, File, Folder, MoreVertical, Share, Trash2 } from "lucide-react";
+import type React from "react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
-  File,
-  Folder,
-  MoreVertical,
-  Download,
-  Eye,
-  Trash2,
-  Share,
-  Edit,
-} from "lucide-react";
-import { FileItem } from "../../page";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import type { FileItem } from "../../page";
 
 interface FileGridViewProps {
   files: FileItem[];
@@ -48,7 +34,6 @@ const FileGridView: React.FC<FileGridViewProps> = ({
   onSelectAll,
   onEditMetadata,
 }) => {
-  //////////////////////////////////////////////// FUNCTIONS //////////////////////////////////////////////////////
   const getFileIcon = (file: FileItem) => {
     if (file.type === "folder") {
       return <Folder className="w-12 h-12 text-primary" />;
@@ -72,28 +57,19 @@ const FileGridView: React.FC<FileGridViewProps> = ({
     switch (uploadedBy) {
       case "client":
         return (
-          <Badge
-            variant="secondary"
-            className="text-xs bg-accent text-accent-foreground"
-          >
+          <Badge variant="secondary" className="text-xs bg-accent text-accent-foreground">
             client
           </Badge>
         );
       case "lawyer":
         return (
-          <Badge
-            variant="secondary"
-            className="text-xs bg-primary text-primary-foreground"
-          >
+          <Badge variant="secondary" className="text-xs bg-primary text-primary-foreground">
             lawyer
           </Badge>
         );
       case "private":
         return (
-          <Badge
-            variant="secondary"
-            className="text-xs bg-muted text-muted-foreground"
-          >
+          <Badge variant="secondary" className="text-xs bg-muted text-muted-foreground">
             private
           </Badge>
         );
@@ -127,11 +103,7 @@ const FileGridView: React.FC<FileGridViewProps> = ({
     }
   };
 
-  const handleFileAction = (
-    action: string,
-    file: FileItem,
-    e?: React.MouseEvent
-  ) => {
+  const handleFileAction = (action: string, file: FileItem, e?: React.MouseEvent) => {
     e?.stopPropagation();
     switch (action) {
       case "open":
@@ -167,18 +139,13 @@ const FileGridView: React.FC<FileGridViewProps> = ({
     }
   };
 
-  //////////////////////////////////////////////// RENDER //////////////////////////////////////////////////////
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6">
       {files.map((file) => (
         <Card
           key={file.id}
           className={`cursor-pointer transition-all duration-200 hover:shadow-lg group border-2 ${
-            selectedFile?.id === file.id
-              ? "border-primary shadow-lg"
-              : selectedFiles.has(file.id)
-              ? "border-primary/50"
-              : "border-border hover:border-primary/50"
+            selectedFile?.id === file.id ? "border-primary shadow-lg" : selectedFiles.has(file.id) ? "border-primary/50" : "border-border hover:border-primary/50"
           }`}
           onClick={() => onFileSelect(file)}
         >
@@ -187,65 +154,38 @@ const FileGridView: React.FC<FileGridViewProps> = ({
               {/* Checkbox and More Menu */}
               <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
                 {onSelectFile && (
-                  <div onClick={(e) => handleCheckboxClick(e, file.id)}>
-                    <Checkbox
-                      checked={selectedFiles.has(file.id)}
-                      onCheckedChange={() => onSelectFile(file.id)}
-                    />
-                  </div>
+                  <button onClick={(e) => handleCheckboxClick(e, file.id)} type="button">
+                    <Checkbox checked={selectedFiles.has(file.id)} onCheckedChange={() => onSelectFile(file.id)} />
+                  </button>
                 )}
                 <DropdownMenu>
-                  <DropdownMenuTrigger
-                    asChild
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="h-8 w-8 p-0 opacity-0 group-hover:opacity-100 transition-opacity ml-auto"
-                    >
+                  <DropdownMenuTrigger asChild onClick={(e) => e.stopPropagation()}>
+                    <Button variant="ghost" size="sm" className="h-8 w-8 p-0 opacity-0 group-hover:opacity-100 transition-opacity ml-auto">
                       <MoreVertical className="w-4 h-4" />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
-                    <DropdownMenuItem
-                      onClick={(e) => handleFileAction("open", file, e as any)}
-                    >
+                    <DropdownMenuItem onClick={(e) => handleFileAction("open", file, e as any)}>
                       <Eye className="w-4 h-4 mr-2" />
                       Open
                     </DropdownMenuItem>
                     {file.type === "file" && (
                       <>
-                        <DropdownMenuItem
-                          onClick={(e) =>
-                            handleFileAction("download", file, e as any)
-                          }
-                        >
+                        <DropdownMenuItem onClick={(e) => handleFileAction("download", file, e as any)}>
                           <Download className="w-4 h-4 mr-2" />
                           Download
                         </DropdownMenuItem>
-                        <DropdownMenuItem
-                          onClick={(e) =>
-                            handleFileAction("edit", file, e as any)
-                          }
-                        >
+                        <DropdownMenuItem onClick={(e) => handleFileAction("edit", file, e as any)}>
                           <Edit className="w-4 h-4 mr-2" />
                           Edit Metadata
                         </DropdownMenuItem>
                       </>
                     )}
-                    <DropdownMenuItem
-                      onClick={(e) => handleFileAction("share", file, e as any)}
-                    >
+                    <DropdownMenuItem onClick={(e) => handleFileAction("share", file, e as any)}>
                       <Share className="w-4 h-4 mr-2" />
                       Share
                     </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onClick={(e) =>
-                        handleFileAction("delete", file, e as any)
-                      }
-                      className="text-destructive"
-                    >
+                    <DropdownMenuItem onClick={(e) => handleFileAction("delete", file, e as any)} className="text-destructive">
                       <Trash2 className="w-4 h-4 mr-2" />
                       Delete
                     </DropdownMenuItem>
@@ -254,20 +194,12 @@ const FileGridView: React.FC<FileGridViewProps> = ({
               </div>
 
               {/* File Icon */}
-              <div className="flex items-center justify-center w-16 h-16 mb-2 mt-4">
-                {getFileIcon(file)}
-              </div>
+              <div className="flex items-center justify-center w-16 h-16 mb-2 mt-4">{getFileIcon(file)}</div>
 
               {/* File Name */}
               <div className="w-full space-y-2">
-                <h3 className="font-semibold text-sm leading-tight line-clamp-2">
-                  {file.name}
-                </h3>
-                {file.type === "file" && file.size && (
-                  <p className="text-xs text-muted-foreground">
-                    {formatFileSize(file.size)}
-                  </p>
-                )}
+                <h3 className="font-semibold text-sm leading-tight line-clamp-2">{file.name}</h3>
+                {file.type === "file" && file.size && <p className="text-xs text-muted-foreground">{formatFileSize(file.size)}</p>}
               </div>
 
               {/* Badges */}
@@ -302,38 +234,24 @@ const FileGridView: React.FC<FileGridViewProps> = ({
                 </Button>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 hover:bg-primary/10"
-                      onClick={(e) => e.stopPropagation()}
-                    >
+                    <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-primary/10" onClick={(e) => e.stopPropagation()}>
                       <MoreVertical className="w-4 h-4" />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
-                    <DropdownMenuItem
-                      onClick={() => handleFileAction("open", file)}
-                    >
+                    <DropdownMenuItem onClick={() => handleFileAction("open", file)}>
                       <Eye className="w-4 h-4 mr-2" />
                       Open
                     </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onClick={() => handleFileAction("download", file)}
-                    >
+                    <DropdownMenuItem onClick={() => handleFileAction("download", file)}>
                       <Download className="w-4 h-4 mr-2" />
                       Download
                     </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onClick={() => handleFileAction("share", file)}
-                    >
+                    <DropdownMenuItem onClick={() => handleFileAction("share", file)}>
                       <Share className="w-4 h-4 mr-2" />
                       Share
                     </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onClick={() => handleFileAction("delete", file)}
-                      className="text-destructive"
-                    >
+                    <DropdownMenuItem onClick={() => handleFileAction("delete", file)} className="text-destructive">
                       <Trash2 className="w-4 h-4 mr-2" />
                       Delete
                     </DropdownMenuItem>

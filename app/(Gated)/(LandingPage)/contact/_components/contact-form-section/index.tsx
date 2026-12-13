@@ -1,43 +1,27 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
-import { Card, CardContent } from '@/components/ui/card';
-import { Checkbox } from '@/components/ui/checkbox';
-import { 
-  Send, 
-  MapPin, 
-  Mail, 
-  Phone, 
-  Clock,
-  CheckCircle,
-  Building2
-} from 'lucide-react';
+import { Building2, CheckCircle, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import type { ContactFormData } from "./contact-form-section.types";
+import { listKey } from "@/utils/list-key";
 
-interface ContactFormData {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-  agreeToTerms: boolean;
-}
+
+
+
 
 export default function ContactFormSection() {
-  const [formData, setFormData] = useState<ContactFormData>({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-    agreeToTerms: false
-  });
+  const [formData, setFormData] = useState<ContactFormData>({ name: "", email: "", subject: "", message: "", agreeToTerms: false });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleInputChange = (field: keyof ContactFormData, value: string | boolean) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -45,60 +29,27 @@ export default function ContactFormSection() {
     setIsSubmitting(true);
 
     // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    await new Promise((resolve) => setTimeout(resolve, 1000));
 
-    console.log('Form submitted:', formData);
-    
     // Reset form
-    setFormData({
-      name: '',
-      email: '',
-      subject: '',
-      message: '',
-      agreeToTerms: false
-    });
-    
+    setFormData({ name: "", email: "", subject: "", message: "", agreeToTerms: false });
+
     setIsSubmitting(false);
   };
 
   const contactInfo = [
-    {
-      icon: MapPin,
-      label: 'Address',
-      value: 'Islamabad, Pakistan',
-      subvalue: 'F-8 Markaz, Islamabad'
-    },
-    {
-      icon: Mail,
-      label: 'Email',
-      value: 'support@trainityhub.com',
-      subvalue: 'hello@trainityhub.com'
-    },
-    {
-      icon: Phone,
-      label: 'Phone',
-      value: '+92-300-1234567',
-      subvalue: '+92-51-1234567'
-    },
-    {
-      icon: Clock,
-      label: 'Hours',
-      value: 'Mon–Fri: 9am–6pm PKT',
-      subvalue: 'Weekend: 10am–4pm PKT'
-    }
+    { icon: MapPin, label: "Address", value: "Islamabad, Pakistan", subvalue: "F-8 Markaz, Islamabad" },
+    { icon: Mail, label: "Email", value: "support@trainityhub.com", subvalue: "hello@trainityhub.com" },
+    { icon: Phone, label: "Phone", value: "+92-300-1234567", subvalue: "+92-51-1234567" },
+    { icon: Clock, label: "Hours", value: "Mon–Fri: 9am–6pm PKT", subvalue: "Weekend: 10am–4pm PKT" },
   ];
 
   return (
     <section className="py-20 bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-4">
-            Send Us a Message
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            We&apos;re here to help you succeed. Reach out to us with any questions, 
-            feedback, or partnership opportunities.
-          </p>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-4">Send Us a Message</h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">We&apos;re here to help you succeed. Reach out to us with any questions, feedback, or partnership opportunities.</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
@@ -117,12 +68,12 @@ export default function ContactFormSection() {
                         type="text"
                         required
                         value={formData.name}
-                        onChange={(e) => handleInputChange('name', e.target.value)}
+                        onChange={(e) => handleInputChange("name", e.target.value)}
                         placeholder="Your full name"
                         className="h-12 border-0 bg-muted/50 focus:bg-background transition-colors"
                       />
                     </div>
-                    
+
                     <div className="space-y-2">
                       <Label htmlFor="email" className="text-sm font-semibold">
                         Email *
@@ -132,7 +83,7 @@ export default function ContactFormSection() {
                         type="email"
                         required
                         value={formData.email}
-                        onChange={(e) => handleInputChange('email', e.target.value)}
+                        onChange={(e) => handleInputChange("email", e.target.value)}
                         placeholder="your@email.com"
                         className="h-12 border-0 bg-muted/50 focus:bg-background transition-colors"
                       />
@@ -148,7 +99,7 @@ export default function ContactFormSection() {
                       type="text"
                       required
                       value={formData.subject}
-                      onChange={(e) => handleInputChange('subject', e.target.value)}
+                      onChange={(e) => handleInputChange("subject", e.target.value)}
                       placeholder="What is this about?"
                       className="h-12 border-0 bg-muted/50 focus:bg-background transition-colors"
                     />
@@ -162,7 +113,7 @@ export default function ContactFormSection() {
                       id="message"
                       required
                       value={formData.message}
-                      onChange={(e) => handleInputChange('message', e.target.value)}
+                      onChange={(e) => handleInputChange("message", e.target.value)}
                       placeholder="Tell us more about your inquiry..."
                       rows={8}
                       className="border-0 bg-muted/50 focus:bg-background transition-colors resize-none"
@@ -170,29 +121,20 @@ export default function ContactFormSection() {
                   </div>
 
                   <div className="flex items-center space-x-2">
-                    <Checkbox
-                      id="terms"
-                      checked={formData.agreeToTerms}
-                      onCheckedChange={(checked) => handleInputChange('agreeToTerms', checked as boolean)}
-                    />
+                    <Checkbox id="terms" checked={formData.agreeToTerms} onCheckedChange={(checked) => handleInputChange("agreeToTerms", checked as boolean)} />
                     <Label htmlFor="terms" className="text-sm text-muted-foreground">
-                      I agree to the{' '}
+                      I agree to the{" "}
                       <a href="/terms-of-services" className="text-primary hover:underline">
                         Terms of Service
-                      </a>{' '}
-                      and{' '}
+                      </a>{" "}
+                      and{" "}
                       <a href="/privacy-policy" className="text-primary hover:underline">
                         Privacy Policy
                       </a>
                     </Label>
                   </div>
 
-                  <Button 
-                    type="submit" 
-                    size="lg" 
-                    disabled={!formData.agreeToTerms || isSubmitting}
-                    className="w-full sm:w-auto h-12 px-8 group"
-                  >
+                  <Button type="submit" size="lg" disabled={!formData.agreeToTerms || isSubmitting} className="w-full sm:w-auto h-12 px-8 group">
                     {isSubmitting ? (
                       <>
                         <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin mr-2" />
@@ -218,29 +160,21 @@ export default function ContactFormSection() {
                   <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
                     <Building2 className="h-5 w-5 text-primary" />
                   </div>
-                  <h3 className="text-lg font-semibold text-foreground">
-                    Contact Information
-                  </h3>
+                  <h3 className="text-lg font-semibold text-foreground">Contact Information</h3>
                 </div>
 
                 <div className="space-y-6">
-                  {contactInfo.map((info, index) => {
+                  {contactInfo.map((info) => {
                     const Icon = info.icon;
                     return (
-                      <div key={index} className="flex items-start gap-3">
+                      <div key={listKey(info)} className="flex items-start gap-3">
                         <div className="w-8 h-8 bg-muted rounded-full flex items-center justify-center flex-shrink-0">
                           <Icon className="h-4 w-4 text-muted-foreground" />
                         </div>
                         <div className="flex-1">
-                          <div className="text-sm font-medium text-muted-foreground mb-1">
-                            {info.label}
-                          </div>
-                          <div className="text-sm font-semibold text-foreground mb-1">
-                            {info.value}
-                          </div>
-                          <div className="text-xs text-muted-foreground">
-                            {info.subvalue}
-                          </div>
+                          <div className="text-sm font-medium text-muted-foreground mb-1">{info.label}</div>
+                          <div className="text-sm font-semibold text-foreground mb-1">{info.value}</div>
+                          <div className="text-xs text-muted-foreground">{info.subvalue}</div>
                         </div>
                       </div>
                     );
@@ -256,13 +190,9 @@ export default function ContactFormSection() {
                   <div className="w-10 h-10 bg-success/10 rounded-full flex items-center justify-center">
                     <CheckCircle className="h-5 w-5 text-success" />
                   </div>
-                  <h3 className="text-lg font-semibold text-foreground">
-                    Quick Response
-                  </h3>
+                  <h3 className="text-lg font-semibold text-foreground">Quick Response</h3>
                 </div>
-                <p className="text-sm text-muted-foreground mb-4">
-                  We typically respond to all inquiries within 24 hours during business days.
-                </p>
+                <p className="text-sm text-muted-foreground mb-4">We typically respond to all inquiries within 24 hours during business days.</p>
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 bg-success rounded-full" />

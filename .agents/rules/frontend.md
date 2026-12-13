@@ -12,14 +12,14 @@ Everything else is a component folder or a plain module.
 
 Enforced by `biome-plugins/module-file-names.js` and Biome `useFilenamingConvention`.
 
-| File | Holds |
-| --- | --- |
-| `index.tsx` | the folder's one component and its own `*Props` type |
-| `use-<name>.ts` | state, effects, mutations, forms, event handlers |
-| `<name>.types.ts` | every other type and interface |
-| `<name>.constants.ts` | module-level lists, maps, and `UPPER_CASE` values |
-| `<name>.utils.ts` | pure helpers |
-| `<name>.ts` | other plain modules |
+| File                  | Holds                                                |
+| --------------------- | ---------------------------------------------------- |
+| `index.tsx`           | the folder's one component and its own `*Props` type |
+| `use-<name>.ts`       | state, effects, mutations, forms, event handlers     |
+| `<name>.types.ts`     | every other type and interface                       |
+| `<name>.constants.ts` | module-level lists, maps, and `UPPER_CASE` values    |
+| `<name>.utils.ts`     | pure helpers                                         |
+| `<name>.ts`           | other plain modules                                  |
 
 - Kebab-case file names.
 - A component is `<name>/index.tsx`, not `name.tsx`. Imports stay `./name`.

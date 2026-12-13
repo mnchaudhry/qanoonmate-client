@@ -1,15 +1,15 @@
 "use client";
 
+import { ArrowRight, Loader2, MapPin, Star, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Users, MapPin, Star, ArrowRight, Loader2 } from "lucide-react";
-import { AppDispatch, RootState } from "@/store/store";
-import { getSimilarLawyers } from "@/store/reducers/lawyer-slice";
-import { ILawyer } from "@/store/types/lawyer.types";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { enumToLabel } from "@/lib/utils";
+import { getSimilarLawyers } from "@/store/reducers/lawyer-slice";
+import type { AppDispatch, RootState } from "@/store/store";
+import type { ILawyer } from "@/store/types/lawyer.types";
 
 interface SimilarLawyersProps {
   lawyerId: string;
@@ -22,10 +22,7 @@ export function SimilarLawyers({ lawyerId }: SimilarLawyersProps) {
 
   useEffect(() => {
     if (lawyerId && !hasFetched) {
-      dispatch(getSimilarLawyers({
-        lawyerId,
-        params: { limit: 3 }
-      }));
+      dispatch(getSimilarLawyers({ lawyerId, params: { limit: 3 } }));
       setHasFetched(true);
     }
   }, [dispatch, lawyerId, hasFetched]);
@@ -73,12 +70,8 @@ export function SimilarLawyers({ lawyerId }: SimilarLawyersProps) {
             <div className="w-12 h-12 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4">
               <Users className="w-6 h-6 text-red-600" />
             </div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">
-              Unable to Load Similar Lawyers
-            </h3>
-            <p className="text-gray-600 max-w-md mx-auto text-sm">
-              We couldn&apos;t find similar lawyers at the moment. Please try again later.
-            </p>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">Unable to Load Similar Lawyers</h3>
+            <p className="text-gray-600 max-w-md mx-auto text-sm">We couldn&apos;t find similar lawyers at the moment. Please try again later.</p>
           </div>
         </CardContent>
       </Card>
@@ -99,12 +92,8 @@ export function SimilarLawyers({ lawyerId }: SimilarLawyersProps) {
             <div className="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4">
               <Users className="w-6 h-6 text-blue-600" />
             </div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">
-              No Similar Lawyers Found
-            </h3>
-            <p className="text-gray-600 max-w-md mx-auto text-sm">
-              We couldn&apos;t find any lawyers with similar specializations and experience in your area.
-            </p>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">No Similar Lawyers Found</h3>
+            <p className="text-gray-600 max-w-md mx-auto text-sm">We couldn&apos;t find any lawyers with similar specializations and experience in your area.</p>
           </div>
         </CardContent>
       </Card>
@@ -120,9 +109,7 @@ export function SimilarLawyers({ lawyerId }: SimilarLawyersProps) {
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <p className="text-sm text-gray-600 mb-4">
-          Discover other lawyers with similar specializations and experience in your area.
-        </p>
+        <p className="text-sm text-gray-600 mb-4">Discover other lawyers with similar specializations and experience in your area.</p>
 
         <div className="space-y-3">
           {similarLawyers.map((lawyer) => {
@@ -159,24 +146,13 @@ export function SimilarLawyers({ lawyerId }: SimilarLawyersProps) {
                       <span>{lawyer.preLicensedYearsOfExperience || 0}+ years</span>
                     </div>
                   </div>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="text-xs"
-                    onClick={() => window.open(`/lawyers/${lawyer.username}`, '_blank')}
-                  >
+                  <Button size="sm" variant="outline" className="text-xs" onClick={() => window.open(`/lawyers/${lawyer.username}`, "_blank")}>
                     View Profile
                   </Button>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-primary">
-                    {getLowestPrice(lawyer)}
-                  </span>
-                  <Button
-                    size="sm"
-                    className="text-xs bg-primary hover:bg-primary/90 text-white"
-                    onClick={() => window.open(`/lawyers/${lawyer.username}/book`, '_blank')}
-                  >
+                  <span className="text-xs font-medium text-primary">{getLowestPrice(lawyer)}</span>
+                  <Button size="sm" className="text-xs bg-primary hover:bg-primary/90 text-white" onClick={() => window.open(`/lawyers/${lawyer.username}/book`, "_blank")}>
                     Book Consultation
                   </Button>
                 </div>
@@ -186,11 +162,7 @@ export function SimilarLawyers({ lawyerId }: SimilarLawyersProps) {
         </div>
 
         <div className="pt-4 border-t border-gray-100">
-          <Button
-            variant="outline"
-            className="w-full text-sm"
-            onClick={() => window.open('/lawyers', '_blank')}
-          >
+          <Button variant="outline" className="w-full text-sm" onClick={() => window.open("/lawyers", "_blank")}>
             View All Similar Lawyers
             <ArrowRight className="w-3.5 h-3.5 ml-2" />
           </Button>

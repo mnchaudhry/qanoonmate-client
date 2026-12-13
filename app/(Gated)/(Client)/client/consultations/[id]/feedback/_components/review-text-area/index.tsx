@@ -1,8 +1,8 @@
 "use client";
 
+import { MessageSquare } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
-import { MessageSquare } from "lucide-react";
 
 interface ReviewTextAreaProps {
   review: string;
@@ -12,14 +12,14 @@ interface ReviewTextAreaProps {
 export default function ReviewTextArea({ review, setReview }: ReviewTextAreaProps) {
   const MIN_LENGTH = 10;
   const MAX_LENGTH = 500;
-  
+
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const value = e.target.value;
     if (value.length <= MAX_LENGTH) {
       setReview(value);
     }
   };
-  
+
   return (
     <Card className="mb-6">
       <CardHeader className="bg-gray-50 border-b">
@@ -38,9 +38,7 @@ export default function ReviewTextArea({ review, setReview }: ReviewTextAreaProp
         <div className="flex justify-between items-center mt-2 text-sm text-gray-500">
           <span>
             {review.length < MIN_LENGTH && review.length > 0 ? (
-              <span className="text-amber-500">
-                {`At least ${MIN_LENGTH} characters required (${review.length}/${MIN_LENGTH})`}
-              </span>
+              <span className="text-amber-500">{`At least ${MIN_LENGTH} characters required (${review.length}/${MIN_LENGTH})`}</span>
             ) : (
               <span>Minimum: {MIN_LENGTH} characters</span>
             )}

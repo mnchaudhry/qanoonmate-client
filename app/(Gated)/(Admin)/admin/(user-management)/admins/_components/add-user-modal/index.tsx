@@ -1,32 +1,31 @@
-'use client'
+"use client";
 
-import { useState } from 'react'
-import { useDispatch } from 'react-redux'
-import { AppDispatch } from '@/store/store'
-import { addUser, getUsers } from '@/store/reducers/user-slice'
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Label } from '@/components/ui/label'
-import { Input } from '@/components/ui/input'
-import { Button } from '@/components/ui/button'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { AccountStatus, ReleaseChannel, UserRole } from '@/lib/enums'
-import { AddUserRequest } from '@/store/types/user.types'
+import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { AccountStatus, ReleaseChannel, UserRole } from "@/lib/enums";
+import { addUser, getUsers } from "@/store/reducers/user-slice";
+import type { AppDispatch } from "@/store/store";
+import type { AddUserRequest } from "@/store/types/user.types";
 
 interface AddUserModalProps {
-  open: boolean
-  onOpenChange: (v: boolean) => void
+  open: boolean;
+  onOpenChange: (v: boolean) => void;
 }
 
 export default function AddUserModal({ open, onOpenChange }: AddUserModalProps) {
-  const dispatch = useDispatch<AppDispatch>()
-  const [form, setForm] = useState({ firstname: '', lastname: '', email: '', phone: '', password: '', role: UserRole.CLIENT as UserRole, releaseChannel: ReleaseChannel.PUBLIC as ReleaseChannel })
-  const [submitting, setSubmitting] = useState(false)
+  const dispatch = useDispatch<AppDispatch>();
+  const [form, setForm] = useState({ firstname: "", lastname: "", email: "", phone: "", password: "", role: UserRole.CLIENT as UserRole, releaseChannel: ReleaseChannel.PUBLIC as ReleaseChannel });
+  const [submitting, setSubmitting] = useState(false);
 
   const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setSubmitting(true)
+    e.preventDefault();
+    setSubmitting(true);
     try {
-
       const input: AddUserRequest = {
         firstname: form.firstname,
         lastname: form.lastname,
@@ -38,16 +37,16 @@ export default function AddUserModal({ open, onOpenChange }: AddUserModalProps) 
         emailVerified: true,
         phoneVerified: true,
         identityVerified: true,
-        accountStatus: AccountStatus.ACTIVE
-      }
-      await dispatch(addUser(input)).unwrap()
-      await dispatch(getUsers(undefined))
-      onOpenChange(false)
-      setForm({ firstname: '', lastname: '', email: '', phone: '', password: '', role: UserRole.CLIENT, releaseChannel: ReleaseChannel.PUBLIC })
+        accountStatus: AccountStatus.ACTIVE,
+      };
+      await dispatch(addUser(input)).unwrap();
+      await dispatch(getUsers(undefined));
+      onOpenChange(false);
+      setForm({ firstname: "", lastname: "", email: "", phone: "", password: "", role: UserRole.CLIENT, releaseChannel: ReleaseChannel.PUBLIC });
     } finally {
-      setSubmitting(false)
+      setSubmitting(false);
     }
-  }
+  };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -110,13 +109,15 @@ export default function AddUserModal({ open, onOpenChange }: AddUserModalProps) 
             </Select>
           </div>
           <div className="flex justify-end gap-2 pt-2">
-            <Button type="button" variant="outline" className="border-border" onClick={() => onOpenChange(false)} disabled={submitting}>Cancel</Button>
-            <Button type="submit" className="bg-primary" disabled={submitting}>Create</Button>
+            <Button type="button" variant="outline" className="border-border" onClick={() => onOpenChange(false)} disabled={submitting}>
+              Cancel
+            </Button>
+            <Button type="submit" className="bg-primary" disabled={submitting}>
+              Create
+            </Button>
           </div>
         </form>
       </DialogContent>
     </Dialog>
-  )
+  );
 }
-
-

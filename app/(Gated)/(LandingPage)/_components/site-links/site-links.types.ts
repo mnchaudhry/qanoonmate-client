@@ -19,7 +19,7 @@ export interface SiteNavMenu {
 }
 
 export interface SiteContactItem {
-  kind: 'email' | 'phone' | 'address';
+  kind: "email" | "phone" | "address";
   text: string;
   href?: string;
 }

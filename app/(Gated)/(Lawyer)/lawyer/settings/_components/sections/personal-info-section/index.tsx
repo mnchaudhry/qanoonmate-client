@@ -1,21 +1,21 @@
 "use client";
 
+import { Save, Upload, User } from "lucide-react";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { Card, CardContent } from "@/components/ui/card";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Upload, Save, User } from "lucide-react";
+import { Gender, PakistanCities, PakistanProvinces } from "@/lib/enums";
+import type { LawyerProfile, ProfileCompletionData } from "@/lib/types/profile.types";
+import { enumToLabel } from "@/lib/utils";
+import { updateProfileSection } from "@/store/reducers/profile-slice";
+import type { AppDispatch } from "@/store/store";
 import { SectionHeader } from "../section-header";
 import { SubsectionHeader } from "../subsection-header";
-import { LawyerProfile, ProfileCompletionData } from "@/lib/types/profile.types";
-import { Gender, PakistanProvinces, PakistanCities } from "@/lib/enums";
-import { enumToLabel } from "@/lib/utils";
-import { AppDispatch } from "@/store/store";
-import { updateProfileSection } from "@/store/reducers/profile-slice";
 
 interface PersonalInfoSectionProps {
   profile: LawyerProfile;
@@ -24,8 +24,6 @@ interface PersonalInfoSectionProps {
 }
 
 export function PersonalInfoSection({ profile, onUpdate }: PersonalInfoSectionProps) {
-
-  ////////////////////////////////////////////////// VARIABLES ////////////////////////////////////////////////// 
   const dispatch = useDispatch<AppDispatch>();
   const [form, setForm] = useState({
     firstname: profile.personalInfo.firstname,
@@ -46,7 +44,7 @@ export function PersonalInfoSection({ profile, onUpdate }: PersonalInfoSectionPr
   const [loading, setLoading] = useState(false);
 
   const setField = (field: string, value: any) => {
-    setForm(prev => ({ ...prev, [field]: value }));
+    setForm((prev) => ({ ...prev, [field]: value }));
   };
 
   const handlePicChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -76,28 +74,14 @@ export function PersonalInfoSection({ profile, onUpdate }: PersonalInfoSectionPr
       };
 
       // Update via API
-      await dispatch(updateProfileSection({
-        section: 'personalInfo',
-        data: personalInfoData
-      })).unwrap();
+      await dispatch(updateProfileSection({ section: "personalInfo", data: personalInfoData })).unwrap();
 
       // Update local state
-      const updatedProfile: Partial<LawyerProfile> = {
-        personalInfo: {
-          ...profile.personalInfo,
-          ...personalInfoData,
-          location: {
-            city: form.city,
-            province: form.province,
-            country: 'Pakistan'
-          }
-        }
-      };
+      const updatedProfile: Partial<LawyerProfile> = { personalInfo: { ...profile.personalInfo, ...personalInfoData, location: { city: form.city, province: form.province, country: "Pakistan" } } };
 
       onUpdate(updatedProfile);
-
     } catch (error) {
-      console.error('Error saving personal info:', error);
+      console.error("Error saving personal info:", error);
     } finally {
       setLoading(false);
     }
@@ -110,11 +94,7 @@ export function PersonalInfoSection({ profile, onUpdate }: PersonalInfoSectionPr
           title="Personal Information"
           description="Update your personal details and contact information. This information helps clients get to know you better."
           icon={<User className="w-4 h-4 text-primary" />}
-          action={{
-            label: "Save Changes",
-            onClick: handleSave,
-            variant: "default"
-          }}
+          action={{ label: "Save Changes", onClick: handleSave, variant: "default" }}
         />
         <CardContent className="space-y-4">
           {/* Profile Picture */}
@@ -125,18 +105,13 @@ export function PersonalInfoSection({ profile, onUpdate }: PersonalInfoSectionPr
                 <Avatar className="w-24 h-24">
                   <AvatarImage src={preview || form.profilePicture || undefined} alt="Profile" />
                   <AvatarFallback className="text-lg">
-                    {form.firstname[0]}{form.lastname[0]}
+                    {form.firstname[0]}
+                    {form.lastname[0]}
                   </AvatarFallback>
                 </Avatar>
                 <div>
                   <label htmlFor="profile-pic-upload">
-                    <input
-                      id="profile-pic-upload"
-                      type="file"
-                      accept="image/jpeg,image/jpg,image/png"
-                      className="hidden"
-                      onChange={handlePicChange}
-                    />
+                    <input id="profile-pic-upload" type="file" accept="image/jpeg,image/jpg,image/png" className="hidden" onChange={handlePicChange} />
                     <Button asChild variant="outline">
                       <span>
                         <Upload className="w-4 h-4 mr-2" />
@@ -144,9 +119,7 @@ export function PersonalInfoSection({ profile, onUpdate }: PersonalInfoSectionPr
                       </span>
                     </Button>
                   </label>
-                  <p className="text-sm text-muted-foreground mt-2">
-                    Upload a professional headshot. JPG, PNG up to 5MB.
-                  </p>
+                  <p className="text-sm text-muted-foreground mt-2">Upload a professional headshot. JPG, PNG up to 5MB.</p>
                 </div>
               </div>
             </div>
@@ -160,49 +133,25 @@ export function PersonalInfoSection({ profile, onUpdate }: PersonalInfoSectionPr
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="firstname">First Name *</Label>
-                    <Input
-                      id="firstname"
-                      value={form.firstname}
-                      onChange={(e) => setField('firstname', e.target.value)}
-                      placeholder="Enter your first name"
-                    />
+                    <Input id="firstname" value={form.firstname} onChange={(e) => setField("firstname", e.target.value)} placeholder="Enter your first name" />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="lastname">Last Name *</Label>
-                    <Input
-                      id="lastname"
-                      value={form.lastname}
-                      onChange={(e) => setField('lastname', e.target.value)}
-                      placeholder="Enter your last name"
-                    />
+                    <Input id="lastname" value={form.lastname} onChange={(e) => setField("lastname", e.target.value)} placeholder="Enter your last name" />
                   </div>
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="fullName">Full Name (as on CNIC) *</Label>
-                  <Input
-                    id="fullName"
-                    value={form.fullName}
-                    onChange={(e) => setField('fullName', e.target.value)}
-                    placeholder="Enter your full name as it appears on your CNIC"
-                  />
-                  <p className="text-sm text-gray-600">
-                    This should match exactly with your CNIC and bar card
-                  </p>
+                  <Input id="fullName" value={form.fullName} onChange={(e) => setField("fullName", e.target.value)} placeholder="Enter your full name as it appears on your CNIC" />
+                  <p className="text-sm text-gray-600">This should match exactly with your CNIC and bar card</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="email">Email Address</Label>
-                    <Input
-                      id="email"
-                      value={form.email}
-                      disabled
-                      className="bg-gray-50"
-                    />
-                    <p className="text-sm text-gray-600">
-                      Email cannot be changed. Contact support if needed.
-                    </p>
+                    <Input id="email" value={form.email} disabled className="bg-gray-50" />
+                    <p className="text-sm text-gray-600">Email cannot be changed. Contact support if needed.</p>
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="phone">Phone Number *</Label>
@@ -212,8 +161,8 @@ export function PersonalInfoSection({ profile, onUpdate }: PersonalInfoSectionPr
                       type="tel"
                       maxLength={11}
                       onChange={(e) => {
-                        const value = e.target.value.replace(/\D/g, '').slice(0, 11);
-                        setField('phone', value);
+                        const value = e.target.value.replace(/\D/g, "").slice(0, 11);
+                        setField("phone", value);
                       }}
                       placeholder="Enter your phone number"
                     />
@@ -231,12 +180,12 @@ export function PersonalInfoSection({ profile, onUpdate }: PersonalInfoSectionPr
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="gender">Gender</Label>
-                    <Select value={form.gender} onValueChange={(value) => setField('gender', value)}>
+                    <Select value={form.gender} onValueChange={(value) => setField("gender", value)}>
                       <SelectTrigger>
                         <SelectValue placeholder="Select gender" />
                       </SelectTrigger>
                       <SelectContent>
-                        {Object.values(Gender).map(gender => (
+                        {Object.values(Gender).map((gender) => (
                           <SelectItem key={gender} value={gender}>
                             {enumToLabel(gender)}
                           </SelectItem>
@@ -246,35 +195,24 @@ export function PersonalInfoSection({ profile, onUpdate }: PersonalInfoSectionPr
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="dob">Date of Birth</Label>
-                    <Input
-                      id="dob"
-                      type="date"
-                      value={form.dob}
-                      max={new Date().toISOString().split('T')[0]}
-                      onChange={(e) => setField('dob', e.target.value)}
-                    />
+                    <Input id="dob" type="date" value={form.dob} max={new Date().toISOString().split("T")[0]} onChange={(e) => setField("dob", e.target.value)} />
                   </div>
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="cnic">CNIC / National ID</Label>
-                  <Input
-                    id="cnic"
-                    value={form.cnic}
-                    onChange={(e) => setField('cnic', e.target.value)}
-                    placeholder="Enter your CNIC/National ID"
-                  />
+                  <Input id="cnic" value={form.cnic} onChange={(e) => setField("cnic", e.target.value)} placeholder="Enter your CNIC/National ID" />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="province">Province *</Label>
-                    <Select value={form.province} onValueChange={(value) => setField('province', value)}>
+                    <Select value={form.province} onValueChange={(value) => setField("province", value)}>
                       <SelectTrigger>
                         <SelectValue placeholder="Select province" />
                       </SelectTrigger>
                       <SelectContent>
-                        {Object.values(PakistanProvinces).map(province => (
+                        {Object.values(PakistanProvinces).map((province) => (
                           <SelectItem key={province} value={province}>
                             {enumToLabel(province)}
                           </SelectItem>
@@ -284,12 +222,12 @@ export function PersonalInfoSection({ profile, onUpdate }: PersonalInfoSectionPr
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="city">City *</Label>
-                    <Select value={form.city} onValueChange={(value) => setField('city', value)}>
+                    <Select value={form.city} onValueChange={(value) => setField("city", value)}>
                       <SelectTrigger>
                         <SelectValue placeholder="Select city" />
                       </SelectTrigger>
                       <SelectContent>
-                        {Object.values(PakistanCities).map(city => (
+                        {Object.values(PakistanCities).map((city) => (
                           <SelectItem key={city} value={city}>
                             {enumToLabel(city)}
                           </SelectItem>
@@ -304,12 +242,7 @@ export function PersonalInfoSection({ profile, onUpdate }: PersonalInfoSectionPr
 
           {/* Save Button */}
           <div className="flex justify-end">
-            <Button
-              onClick={handleSave}
-              disabled={loading}
-              size="sm"
-              className="bg-primary hover:bg-primary/90"
-            >
+            <Button onClick={handleSave} disabled={loading} size="sm" className="bg-primary hover:bg-primary/90">
               {loading ? (
                 <>
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />

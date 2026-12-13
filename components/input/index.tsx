@@ -1,5 +1,4 @@
-
-export default function Input({ input, setInput, isLoading }: {input: any, setInput: (value: any) => void, isLoading: boolean}) {
+export default function Input({ input, setInput, isLoading }: { input: any; setInput: (value: any) => void; isLoading: boolean }) {
   return (
     <input
       type="text"

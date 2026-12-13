@@ -1,5 +1,5 @@
-import { Suspense } from 'react';
-import ChatbotClient from './_components/chatbot-client';
+import { Suspense } from "react";
+import ChatbotClient from "./_components/chatbot-client";
 
 export default function ChatbotPage() {
   return (

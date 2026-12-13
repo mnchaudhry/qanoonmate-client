@@ -1,16 +1,11 @@
-'use client'
-import { NewsletterSubscriber } from '@/store/types/api'
-import { Table, TableCell, TableBody, TableHeader, TableRow, TableHead } from '@/components/ui/table'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { Button } from '@/components/ui/button'
-import { MoreHorizontal, CheckCircle, Trash2, Ban } from 'lucide-react'
+"use client";
+import { Ban, CheckCircle, MoreHorizontal, Trash2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import type { NewsletterSubscriber } from "@/store/types/api.types";
 
-type Props = {
-  items: NewsletterSubscriber[]
-  onMarkSubscribed: (id: string) => void
-  onMarkUnsubscribed: (id: string) => void
-  onDelete: (id: string) => void
-}
+type Props = { items: NewsletterSubscriber[]; onMarkSubscribed: (id: string) => void; onMarkUnsubscribed: (id: string) => void; onDelete: (id: string) => void };
 
 export default function NewsletterTable({ items, onMarkSubscribed, onMarkUnsubscribed, onDelete }: Props) {
   return (
@@ -29,23 +24,27 @@ export default function NewsletterTable({ items, onMarkSubscribed, onMarkUnsubsc
         <TableBody>
           {items.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={6} className="text-center text-muted-foreground py-8">No subscribers found.</TableCell>
+              <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
+                No subscribers found.
+              </TableCell>
             </TableRow>
           ) : (
             items.map((e) => (
               <TableRow key={e._id}>
-                <TableCell className="max-w-[220px] truncate">{e.name || '-'}</TableCell>
+                <TableCell className="max-w-[220px] truncate">{e.name || "-"}</TableCell>
                 <TableCell className="max-w-[260px] truncate">{e.email}</TableCell>
                 <TableCell className="capitalize">{e.status}</TableCell>
-                <TableCell className="truncate">{e.source || '-'}</TableCell>
+                <TableCell className="truncate">{e.source || "-"}</TableCell>
                 <TableCell>{new Date(e.createdAt as any).toLocaleString()}</TableCell>
                 <TableCell className="text-right">
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon" className="h-8 w-8"><MoreHorizontal className="h-4 w-4" /></Button>
+                      <Button variant="ghost" size="icon" className="h-8 w-8">
+                        <MoreHorizontal className="h-4 w-4" />
+                      </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="min-w-[180px]">
-                      {e.status !== 'subscribed' ? (
+                      {e.status !== "subscribed" ? (
                         <DropdownMenuItem onClick={() => onMarkSubscribed(e._id)}>
                           <CheckCircle className="h-4 w-4 mr-2" /> Mark subscribed
                         </DropdownMenuItem>
@@ -66,7 +65,5 @@ export default function NewsletterTable({ items, onMarkSubscribed, onMarkUnsubsc
         </TableBody>
       </Table>
     </div>
-  )
+  );
 }
-
-

@@ -1,53 +1,42 @@
 "use client";
 
-import ProfileInformation from "../profile-information";
-import Security from "../security";
-import Preferences from "../preferences";
-import Verifications from "../verifications";
 import Billing from "../billing";
 import DangerZone from "../danger-zone";
+import Preferences from "../preferences";
+import ProfileInformation from "../profile-information";
+import Security from "../security";
+import Verifications from "../verifications";
 
 interface SettingsContentProps {
   activeSection: string;
 }
 
 export function SettingsContent({ activeSection }: SettingsContentProps) {
-
-  ///////////////////////////////////////////////// FUNCTIONS ///////////////////////////////////////////////// 
   const renderSection = () => {
     switch (activeSection) {
-      case 'profile':
+      case "profile":
         return <ProfileInformation />;
-      case 'security':
+      case "security":
         return <Security />;
-      case 'preferences':
+      case "preferences":
         return <Preferences />;
-      case 'verifications':
+      case "verifications":
         return <Verifications />;
-      case 'billing':
+      case "billing":
         return <Billing />;
-      case 'danger':
+      case "danger":
         return <DangerZone />;
       default:
         return (
           <div className="p-6">
             <div className="text-center py-12">
-              <h3 className="text-lg font-medium text-foreground mb-2">
-                Select a section to get started
-              </h3>
-              <p className="text-muted-foreground">
-                Choose a section from the sidebar to configure your settings
-              </p>
+              <h3 className="text-lg font-medium text-foreground mb-2">Select a section to get started</h3>
+              <p className="text-muted-foreground">Choose a section from the sidebar to configure your settings</p>
             </div>
           </div>
         );
     }
   };
 
-  ///////////////////////////////////////////////// RENDER ///////////////////////////////////////////////// 
-  return (
-    <div className="flex-1">
-      {renderSection()}
-    </div>
-  );
+  return <div className="flex-1">{renderSection()}</div>;
 }

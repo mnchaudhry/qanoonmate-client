@@ -1,10 +1,10 @@
 "use client";
 
-import { ConsultationStatus } from "@/lib/enums";
-import { IConsultation } from "@/store/types/consultation.types";
 import { format } from "date-fns";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { ConsultationStatus } from "@/lib/enums";
+import type { IConsultation } from "@/store/types/consultation.types";
 
 interface HeaderProps {
   consultation: IConsultation;
@@ -12,9 +12,7 @@ interface HeaderProps {
 
 export default function Header({ consultation }: HeaderProps) {
   // Format consultation date
-  const formattedDate = consultation.scheduledDate
-    ? format(new Date(consultation.scheduledDate), "dd MMMM yyyy")
-    : "Date not available";
+  const formattedDate = consultation.scheduledDate ? format(new Date(consultation.scheduledDate), "dd MMMM yyyy") : "Date not available";
 
   // Get status color
   const getStatusColor = () => {

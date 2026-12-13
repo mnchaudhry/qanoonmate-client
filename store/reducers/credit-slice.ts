@@ -1,30 +1,11 @@
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import * as creditsAPI from '../api';
-import { DeductQCRequest, DeductQCResponse, GetQCBalanceResponse, GetQCPackagesRequest, GetQCPackagesResponse, GetQCServiceRatesRequest, GetQCServiceRatesResponse, GetQCTransactionHistoryRequest, GetQCTransactionHistoryResponse, GetQCUsageAnalyticsRequest, GetQCUsageAnalyticsResponse, IQCPackage, IQCServiceRate, IQCTransaction, PurchaseQCRequest, PurchaseQCResponse, QCTransactionHistory, QCUsageAnalytics, RefundQCRequest, RefundQCResponse, } from '../types/credits.types';
-import toast from 'react-hot-toast';
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import toast from "react-hot-toast";
+import * as creditsAPI from "../api";
+import type { DeductQCRequest, DeductQCResponse, GetQCBalanceResponse, GetQCPackagesRequest, GetQCPackagesResponse, GetQCServiceRatesRequest, GetQCServiceRatesResponse, GetQCTransactionHistoryRequest, GetQCTransactionHistoryResponse, GetQCUsageAnalyticsRequest, GetQCUsageAnalyticsResponse, PurchaseQCRequest, PurchaseQCResponse, RefundQCRequest, RefundQCResponse } from "../types/credits.types";
+import type { CreditsState } from "./credit-slice.types";
+
 
 // Types
-interface CreditsState {
-  balance: GetQCBalanceResponse['data'] | null;
-  packages: IQCPackage[];
-  serviceRates: IQCServiceRate[];
-  transactions: IQCTransaction[];
-  transactionHistory: QCTransactionHistory | null;
-  analytics: QCUsageAnalytics | null;
-  loading: {
-    balance: boolean;
-    packages: boolean;
-    serviceRates: boolean;
-    transactions: boolean;
-    analytics: boolean;
-    purchase: boolean;
-    deduction: boolean;
-    refund: boolean;
-  };
-  error: string | null;
-  lastUpdated: string | null;
-}
-
 const initialState: CreditsState = {
   balance: null,
   packages: [],
@@ -32,151 +13,126 @@ const initialState: CreditsState = {
   transactions: [],
   transactionHistory: null,
   analytics: null,
-  loading: {
-    balance: false,
-    packages: false,
-    serviceRates: false,
-    transactions: false,
-    analytics: false,
-    purchase: false,
-    deduction: false,
-    refund: false,
-  },
+  loading: { balance: false, packages: false, serviceRates: false, transactions: false, analytics: false, purchase: false, deduction: false, refund: false },
   error: null,
   lastUpdated: null,
 };
 
 // Async Thunks
-export const getQCBalance = createAsyncThunk<GetQCBalanceResponse, void>('credits/getBalance', async (_, { rejectWithValue }) => {
+export const getQCBalance = createAsyncThunk<GetQCBalanceResponse, void>("credits/getBalance", async (_, { rejectWithValue }) => {
   try {
     const { data } = await creditsAPI.getQCBalance();
     if (data.success) {
       return data;
-    }
-    else {
+    } else {
       return rejectWithValue(data.message);
     }
   } catch (error: any) {
-    return rejectWithValue(error.response?.data?.message || 'Failed to get balance');
+    return rejectWithValue(error.response?.data?.message || "Failed to get balance");
   }
-}
-);
+});
 
-export const getQCPackages = createAsyncThunk<GetQCPackagesResponse, GetQCPackagesRequest>('credits/getPackages', async (_, { rejectWithValue }) => {
+export const getQCPackages = createAsyncThunk<GetQCPackagesResponse, GetQCPackagesRequest>("credits/getPackages", async (_, { rejectWithValue }) => {
   try {
     const { data } = await creditsAPI.getQCPackages();
     if (data.success) {
       return data;
-    }
-    else {
+    } else {
       return rejectWithValue(data.message);
     }
   } catch (error: any) {
-    return rejectWithValue(error.response?.data?.message || 'Failed to get packages');
+    return rejectWithValue(error.response?.data?.message || "Failed to get packages");
   }
-}
-);
+});
 
-export const getQCServiceRates = createAsyncThunk<GetQCServiceRatesResponse, GetQCServiceRatesRequest>('credits/getServiceRates', async (_, { rejectWithValue }) => {
+export const getQCServiceRates = createAsyncThunk<GetQCServiceRatesResponse, GetQCServiceRatesRequest>("credits/getServiceRates", async (_, { rejectWithValue }) => {
   try {
     const { data } = await creditsAPI.getQCServiceRates();
     if (data.success) {
       return data;
-    }
-    else {
+    } else {
       return rejectWithValue(data.message);
     }
   } catch (error: any) {
-    return rejectWithValue(error.response?.data?.message || 'Failed to get service rates');
+    return rejectWithValue(error.response?.data?.message || "Failed to get service rates");
   }
-}
-);
+});
 
-export const getQCTransactionHistory = createAsyncThunk<GetQCTransactionHistoryResponse, GetQCTransactionHistoryRequest>('credits/getTransactionHistory', async (params, { rejectWithValue }) => {
+export const getQCTransactionHistory = createAsyncThunk<GetQCTransactionHistoryResponse, GetQCTransactionHistoryRequest>("credits/getTransactionHistory", async (params, { rejectWithValue }) => {
   try {
     const { data } = await creditsAPI.getQCTransactionHistory(params);
     if (data.success) {
       return data;
-    }
-    else {
+    } else {
       return rejectWithValue(data.message);
     }
   } catch (error: any) {
-    return rejectWithValue(error.response?.data?.message || 'Failed to get transaction history');
+    return rejectWithValue(error.response?.data?.message || "Failed to get transaction history");
   }
-}
-);
+});
 
-export const purchaseQC = createAsyncThunk<PurchaseQCResponse, PurchaseQCRequest>('credits/purchaseQC', async (input, { rejectWithValue }) => {
+export const purchaseQC = createAsyncThunk<PurchaseQCResponse, PurchaseQCRequest>("credits/purchaseQC", async (input, { rejectWithValue }) => {
   try {
     const { data } = await creditsAPI.purchaseQC(input);
     if (data.success) {
-      toast.success(data.message)
+      toast.success(data.message);
       return data;
-    }
-    else {
-      toast.error(data.message)
+    } else {
+      toast.error(data.message);
       return rejectWithValue(data.message);
     }
   } catch (error: any) {
-    return rejectWithValue(error.response?.data?.message || 'Failed to purchase QC');
+    return rejectWithValue(error.response?.data?.message || "Failed to purchase QC");
   }
-}
-);
+});
 
-export const deductQC = createAsyncThunk<DeductQCResponse, DeductQCRequest>('credits/deductQC', async (input, { rejectWithValue }) => {
+export const deductQC = createAsyncThunk<DeductQCResponse, DeductQCRequest>("credits/deductQC", async (input, { rejectWithValue }) => {
   try {
     const { data } = await creditsAPI.deductQC(input);
     if (data.success) {
       return data;
-    }
-    else {
-      toast.error(data.message)
+    } else {
+      toast.error(data.message);
       return rejectWithValue(data.message);
     }
   } catch (error: any) {
-    return rejectWithValue(error.response?.data?.message || 'Failed to deduct QC');
+    return rejectWithValue(error.response?.data?.message || "Failed to deduct QC");
   }
-}
-);
+});
 
-export const refundQC = createAsyncThunk<RefundQCResponse, RefundQCRequest>('credits/refundQC', async (input, { rejectWithValue }) => {
+export const refundQC = createAsyncThunk<RefundQCResponse, RefundQCRequest>("credits/refundQC", async (input, { rejectWithValue }) => {
   try {
     const { data } = await creditsAPI.refundQC(input);
     if (data.success) {
-      toast.success(data.message)
+      toast.success(data.message);
       return data;
-    }
-    else {
-      toast.error(data.message)
+    } else {
+      toast.error(data.message);
       return rejectWithValue(data.message);
     }
   } catch (error: any) {
-    return rejectWithValue(error.response?.data?.message || 'Failed to refund QC');
+    return rejectWithValue(error.response?.data?.message || "Failed to refund QC");
   }
-}
-);
+});
 
-export const getQCUsageAnalytics = createAsyncThunk<GetQCUsageAnalyticsResponse, GetQCUsageAnalyticsRequest>('credits/getQCPackagesAnalytics', async (params, { rejectWithValue }) => {
+export const getQCUsageAnalytics = createAsyncThunk<GetQCUsageAnalyticsResponse, GetQCUsageAnalyticsRequest>("credits/getQCPackagesAnalytics", async (params, { rejectWithValue }) => {
   try {
     const { data } = await creditsAPI.getQCUsageAnalytics(params);
     if (data.success) {
-      toast.success(data.message)
+      toast.success(data.message);
       return data;
-    }
-    else {
-      toast.error(data.message)
+    } else {
+      toast.error(data.message);
       return rejectWithValue(data.message);
     }
   } catch (error: any) {
-    return rejectWithValue(error.response?.data?.message || 'Failed to get analytics');
+    return rejectWithValue(error.response?.data?.message || "Failed to get analytics");
   }
-}
-);
+});
 
 // Slice
 const creditsSlice = createSlice({
-  name: 'credits',
+  name: "credits",
   initialState,
   reducers: {
     clearError: (state) => {
@@ -256,7 +212,7 @@ const creditsSlice = createSlice({
       .addCase(getQCTransactionHistory.fulfilled, (state, action) => {
         state.loading.transactions = false;
         state.transactionHistory = action.payload.data!;
-        state.transactions = action.payload.data!.transactions;
+        state.transactions = action.payload.data?.transactions;
       })
       .addCase(getQCTransactionHistory.rejected, (state, action) => {
         state.loading.transactions = false;
@@ -287,7 +243,7 @@ const creditsSlice = createSlice({
       .addCase(deductQC.fulfilled, (state, action) => {
         state.loading.deduction = false;
         if (state.balance) {
-          state.balance.balance = action.payload.data!.remainingBalance;
+          state.balance.balance = action.payload.data?.remainingBalance;
         }
       })
       .addCase(deductQC.rejected, (state, action) => {
@@ -327,12 +283,6 @@ const creditsSlice = createSlice({
   },
 });
 
-export const {
-  clearError,
-  clearTransactions,
-  updateBalance,
-  addTransaction,
-  resetCreditsState,
-} = creditsSlice.actions;
+export const { clearError, clearTransactions, updateBalance, addTransaction, resetCreditsState } = creditsSlice.actions;
 
 export default creditsSlice.reducer;

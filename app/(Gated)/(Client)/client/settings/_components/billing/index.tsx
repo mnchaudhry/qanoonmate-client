@@ -1,37 +1,28 @@
-import React, { useEffect, useState } from 'react'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { CreditCard } from 'lucide-react'
-import { useDispatch, useSelector } from 'react-redux'
-import { AppDispatch, RootState } from '@/store/store'
-import { updateClientSettings } from '@/store/reducers/client-settings-slice'
-import { SubsectionHeader } from '../sections/subsection-header'
+import { CreditCard } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { updateClientSettings } from "@/store/reducers/client-settings-slice";
+import type { AppDispatch, RootState } from "@/store/store";
+import { SubsectionHeader } from "../sections/subsection-header";
 
 const Billing = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  const { selectedSettings } = useSelector((state: RootState) => state.clientSettings);
 
-  //////////////////////////////////////////////// VARIABLES /////////////////////////////////////////////////
-  const dispatch = useDispatch<AppDispatch>()
-  const { selectedSettings } = useSelector((state: RootState) => state.clientSettings)
+  const [loading, setLoading] = useState(false);
 
-  //////////////////////////////////////////////// STATE /////////////////////////////////////////////////
-  const [loading, setLoading] = useState(false)
-
-  //////////////////////////////////////////////// EFFECTS /////////////////////////////////////////////////
   useEffect(() => {
     if (selectedSettings?.billing?.paymentMethod) {
     }
-  }, [selectedSettings?.billing?.paymentMethod])
+  }, [selectedSettings?.billing?.paymentMethod]);
 
-  //////////////////////////////////////////////// FUNCTIONS /////////////////////////////////////////////////
   const handleSubmit = () => {
-    setLoading(true)
-    dispatch(updateClientSettings({
-      billing: {}
-    }))
-      .finally(() => setLoading(false))
-  }
+    setLoading(true);
+    dispatch(updateClientSettings({ billing: {} })).finally(() => setLoading(false));
+  };
 
-  //////////////////////////////////////////////// RENDER /////////////////////////////////////////////////
   return (
     <div className="space-y-6">
       {/* Section Header */}
@@ -48,24 +39,21 @@ const Billing = () => {
       <div className="space-y-6">
         <Card>
           <CardHeader className="pb-4">
-            <SubsectionHeader
-              title="Payment Methods"
-              description="Manage your payment options"
-            />
+            <SubsectionHeader title="Payment Methods" description="Manage your payment options" />
           </CardHeader>
           <CardContent className="space-y-6">
             <p className="text-sm text-muted-foreground">No payment methods added yet.</p>
 
             <div className="flex justify-end pt-4">
               <Button onClick={handleSubmit} disabled={loading} size="lg">
-                {loading ? 'Updating...' : 'Add Payment Method'}
+                {loading ? "Updating..." : "Add Payment Method"}
               </Button>
             </div>
           </CardContent>
         </Card>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Billing
+export default Billing;

@@ -1,10 +1,7 @@
-import MessagesPage from '@/app/(Gated)/(Common)/_pages/Messages'
-import React from 'react'
+import MessagesPage from "@/app/(Gated)/(Common)/_pages/Messages";
 
 const ClientMessagesPage = () => {
-  return (
-    <MessagesPage />
-  )
-}
+  return <MessagesPage />;
+};
 
 export default ClientMessagesPage;

@@ -1,18 +1,20 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
-import { FileText, Check, CheckCircle, Gavel, Download, ExternalLink, File, ImageIcon } from "lucide-react";
 import { format, isToday, isYesterday } from "date-fns";
-import { Message } from "@/store/types/api";
-import { useSelector, useDispatch } from "react-redux";
-import { RootState } from "@/store/store";
-import { setCurrentUserTyping } from "@/store/reducers/chat-slice";
-import { socketEvents } from "@/store/socket/events";
+import { Check, CheckCircle, Download, ExternalLink, File, FileText, Gavel, ImageIcon } from "lucide-react";
+import type React from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useSocketContext } from "@/context/use-socket-context";
 import { cn } from "@/lib/utils";
-import ChatboxRightbar from "../chatbox-rightbar";
-import { setUnreadCount } from "@/store/reducers/chat-slice";
-import ChatInput from "../chat-input";
+import { setCurrentUserTyping, setUnreadCount } from "@/store/reducers/chat-slice";
+import { socketEvents } from "@/store/socket/events";
+import type { RootState } from "@/store/store";
+import type { Message } from "@/store/types/api.types";
 import ChatHeader from "../chat-header";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import ChatInput from "../chat-input";
+import ChatboxRightbar from "../chatbox-rightbar";
+import { listKey } from "@/utils/list-key";
+
 
 interface ChatWindowProps {
   onSendMessage: (message: string) => void;
@@ -21,8 +23,7 @@ interface ChatWindowProps {
 
 const TYPING_DELAY = 2000; // ms
 
-const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile, }) => {
-  //////////////////////////////////////////////// VARIABLES /////////////////////////////////////////////////
+const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile }) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const typingTimeoutRef = useRef<NodeJS.Timeout>(null);
@@ -38,22 +39,17 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile, }) =
   const isTyping = currentRoomState?.isTyping || false;
   const otherTypingUsers = currentRoomState?.typingUsers.filter((userId) => userId !== user?._id);
 
-  //////////////////////////////////////////////// STATES /////////////////////////////////////////////////
   const [messageInput, setMessageInput] = useState("");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [showRightbar, setShowRightbar] = useState(true);
 
-  //////////////////////////////////////////////// USE EFFECTS /////////////////////////////////////////////////
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+  }, []);
 
   useEffect(() => {
     if (!currentRoom || !user?._id) return;
-    socketEvents.chat.markRead(defaultSocket.socket, {
-      roomId: currentRoom._id,
-      userId: user._id,
-    });
+    socketEvents.chat.markRead(defaultSocket.socket, { roomId: currentRoom._id, userId: user._id });
 
     // Clear unread count for this room
     dispatch(setUnreadCount({ roomId: currentRoom._id, count: 0 }));
@@ -61,13 +57,8 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile, }) =
 
   const onStopTyping = useCallback(() => {
     if (!currentRoom || !user?._id) return;
-    dispatch(
-      setCurrentUserTyping({ roomId: currentRoom._id, isTyping: false })
-    );
-    socketEvents.chat.stopTyping(defaultSocket.socket, {
-      roomId: currentRoom._id,
-      userId: user._id,
-    });
+    dispatch(setCurrentUserTyping({ roomId: currentRoom._id, isTyping: false }));
+    socketEvents.chat.stopTyping(defaultSocket.socket, { roomId: currentRoom._id, userId: user._id });
   }, [currentRoom, user?._id, defaultSocket.socket, dispatch]);
 
   // Handle typing timeout for current user
@@ -83,7 +74,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile, }) =
         clearTimeout(typingTimeoutRef.current);
       }
     };
-  }, [isTyping, currentRoom, user?._id, onStopTyping]);
+  }, [isTyping, onStopTyping]);
 
   // Cleanup typing when component unmounts or room changes
   useEffect(() => {
@@ -94,7 +85,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile, }) =
     };
   }, [currentRoom, onStopTyping, isTyping]);
 
-  //////////////////////////////////////////////// FUNCTIONS /////////////////////////////////////////////////
   const handleSendMessage = () => {
     if (messageInput.trim() || selectedFile) {
       if (messageInput.trim()) {
@@ -111,14 +101,10 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile, }) =
   };
 
   const getFileIcon = (fileType: string) => {
-    if (fileType.includes("pdf"))
-      return <FileText className="w-5 h-5 text-red-500" />;
-    if (fileType.includes("image"))
-      return <ImageIcon className="w-5 h-5 text-blue-500" />;
-    if (fileType.includes("word"))
-      return <FileText className="w-5 h-5 text-blue-600" />;
-    if (fileType.includes("excel") || fileType.includes("sheet"))
-      return <FileText className="w-5 h-5 text-green-600" />;
+    if (fileType.includes("pdf")) return <FileText className="w-5 h-5 text-red-500" />;
+    if (fileType.includes("image")) return <ImageIcon className="w-5 h-5 text-blue-500" />;
+    if (fileType.includes("word")) return <FileText className="w-5 h-5 text-blue-600" />;
+    if (fileType.includes("excel") || fileType.includes("sheet")) return <FileText className="w-5 h-5 text-green-600" />;
     return <File className="w-5 h-5 text-gray-500" />;
   };
 
@@ -127,7 +113,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile, }) =
     const k = 1024;
     const sizes = ["Bytes", "KB", "MB", "GB"];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
-    return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + " " + sizes[i];
+    return `${Math.round((bytes / k ** i) * 100) / 100} ${sizes[i]}`;
   };
 
   const handleDownloadFile = (url: string, name: string) => {
@@ -145,7 +131,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile, }) =
 
     // Start typing indicator
     if (!isTyping) {
-      console.log("User started typing, emitting typing event");
       onTyping();
     }
   };
@@ -154,10 +139,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile, }) =
     if (!currentRoom || !user?._id) return;
 
     dispatch(setCurrentUserTyping({ roomId: currentRoom._id, isTyping: true }));
-    socketEvents.chat.typing(defaultSocket.socket, {
-      roomId: currentRoom._id,
-      userId: user._id,
-    });
+    socketEvents.chat.typing(defaultSocket.socket, { roomId: currentRoom._id, userId: user._id });
   };
 
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -179,20 +161,14 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile, }) =
   const handleAIAssist = async () => {
     if (!messageInput.trim()) {
       // If no text, suggest AI-generated message starters
-      const suggestions = [
-        "Thank you for reaching out. ",
-        "I appreciate your patience. ",
-        "I'd be happy to help with that. ",
-        "Let me look into this for you. "
-      ];
+      const suggestions = ["Thank you for reaching out. ", "I appreciate your patience. ", "I'd be happy to help with that. ", "Let me look into this for you. "];
       const randomSuggestion = suggestions[Math.floor(Math.random() * suggestions.length)];
       setMessageInput(randomSuggestion);
     } else {
-      // TODO: Integrate with AI service to improve/format text
-      // For now, just capitalize and add punctuation if missing
+      // TODO: Integrate with AI service to improve/format text For now, just capitalize and add punctuation if missing
       const improved = messageInput.charAt(0).toUpperCase() + messageInput.slice(1);
       const endsWithPunctuation = /[.!?]$/.test(improved);
-      setMessageInput(endsWithPunctuation ? improved : improved + ".");
+      setMessageInput(endsWithPunctuation ? improved : `${improved}.`);
     }
     inputRef.current?.focus();
   };
@@ -216,10 +192,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile, }) =
       }
       groups[dateKey].push(message);
     });
-    return Object.entries(groups).map(([date, messages]) => ({
-      date: new Date(date),
-      messages,
-    }));
+    return Object.entries(groups).map(([date, messages]) => ({ date: new Date(date), messages }));
   };
 
   // Get messages for this specific room
@@ -236,7 +209,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile, }) =
     return `${otherTypingUsers?.length} people are typing...`;
   };
 
-  //////////////////////////////////////////////// RENDER /////////////////////////////////////////////////
   return (
     <div className="flex w-full h-full space-x-4">
       <div className="flex-1 relative flex flex-col h-full overflow-hidden bg-surface/30 backdrop-blur-sm rounded-2xl">
@@ -256,7 +228,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile, }) =
             <div className="flex items-center justify-center h-full">
               <div className="text-center">
                 <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -265,17 +237,13 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile, }) =
                     />
                   </svg>
                 </div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">
-                  No messages yet
-                </h3>
-                <p className="text-sm text-muted-foreground max-w-xs mx-auto">
-                  Start the conversation by sending a message below
-                </p>
+                <h3 className="text-lg font-semibold text-foreground mb-2">No messages yet</h3>
+                <p className="text-sm text-muted-foreground max-w-xs mx-auto">Start the conversation by sending a message below</p>
               </div>
             </div>
           ) : (
-            messageGroups.map((group, groupIndex) => (
-              <div key={groupIndex} className="space-y-3">
+            messageGroups.map((group) => (
+              <div key={listKey(group)} className="space-y-3">
                 {/* Date Divider */}
                 <div className="flex items-center gap-3 my-4">
                   <div className="flex-1 h-px bg-border/40" />
@@ -286,20 +254,15 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile, }) =
                   <div className="flex-1 h-px bg-border/40" />
                 </div>
                 {/* Messages */}
-                {group.messages.map((message, messageIndex) => {
+                {group.messages.map((message) => {
                   const isUser = message.sender._id === user?._id;
                   return (
-                    <div
-                      key={messageIndex}
-                      className={`flex gap-2.5 items-start ${isUser ? "justify-end" : "justify-start"}`}
-                    >
+                    <div key={listKey(message)} className={`flex gap-2.5 items-start ${isUser ? "justify-end" : "justify-start"}`}>
                       {/* Avatar for other user */}
                       {!isUser && (
                         <div className="relative w-8 h-8 rounded-full bg-muted flex items-center justify-center overflow-hidden flex-shrink-0 mt-1">
                           <Avatar className="w-8 h-8">
-                            <AvatarImage
-                              src={otherUser?.profilePicture}
-                            ></AvatarImage>
+                            <AvatarImage src={otherUser?.profilePicture}></AvatarImage>
                             <AvatarFallback className="capitalize text-xs bg-primary/10 text-primary font-semibold">
                               {otherUser?.firstname
                                 .split(" ")
@@ -313,60 +276,34 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile, }) =
                       <div className={`max-w-xs lg:max-w-md transition-all duration-200 ${isUser ? "order-first" : ""}`}>
                         <div
                           className={`px-3.5 py-2.5 rounded-2xl shadow-sm transition-all duration-200
-                        ${isUser
-                              ? "bg-primary text-primary-foreground"
-                              : "bg-surface/60 text-foreground"
-                            }
+                        ${isUser ? "bg-primary text-primary-foreground" : "bg-surface/60 text-foreground"}
                         ${isUser ? "rounded-br-md" : "rounded-bl-md"}`}
-                          tabIndex={0}
                         >
                           {message.type === "TEXT" ? (
-                            <p className="text-sm leading-relaxed break-words">
-                              {message.content}
-                            </p>
-                          ) : message.type === "FILE" &&
-                            message.fileAttachment ? (
+                            <p className="text-sm leading-relaxed break-words">{message.content}</p>
+                          ) : message.type === "FILE" && message.fileAttachment ? (
                             <div className="flex flex-col gap-2.5 min-w-[220px] max-w-[320px]">
                               <div className="flex items-center gap-3 p-3 rounded-xl bg-background/30 hover:bg-background/40 transition-colors">
-                                <div className="flex-shrink-0">
-                                  {getFileIcon(message.fileAttachment.fileType)}
-                                </div>
+                                <div className="flex-shrink-0">{getFileIcon(message.fileAttachment.fileType)}</div>
                                 <div className="flex-1 min-w-0">
-                                  <p
-                                    className="text-sm font-medium truncate"
-                                    title={message.fileAttachment.name}
-                                  >
+                                  <p className="text-sm font-medium truncate" title={message.fileAttachment.name}>
                                     {message.fileAttachment.name}
                                   </p>
-                                  <p className="text-xs opacity-70">
-                                    {formatFileSize(
-                                      message.fileAttachment.fileSize
-                                    )}
-                                  </p>
+                                  <p className="text-xs opacity-70">{formatFileSize(message.fileAttachment.fileSize)}</p>
                                 </div>
                               </div>
                               <div className="flex gap-2">
                                 <button
-                                  onClick={() =>
-                                    window.open(
-                                      message.fileAttachment!.url,
-                                      "_blank"
-                                    )
-                                  }
+                                  onClick={() => window.open(message.fileAttachment?.url, "_blank")}
                                   className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-background/20 hover:bg-background/30 transition-colors"
-                                >
+                                 type="button">
                                   <ExternalLink className="w-3.5 h-3.5" />
                                   Open
                                 </button>
                                 <button
-                                  onClick={() =>
-                                    handleDownloadFile(
-                                      message.fileAttachment!.url,
-                                      message.fileAttachment!.name
-                                    )
-                                  }
+                                  onClick={() => handleDownloadFile(message.fileAttachment?.url, message.fileAttachment?.name)}
                                   className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-background/20 hover:bg-background/30 transition-colors"
-                                >
+                                 type="button">
                                   <Download className="w-3.5 h-3.5" />
                                   Download
                                 </button>
@@ -382,28 +319,14 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile, }) =
                             </div>
                           )}
                           <div className="flex justify-end items-center gap-1.5 mt-1.5">
-                            <span
-                              className={cn(
-                                "text-[10px] font-medium",
-                                isUser
-                                  ? "text-primary-foreground/80"
-                                  : "text-muted-foreground"
-                              )}
-                            >
-                              {format(new Date(message.timestamp), "HH:mm")}
-                            </span>
+                            <span className={cn("text-[10px] font-medium", isUser ? "text-primary-foreground/80" : "text-muted-foreground")}>{format(new Date(message.timestamp), "HH:mm")}</span>
                             {/* Read/Delivered ticks for user messages */}
-                            {isUser && (
-                              <>
-                                {message.readBy.some(
-                                  (p) => p._id !== user?._id && p._id === otherUser?._id
-                                ) ? (
-                                  <CheckCircle className="w-3 h-3 text-primary-foreground/80" />
-                                ) : (
-                                  <Check className="w-3 h-3 text-primary-foreground/60" />
-                                )}
-                              </>
-                            )}
+                            {isUser &&
+                              (message.readBy.some((p) => p._id !== user?._id && p._id === otherUser?._id) ? (
+                                <CheckCircle className="w-3 h-3 text-primary-foreground/80" />
+                              ) : (
+                                <Check className="w-3 h-3 text-primary-foreground/60" />
+                              ))}
                           </div>
                         </div>
                       </div>
@@ -433,14 +356,10 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ onSendMessage, onSendFile, }) =
       </div>
 
       <div className={cn("bg-accent/30 backdrop-blur-sm h-full transition-all duration-300 rounded-2xl overflow-hidden", showRightbar ? "w-80" : "w-0")}>
-        <ChatboxRightbar
-          showRightbar={showRightbar}
-          setShowSidebar={setShowRightbar}
-        />
+        <ChatboxRightbar showRightbar={showRightbar} setShowSidebar={setShowRightbar} />
       </div>
     </div>
   );
 };
 
 export default ChatWindow;
- 

@@ -1,54 +1,46 @@
 "use client";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { IConsultation } from "@/store/types/consultation.types";
-import { Calendar, CheckCircle, Clock, XCircle, AlertCircle, FileText } from "lucide-react";
 import { format, parseISO } from "date-fns";
+import { AlertCircle, Calendar, CheckCircle, Clock, FileText, XCircle } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import type { IConsultation } from "@/store/types/consultation.types";
+import type { TimelineEvent } from "./timeline.types";
+
 
 interface TimelineProps {
   consultation: IConsultation;
 }
 
-interface TimelineEvent {
-  id: string;
-  icon: any;
-  iconColor: string;
-  iconBg: string;
-  title: string;
-  description: string;
-  timestamp: Date | any;
-  type: string;
-  status?: string;
-}
+
 
 export default function Timeline({ consultation }: TimelineProps) {
   const events: TimelineEvent[] = [];
 
   // Created event (always first)
   events.push({
-    id: 'created',
+    id: "created",
     icon: Calendar,
-    iconColor: 'text-blue-500',
-    iconBg: 'bg-blue-50',
-    title: 'Consultation Requested',
-    description: 'Client submitted consultation request',
+    iconColor: "text-blue-500",
+    iconBg: "bg-blue-50",
+    title: "Consultation Requested",
+    description: "Client submitted consultation request",
     timestamp: consultation.scheduledDate,
-    type: 'info'
+    type: "info",
   });
 
   // Confirmed event
   if (consultation.confirmedAt) {
     events.push({
-      id: 'confirmed',
+      id: "confirmed",
       icon: CheckCircle,
-      iconColor: 'text-green-500',
-      iconBg: 'bg-green-50',
-      title: 'Consultation Confirmed',
-      description: 'You confirmed this consultation',
+      iconColor: "text-green-500",
+      iconBg: "bg-green-50",
+      title: "Consultation Confirmed",
+      description: "You confirmed this consultation",
       timestamp: consultation.confirmedAt,
-      type: 'success'
+      type: "success",
     });
   }
 
@@ -58,13 +50,13 @@ export default function Timeline({ consultation }: TimelineProps) {
       events.push({
         id: `reschedule-${index}`,
         icon: Clock,
-        iconColor: 'text-orange-500',
-        iconBg: 'bg-orange-50',
-        title: 'Reschedule Request',
-        description: `${request.requestedBy === 'lawyer' ? 'You' : 'Client'} requested to reschedule: ${request.reason}`,
+        iconColor: "text-orange-500",
+        iconBg: "bg-orange-50",
+        title: "Reschedule Request",
+        description: `${request.requestedBy === "lawyer" ? "You" : "Client"} requested to reschedule: ${request.reason}`,
         timestamp: request.requestedDate,
-        type: 'warning',
-        status: request.status
+        type: "warning",
+        status: request.status,
       });
     });
   }
@@ -72,28 +64,28 @@ export default function Timeline({ consultation }: TimelineProps) {
   // Completed event
   if (consultation.completedAt) {
     events.push({
-      id: 'completed',
+      id: "completed",
       icon: CheckCircle,
-      iconColor: 'text-green-600',
-      iconBg: 'bg-green-50',
-      title: 'Consultation Completed',
-      description: 'Session was successfully completed',
+      iconColor: "text-green-600",
+      iconBg: "bg-green-50",
+      title: "Consultation Completed",
+      description: "Session was successfully completed",
       timestamp: consultation.completedAt,
-      type: 'success'
+      type: "success",
     });
   }
 
   // Cancelled event
   if (consultation.cancelledAt) {
     events.push({
-      id: 'cancelled',
+      id: "cancelled",
       icon: XCircle,
-      iconColor: 'text-red-500',
-      iconBg: 'bg-red-50',
-      title: 'Consultation Cancelled',
-      description: `Cancelled by ${consultation.cancelledBy === 'lawyer' ? 'you' : 'client'}: ${consultation.cancellationNote || 'No reason provided'}`,
+      iconColor: "text-red-500",
+      iconBg: "bg-red-50",
+      title: "Consultation Cancelled",
+      description: `Cancelled by ${consultation.cancelledBy === "lawyer" ? "you" : "client"}: ${consultation.cancellationNote || "No reason provided"}`,
       timestamp: consultation.cancelledAt,
-      type: 'error'
+      type: "error",
     });
   }
 
@@ -103,12 +95,12 @@ export default function Timeline({ consultation }: TimelineProps) {
       events.push({
         id: `doc-${index}`,
         icon: FileText,
-        iconColor: 'text-purple-500',
-        iconBg: 'bg-purple-50',
-        title: 'Document Uploaded',
-        description: `${doc.uploadedBy === 'lawyer' ? 'You' : 'Client'} uploaded ${doc.name}`,
+        iconColor: "text-purple-500",
+        iconBg: "bg-purple-50",
+        title: "Document Uploaded",
+        description: `${doc.uploadedBy === "lawyer" ? "You" : "Client"} uploaded ${doc.name}`,
         timestamp: doc.uploadedAt,
-        type: 'info'
+        type: "info",
       });
     });
   }
@@ -124,9 +116,7 @@ export default function Timeline({ consultation }: TimelineProps) {
     <Card className="border-border">
       <CardHeader>
         <CardTitle className="text-lg font-semibold text-foreground">Activity Timeline</CardTitle>
-        <CardDescription className="text-muted-foreground">
-          Track all activities and updates for this consultation
-        </CardDescription>
+        <CardDescription className="text-muted-foreground">Track all activities and updates for this consultation</CardDescription>
       </CardHeader>
       <CardContent>
         {events.length > 0 ? (
@@ -137,10 +127,7 @@ export default function Timeline({ consultation }: TimelineProps) {
             {events.map((event) => (
               <div key={event.id} className="relative flex items-start gap-4 pb-4">
                 {/* Icon */}
-                <div className={cn(
-                  "relative z-10 flex items-center justify-center w-9 h-9 rounded-full border-2 border-background",
-                  event.iconBg
-                )}>
+                <div className={cn("relative z-10 flex items-center justify-center w-9 h-9 rounded-full border-2 border-background", event.iconBg)}>
                   <event.icon className={cn("h-4 w-4", event.iconColor)} />
                 </div>
 
@@ -149,28 +136,22 @@ export default function Timeline({ consultation }: TimelineProps) {
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-foreground">{event.title}</p>
-                      <p className="text-xs text-muted-foreground mt-1 break-words">
-                        {event.description}
-                      </p>
+                      <p className="text-xs text-muted-foreground mt-1 break-words">{event.description}</p>
                       {event.status && (
                         <Badge
                           variant="outline"
                           className={cn(
                             "mt-2",
-                            event.status === 'approved' && 'bg-green-50 text-green-700 border-green-200',
-                            event.status === 'rejected' && 'bg-red-50 text-red-700 border-red-200',
-                            event.status === 'pending' && 'bg-yellow-50 text-yellow-700 border-yellow-200'
+                            event.status === "approved" && "bg-green-50 text-green-700 border-green-200",
+                            event.status === "rejected" && "bg-red-50 text-red-700 border-red-200",
+                            event.status === "pending" && "bg-yellow-50 text-yellow-700 border-yellow-200",
                           )}
                         >
                           {event.status}
                         </Badge>
                       )}
                     </div>
-                    <span className="text-xs text-muted-foreground whitespace-nowrap">
-                      {event.timestamp
-                        ? format(parseISO(event.timestamp.toString()), 'MMM d, h:mm a')
-                        : 'N/A'}
-                    </span>
+                    <span className="text-xs text-muted-foreground whitespace-nowrap">{event.timestamp ? format(parseISO(event.timestamp.toString()), "MMM d, h:mm a") : "N/A"}</span>
                   </div>
                 </div>
               </div>

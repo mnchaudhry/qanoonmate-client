@@ -1,33 +1,11 @@
-import React from "react";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { Button } from "@/components/ui/button";
+import { ArrowUpDown, Download, Edit, Eye, File, Folder, MoreVertical, Share, Trash2 } from "lucide-react";
+import type React from "react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
-  File,
-  Folder,
-  MoreVertical,
-  Download,
-  Eye,
-  Trash2,
-  Share,
-  ArrowUpDown,
-  Edit,
-} from "lucide-react";
-import { FileItem } from "../../page";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import type { FileItem } from "../../page";
 
 interface FileListViewProps {
   files: FileItem[];
@@ -60,7 +38,6 @@ const FileListView: React.FC<FileListViewProps> = ({
   onSelectAll,
   onEditMetadata,
 }) => {
-  //////////////////////////////////////////////// FUNCTIONS //////////////////////////////////////////////////////
   const getFileIcon = (file: FileItem) => {
     if (file.type === "folder") {
       return <Folder className="w-5 h-5 text-primary" />;
@@ -84,28 +61,19 @@ const FileListView: React.FC<FileListViewProps> = ({
     switch (uploadedBy) {
       case "client":
         return (
-          <Badge
-            variant="secondary"
-            className="text-xs bg-accent text-accent-foreground"
-          >
+          <Badge variant="secondary" className="text-xs bg-accent text-accent-foreground">
             client
           </Badge>
         );
       case "lawyer":
         return (
-          <Badge
-            variant="secondary"
-            className="text-xs bg-primary text-primary-foreground"
-          >
+          <Badge variant="secondary" className="text-xs bg-primary text-primary-foreground">
             lawyer
           </Badge>
         );
       case "private":
         return (
-          <Badge
-            variant="secondary"
-            className="text-xs bg-muted text-muted-foreground"
-          >
+          <Badge variant="secondary" className="text-xs bg-muted text-muted-foreground">
             private
           </Badge>
         );
@@ -163,16 +131,9 @@ const FileListView: React.FC<FileListViewProps> = ({
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    return new Date(dateString).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
   };
 
-  //////////////////////////////////////////////// RENDER //////////////////////////////////////////////////////
   return (
     <div className="border !border-border rounded-lg">
       <Table>
@@ -180,51 +141,30 @@ const FileListView: React.FC<FileListViewProps> = ({
           <TableRow>
             {onSelectFile && (
               <TableHead className="w-12">
-                <Checkbox
-                  checked={
-                    selectedFiles.size === files.length && files.length > 0
-                  }
-                  onCheckedChange={onSelectAll}
-                />
+                <Checkbox checked={selectedFiles.size === files.length && files.length > 0} onCheckedChange={onSelectAll} />
               </TableHead>
             )}
             <TableHead>
-              <Button
-                variant="ghost"
-                onClick={() => onSort("name")}
-                className="h-auto p-0 font-medium"
-              >
+              <Button variant="ghost" onClick={() => onSort("name")} className="h-auto p-0 font-medium">
                 Name
                 <ArrowUpDown className="ml-2 h-4 w-4" />
               </Button>
             </TableHead>
             <TableHead>
-              <Button
-                variant="ghost"
-                onClick={() => onSort("type")}
-                className="h-auto p-0 font-medium"
-              >
+              <Button variant="ghost" onClick={() => onSort("type")} className="h-auto p-0 font-medium">
                 Type
                 <ArrowUpDown className="ml-2 h-4 w-4" />
               </Button>
             </TableHead>
             <TableHead>Uploaded By</TableHead>
             <TableHead>
-              <Button
-                variant="ghost"
-                onClick={() => onSort("modified")}
-                className="h-auto p-0 font-medium"
-              >
+              <Button variant="ghost" onClick={() => onSort("modified")} className="h-auto p-0 font-medium">
                 Last Modified
                 <ArrowUpDown className="ml-2 h-4 w-4" />
               </Button>
             </TableHead>
             <TableHead>
-              <Button
-                variant="ghost"
-                onClick={() => onSort("size")}
-                className="h-auto p-0 font-medium"
-              >
+              <Button variant="ghost" onClick={() => onSort("size")} className="h-auto p-0 font-medium">
                 Size
                 <ArrowUpDown className="ml-2 h-4 w-4" />
               </Button>
@@ -237,21 +177,12 @@ const FileListView: React.FC<FileListViewProps> = ({
           {files.map((file) => (
             <TableRow
               key={file.id}
-              className={`cursor-pointer hover:bg-muted/50 ${
-                selectedFile?.id === file.id
-                  ? "bg-primary/5"
-                  : selectedFiles.has(file.id)
-                  ? "bg-muted/30"
-                  : ""
-              }`}
+              className={`cursor-pointer hover:bg-muted/50 ${selectedFile?.id === file.id ? "bg-primary/5" : selectedFiles.has(file.id) ? "bg-muted/30" : ""}`}
               onClick={() => onFileSelect(file)}
             >
               {onSelectFile && (
                 <TableCell onClick={(e) => e.stopPropagation()}>
-                  <Checkbox
-                    checked={selectedFiles.has(file.id)}
-                    onCheckedChange={() => onSelectFile(file.id)}
-                  />
+                  <Checkbox checked={selectedFiles.has(file.id)} onCheckedChange={() => onSelectFile(file.id)} />
                 </TableCell>
               )}
               <TableCell>
@@ -259,30 +190,18 @@ const FileListView: React.FC<FileListViewProps> = ({
                   {getFileIcon(file)}
                   <div>
                     <div className="font-medium">{file.name}</div>
-                    <div className="text-sm text-muted-foreground">
-                      {file.type === "file"
-                        ? file.fileType?.toUpperCase()
-                        : "Folder"}
-                    </div>
+                    <div className="text-sm text-muted-foreground">{file.type === "file" ? file.fileType?.toUpperCase() : "Folder"}</div>
                   </div>
                 </div>
               </TableCell>
               <TableCell>
-                <div className="flex items-center gap-2">
-                  {getOwnershipBadge(file.uploadedBy)}
-                </div>
+                <div className="flex items-center gap-2">{getOwnershipBadge(file.uploadedBy)}</div>
               </TableCell>
               <TableCell>
-                <div className="text-sm text-muted-foreground">
-                  {formatDate(file.modifiedAt)}
-                </div>
+                <div className="text-sm text-muted-foreground">{formatDate(file.modifiedAt)}</div>
               </TableCell>
               <TableCell>
-                <div className="text-sm text-muted-foreground">
-                  {file.type === "file" && file.size
-                    ? formatFileSize(file.size)
-                    : "-"}
-                </div>
+                <div className="text-sm text-muted-foreground">{file.type === "file" && file.size ? formatFileSize(file.size) : "-"}</div>
               </TableCell>
               <TableCell>{getVisibilityBadge(file.visibility)}</TableCell>
               <TableCell>
@@ -311,25 +230,16 @@ const FileListView: React.FC<FileListViewProps> = ({
                   </Button>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-8 w-8"
-                        onClick={(e) => e.stopPropagation()}
-                      >
+                      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={(e) => e.stopPropagation()}>
                         <MoreVertical className="w-4 h-4" />
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuItem
-                        onClick={() => handleFileAction("open", file)}
-                      >
+                      <DropdownMenuItem onClick={() => handleFileAction("open", file)}>
                         <Eye className="w-4 h-4 mr-2" />
                         Open
                       </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onClick={() => handleFileAction("download", file)}
-                      >
+                      <DropdownMenuItem onClick={() => handleFileAction("download", file)}>
                         <Download className="w-4 h-4 mr-2" />
                         Download
                       </DropdownMenuItem>
@@ -344,16 +254,11 @@ const FileListView: React.FC<FileListViewProps> = ({
                           Edit Metadata
                         </DropdownMenuItem>
                       )}
-                      <DropdownMenuItem
-                        onClick={() => handleFileAction("share", file)}
-                      >
+                      <DropdownMenuItem onClick={() => handleFileAction("share", file)}>
                         <Share className="w-4 h-4 mr-2" />
                         Share
                       </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onClick={() => handleFileAction("delete", file)}
-                        className="text-destructive"
-                      >
+                      <DropdownMenuItem onClick={() => handleFileAction("delete", file)} className="text-destructive">
                         <Trash2 className="w-4 h-4 mr-2" />
                         Delete
                       </DropdownMenuItem>

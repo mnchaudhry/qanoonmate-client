@@ -1,17 +1,13 @@
 import { useMemo } from "react";
+import type { AIChatMessage } from "@/lib/interfaces.types";
 import { parseAIResponse } from "@/utils/parse-ai-response";
-import { AIChatMessage } from "@/lib/interfaces";
+import type { ParsedDerivatives } from "./parsed-messages.types";
+export type { ParsedDerivatives } from "./parsed-messages.types";
 
-export interface ParsedDerivatives {
-  references: { act: string; section: string }[];
-  cases: string[];
-  legalContext: string | null;
-  confidence: number | null;
-}
 
-export function useParsedMessages(
-  messages: AIChatMessage[]
-): ParsedDerivatives {
+
+
+export function useParsedMessages(messages: AIChatMessage[]): ParsedDerivatives {
   return useMemo(() => {
     const references: { act: string; section: string }[] = [];
     const cases: string[] = [];
@@ -24,9 +20,7 @@ export function useParsedMessages(
       // @ts-expect-error - referencedActs is not typed
       parsed.referencedActs?.forEach((a: { act: string; section: string }) => {
         if (!a) return;
-        const exists = references.some(
-          (r) => r.act === a.act && r.section === a.section
-        );
+        const exists = references.some((r) => r.act === a.act && r.section === a.section);
         if (!exists) references.push(a);
       });
 

@@ -1,17 +1,17 @@
 "use client";
 
+import { Clock, Mail, MessageSquare, Phone, Save, Users, Video } from "lucide-react";
 import { useState } from "react";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { MessageSquare, Save, Clock, Mail, Phone, Video, Users } from "lucide-react";
+import type { LawyerProfile, ProfileCompletionData } from "@/lib/types/profile.types";
 import { SectionHeader } from "../section-header";
 import { SubsectionHeader } from "../subsection-header";
-import { LawyerProfile, ProfileCompletionData } from "@/lib/types/profile.types";
 
 interface CommunicationSectionProps {
   profile: LawyerProfile;
@@ -20,141 +20,103 @@ interface CommunicationSectionProps {
 }
 
 const RESPONSE_TIME_OPTIONS = [
-  { value: 'immediate', label: 'Immediate (within 1 hour)' },
-  { value: 'same-day', label: 'Same Day (within 8 hours)' },
-  { value: 'next-day', label: 'Next Day (within 24 hours)' },
-  { value: '2-days', label: 'Within 2 Days' },
-  { value: 'custom', label: 'Custom' },
+  { value: "immediate", label: "Immediate (within 1 hour)" },
+  { value: "same-day", label: "Same Day (within 8 hours)" },
+  { value: "next-day", label: "Next Day (within 24 hours)" },
+  { value: "2-days", label: "Within 2 Days" },
+  { value: "custom", label: "Custom" },
 ];
 
 const COMMUNICATION_PREFERENCES = [
-  { value: 'email', label: 'Email', icon: Mail },
-  { value: 'phone', label: 'Phone Call', icon: Phone },
-  { value: 'video', label: 'Video Call', icon: Video },
-  { value: 'in-person', label: 'In-Person Meeting', icon: Users },
-  { value: 'chat', label: 'Chat/Messaging', icon: MessageSquare },
+  { value: "email", label: "Email", icon: Mail },
+  { value: "phone", label: "Phone Call", icon: Phone },
+  { value: "video", label: "Video Call", icon: Video },
+  { value: "in-person", label: "In-Person Meeting", icon: Users },
+  { value: "chat", label: "Chat/Messaging", icon: MessageSquare },
 ];
 
-export function CommunicationSection({ }: CommunicationSectionProps) {
-
-  ///////////////////////////////////////////////// VARIABLES /////////////////////////////////////////////////
+export function CommunicationSection(_props: CommunicationSectionProps) {
   const DAYS_OF_WEEK = [
-    { value: 'monday', label: 'Monday' },
-    { value: 'tuesday', label: 'Tuesday' },
-    { value: 'wednesday', label: 'Wednesday' },
-    { value: 'thursday', label: 'Thursday' },
-    { value: 'friday', label: 'Friday' },
-    { value: 'saturday', label: 'Saturday' },
-    { value: 'sunday', label: 'Sunday' },
+    { value: "monday", label: "Monday" },
+    { value: "tuesday", label: "Tuesday" },
+    { value: "wednesday", label: "Wednesday" },
+    { value: "thursday", label: "Thursday" },
+    { value: "friday", label: "Friday" },
+    { value: "saturday", label: "Saturday" },
+    { value: "sunday", label: "Sunday" },
   ];
 
-  ///////////////////////////////////////////////// STATES /////////////////////////////////////////////////
   const [form, setForm] = useState({
-    responseTime: 'same-day',
-    customResponseTime: '',
-    autoReply: {
-      enabled: true,
-      message: 'Thank you for your message. I will respond within 24 hours during business days.',
-    },
-    communicationPreferences: ['email', 'chat'],
-    businessHours: {
-      start: '09:00',
-      end: '17:00',
-      timezone: 'PKT',
-      workingDays: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'],
-    },
-    outOfOffice: {
-      enabled: false,
-      message: 'I am currently out of office and will respond upon my return.',
-      returnDate: '',
-    },
+    responseTime: "same-day",
+    customResponseTime: "",
+    autoReply: { enabled: true, message: "Thank you for your message. I will respond within 24 hours during business days." },
+    communicationPreferences: ["email", "chat"],
+    businessHours: { start: "09:00", end: "17:00", timezone: "PKT", workingDays: ["monday", "tuesday", "wednesday", "thursday", "friday"] },
+    outOfOffice: { enabled: false, message: "I am currently out of office and will respond upon my return.", returnDate: "" },
     clientCommunication: {
       allowDirectMessages: true,
       allowConsultationRequests: true,
       requireAppointmentBooking: false,
       sendReminders: true,
-      reminderTime: '24', // hours before appointment
+      reminderTime: "24", // hours before appointment
     },
   });
   const [loading, setLoading] = useState(false);
 
-  ///////////////////////////////////////////////// FUNCTIONS /////////////////////////////////////////////////
   const setField = (field: string, value: any) => {
-    setForm(prev => ({ ...prev, [field]: value }));
+    setForm((prev) => ({ ...prev, [field]: value }));
   };
 
   const setNestedField = (parent: string, field: string, value: any) => {
-    setForm(prev => ({
-      ...prev,
-      [parent]: {
-        ...((prev[parent as keyof typeof prev] as Record<string, any>) || {}),
-        [field]: value
-      }
-    }));
+    setForm((prev) => ({ ...prev, [parent]: { ...((prev[parent as keyof typeof prev] as Record<string, any>) || {}), [field]: value } }));
   };
 
-  ///////////////////////////////////////////////// FUNCTIONS /////////////////////////////////////////////////
   const toggleCommunicationPreference = (preference: string) => {
-    setForm(prev => ({
+    setForm((prev) => ({
       ...prev,
-      communicationPreferences: prev.communicationPreferences.includes(preference)
-        ? prev.communicationPreferences.filter(p => p !== preference)
-        : [...prev.communicationPreferences, preference]
+      communicationPreferences: prev.communicationPreferences.includes(preference) ? prev.communicationPreferences.filter((p) => p !== preference) : [...prev.communicationPreferences, preference],
     }));
   };
 
   const toggleWorkingDay = (day: string) => {
-    setForm(prev => ({
+    setForm((prev) => ({
       ...prev,
       businessHours: {
         ...prev.businessHours,
-        workingDays: prev.businessHours.workingDays.includes(day)
-          ? prev.businessHours.workingDays.filter(d => d !== day)
-          : [...prev.businessHours.workingDays, day]
-      }
+        workingDays: prev.businessHours.workingDays.includes(day) ? prev.businessHours.workingDays.filter((d) => d !== day) : [...prev.businessHours.workingDays, day],
+      },
     }));
   };
 
   const handleSave = async () => {
     setLoading(true);
     try {
-      // TODO: Implement communication settings update
-      console.log('Communication settings updated:', form);
-
+      console.warn("pending");
     } catch (error) {
-      console.error('Error saving communication settings:', error);
+      console.error("Error saving communication settings:", error);
     } finally {
       setLoading(false);
     }
   };
 
-
-  ///////////////////////////////////////////////// RENDER /////////////////////////////////////////////////
   return (
     <div className="space-y-6">
-      <SectionHeader
-        title="Communication Preferences"
-        description="Set your communication preferences and response settings"
-        icon={<MessageSquare className="w-4 h-4 text-primary" />}
-      />
+      <SectionHeader title="Communication Preferences" description="Set your communication preferences and response settings" icon={<MessageSquare className="w-4 h-4 text-primary" />} />
       <div className="space-y-4">
         {/* Response Time */}
         <Card className="space-y-2">
           <CardHeader className="pb-4">
-            <SubsectionHeader
-              title="Response Time"
-              description="Set how quickly you typically respond to messages from clients"
-            />
+            <SubsectionHeader title="Response Time" description="Set how quickly you typically respond to messages from clients" />
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label>Expected Response Time</Label>
-              <Select value={form.responseTime} onValueChange={(value) => setField('responseTime', value)}>
+              <Select value={form.responseTime} onValueChange={(value) => setField("responseTime", value)}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {RESPONSE_TIME_OPTIONS.map(option => (
+                  {RESPONSE_TIME_OPTIONS.map((option) => (
                     <SelectItem key={option.value} value={option.value}>
                       {option.label}
                     </SelectItem>
@@ -163,14 +125,10 @@ export function CommunicationSection({ }: CommunicationSectionProps) {
               </Select>
             </div>
 
-            {form.responseTime === 'custom' && (
+            {form.responseTime === "custom" && (
               <div className="space-y-2">
                 <Label>Custom Response Time</Label>
-                <Input
-                  value={form.customResponseTime}
-                  onChange={(e) => setField('customResponseTime', e.target.value)}
-                  placeholder="e.g., Within 4 hours on weekdays"
-                />
+                <Input value={form.customResponseTime} onChange={(e) => setField("customResponseTime", e.target.value)} placeholder="e.g., Within 4 hours on weekdays" />
               </div>
             )}
 
@@ -179,8 +137,7 @@ export function CommunicationSection({ }: CommunicationSectionProps) {
               <div>
                 <h4 className="font-medium text-foreground">Response Commitment</h4>
                 <p className="text-sm text-muted-foreground">
-                  {form.responseTime === 'custom' ? form.customResponseTime :
-                    RESPONSE_TIME_OPTIONS.find(opt => opt.value === form.responseTime)?.label}
+                  {form.responseTime === "custom" ? form.customResponseTime : RESPONSE_TIME_OPTIONS.find((opt) => opt.value === form.responseTime)?.label}
                 </p>
               </div>
             </div>
@@ -190,10 +147,7 @@ export function CommunicationSection({ }: CommunicationSectionProps) {
         {/* Auto Reply */}
         <Card className="space-y-2">
           <CardHeader className="pb-4">
-            <SubsectionHeader
-              title="Auto Reply"
-              description="Set up automatic responses to new messages"
-            />
+            <SubsectionHeader title="Auto Reply" description="Set up automatic responses to new messages" />
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
@@ -201,21 +155,13 @@ export function CommunicationSection({ }: CommunicationSectionProps) {
                 <Label className="text-sm font-medium text-foreground">Enable Auto Reply</Label>
                 <p className="text-xs text-muted-foreground">Send automatic responses to new messages</p>
               </div>
-              <Switch
-                checked={form.autoReply.enabled}
-                onCheckedChange={(checked) => setNestedField('autoReply', 'enabled', checked)}
-              />
+              <Switch checked={form.autoReply.enabled} onCheckedChange={(checked) => setNestedField("autoReply", "enabled", checked)} />
             </div>
 
             {form.autoReply.enabled && (
               <div className="space-y-2">
                 <Label>Auto Reply Message</Label>
-                <Textarea
-                  value={form.autoReply.message}
-                  onChange={(e) => setNestedField('autoReply', 'message', e.target.value)}
-                  placeholder="Enter your auto reply message"
-                  rows={3}
-                />
+                <Textarea value={form.autoReply.message} onChange={(e) => setNestedField("autoReply", "message", e.target.value)} placeholder="Enter your auto reply message" rows={3} />
               </div>
             )}
           </CardContent>
@@ -224,10 +170,7 @@ export function CommunicationSection({ }: CommunicationSectionProps) {
         {/* Communication Preferences */}
         <Card className="space-y-2">
           <CardHeader className="pb-4">
-            <SubsectionHeader
-              title="Preferred Communication Methods"
-              description="Select your preferred communication methods with clients"
-            />
+            <SubsectionHeader title="Preferred Communication Methods" description="Select your preferred communication methods with clients" />
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">Select your preferred communication methods</p>
@@ -236,23 +179,19 @@ export function CommunicationSection({ }: CommunicationSectionProps) {
                 const Icon = preference.icon;
                 const isSelected = form.communicationPreferences.includes(preference.value);
                 return (
-                  <div
+                  <button
                     key={preference.value}
-                    className={`p-3 border-2 rounded-lg cursor-pointer transition-all ${isSelected ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/50'
-                      }`}
+                    className={`p-3 border-2 rounded-lg cursor-pointer transition-all ${isSelected ? "border-primary bg-primary/5" : "border-border hover:border-primary/50"}`}
                     onClick={() => toggleCommunicationPreference(preference.value)}
-                  >
+                   type="button">
                     <div className="flex items-center gap-3">
-                      <div className={`w-4 h-4 rounded border-2 ${isSelected ? 'border-primary bg-primary' : 'border-muted-foreground'
-                        }`}>
-                        {isSelected && (
-                          <div className="w-full h-full rounded-sm bg-white scale-50" />
-                        )}
+                      <div className={`w-4 h-4 rounded border-2 ${isSelected ? "border-primary bg-primary" : "border-muted-foreground"}`}>
+                        {isSelected && <div className="w-full h-full rounded-sm bg-white scale-50" />}
                       </div>
                       <Icon className="w-4 h-4 text-foreground" />
                       <span className="text-sm font-medium text-foreground">{preference.label}</span>
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -262,32 +201,21 @@ export function CommunicationSection({ }: CommunicationSectionProps) {
         {/* Business Hours */}
         <Card className="space-y-2">
           <CardHeader className="pb-4">
-            <SubsectionHeader
-              title="Business Hours"
-              description="Define your working hours and availability for client communications"
-            />
+            <SubsectionHeader title="Business Hours" description="Define your working hours and availability for client communications" />
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="space-y-2">
                 <Label>Start Time</Label>
-                <Input
-                  type="time"
-                  value={form.businessHours.start}
-                  onChange={(e) => setNestedField('businessHours', 'start', e.target.value)}
-                />
+                <Input type="time" value={form.businessHours.start} onChange={(e) => setNestedField("businessHours", "start", e.target.value)} />
               </div>
               <div className="space-y-2">
                 <Label>End Time</Label>
-                <Input
-                  type="time"
-                  value={form.businessHours.end}
-                  onChange={(e) => setNestedField('businessHours', 'end', e.target.value)}
-                />
+                <Input type="time" value={form.businessHours.end} onChange={(e) => setNestedField("businessHours", "end", e.target.value)} />
               </div>
               <div className="space-y-2">
                 <Label>Timezone</Label>
-                <Select value={form.businessHours.timezone} onValueChange={(value) => setNestedField('businessHours', 'timezone', value)}>
+                <Select value={form.businessHours.timezone} onValueChange={(value) => setNestedField("businessHours", "timezone", value)}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
@@ -304,16 +232,15 @@ export function CommunicationSection({ }: CommunicationSectionProps) {
               <Label>Working Days</Label>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                 {DAYS_OF_WEEK.map((day) => (
-                  <div
+                  <button
                     key={day.value}
-                    className={`p-2 border rounded-lg cursor-pointer transition-all text-center ${form.businessHours.workingDays.includes(day.value)
-                      ? 'border-primary bg-primary/5 text-primary'
-                      : 'border-border hover:border-primary/50'
-                      }`}
+                    className={`p-2 border rounded-lg cursor-pointer transition-all text-center ${
+                      form.businessHours.workingDays.includes(day.value) ? "border-primary bg-primary/5 text-primary" : "border-border hover:border-primary/50"
+                    }`}
                     onClick={() => toggleWorkingDay(day.value)}
-                  >
+                   type="button">
                     <span className="text-sm font-medium">{day.label}</span>
-                  </div>
+                  </button>
                 ))}
               </div>
             </div>
@@ -323,10 +250,7 @@ export function CommunicationSection({ }: CommunicationSectionProps) {
         {/* Out of Office */}
         <Card className="space-y-2">
           <CardHeader className="pb-4">
-            <SubsectionHeader
-              title="Out of Office"
-              description=".."
-            />
+            <SubsectionHeader title="Out of Office" description=".." />
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
@@ -334,30 +258,18 @@ export function CommunicationSection({ }: CommunicationSectionProps) {
                 <Label className="text-sm font-medium text-foreground">Enable Out of Office</Label>
                 <p className="text-xs text-muted-foreground">Set automatic out of office message</p>
               </div>
-              <Switch
-                checked={form.outOfOffice.enabled}
-                onCheckedChange={(checked) => setNestedField('outOfOffice', 'enabled', checked)}
-              />
+              <Switch checked={form.outOfOffice.enabled} onCheckedChange={(checked) => setNestedField("outOfOffice", "enabled", checked)} />
             </div>
 
             {form.outOfOffice.enabled && (
               <div className="space-y-4">
                 <div className="space-y-2">
                   <Label>Out of Office Message</Label>
-                  <Textarea
-                    value={form.outOfOffice.message}
-                    onChange={(e) => setNestedField('outOfOffice', 'message', e.target.value)}
-                    placeholder="Enter your out of office message"
-                    rows={3}
-                  />
+                  <Textarea value={form.outOfOffice.message} onChange={(e) => setNestedField("outOfOffice", "message", e.target.value)} placeholder="Enter your out of office message" rows={3} />
                 </div>
                 <div className="space-y-2">
                   <Label>Return Date</Label>
-                  <Input
-                    type="date"
-                    value={form.outOfOffice.returnDate}
-                    onChange={(e) => setNestedField('outOfOffice', 'returnDate', e.target.value)}
-                  />
+                  <Input type="date" value={form.outOfOffice.returnDate} onChange={(e) => setNestedField("outOfOffice", "returnDate", e.target.value)} />
                 </div>
               </div>
             )}
@@ -367,10 +279,7 @@ export function CommunicationSection({ }: CommunicationSectionProps) {
         {/* Client Communication */}
         <Card className="space-y-2">
           <CardHeader className="pb-4">
-            <SubsectionHeader
-              title="Client Communication"
-              description="Manage how clients can communicate with you"
-            />
+            <SubsectionHeader title="Client Communication" description="Manage how clients can communicate with you" />
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
@@ -378,10 +287,7 @@ export function CommunicationSection({ }: CommunicationSectionProps) {
                 <Label className="text-sm font-medium text-foreground">Allow Direct Messages</Label>
                 <p className="text-xs text-muted-foreground">Let clients send you direct messages</p>
               </div>
-              <Switch
-                checked={form.clientCommunication.allowDirectMessages}
-                onCheckedChange={(checked) => setNestedField('clientCommunication', 'allowDirectMessages', checked)}
-              />
+              <Switch checked={form.clientCommunication.allowDirectMessages} onCheckedChange={(checked) => setNestedField("clientCommunication", "allowDirectMessages", checked)} />
             </div>
 
             <div className="flex items-center justify-between">
@@ -389,10 +295,7 @@ export function CommunicationSection({ }: CommunicationSectionProps) {
                 <Label className="text-sm font-medium text-foreground">Allow Consultation Requests</Label>
                 <p className="text-xs text-muted-foreground">Let clients request consultations</p>
               </div>
-              <Switch
-                checked={form.clientCommunication.allowConsultationRequests}
-                onCheckedChange={(checked) => setNestedField('clientCommunication', 'allowConsultationRequests', checked)}
-              />
+              <Switch checked={form.clientCommunication.allowConsultationRequests} onCheckedChange={(checked) => setNestedField("clientCommunication", "allowConsultationRequests", checked)} />
             </div>
 
             <div className="flex items-center justify-between">
@@ -400,10 +303,7 @@ export function CommunicationSection({ }: CommunicationSectionProps) {
                 <Label className="text-sm font-medium text-foreground">Require Appointment Booking</Label>
                 <p className="text-xs text-muted-foreground">Force clients to book appointments</p>
               </div>
-              <Switch
-                checked={form.clientCommunication.requireAppointmentBooking}
-                onCheckedChange={(checked) => setNestedField('clientCommunication', 'requireAppointmentBooking', checked)}
-              />
+              <Switch checked={form.clientCommunication.requireAppointmentBooking} onCheckedChange={(checked) => setNestedField("clientCommunication", "requireAppointmentBooking", checked)} />
             </div>
 
             <div className="flex items-center justify-between">
@@ -411,16 +311,13 @@ export function CommunicationSection({ }: CommunicationSectionProps) {
                 <Label className="text-sm font-medium text-foreground">Send Appointment Reminders</Label>
                 <p className="text-xs text-muted-foreground">Automatically send reminders before appointments</p>
               </div>
-              <Switch
-                checked={form.clientCommunication.sendReminders}
-                onCheckedChange={(checked) => setNestedField('clientCommunication', 'sendReminders', checked)}
-              />
+              <Switch checked={form.clientCommunication.sendReminders} onCheckedChange={(checked) => setNestedField("clientCommunication", "sendReminders", checked)} />
             </div>
 
             {form.clientCommunication.sendReminders && (
               <div className="space-y-2">
                 <Label>Reminder Time (hours before appointment)</Label>
-                <Select value={form.clientCommunication.reminderTime} onValueChange={(value) => setNestedField('clientCommunication', 'reminderTime', value)}>
+                <Select value={form.clientCommunication.reminderTime} onValueChange={(value) => setNestedField("clientCommunication", "reminderTime", value)}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
@@ -451,12 +348,7 @@ export function CommunicationSection({ }: CommunicationSectionProps) {
 
         {/* Save Button */}
         <div className="flex justify-end">
-          <Button
-            onClick={handleSave}
-            disabled={loading}
-            size="sm"
-            className="bg-primary hover:bg-primary/90"
-          >
+          <Button onClick={handleSave} disabled={loading} size="sm" className="bg-primary hover:bg-primary/90">
             {loading ? (
               <>
                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />

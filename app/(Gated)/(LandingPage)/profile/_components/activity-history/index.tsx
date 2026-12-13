@@ -1,28 +1,60 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { AlertCircle, Calendar, Clock, FileText, Filter, Loader2, MessageSquare, MoreHorizontal, Search, Star, User } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Calendar, MessageSquare, FileText, Star, Clock, User, MoreHorizontal, Filter, Search, AlertCircle, Loader2 } from "lucide-react";
-import { IUser as UserType } from "@/store/types/user.types";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import type { IUser as UserType } from "@/store/types/user.types";
+import type { ActivityItem } from "./activity-history.types";
+
 
 interface ActivityHistoryProps {
   user: UserType | null;
 }
 
-interface ActivityItem {
-  id: string;
-  type: 'consultation' | 'message' | 'review' | 'login' | 'profile_update' | 'document';
-  title: string;
-  description: string;
-  timestamp: string;
-  status?: string;
-  icon: React.ReactNode;
-  color: string;
-}
+
+
+const getActivityIcon = (type: string) => {
+  switch (type) {
+    case "consultation":
+      return <Calendar className="w-4 h-4" />;
+    case "message":
+      return <MessageSquare className="w-4 h-4" />;
+    case "review":
+      return <Star className="w-4 h-4" />;
+    case "login":
+      return <User className="w-4 h-4" />;
+    case "profile_update":
+      return <User className="w-4 h-4" />;
+    case "document":
+      return <FileText className="w-4 h-4" />;
+    default:
+      return <Clock className="w-4 h-4" />;
+  }
+};
+
+const getActivityColor = (type: string) => {
+  switch (type) {
+    case "consultation":
+      return "bg-blue-100 text-blue-800";
+    case "message":
+      return "bg-emerald-100 text-emerald-800";
+    case "review":
+      return "bg-amber-100 text-amber-800";
+    case "login":
+      return "bg-slate-100 text-slate-800";
+    case "profile_update":
+      return "bg-violet-100 text-violet-800";
+    case "document":
+      return "bg-indigo-100 text-indigo-800";
+    default:
+      return "bg-slate-100 text-slate-800";
+  }
+};
+
 
 export default function ActivityHistory({ user }: ActivityHistoryProps) {
   const [searchTerm, setSearchTerm] = useState("");
@@ -37,9 +69,7 @@ export default function ActivityHistory({ user }: ActivityHistoryProps) {
       setIsLoading(true);
       setError(null);
 
-      const response = await fetch('/api/profile/me/activity', {
-        credentials: 'include'
-      });
+      const response = await fetch("/api/profile/me/activity", { credentials: "include" });
 
       if (response.ok) {
         const data = await response.json();
@@ -54,16 +84,16 @@ export default function ActivityHistory({ user }: ActivityHistoryProps) {
           timestamp: activity.timestamp,
           status: activity.status,
           icon: getActivityIcon(activity.type),
-          color: getActivityColor(activity.type)
+          color: getActivityColor(activity.type),
         }));
 
         setActivities(transformedActivities);
       } else {
-        throw new Error('Failed to fetch activities');
+        throw new Error("Failed to fetch activities");
       }
     } catch (error) {
-      console.error('Failed to fetch activities:', error);
-      setError('Failed to load activity history');
+      console.error("Failed to fetch activities:", error);
+      setError("Failed to load activity history");
       // Set empty activities array
       setActivities([]);
     } finally {
@@ -77,67 +107,68 @@ export default function ActivityHistory({ user }: ActivityHistoryProps) {
     }
   }, [fetchActivities, user]);
 
-  const getActivityIcon = (type: string) => {
-    switch (type) {
-      case 'consultation': return <Calendar className="w-4 h-4" />;
-      case 'message': return <MessageSquare className="w-4 h-4" />;
-      case 'review': return <Star className="w-4 h-4" />;
-      case 'login': return <User className="w-4 h-4" />;
-      case 'profile_update': return <User className="w-4 h-4" />;
-      case 'document': return <FileText className="w-4 h-4" />;
-      default: return <Clock className="w-4 h-4" />;
-    }
-  };
-
-  const getActivityColor = (type: string) => {
-    switch (type) {
-      case 'consultation': return 'bg-blue-100 text-blue-800';
-      case 'message': return 'bg-emerald-100 text-emerald-800';
-      case 'review': return 'bg-amber-100 text-amber-800';
-      case 'login': return 'bg-slate-100 text-slate-800';
-      case 'profile_update': return 'bg-violet-100 text-violet-800';
-      case 'document': return 'bg-indigo-100 text-indigo-800';
-      default: return 'bg-slate-100 text-slate-800';
-    }
-  };
-
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'scheduled': return 'bg-blue-100 text-blue-800 border-blue-200';
-      case 'completed': return 'bg-emerald-100 text-emerald-800 border-emerald-200';
-      case 'pending': return 'bg-amber-100 text-amber-800 border-amber-200';
-      case 'cancelled': return 'bg-rose-100 text-rose-800 border-rose-200';
-      case 'read': return 'bg-emerald-100 text-emerald-800 border-emerald-200';
-      case 'unread': return 'bg-orange-100 text-orange-800 border-orange-200';
-      case 'sent': return 'bg-blue-100 text-blue-800 border-blue-200';
-      case 'success': return 'bg-emerald-100 text-emerald-800 border-emerald-200';
-      default: return 'bg-slate-100 text-slate-800 border-slate-200';
+      case "scheduled":
+        return "bg-blue-100 text-blue-800 border-blue-200";
+      case "completed":
+        return "bg-emerald-100 text-emerald-800 border-emerald-200";
+      case "pending":
+        return "bg-amber-100 text-amber-800 border-amber-200";
+      case "cancelled":
+        return "bg-rose-100 text-rose-800 border-rose-200";
+      case "read":
+        return "bg-emerald-100 text-emerald-800 border-emerald-200";
+      case "unread":
+        return "bg-orange-100 text-orange-800 border-orange-200";
+      case "sent":
+        return "bg-blue-100 text-blue-800 border-blue-200";
+      case "success":
+        return "bg-emerald-100 text-emerald-800 border-emerald-200";
+      default:
+        return "bg-slate-100 text-slate-800 border-slate-200";
     }
   };
 
   const getStatusLabel = (status: string) => {
     switch (status) {
-      case 'scheduled': return 'Scheduled';
-      case 'completed': return 'Completed';
-      case 'pending': return 'Pending';
-      case 'cancelled': return 'Cancelled';
-      case 'read': return 'Read';
-      case 'unread': return 'Unread';
-      case 'sent': return 'Sent';
-      case 'success': return 'Success';
-      default: return 'Unknown';
+      case "scheduled":
+        return "Scheduled";
+      case "completed":
+        return "Completed";
+      case "pending":
+        return "Pending";
+      case "cancelled":
+        return "Cancelled";
+      case "read":
+        return "Read";
+      case "unread":
+        return "Unread";
+      case "sent":
+        return "Sent";
+      case "success":
+        return "Success";
+      default:
+        return "Unknown";
     }
   };
 
   const getTypeLabel = (type: string) => {
     switch (type) {
-      case 'consultation': return 'Consultation';
-      case 'message': return 'Message';
-      case 'review': return 'Review';
-      case 'login': return 'Login';
-      case 'profile_update': return 'Profile Update';
-      case 'document': return 'Document';
-      default: return 'Activity';
+      case "consultation":
+        return "Consultation";
+      case "message":
+        return "Message";
+      case "review":
+        return "Review";
+      case "login":
+        return "Login";
+      case "profile_update":
+        return "Profile Update";
+      case "document":
+        return "Document";
+      default:
+        return "Activity";
     }
   };
 
@@ -147,23 +178,18 @@ export default function ActivityHistory({ user }: ActivityHistoryProps) {
     const diffInHours = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60));
 
     if (diffInHours < 1) {
-      return 'Just now';
+      return "Just now";
     } else if (diffInHours < 24) {
-      return `${diffInHours} hour${diffInHours > 1 ? 's' : ''} ago`;
+      return `${diffInHours} hour${diffInHours > 1 ? "s" : ""} ago`;
     } else if (diffInHours < 48) {
-      return 'Yesterday';
+      return "Yesterday";
     } else {
-      return date.toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric'
-      });
+      return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
     }
   };
 
-  const filteredActivities = activities.filter(activity => {
-    const matchesSearch = activity.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      activity.description.toLowerCase().includes(searchTerm.toLowerCase());
+  const filteredActivities = activities.filter((activity) => {
+    const matchesSearch = activity.title.toLowerCase().includes(searchTerm.toLowerCase()) || activity.description.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesType = filterType === "all" || activity.type === filterType;
     const matchesStatus = filterStatus === "all" || activity.status === filterStatus;
 
@@ -235,21 +261,16 @@ export default function ActivityHistory({ user }: ActivityHistoryProps) {
         <CardContent className="p-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="space-y-2">
-              <label className="text-sm font-medium text-slate-700">Search Activities</label>
+              <label className="text-sm font-medium text-slate-700" htmlFor="activityhistory-1">Search Activities</label>
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
-                <Input
-                  placeholder="Search activities..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10"
-                />
+                <Input placeholder="Search activities..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="pl-10"  id="activityhistory-1"/>
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-slate-700">Activity Type</label>
-              <Select value={filterType} onValueChange={setFilterType}>
+              <label className="text-sm font-medium text-slate-700" htmlFor="activityhistory-2">Activity Type</label>
+              <Select value={filterType} onValueChange={setFilterType} id="activityhistory-2">
                 <SelectTrigger>
                   <SelectValue placeholder="All types" />
                 </SelectTrigger>
@@ -266,8 +287,8 @@ export default function ActivityHistory({ user }: ActivityHistoryProps) {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-slate-700">Status</label>
-              <Select value={filterStatus} onValueChange={setFilterStatus}>
+              <label className="text-sm font-medium text-slate-700" htmlFor="activityhistory-3">Status</label>
+              <Select value={filterStatus} onValueChange={setFilterStatus} id="activityhistory-3">
                 <SelectTrigger>
                   <SelectValue placeholder="All statuses" />
                 </SelectTrigger>
@@ -296,15 +317,8 @@ export default function ActivityHistory({ user }: ActivityHistoryProps) {
               <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Clock className="w-8 h-8 text-slate-400" />
               </div>
-              <h3 className="text-lg font-medium text-slate-900 mb-2">
-                {activities.length === 0 ? 'No activities yet' : 'No activities found'}
-              </h3>
-              <p className="text-slate-600">
-                {activities.length === 0
-                  ? 'Your activity history will appear here as you use the platform.'
-                  : 'Try adjusting your search or filter criteria'
-                }
-              </p>
+              <h3 className="text-lg font-medium text-slate-900 mb-2">{activities.length === 0 ? "No activities yet" : "No activities found"}</h3>
+              <p className="text-slate-600">{activities.length === 0 ? "Your activity history will appear here as you use the platform." : "Try adjusting your search or filter criteria"}</p>
             </CardContent>
           </Card>
         ) : (
@@ -313,9 +327,7 @@ export default function ActivityHistory({ user }: ActivityHistoryProps) {
               <CardContent className="p-4">
                 <div className="flex items-start gap-4">
                   {/* Activity Icon */}
-                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${activity.color}`}>
-                    {activity.icon}
-                  </div>
+                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${activity.color}`}>{activity.icon}</div>
 
                   {/* Activity Content */}
                   <div className="flex-1 min-w-0">
@@ -336,10 +348,7 @@ export default function ActivityHistory({ user }: ActivityHistoryProps) {
                           </div>
 
                           {activity.status && (
-                            <Badge
-                              variant="secondary"
-                              className={`text-xs ${getStatusColor(activity.status)}`}
-                            >
+                            <Badge variant="secondary" className={`text-xs ${getStatusColor(activity.status)}`}>
                               {getStatusLabel(activity.status)}
                             </Badge>
                           )}

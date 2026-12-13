@@ -1,121 +1,87 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
-import { RootState } from "@/store/store";
-import { ILawyer } from "@/store/types/lawyer.types";
-import { LawyerProfile, ProfileCompletionData } from "@/lib/types/profile.types";
-import { calculateProfileCompletion } from "@/lib/utils/profile-completion";
-
-import { PersonalInfoSection } from "../sections/personal-info-section";
-import { ProfessionalOverviewSection } from "../sections/professional-overview-section";
-import { LegalExpertiseSection } from "../sections/legal-expertise-section";
-import { CredentialsSection } from "../sections/credentials-section";
-import { ConsultationSettingsSection } from "../sections/consultation-settings-section";
-import { SecuritySection } from "../sections/security-section";
-import { PreferencesSection } from "../sections/preferences-section";
-import { BillingSection } from "../sections/billing-section";
-import { VerificationSection } from "../sections/verification-section";
-import { ProfileSettings } from "../sections/profile-settings";
-import { CommunicationSection } from "../sections/communication-section";
-import { DataPrivacySection } from "../sections/data-privacy-section";
-import { PlaceholderSection } from "../sections/placeholder-section";
 import { Award, DollarSign } from "lucide-react";
-import { PakistanProvinces } from "@/lib/enums";
-import { LawCategory } from "@/lib/enums";
-import { PakistanCities } from "@/lib/enums";
+import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import { LawCategory, PakistanCities, PakistanProvinces } from "@/lib/enums";
+import type { LawyerProfile, ProfileCompletionData } from "@/lib/types/profile.types";
+import { calculateProfileCompletion } from "@/lib/utils/profile-completion";
+import type { RootState } from "@/store/store";
+import type { ILawyer } from "@/store/types/lawyer.types";
+import { BillingSection } from "../sections/billing-section";
+import { CommunicationSection } from "../sections/communication-section";
+import { ConsultationSettingsSection } from "../sections/consultation-settings-section";
+import { CredentialsSection } from "../sections/credentials-section";
+import { DataPrivacySection } from "../sections/data-privacy-section";
+import { LegalExpertiseSection } from "../sections/legal-expertise-section";
+import { PersonalInfoSection } from "../sections/personal-info-section";
+import { PlaceholderSection } from "../sections/placeholder-section";
+import { PreferencesSection } from "../sections/preferences-section";
+import { ProfessionalOverviewSection } from "../sections/professional-overview-section";
+import { ProfileSettings } from "../sections/profile-settings";
+import { SecuritySection } from "../sections/security-section";
+import { VerificationSection } from "../sections/verification-section";
 
 interface SettingsContentProps {
   activeSection: string;
 }
 
 export function SettingsContent({ activeSection }: SettingsContentProps) {
-
-  ///////////////////////////////////////////////////////// VARIABLES //////////////////////////////////////////////////////////////
   const { user } = useSelector((state: RootState) => state.auth);
   const lawyer = user as ILawyer;
 
-  ///////////////////////////////////////////////////////// STATES //////////////////////////////////////////////////////////////
   const [lawyerProfile, setLawyerProfile] = useState<LawyerProfile | null>(null);
   const [completion, setCompletion] = useState<ProfileCompletionData | null>(null);
   const [loading, setLoading] = useState(true);
 
-  ///////////////////////////////////////////////////////// EFFECTS //////////////////////////////////////////////////////////////
   useEffect(() => {
     if (lawyer) {
       // Convert current lawyer data to new profile structure
       const profile: LawyerProfile = {
         personalInfo: {
-          firstname: lawyer.firstname || '',
-          lastname: lawyer.lastname || '',
-          fullName: lawyer.fullName || '',
-          email: lawyer.email || '',
-          phone: lawyer.phone || '',
-          profilePicture: lawyer.profilePicture || '',
+          firstname: lawyer.firstname || "",
+          lastname: lawyer.lastname || "",
+          fullName: lawyer.fullName || "",
+          email: lawyer.email || "",
+          phone: lawyer.phone || "",
+          profilePicture: lawyer.profilePicture || "",
           gender: lawyer.gender,
-          dob: String(lawyer.dob) || '',
-          cnic: lawyer.cnic || '',
-          location: {
-            city: lawyer.location?.city || PakistanCities.LAHORE,
-            province: lawyer.location?.province || PakistanProvinces.PUNJAB,
-            country: 'Pakistan'
-          }
+          dob: String(lawyer.dob) || "",
+          cnic: lawyer.cnic || "",
+          location: { city: lawyer.location?.city || PakistanCities.LAHORE, province: lawyer.location?.province || PakistanProvinces.PUNJAB, country: "Pakistan" },
         },
         professionalOverview: {
-          title: lawyer.title || '',
-          bio: lawyer.bio || '',
-          tagline: lawyer.summary || '',
+          title: lawyer.title || "",
+          bio: lawyer.bio || "",
+          tagline: lawyer.summary || "",
           yearsOfExperience: lawyer.preLicensedYearsOfExperience || 0,
-          profileVisibility: 'public'
+          profileVisibility: "public",
         },
         legalExpertise: {
           primarySpecialization: lawyer.primarySpecialization || LawCategory.FAMILY_LAWS,
-          secondarySpecializations: lawyer.specializations || [] as LawCategory[],
+          secondarySpecializations: lawyer.specializations || ([] as LawCategory[]),
           jurisdictions: lawyer.jurisdictions! || [],
           languages: lawyer.languages || [],
-          certifications: lawyer.certifications || []
+          certifications: lawyer.certifications || [],
         },
         credentials: {
-          education: Array.isArray(lawyer.education) ? lawyer.education.map(edu => ({
-            degree: edu,
-            institution: '',
-            year: 0,
-            field: '',
-            honors: ''
-          })) : [],
-          barCouncil: lawyer.barCouncil! || '',
-          licenseNumber: lawyer.licenseNumber || '',
+          education: Array.isArray(lawyer.education) ? lawyer.education.map((edu) => ({ degree: edu, institution: "", year: 0, field: "", honors: "" })) : [],
+          barCouncil: lawyer.barCouncil! || "",
+          licenseNumber: lawyer.licenseNumber || "",
           licenseValidity: lawyer.licenseValidity || undefined,
-          barAssociation: lawyer.barAssociation || '',
+          barAssociation: lawyer.barAssociation || "",
           barCouncilEnrollmentDate: lawyer.barCouncilEnrollmentDate,
           preLicensedExperience: lawyer.preLicensedYearsOfExperience || 0,
-          workHistory: []
+          workHistory: [],
         },
-        portfolio: {
-          notableCases: [],
-          publications: [],
-          awards: [],
-          testimonials: [],
-          caseStudies: []
-        },
+        portfolio: { notableCases: [], publications: [], awards: [], testimonials: [], caseStudies: [] },
         services: {
           hourlyRate: lawyer.hourlyRate || 0,
-          availability: {
-            timezone: 'Asia/Karachi',
-            workingDays: {
-              monday: [], tuesday: [], wednesday: [], thursday: [], friday: [], saturday: [], sunday: []
-            },
-            exceptions: []
-          },
-          responseTime: '24 hours',
+          availability: { timezone: "Asia/Karachi", workingDays: { monday: [], tuesday: [], wednesday: [], thursday: [], friday: [], saturday: [], sunday: [] }, exceptions: [] },
+          responseTime: "24 hours",
           serviceAreas: [],
         },
-        verification: {
-          identityVerified: lawyer.identityVerified || false,
-          barCardVerified: false,
-          documents: {},
-          verificationStatus: lawyer.identityVerified ? 'verified' : 'pending'
-        },
+        verification: { identityVerified: lawyer.identityVerified || false, barCardVerified: false, documents: {}, verificationStatus: lawyer.identityVerified ? "verified" : "pending" },
         profileCompletion: {
           overallPercentage: 0,
           sectionCompletion: {
@@ -125,11 +91,11 @@ export function SettingsContent({ activeSection }: SettingsContentProps) {
             credentials: { completed: false, percentage: 0 },
             portfolio: { completed: false, percentage: 0 },
             services: { completed: false, percentage: 0 },
-            verification: { completed: false, percentage: 0 }
+            verification: { completed: false, percentage: 0 },
           },
           lastUpdated: new Date(),
-          nextRecommendedAction: ''
-        }
+          nextRecommendedAction: "",
+        },
       };
 
       setLawyerProfile(profile);
@@ -139,7 +105,6 @@ export function SettingsContent({ activeSection }: SettingsContentProps) {
     }
   }, [lawyer]);
 
-  ///////////////////////////////////////////////////////// FUNCTIONS //////////////////////////////////////////////////////////////
   const handleProfileUpdate = (updatedProfile: Partial<LawyerProfile>) => {
     if (lawyerProfile) {
       const newProfile = { ...lawyerProfile, ...updatedProfile };
@@ -149,7 +114,6 @@ export function SettingsContent({ activeSection }: SettingsContentProps) {
     }
   };
 
-  ///////////////////////////////////////////////////////// STATE RENDER //////////////////////////////////////////////////////////////
   if (loading || !lawyerProfile || !completion) {
     return (
       <div className="p-6">
@@ -165,76 +129,49 @@ export function SettingsContent({ activeSection }: SettingsContentProps) {
     );
   }
 
-  ///////////////////////////////////////////////////////// RENDER //////////////////////////////////////////////////////////////
   const renderSection = () => {
-    const commonProps = {
-      profile: lawyerProfile,
-      completion: completion,
-      onUpdate: handleProfileUpdate
-    };
+    const commonProps = { profile: lawyerProfile, completion: completion, onUpdate: handleProfileUpdate };
 
     switch (activeSection) {
-      case 'profile':
+      case "profile":
         return <ProfileSettings />;
-      case 'personal':
+      case "personal":
         return <PersonalInfoSection {...commonProps} />;
-      case 'professional':
+      case "professional":
         return <ProfessionalOverviewSection {...commonProps} />;
-      case 'expertise':
+      case "expertise":
         return <LegalExpertiseSection {...commonProps} />;
-      case 'credentials':
+      case "credentials":
         return <CredentialsSection {...commonProps} />;
-      case 'portfolio':
-        return (
-          <PlaceholderSection
-            {...commonProps}
-            title="Portfolio & Achievements"
-            description="Showcase your notable cases, publications, awards, and client testimonials."
-            icon={Award}
-          />
-        );
-      case 'consultation':
+      case "portfolio":
+        return <PlaceholderSection {...commonProps} title="Portfolio & Achievements" description="Showcase your notable cases, publications, awards, and client testimonials." icon={Award} />;
+      case "consultation":
         return <ConsultationSettingsSection {...commonProps} />;
-      case 'pricing':
-        return (
-          <PlaceholderSection
-            {...commonProps}
-            title="Pricing & Packages"
-            description="Set your consultation fees and create service packages."
-            icon={DollarSign}
-          />
-        );
-      case 'security':
+      case "pricing":
+        return <PlaceholderSection {...commonProps} title="Pricing & Packages" description="Set your consultation fees and create service packages." icon={DollarSign} />;
+      case "security":
         return <SecuritySection {...commonProps} />;
-      case 'notifications':
+      case "notifications":
         return <PreferencesSection {...commonProps} />;
-      case 'billing':
+      case "billing":
         return <BillingSection {...commonProps} />;
-      case 'verification':
+      case "verification":
         return <VerificationSection {...commonProps} />;
-      case 'communication':
+      case "communication":
         return <CommunicationSection {...commonProps} />;
-      case 'data':
+      case "data":
         return <DataPrivacySection {...commonProps} />;
       default:
         return (
           <div className="p-6">
             <div className="text-center py-12">
-              <h3 className="text-lg font-medium text-foreground mb-2">
-                Select a section to get started
-              </h3>
-              <p className="text-muted-foreground">
-                Choose a section from the sidebar to configure your settings
-              </p>
+              <h3 className="text-lg font-medium text-foreground mb-2">Select a section to get started</h3>
+              <p className="text-muted-foreground">Choose a section from the sidebar to configure your settings</p>
             </div>
           </div>
         );
     }
   };
 
-  return (
-    <div className="flex-1">
-      {renderSection()}
-    </div>
-  );
+  return <div className="flex-1">{renderSection()}</div>;
 }

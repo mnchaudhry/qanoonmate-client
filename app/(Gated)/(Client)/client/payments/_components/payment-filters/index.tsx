@@ -1,37 +1,35 @@
-import React from 'react';
-import { RotateCcw } from 'lucide-react';
-import SearchBar from '@/components/search-bar';
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
-import { Button } from '@/components/ui/button';
-import { type PaymentFilters } from '@/store/types/payments.types';
+import { RotateCcw } from "lucide-react";
+import type React from "react";
+import SearchBar from "@/components/search-bar";
+import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import type { PaymentFilters as PaymentFilterValues } from "@/store/types/payments.types";
 
 interface PaymentFiltersProps {
-  filters: PaymentFilters;
-  onFiltersChange: (filters: PaymentFilters) => void;
+  filters: PaymentFilterValues;
+  onFiltersChange: (filters: PaymentFilterValues) => void;
 }
 
 const PaymentFilters: React.FC<PaymentFiltersProps> = ({ filters, onFiltersChange }) => {
-
-  //////////////////////////////////////////////// FUNCTIONS /////////////////////////////////////////////////
   const handleDateRangeChange = (value: string) => {
     const now = new Date();
     let dateFrom: string | undefined;
     let dateTo: string | undefined;
 
     switch (value) {
-      case 'today':
+      case "today":
         dateFrom = new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString();
         dateTo = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).toISOString();
         break;
-      case 'week':
+      case "week":
         dateFrom = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString();
         dateTo = now.toISOString();
         break;
-      case 'month':
+      case "month":
         dateFrom = new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
         dateTo = now.toISOString();
         break;
-      case 'year':
+      case "year":
         dateFrom = new Date(now.getFullYear(), 0, 1).toISOString();
         dateTo = now.toISOString();
         break;
@@ -44,7 +42,7 @@ const PaymentFilters: React.FC<PaymentFiltersProps> = ({ filters, onFiltersChang
   };
 
   const handleStatusChange = (value: string) => {
-    const status = value === 'all' ? undefined : [value as any];
+    const status = value === "all" ? undefined : [value as any];
     onFiltersChange({ ...filters, status });
   };
 
@@ -53,19 +51,12 @@ const PaymentFilters: React.FC<PaymentFiltersProps> = ({ filters, onFiltersChang
   };
 
   const handleReset = () => {
-    onFiltersChange({
-      dateFrom: undefined,
-      dateTo: undefined,
-      status: undefined,
-      search: '',
-      page: 1,
-      limit: 10
-    });
+    onFiltersChange({ dateFrom: undefined, dateTo: undefined, status: undefined, search: "", page: 1, limit: 10 });
   };
 
   // Helper function to get current date range value for display
   const getCurrentDateRangeValue = () => {
-    if (!filters.dateFrom || !filters.dateTo) return 'all';
+    if (!filters.dateFrom || !filters.dateTo) return "all";
 
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -75,25 +66,20 @@ const PaymentFilters: React.FC<PaymentFiltersProps> = ({ filters, onFiltersChang
 
     const dateFrom = new Date(filters.dateFrom);
 
-    if (dateFrom.getTime() === today.getTime()) return 'today';
-    if (dateFrom.getTime() >= weekAgo.getTime()) return 'week';
-    if (dateFrom.getTime() >= monthStart.getTime()) return 'month';
-    if (dateFrom.getTime() >= yearStart.getTime()) return 'year';
-    return 'all';
+    if (dateFrom.getTime() === today.getTime()) return "today";
+    if (dateFrom.getTime() >= weekAgo.getTime()) return "week";
+    if (dateFrom.getTime() >= monthStart.getTime()) return "month";
+    if (dateFrom.getTime() >= yearStart.getTime()) return "year";
+    return "all";
   };
 
   const getCurrentStatusValue = () => {
-    return filters.status && filters.status.length > 0 ? filters.status[0] : 'all';
+    return filters.status && filters.status.length > 0 ? filters.status[0] : "all";
   };
 
-  //////////////////////////////////////////////// RENDER /////////////////////////////////////////////////
   return (
     <div className="flex flex-col md:flex-row justify-between gap-4 w-full">
-      <SearchBar
-        value={filters.search || ''}
-        onChange={v => handleSearchChange(typeof v === 'string' ? v : '')}
-        containerClassName="max-w-md w-full mb-0 mx-0"
-      />
+      <SearchBar value={filters.search || ""} onChange={(v) => handleSearchChange(typeof v === "string" ? v : "")} containerClassName="max-w-md w-full mb-0 mx-0" />
       <div className="w-full md:w-1/2 flex gap-3">
         <div className="flex-1 min-w-0">
           <Select value={getCurrentDateRangeValue()} onValueChange={handleDateRangeChange}>

@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { Button } from '@/components/ui/button';
-import { ArrowRight, MessageCircle, Users } from 'lucide-react';
+import { ArrowRight, MessageCircle, Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-accent/5 py-20">
       <div className="absolute inset-0 bg-grid-pattern opacity-5" />
-      
+
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
           {/* Left Column - 60% width */}
@@ -19,13 +19,10 @@ export default function HeroSection() {
               <span className="text-primary font-medium">Get in Touch</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground mb-6">
-              Let&apos;s Connect
-            </h1>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground mb-6">Let&apos;s Connect</h1>
 
             <p className="text-lg sm:text-xl text-muted-foreground mb-8 leading-relaxed max-w-2xl">
-              Have a question or want to partner with us? Fill the form and we&apos;ll 
-              get back to you within 24 hours. We&apos;re here to help you succeed.
+              Have a question or want to partner with us? Fill the form and we&apos;ll get back to you within 24 hours. We&apos;re here to help you succeed.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-8">
@@ -66,12 +63,8 @@ export default function HeroSection() {
                       <Users className="h-12 w-12 text-primary" />
                     </div>
                     <div className="space-y-2">
-                      <div className="text-lg font-semibold text-foreground">
-                        Connect with Us
-                      </div>
-                      <div className="text-sm text-muted-foreground">
-                        Join thousands of fitness professionals
-                      </div>
+                      <div className="text-lg font-semibold text-foreground">Connect with Us</div>
+                      <div className="text-sm text-muted-foreground">Join thousands of fitness professionals</div>
                     </div>
                   </div>
                 </div>

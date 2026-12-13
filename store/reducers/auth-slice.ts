@@ -1,337 +1,303 @@
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import * as api from '../api';
-import toast from 'react-hot-toast';
-import { fetchAndSetCSRFToken } from '../api/axios';
-import { UserRole } from '@/lib/enums';
-import { ChangePasswordRequest, ForgetPasswordRequest, ForgetPasswordUpdateRequest, LoginRequest, ClientSignupRequest, LawyerSignupStep1Request, UpdateProfileRequest, VerifyOtpRequest } from '../types/auth.types';
-import { IClient } from '../types/client.types';
-import { ILawyer } from '../types/lawyer.types';
-import { IUser } from '../types/user.types';
-import localStorageManager from '@/utils/local-storage';
-import { getErrorMessage } from '@/lib/utils';
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import toast from "react-hot-toast";
+import type { UserRole } from "@/lib/enums";
+import { getErrorMessage } from "@/lib/error-message";
+import localStorageManager from "@/utils/local-storage";
+import * as api from "../api";
+import { fetchAndSetCSRFToken } from "../api/axios";
+import type { ChangePasswordRequest, ClientSignupRequest, ForgetPasswordRequest, ForgetPasswordUpdateRequest, LawyerSignupStep1Request, LoginRequest, UpdateProfileRequest, VerifyOtpRequest } from "../types/auth.types";
+import type { AuthState } from "./auth-slice.types";
 
-interface AuthState {
-  user: IUser | IClient | ILawyer | null;
-  token: string | null;
-  sessionId: string | null;
-  isAuthenticated: boolean;
-  isLoading: boolean;
-  error: string | null;
-  sessions: any[];
-}
 
-const initialState: AuthState = {
-  user: null,
-  token: null,
-  sessionId: null,
-  isAuthenticated: false,
-  isLoading: false,
-  error: null,
-  sessions: [],
-};
 
-// --- Async Thunks ---
-// Client signup
-export const clientSignup = createAsyncThunk('auth/clientSignup', async (input: ClientSignupRequest, { rejectWithValue }) => {
+
+const initialState: AuthState = { user: null, token: null, sessionId: null, isAuthenticated: false, isLoading: false, error: null, sessions: [] };
+
+// --- Async Thunks --- Client signup
+export const clientSignup = createAsyncThunk("auth/clientSignup", async (input: ClientSignupRequest, { rejectWithValue }) => {
   try {
     const { data } = await api.clientSignup(input);
-    localStorageManager.setItem('OTP_EMAIL', JSON.stringify(input.email))
+    localStorageManager.setItem("OTP_EMAIL", JSON.stringify(input.email));
     if (data.success) {
       toast.success(data.message);
       return data.data;
-    }
-    else {
-      toast.error(data.message)
+    } else {
+      toast.error(data.message);
       return rejectWithValue(data.message);
     }
   } catch (err: any) {
-    const message = getErrorMessage(err, 'Client signup failed');
+    const message = getErrorMessage(err, "Client signup failed");
     toast.error(message);
     return rejectWithValue(message);
   }
 });
 
 // Progressive Lawyer Signup Steps
-export const lawyerSignupStep = createAsyncThunk('auth/lawyerSignupStep1', async (input: LawyerSignupStep1Request, { rejectWithValue }) => {
+export const lawyerSignupStep = createAsyncThunk("auth/lawyerSignupStep1", async (input: LawyerSignupStep1Request, { rejectWithValue }) => {
   try {
     const { data } = await api.lawyerSignup(input);
-    localStorageManager.setItem('OTP_EMAIL', JSON.stringify(input.email))
+    localStorageManager.setItem("OTP_EMAIL", JSON.stringify(input.email));
     if (data.success) {
       toast.success(data.message);
       return data.data;
-    }
-    else {
-      toast.error(data.message)
+    } else {
+      toast.error(data.message);
       return rejectWithValue(data.message);
     }
   } catch (err: any) {
-    const message = getErrorMessage(err, 'Step 1 failed');
+    const message = getErrorMessage(err, "Step 1 failed");
     toast.error(message);
     return rejectWithValue(message);
   }
 });
 
-export const login = createAsyncThunk('auth/login', async ({ role, data: input }: { role: UserRole, data: LoginRequest }, { rejectWithValue }) => {
+export const login = createAsyncThunk("auth/login", async ({ role, data: input }: { role: UserRole; data: LoginRequest }, { rejectWithValue }) => {
   try {
     const { data } = await api.login(role, input);
     if (data.success) {
       toast.success(data.message);
       return data.data;
-    }
-    else {
-      toast.error(data.message)
+    } else {
+      toast.error(data.message);
       return rejectWithValue(data.message);
     }
   } catch (err: any) {
-    const message = getErrorMessage(err, 'Login failed');
+    const message = getErrorMessage(err, "Login failed");
     toast.error(message);
     return rejectWithValue(message);
   }
 });
 
-export const forgetPasswordRequest = createAsyncThunk('auth/forgetPasswordRequest', async ({ role, data: input }: { role: UserRole, data: ForgetPasswordRequest }, { rejectWithValue }) => {
+export const forgetPasswordRequest = createAsyncThunk("auth/forgetPasswordRequest", async ({ role, data: input }: { role: UserRole; data: ForgetPasswordRequest }, { rejectWithValue }) => {
   try {
     const { data } = await api.forgetPasswordRequest(role, input);
     if (data.success) {
       toast.success(data.message);
-      localStorageManager.setItem('OTP_EMAIL', JSON.stringify(input.email))
+      localStorageManager.setItem("OTP_EMAIL", JSON.stringify(input.email));
       return data.data;
-    }
-    else {
-      toast.error(data.message)
+    } else {
+      toast.error(data.message);
       return rejectWithValue(data.message);
     }
   } catch (err: any) {
-    const message = getErrorMessage(err, 'Forget password request failed');
+    const message = getErrorMessage(err, "Forget password request failed");
     toast.error(message);
     return rejectWithValue(message);
   }
 });
 
-export const resetPassword = createAsyncThunk('auth/resetPassword', async ({ role, data: input }: { role: UserRole, data: ForgetPasswordUpdateRequest }, { rejectWithValue }) => {
+export const resetPassword = createAsyncThunk("auth/resetPassword", async ({ role, data: input }: { role: UserRole; data: ForgetPasswordUpdateRequest }, { rejectWithValue }) => {
   try {
     const { data } = await api.resetPassword(role, input);
     if (data.success) {
       toast.success(data.message);
       return data.data;
-    }
-    else {
-      toast.error(data.message)
+    } else {
+      toast.error(data.message);
       return rejectWithValue(data.message);
     }
   } catch (err: any) {
-    const message = getErrorMessage(err, 'Forget password update failed');
+    const message = getErrorMessage(err, "Forget password update failed");
     toast.error(message);
     return rejectWithValue(message);
   }
 });
 
-export const verifyOTP = createAsyncThunk('auth/verifyOTP', async ({ role, data: input }: { role: UserRole, data: VerifyOtpRequest }, { rejectWithValue }) => {
+export const verifyOTP = createAsyncThunk("auth/verifyOTP", async ({ role, data: input }: { role: UserRole; data: VerifyOtpRequest }, { rejectWithValue }) => {
   try {
     const { data } = await api.verifyOTP(role, input);
     if (data.success) {
       toast.success(data.message);
       return data.data;
-    }
-    else {
-      toast.error(data.message)
+    } else {
+      toast.error(data.message);
       return rejectWithValue(data.message);
     }
   } catch (err: any) {
-    const message = getErrorMessage(err, 'OTP verification failed');
+    const message = getErrorMessage(err, "OTP verification failed");
     toast.error(message);
     return rejectWithValue(message);
   }
 });
 
-export const resendOTP = createAsyncThunk('auth/resendOTP', async ({ role, data: input }: { role: UserRole, data: VerifyOtpRequest }, { rejectWithValue }) => {
+export const resendOTP = createAsyncThunk("auth/resendOTP", async ({ role, data: input }: { role: UserRole; data: VerifyOtpRequest }, { rejectWithValue }) => {
   try {
     const { data } = await api.resendOTP(role, input);
     if (data.success) {
       toast.success(data.message);
       return data.data;
-    }
-    else {
-      toast.error(data.message)
+    } else {
+      toast.error(data.message);
       return rejectWithValue(data.message);
     }
   } catch (err: any) {
-    const message = getErrorMessage(err, 'Resend OTP failed');
+    const message = getErrorMessage(err, "Resend OTP failed");
     toast.error(message);
     return rejectWithValue(message);
   }
 });
 
-export const logout = createAsyncThunk('auth/logout', async (_, { rejectWithValue }) => {
+export const logout = createAsyncThunk("auth/logout", async (_, { rejectWithValue }) => {
   try {
     const { data } = await api.logout();
     if (data.success) {
       localStorageManager.clear();
       return true;
-    }
-    else {
+    } else {
       return rejectWithValue(data.message);
     }
   } catch (err: any) {
-    const message = getErrorMessage(err, 'Logout failed');
+    const message = getErrorMessage(err, "Logout failed");
     return rejectWithValue(message);
   }
 });
 
-export const getProfile = createAsyncThunk('auth/getProfile', async (_, { rejectWithValue }) => {
+export const getProfile = createAsyncThunk("auth/getProfile", async (_, { rejectWithValue }) => {
   try {
     const { data } = await api.getProfile();
     if (data.success) {
       return data.data;
-    }
-    else {
+    } else {
       // toast.error(data.message)
       return rejectWithValue(data.message);
     }
   } catch (err: any) {
-    const message = getErrorMessage(err, 'Get profile failed');
+    const message = getErrorMessage(err, "Get profile failed");
     return rejectWithValue(message);
   }
 });
 
-export const updateProfile = createAsyncThunk('auth/updateProfile', async ({ data, file }: { data: UpdateProfileRequest, file: File | null }, { rejectWithValue }) => {
+export const updateProfile = createAsyncThunk("auth/updateProfile", async ({ data, file }: { data: UpdateProfileRequest; file: File | null }, { rejectWithValue }) => {
   try {
-
     const formData = new FormData();
     Object.entries(data).forEach(([key, value]) => {
       formData.append(key, value as string);
     });
-    if (file) formData.append('file', file);
+    if (file) formData.append("file", file);
 
     const { data: res } = await api.updateProfile(formData);
     if (res.success) {
       toast.success(res.message);
       return res.data;
-    }
-    else {
+    } else {
       toast.error(res.message);
       return rejectWithValue(res.message);
     }
   } catch (err: any) {
-    const message = getErrorMessage(err, 'Update profile failed');
+    const message = getErrorMessage(err, "Update profile failed");
     toast.error(message);
     return rejectWithValue(message);
   }
 });
 
-export const changePassword = createAsyncThunk('auth/changePassword', async ({ oldPassword, newPassword }: ChangePasswordRequest, { rejectWithValue }) => {
+export const changePassword = createAsyncThunk("auth/changePassword", async ({ oldPassword, newPassword }: ChangePasswordRequest, { rejectWithValue }) => {
   try {
     const { data } = await api.changePassword({ oldPassword, newPassword });
     if (data.success) {
       toast.success(data.message);
       return data.data;
-    }
-    else return null
+    } else return null;
   } catch (err: any) {
-    const message = getErrorMessage(err, 'Change password failed');
+    const message = getErrorMessage(err, "Change password failed");
     toast.error(message);
     return rejectWithValue(message);
   }
 });
 
-export const refreshToken = createAsyncThunk('auth/refreshToken', async (_, { rejectWithValue }) => {
+export const refreshToken = createAsyncThunk("auth/refreshToken", async (_, { rejectWithValue }) => {
   try {
     const { data } = await api.refreshToken();
     if (data.success) {
       return data.data;
-    }
-    else {
-      toast.error(data.message)
+    } else {
+      toast.error(data.message);
       return rejectWithValue(data.message);
     }
   } catch (err: any) {
-    const message = getErrorMessage(err, 'Refresh token failed');
+    const message = getErrorMessage(err, "Refresh token failed");
     return rejectWithValue(message);
   }
 });
 
-export const listSessions = createAsyncThunk('auth/listSessions', async (_, { rejectWithValue }) => {
+export const listSessions = createAsyncThunk("auth/listSessions", async (_, { rejectWithValue }) => {
   try {
     const { data } = await api.listSessions();
     if (data.success) {
       return data.data;
-    }
-    else {
-      toast.error(data.message)
+    } else {
+      toast.error(data.message);
       return rejectWithValue(data.message);
     }
   } catch (err: any) {
-    const message = getErrorMessage(err, 'List sessions failed');
+    const message = getErrorMessage(err, "List sessions failed");
     return rejectWithValue(message);
   }
 });
 
-export const revokeSession = createAsyncThunk('auth/revokeSession', async (sessionId: string, { rejectWithValue }) => {
+export const revokeSession = createAsyncThunk("auth/revokeSession", async (sessionId: string, { rejectWithValue }) => {
   try {
     const { data } = await api.revokeSession(sessionId);
     if (data.success) {
       toast.success(data.message);
       return data.data;
-    }
-    else {
-      toast.error(data.message)
+    } else {
+      toast.error(data.message);
       return rejectWithValue(data.message);
     }
   } catch (err: any) {
-    const message = getErrorMessage(err, 'Revoke session failed');
+    const message = getErrorMessage(err, "Revoke session failed");
     toast.error(message);
     return rejectWithValue(message);
   }
 });
 
-export const hydrateAuth = createAsyncThunk('auth/hydrateAuth', async (options: { silent?: boolean } = {}, { dispatch, rejectWithValue }) => {
+export const hydrateAuth = createAsyncThunk("auth/hydrateAuth", async (options: { silent?: boolean } = {}, { dispatch, rejectWithValue }) => {
   const { silent = false } = options;
   try {
     await fetchAndSetCSRFToken();
     const { payload, meta } = await dispatch(getProfile());
-    console.log('payload', payload);
-    if (meta.requestStatus === 'fulfilled') {
+    if (meta.requestStatus === "fulfilled") {
       return payload;
     } else {
       await dispatch(logout());
       if (!silent) {
-        toast.error('Session invalid');
+        toast.error("Session invalid");
       }
-      return rejectWithValue('');
+      return rejectWithValue("");
     }
   } catch (err: any) {
     await dispatch(logout());
-    if (!silent) toast.error('Hydration failed');
-    const message = getErrorMessage(err, 'Hydration failed');
+    if (!silent) toast.error("Hydration failed");
+    const message = getErrorMessage(err, "Hydration failed");
     return rejectWithValue(message);
   }
 });
 
-
-export const deactivate = createAsyncThunk('auth/deactivate', async (_, { rejectWithValue }) => {
+export const deactivate = createAsyncThunk("auth/deactivate", async (_, { rejectWithValue }) => {
   try {
     const { data } = await api.deactivate();
     if (data.success) {
       toast.success(data.message);
       return data.data;
-    }
-    else {
+    } else {
       toast.error(data.message);
       return rejectWithValue(data.message);
     }
   } catch (err: any) {
-    const message = getErrorMessage(err, 'Deactivate failed');
+    const message = getErrorMessage(err, "Deactivate failed");
     toast.error(message);
     return rejectWithValue(message);
   }
 });
 
 const authSlice = createSlice({
-  name: 'auth',
+  name: "auth",
   initialState,
   reducers: {
     resetAuthState: () => initialState,
-    setToken: (state, action) => { state.token = action.payload; },
+    setToken: (state, action) => {
+      state.token = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -362,12 +328,9 @@ const authSlice = createSlice({
         state.error = null;
       })
       .addCase(login.fulfilled, (state, action) => {
-
         if (!action.payload) return;
         state.user = action.payload;
-        // TODO: look into it
-        //  state.token = action.payload?.token || null;
-        // state.sessionId = action.payload?.sessionId || null;
+        // TODO: look into it state.token = action.payload?.token || null; state.sessionId = action.payload?.sessionId || null;
         state.isAuthenticated = true;
       })
       .addCase(login.rejected, (state, action) => {
@@ -428,9 +391,7 @@ const authSlice = createSlice({
       .addCase(resendOTP.pending, (state) => {
         state.error = null;
       })
-      .addCase(resendOTP.fulfilled, () => {
-
-      })
+      .addCase(resendOTP.fulfilled, () => {})
       .addCase(resendOTP.rejected, (state, action) => {
         state.error = action.payload as string;
       })
@@ -439,9 +400,7 @@ const authSlice = createSlice({
       .addCase(forgetPasswordRequest.pending, (state) => {
         state.error = null;
       })
-      .addCase(forgetPasswordRequest.fulfilled, () => {
-
-      })
+      .addCase(forgetPasswordRequest.fulfilled, () => {})
       .addCase(forgetPasswordRequest.rejected, (state, action) => {
         state.error = action.payload as string;
       })
@@ -450,9 +409,7 @@ const authSlice = createSlice({
       .addCase(resetPassword.pending, (state) => {
         state.error = null;
       })
-      .addCase(resetPassword.fulfilled, () => {
-
-      })
+      .addCase(resetPassword.fulfilled, () => {})
       .addCase(resetPassword.rejected, (state, action) => {
         state.error = action.payload as string;
       })
@@ -472,9 +429,7 @@ const authSlice = createSlice({
       .addCase(revokeSession.pending, (state) => {
         state.error = null;
       })
-      .addCase(revokeSession.fulfilled, () => {
-
-      })
+      .addCase(revokeSession.fulfilled, () => {})
       .addCase(revokeSession.rejected, (state, action) => {
         state.error = action.payload as string;
       })
@@ -502,12 +457,10 @@ const authSlice = createSlice({
       .addCase(deactivate.pending, (state) => {
         state.error = null;
       })
-      .addCase(deactivate.fulfilled, () => {
-
-      })
+      .addCase(deactivate.fulfilled, () => {})
       .addCase(deactivate.rejected, (state, action) => {
         state.error = action.payload as string;
-      })
+      });
   },
 });
 

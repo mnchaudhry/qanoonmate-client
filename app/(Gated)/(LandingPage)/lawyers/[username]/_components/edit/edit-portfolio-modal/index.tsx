@@ -1,100 +1,47 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { EditModal } from "../edit-modal";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Award, BookOpen, FileText, Plus, Trophy, X } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { EditModal } from "../edit-modal";
 import { useEditModal } from "../edit-modal-context";
-import { X, Plus, FileText, BookOpen, Trophy, Award } from "lucide-react";
+import type { Award as PortfolioAward, CaseStudy, NotableCase, Publication } from "./edit-portfolio-modal.types";
+import { listKey } from "@/utils/list-key";
+
+
 
 interface EditPortfolioModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-interface NotableCase {
-  title: string;
-  description: string;
-  outcome: string;
-  year: number;
-  anonymized: boolean;
-}
 
-interface Publication {
-  title: string;
-  type: string;
-  publisher?: string;
-  year: number;
-}
 
-interface Award {
-  title: string;
-  organization: string;
-  year: number;
-  description?: string;
-}
 
-interface CaseStudy {
-  title: string;
-  challenge: string;
-  solution: string;
-  outcome: string;
-  anonymized: boolean;
-}
+
+
+
+
 
 export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps) {
   const { lawyer } = useEditModal();
-  const [formData, setFormData] = useState({
-    notableCases: [] as NotableCase[],
-    publications: [] as Publication[],
-    awards: [] as Award[],
-    caseStudies: [] as CaseStudy[],
-  });
+  const [formData, setFormData] = useState({ notableCases: [] as NotableCase[], publications: [] as Publication[], awards: [] as PortfolioAward[], caseStudies: [] as CaseStudy[] });
 
-  const [newCase, setNewCase] = useState({
-    title: "",
-    description: "",
-    outcome: "",
-    year: new Date().getFullYear(),
-    anonymized: false,
-  });
+  const [newCase, setNewCase] = useState({ title: "", description: "", outcome: "", year: new Date().getFullYear(), anonymized: false });
 
-  const [newPublication, setNewPublication] = useState({
-    title: "",
-    type: "",
-    publisher: "",
-    year: new Date().getFullYear(),
-  });
+  const [newPublication, setNewPublication] = useState({ title: "", type: "", publisher: "", year: new Date().getFullYear() });
 
-  const [newAward, setNewAward] = useState({
-    title: "",
-    organization: "",
-    year: new Date().getFullYear(),
-    description: "",
-  });
+  const [newAward, setNewAward] = useState({ title: "", organization: "", year: new Date().getFullYear(), description: "" });
 
-  const [newCaseStudy, setNewCaseStudy] = useState({
-    title: "",
-    challenge: "",
-    solution: "",
-    outcome: "",
-    anonymized: false,
-  });
+  const [newCaseStudy, setNewCaseStudy] = useState({ title: "", challenge: "", solution: "", outcome: "", anonymized: false });
 
-  const publicationTypes = [
-    "Journal Article",
-    "Book",
-    "Book Chapter",
-    "Conference Paper",
-    "Blog Post",
-    "Legal Brief",
-    "Research Paper"
-  ];
+  const publicationTypes = ["Journal Article", "Book", "Book Chapter", "Conference Paper", "Blog Post", "Legal Brief", "Research Paper"];
 
   useEffect(() => {
     if (lawyer) {
@@ -109,70 +56,46 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
 
   const addNotableCase = () => {
     if (newCase.title && newCase.description && newCase.outcome && newCase.year) {
-      setFormData(prev => ({
-        ...prev,
-        notableCases: [...prev.notableCases, { ...newCase }]
-      }));
+      setFormData((prev) => ({ ...prev, notableCases: [...prev.notableCases, { ...newCase }] }));
       setNewCase({ title: "", description: "", outcome: "", year: new Date().getFullYear(), anonymized: false });
     }
   };
 
   const removeNotableCase = (index: number) => {
-    setFormData(prev => ({
-      ...prev,
-      notableCases: prev.notableCases.filter((_, i) => i !== index)
-    }));
+    setFormData((prev) => ({ ...prev, notableCases: prev.notableCases.filter((_, i) => i !== index) }));
   };
 
   const addPublication = () => {
     if (newPublication.title && newPublication.type && newPublication.year) {
-      setFormData(prev => ({
-        ...prev,
-        publications: [...prev.publications, { ...newPublication }]
-      }));
+      setFormData((prev) => ({ ...prev, publications: [...prev.publications, { ...newPublication }] }));
       setNewPublication({ title: "", type: "", publisher: "", year: new Date().getFullYear() });
     }
   };
 
   const removePublication = (index: number) => {
-    setFormData(prev => ({
-      ...prev,
-      publications: prev.publications.filter((_, i) => i !== index)
-    }));
+    setFormData((prev) => ({ ...prev, publications: prev.publications.filter((_, i) => i !== index) }));
   };
 
   const addAward = () => {
     if (newAward.title && newAward.organization && newAward.year) {
-      setFormData(prev => ({
-        ...prev,
-        awards: [...prev.awards, { ...newAward }]
-      }));
+      setFormData((prev) => ({ ...prev, awards: [...prev.awards, { ...newAward }] }));
       setNewAward({ title: "", organization: "", year: new Date().getFullYear(), description: "" });
     }
   };
 
   const removeAward = (index: number) => {
-    setFormData(prev => ({
-      ...prev,
-      awards: prev.awards.filter((_, i) => i !== index)
-    }));
+    setFormData((prev) => ({ ...prev, awards: prev.awards.filter((_, i) => i !== index) }));
   };
 
   const addCaseStudy = () => {
     if (newCaseStudy.title && newCaseStudy.challenge && newCaseStudy.solution && newCaseStudy.outcome) {
-      setFormData(prev => ({
-        ...prev,
-        caseStudies: [...prev.caseStudies, { ...newCaseStudy }]
-      }));
+      setFormData((prev) => ({ ...prev, caseStudies: [...prev.caseStudies, { ...newCaseStudy }] }));
       setNewCaseStudy({ title: "", challenge: "", solution: "", outcome: "", anonymized: false });
     }
   };
 
   const removeCaseStudy = (index: number) => {
-    setFormData(prev => ({
-      ...prev,
-      caseStudies: prev.caseStudies.filter((_, i) => i !== index)
-    }));
+    setFormData((prev) => ({ ...prev, caseStudies: prev.caseStudies.filter((_, i) => i !== index) }));
   };
 
   const { updateProfile } = useEditModal();
@@ -181,20 +104,10 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
     if (!lawyer) return;
 
     try {
-      // Note: Portfolio data doesn't exist in the Lawyer type yet
-      // This would need to be added to the backend Lawyer model
-      // For now, we'll store it in a custom field or handle it separately
+      // Note: Portfolio data doesn't exist in the Lawyer type yet This would need to be added to the backend Lawyer model For now, we'll store it in a custom field or handle it separately
       await updateProfile({
-        // This would need to be implemented when portfolio fields are added to Lawyer type
-        // portfolio: {
-        //   notableCases: formData.notableCases,
-        //   publications: formData.publications,
-        //   awards: formData.awards,
-        //   caseStudies: formData.caseStudies,
-        // }
+        // This would need to be implemented when portfolio fields are added to Lawyer type portfolio: { notableCases: formData.notableCases, publications: formData.publications, awards: formData.awards, caseStudies: formData.caseStudies, }
       });
-      
-      console.log("Portfolio data ready for backend implementation:", formData);
     } catch (error) {
       console.error("Failed to save portfolio data:", error);
       throw error;
@@ -202,13 +115,7 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
   };
 
   return (
-    <EditModal
-      isOpen={isOpen}
-      onClose={onClose}
-      title="Edit Portfolio & Achievements"
-      onSave={handleSave}
-      maxWidth="6xl"
-    >
+    <EditModal isOpen={isOpen} onClose={onClose} title="Edit Portfolio & Achievements" onSave={handleSave} maxWidth="6xl">
       <div className="space-y-6">
         {/* Notable Cases */}
         <Card>
@@ -222,12 +129,7 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div className="space-y-2">
                 <Label htmlFor="case-title">Case Title</Label>
-                <Input
-                  id="case-title"
-                  value={newCase.title}
-                  onChange={(e) => setNewCase(prev => ({ ...prev, title: e.target.value }))}
-                  placeholder="e.g., Landmark Property Dispute Resolution"
-                />
+                <Input id="case-title" value={newCase.title} onChange={(e) => setNewCase((prev) => ({ ...prev, title: e.target.value }))} placeholder="e.g., Landmark Property Dispute Resolution" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="case-year">Year</Label>
@@ -235,30 +137,21 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
                   id="case-year"
                   type="number"
                   value={newCase.year}
-                  onChange={(e) => setNewCase(prev => ({ ...prev, year: parseInt(e.target.value) || new Date().getFullYear() }))}
+                  onChange={(e) => setNewCase((prev) => ({ ...prev, year: parseInt(e.target.value, 10) || new Date().getFullYear() }))}
                   placeholder="e.g., 2023"
                 />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="case-outcome">Outcome</Label>
-                <Input
-                  id="case-outcome"
-                  value={newCase.outcome}
-                  onChange={(e) => setNewCase(prev => ({ ...prev, outcome: e.target.value }))}
-                  placeholder="e.g., Favorable settlement for client"
-                />
+                <Input id="case-outcome" value={newCase.outcome} onChange={(e) => setNewCase((prev) => ({ ...prev, outcome: e.target.value }))} placeholder="e.g., Favorable settlement for client" />
               </div>
               <div className="space-y-2">
                 <Label>&nbsp;</Label>
                 <div className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    id="case-anonymized"
-                    checked={newCase.anonymized}
-                    onChange={(e) => setNewCase(prev => ({ ...prev, anonymized: e.target.checked }))}
-                    className="rounded"
-                  />
-                  <Label htmlFor="case-anonymized" className="text-sm">Anonymized</Label>
+                  <input type="checkbox" id="case-anonymized" checked={newCase.anonymized} onChange={(e) => setNewCase((prev) => ({ ...prev, anonymized: e.target.checked }))} className="rounded" />
+                  <Label htmlFor="case-anonymized" className="text-sm">
+                    Anonymized
+                  </Label>
                 </div>
               </div>
             </div>
@@ -267,7 +160,7 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
               <Textarea
                 id="case-description"
                 value={newCase.description}
-                onChange={(e) => setNewCase(prev => ({ ...prev, description: e.target.value }))}
+                onChange={(e) => setNewCase((prev) => ({ ...prev, description: e.target.value }))}
                 placeholder="Describe the case details and your role..."
                 rows={3}
               />
@@ -282,22 +175,25 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
                 <Label>Notable Cases</Label>
                 <div className="space-y-2">
                   {formData.notableCases.map((case_, index) => (
-                    <div key={index} className="flex items-start justify-between p-3 bg-muted rounded-lg">
+                    <div key={listKey(case_)} className="flex items-start justify-between p-3 bg-muted rounded-lg">
                       <div className="flex-1">
                         <div className="font-medium text-sm">{case_.title}</div>
                         <div className="text-xs text-muted-foreground mb-1">{case_.description}</div>
                         <div className="flex items-center gap-2">
-                          <Badge variant="secondary" className="text-xs">{case_.outcome}</Badge>
-                          <Badge variant="outline" className="text-xs">{case_.year}</Badge>
-                          {case_.anonymized && <Badge variant="outline" className="text-xs">Anonymized</Badge>}
+                          <Badge variant="secondary" className="text-xs">
+                            {case_.outcome}
+                          </Badge>
+                          <Badge variant="outline" className="text-xs">
+                            {case_.year}
+                          </Badge>
+                          {case_.anonymized && (
+                            <Badge variant="outline" className="text-xs">
+                              Anonymized
+                            </Badge>
+                          )}
                         </div>
                       </div>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="h-6 w-6 p-0 hover:bg-destructive hover:text-destructive-foreground"
-                        onClick={() => removeNotableCase(index)}
-                      >
+                      <Button variant="ghost" size="sm" className="h-6 w-6 p-0 hover:bg-destructive hover:text-destructive-foreground" onClick={() => removeNotableCase(index)}>
                         <X className="h-3 w-3" />
                       </Button>
                     </div>
@@ -323,13 +219,13 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
                 <Input
                   id="pub-title"
                   value={newPublication.title}
-                  onChange={(e) => setNewPublication(prev => ({ ...prev, title: e.target.value }))}
+                  onChange={(e) => setNewPublication((prev) => ({ ...prev, title: e.target.value }))}
                   placeholder="e.g., Modern Approaches to Contract Law"
                 />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="pub-type">Type</Label>
-                <Select value={newPublication.type} onValueChange={(value) => setNewPublication(prev => ({ ...prev, type: value }))}>
+                <Select value={newPublication.type} onValueChange={(value) => setNewPublication((prev) => ({ ...prev, type: value }))}>
                   <SelectTrigger>
                     <SelectValue placeholder="Select type" />
                   </SelectTrigger>
@@ -347,7 +243,7 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
                 <Input
                   id="pub-publisher"
                   value={newPublication.publisher}
-                  onChange={(e) => setNewPublication(prev => ({ ...prev, publisher: e.target.value }))}
+                  onChange={(e) => setNewPublication((prev) => ({ ...prev, publisher: e.target.value }))}
                   placeholder="e.g., Legal Journal of Pakistan"
                 />
               </div>
@@ -357,7 +253,7 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
                   id="pub-year"
                   type="number"
                   value={newPublication.year}
-                  onChange={(e) => setNewPublication(prev => ({ ...prev, year: parseInt(e.target.value) || new Date().getFullYear() }))}
+                  onChange={(e) => setNewPublication((prev) => ({ ...prev, year: parseInt(e.target.value, 10) || new Date().getFullYear() }))}
                   placeholder="e.g., 2023"
                 />
               </div>
@@ -372,18 +268,15 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
                 <Label>Publications</Label>
                 <div className="space-y-2">
                   {formData.publications.map((pub, index) => (
-                    <div key={index} className="flex items-start justify-between p-3 bg-muted rounded-lg">
+                    <div key={listKey(pub)} className="flex items-start justify-between p-3 bg-muted rounded-lg">
                       <div className="flex-1">
                         <div className="font-medium text-sm">{pub.title}</div>
-                        <div className="text-xs text-muted-foreground">{pub.type} • {pub.year}</div>
+                        <div className="text-xs text-muted-foreground">
+                          {pub.type} • {pub.year}
+                        </div>
                         {pub.publisher && <div className="text-xs text-muted-foreground">{pub.publisher}</div>}
                       </div>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="h-6 w-6 p-0 hover:bg-destructive hover:text-destructive-foreground"
-                        onClick={() => removePublication(index)}
-                      >
+                      <Button variant="ghost" size="sm" className="h-6 w-6 p-0 hover:bg-destructive hover:text-destructive-foreground" onClick={() => removePublication(index)}>
                         <X className="h-3 w-3" />
                       </Button>
                     </div>
@@ -406,19 +299,14 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div className="space-y-2">
                 <Label htmlFor="award-title">Award Title</Label>
-                <Input
-                  id="award-title"
-                  value={newAward.title}
-                  onChange={(e) => setNewAward(prev => ({ ...prev, title: e.target.value }))}
-                  placeholder="e.g., Best Young Lawyer Award"
-                />
+                <Input id="award-title" value={newAward.title} onChange={(e) => setNewAward((prev) => ({ ...prev, title: e.target.value }))} placeholder="e.g., Best Young Lawyer Award" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="award-organization">Organization</Label>
                 <Input
                   id="award-organization"
                   value={newAward.organization}
-                  onChange={(e) => setNewAward(prev => ({ ...prev, organization: e.target.value }))}
+                  onChange={(e) => setNewAward((prev) => ({ ...prev, organization: e.target.value }))}
                   placeholder="e.g., Pakistan Bar Council"
                 />
               </div>
@@ -428,7 +316,7 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
                   id="award-year"
                   type="number"
                   value={newAward.year}
-                  onChange={(e) => setNewAward(prev => ({ ...prev, year: parseInt(e.target.value) || new Date().getFullYear() }))}
+                  onChange={(e) => setNewAward((prev) => ({ ...prev, year: parseInt(e.target.value, 10) || new Date().getFullYear() }))}
                   placeholder="e.g., 2023"
                 />
               </div>
@@ -437,7 +325,7 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
                 <Input
                   id="award-description"
                   value={newAward.description}
-                  onChange={(e) => setNewAward(prev => ({ ...prev, description: e.target.value }))}
+                  onChange={(e) => setNewAward((prev) => ({ ...prev, description: e.target.value }))}
                   placeholder="e.g., Recognition for excellence in criminal law"
                 />
               </div>
@@ -452,18 +340,15 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
                 <Label>Awards & Recognition</Label>
                 <div className="space-y-2">
                   {formData.awards.map((award, index) => (
-                    <div key={index} className="flex items-start justify-between p-3 bg-muted rounded-lg">
+                    <div key={listKey(award)} className="flex items-start justify-between p-3 bg-muted rounded-lg">
                       <div className="flex-1">
                         <div className="font-medium text-sm">{award.title}</div>
-                        <div className="text-xs text-muted-foreground">{award.organization} • {award.year}</div>
+                        <div className="text-xs text-muted-foreground">
+                          {award.organization} • {award.year}
+                        </div>
                         {award.description && <div className="text-xs text-muted-foreground">{award.description}</div>}
                       </div>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="h-6 w-6 p-0 hover:bg-destructive hover:text-destructive-foreground"
-                        onClick={() => removeAward(index)}
-                      >
+                      <Button variant="ghost" size="sm" className="h-6 w-6 p-0 hover:bg-destructive hover:text-destructive-foreground" onClick={() => removeAward(index)}>
                         <X className="h-3 w-3" />
                       </Button>
                     </div>
@@ -486,19 +371,14 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
             <div className="space-y-3">
               <div className="space-y-2">
                 <Label htmlFor="study-title">Title</Label>
-                <Input
-                  id="study-title"
-                  value={newCaseStudy.title}
-                  onChange={(e) => setNewCaseStudy(prev => ({ ...prev, title: e.target.value }))}
-                  placeholder="e.g., Complex Corporate Merger"
-                />
+                <Input id="study-title" value={newCaseStudy.title} onChange={(e) => setNewCaseStudy((prev) => ({ ...prev, title: e.target.value }))} placeholder="e.g., Complex Corporate Merger" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="study-challenge">Challenge</Label>
                 <Textarea
                   id="study-challenge"
                   value={newCaseStudy.challenge}
-                  onChange={(e) => setNewCaseStudy(prev => ({ ...prev, challenge: e.target.value }))}
+                  onChange={(e) => setNewCaseStudy((prev) => ({ ...prev, challenge: e.target.value }))}
                   placeholder="Describe the challenge faced..."
                   rows={2}
                 />
@@ -508,7 +388,7 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
                 <Textarea
                   id="study-solution"
                   value={newCaseStudy.solution}
-                  onChange={(e) => setNewCaseStudy(prev => ({ ...prev, solution: e.target.value }))}
+                  onChange={(e) => setNewCaseStudy((prev) => ({ ...prev, solution: e.target.value }))}
                   placeholder="Describe the solution implemented..."
                   rows={2}
                 />
@@ -518,7 +398,7 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
                 <Textarea
                   id="study-outcome"
                   value={newCaseStudy.outcome}
-                  onChange={(e) => setNewCaseStudy(prev => ({ ...prev, outcome: e.target.value }))}
+                  onChange={(e) => setNewCaseStudy((prev) => ({ ...prev, outcome: e.target.value }))}
                   placeholder="Describe the final outcome..."
                   rows={2}
                 />
@@ -528,10 +408,12 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
                   type="checkbox"
                   id="study-anonymized"
                   checked={newCaseStudy.anonymized}
-                  onChange={(e) => setNewCaseStudy(prev => ({ ...prev, anonymized: e.target.checked }))}
+                  onChange={(e) => setNewCaseStudy((prev) => ({ ...prev, anonymized: e.target.checked }))}
                   className="rounded"
                 />
-                <Label htmlFor="study-anonymized" className="text-sm">Anonymized</Label>
+                <Label htmlFor="study-anonymized" className="text-sm">
+                  Anonymized
+                </Label>
               </div>
             </div>
             <Button onClick={addCaseStudy} className="w-full">
@@ -544,22 +426,27 @@ export function EditPortfolioModal({ isOpen, onClose }: EditPortfolioModalProps)
                 <Label>Case Studies</Label>
                 <div className="space-y-2">
                   {formData.caseStudies.map((study, index) => (
-                    <div key={index} className="flex items-start justify-between p-3 bg-muted rounded-lg">
+                    <div key={listKey(study)} className="flex items-start justify-between p-3 bg-muted rounded-lg">
                       <div className="flex-1">
                         <div className="font-medium text-sm">{study.title}</div>
                         <div className="text-xs text-muted-foreground space-y-1 mt-1">
-                          <div><strong>Challenge:</strong> {study.challenge}</div>
-                          <div><strong>Solution:</strong> {study.solution}</div>
-                          <div><strong>Outcome:</strong> {study.outcome}</div>
+                          <div>
+                            <strong>Challenge:</strong> {study.challenge}
+                          </div>
+                          <div>
+                            <strong>Solution:</strong> {study.solution}
+                          </div>
+                          <div>
+                            <strong>Outcome:</strong> {study.outcome}
+                          </div>
                         </div>
-                        {study.anonymized && <Badge variant="outline" className="text-xs mt-1">Anonymized</Badge>}
+                        {study.anonymized && (
+                          <Badge variant="outline" className="text-xs mt-1">
+                            Anonymized
+                          </Badge>
+                        )}
                       </div>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="h-6 w-6 p-0 hover:bg-destructive hover:text-destructive-foreground"
-                        onClick={() => removeCaseStudy(index)}
-                      >
+                      <Button variant="ghost" size="sm" className="h-6 w-6 p-0 hover:bg-destructive hover:text-destructive-foreground" onClick={() => removeCaseStudy(index)}>
                         <X className="h-3 w-3" />
                       </Button>
                     </div>

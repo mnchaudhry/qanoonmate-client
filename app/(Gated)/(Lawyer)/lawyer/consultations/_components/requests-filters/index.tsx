@@ -1,21 +1,19 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { X } from 'lucide-react';
+import { X } from "lucide-react";
+import { useEffect, useState } from "react";
 import SearchBar from "@/components/search-bar";
-import { ConsultationStatus, ConsultationType } from "@/lib/enums";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useDebounce } from "@/hooks/use-debounce";
+import { ConsultationStatus, ConsultationType } from "@/lib/enums";
 import { enumToLabel } from "@/lib/utils";
 
-const statusOptions = ['All', ...Object.values(ConsultationStatus)];
-const typeOptions = ['All', ...Object.values(ConsultationType)];
+const statusOptions = ["All", ...Object.values(ConsultationStatus)];
+const typeOptions = ["All", ...Object.values(ConsultationType)];
 
 export default function ConsultationRequestsFilters({ onFilterChange }: { onFilterChange?: (filters: any) => void }) {
-
-  //////////////////////////////////////////////// STATE /////////////////////////////////////////////////
   const [status, setStatus] = useState("All");
   const [type, setType] = useState("All");
   const [mode, setMode] = useState("All");
@@ -23,19 +21,11 @@ export default function ConsultationRequestsFilters({ onFilterChange }: { onFilt
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebounce(search, 400);
 
-  //////////////////////////////////////////////// EFFECTS /////////////////////////////////////////////////
   useEffect(() => {
     if (!onFilterChange) return;
-    onFilterChange({
-      status,
-      type,
-      mode,
-      dateRange,
-      search: debouncedSearch,
-    });
+    onFilterChange({ status, type, mode, dateRange, search: debouncedSearch });
   }, [status, type, mode, dateRange, debouncedSearch, onFilterChange]);
 
-  //////////////////////////////////////////////// FUNCTIONS /////////////////////////////////////////////////
   const handleClearFilters = () => {
     setStatus("All");
     setType("All");
@@ -56,19 +46,13 @@ export default function ConsultationRequestsFilters({ onFilterChange }: { onFilt
     return count;
   };
 
-  //////////////////////////////////////////////// RENDER /////////////////////////////////////////////////
   return (
     <div className="flex flex-col gap-4">
       {/* Top Row: Search and Filter Buttons */}
       <div className="flex flex-col md:flex-row md:items-center gap-3">
         {/* Search Bar */}
         <div className="flex-1">
-          <SearchBar
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by client name, email..."
-            containerClassName="mb-0 mx-0"
-          />
+          <SearchBar value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by client name, email..." containerClassName="mb-0 mx-0" />
         </div>
 
         {/* Filter Controls */}
@@ -79,7 +63,7 @@ export default function ConsultationRequestsFilters({ onFilterChange }: { onFilt
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
-              {statusOptions.map(opt => (
+              {statusOptions.map((opt) => (
                 <SelectItem key={opt} value={opt}>
                   {enumToLabel(opt)}
                 </SelectItem>
@@ -93,7 +77,7 @@ export default function ConsultationRequestsFilters({ onFilterChange }: { onFilt
               <SelectValue placeholder="Type" />
             </SelectTrigger>
             <SelectContent>
-              {typeOptions.map(opt => (
+              {typeOptions.map((opt) => (
                 <SelectItem key={opt} value={opt}>
                   {enumToLabel(opt)}
                 </SelectItem>
@@ -122,12 +106,7 @@ export default function ConsultationRequestsFilters({ onFilterChange }: { onFilt
 
           {/* Clear All Filters */}
           {hasActiveFilters && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={handleClearFilters}
-              className="h-10 gap-2 text-destructive hover:text-destructive hover:bg-destructive/10"
-            >
+            <Button variant="ghost" size="sm" onClick={handleClearFilters} className="h-10 gap-2 text-destructive hover:text-destructive hover:bg-destructive/10">
               <X className="h-4 w-4" />
               Clear All
             </Button>
@@ -159,11 +138,8 @@ export default function ConsultationRequestsFilters({ onFilterChange }: { onFilt
           )}
           {(dateRange.start || dateRange.end) && (
             <Badge variant="secondary" className="gap-2">
-              Date: {dateRange.start || '...'} - {dateRange.end || '...'}
-              <X
-                className="h-3 w-3 cursor-pointer hover:text-destructive"
-                onClick={() => setDateRange({ start: "", end: "" })}
-              />
+              Date: {dateRange.start || "..."} - {dateRange.end || "..."}
+              <X className="h-3 w-3 cursor-pointer hover:text-destructive" onClick={() => setDateRange({ start: "", end: "" })} />
             </Badge>
           )}
           {search && (
@@ -173,10 +149,10 @@ export default function ConsultationRequestsFilters({ onFilterChange }: { onFilt
             </Badge>
           )}
           <span className="text-xs text-muted-foreground ml-auto">
-            {getActiveFilterCount()} filter{getActiveFilterCount() !== 1 ? 's' : ''} applied
+            {getActiveFilterCount()} filter{getActiveFilterCount() !== 1 ? "s" : ""} applied
           </span>
         </div>
       )}
     </div>
   );
-} 
+}

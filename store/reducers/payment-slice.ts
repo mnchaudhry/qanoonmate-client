@@ -1,130 +1,86 @@
-import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import * as api from '../api'
-import toast from 'react-hot-toast';
-import { CleanupExpiredPaymentsResponse, GetPaymentByIdRequest, GetPaymentByIdResponse, GetPaymentsRequest, GetPaymentsResponse, GetPaymentStatsRequest, GetPaymentStatsResponse, IPayment, PaymentStats } from '../types/payments.types';
-import { getErrorMessage } from '@/lib/utils';
+import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import toast from "react-hot-toast";
+import { getErrorMessage } from "@/lib/utils";
+import * as api from "../api";
+import type { CleanupExpiredPaymentsResponse, GetPaymentByIdRequest, GetPaymentByIdResponse, GetPaymentStatsRequest, GetPaymentStatsResponse, GetPaymentsRequest, GetPaymentsResponse, IPayment } from "../types/payments.types";
+import type { PaymentsState } from "./payment-slice.types";
+
 
 // Types
-interface PaymentsState {
-  payments: IPayment[];
-  currentPayment: IPayment | null;
-  paymentStats: PaymentStats | null;
-  loading: {
-    payments: boolean;
-    currentPayment: boolean;
-    stats: boolean;
-    create: boolean;
-    process: boolean;
-    cancel: boolean;
-    retry: boolean;
-    cleanup: boolean;
-  };
-  error: string | null;
-  pagination: {
-    currentPage: number;
-    totalPages: number;
-    totalCount: number;
-    limit: number;
-  };
-}
-
 const initialState: PaymentsState = {
   payments: [],
   currentPayment: null,
   paymentStats: null,
-  loading: {
-    payments: false,
-    currentPayment: false,
-    stats: false,
-    create: false,
-    process: false,
-    cancel: false,
-    retry: false,
-    cleanup: false,
-  },
+  loading: { payments: false, currentPayment: false, stats: false, create: false, process: false, cancel: false, retry: false, cleanup: false },
   error: null,
-  pagination: {
-    currentPage: 1,
-    totalPages: 0,
-    totalCount: 0,
-    limit: 10,
-  },
+  pagination: { currentPage: 1, totalPages: 0, totalCount: 0, limit: 10 },
 };
 
-
-export const getPayments = createAsyncThunk<GetPaymentsResponse, GetPaymentsRequest>('payment/getPayments', async (input, { rejectWithValue }) => {
+export const getPayments = createAsyncThunk<GetPaymentsResponse, GetPaymentsRequest>("payment/getPayments", async (input, { rejectWithValue }) => {
   try {
     const { data } = await api.getPayments(input);
     if (data.success) {
       return data;
-    }
-    else {
+    } else {
       toast.error(data.message);
       return rejectWithValue(data.message);
     }
-  }
-  catch (err: unknown) {
-    const message = getErrorMessage(err, 'Failed to fetch payments');
+  } catch (err: unknown) {
+    const message = getErrorMessage(err, "Failed to fetch payments");
     toast.error(message);
     return rejectWithValue(message);
   }
-})
-export const getPaymentById = createAsyncThunk<GetPaymentByIdResponse, GetPaymentByIdRequest>('payment/getPaymentById', async (input, { rejectWithValue }) => {
+});
+export const getPaymentById = createAsyncThunk<GetPaymentByIdResponse, GetPaymentByIdRequest>("payment/getPaymentById", async (input, { rejectWithValue }) => {
   try {
     const { data } = await api.getPaymentById(input);
     if (data.success) {
       return data;
-    }
-    else {
+    } else {
       toast.error(data.message);
       return rejectWithValue(data.message);
     }
-  }
-  catch (err: unknown) {
-    const message = getErrorMessage(err, 'Failed to fetch payment');
+  } catch (err: unknown) {
+    const message = getErrorMessage(err, "Failed to fetch payment");
     toast.error(message);
     return rejectWithValue(message);
   }
-})
-export const getPaymentStats = createAsyncThunk<GetPaymentStatsResponse, GetPaymentStatsRequest>('payment/getPaymentStats', async (input, { rejectWithValue }) => {
+});
+export const getPaymentStats = createAsyncThunk<GetPaymentStatsResponse, GetPaymentStatsRequest>("payment/getPaymentStats", async (input, { rejectWithValue }) => {
   try {
     const { data } = await api.getPaymentStats(input);
     if (data.success) {
       return data;
-    }
-    else {
+    } else {
       toast.error(data.message);
       return rejectWithValue(data.message);
     }
-  }
-  catch (err: unknown) {
-    const message = getErrorMessage(err, 'Failed to fetch payment stats');
+  } catch (err: unknown) {
+    const message = getErrorMessage(err, "Failed to fetch payment stats");
     toast.error(message);
     return rejectWithValue(message);
   }
-})
-export const cleanupExpiredPayments = createAsyncThunk<CleanupExpiredPaymentsResponse, void>('payment/cleanupExpiredPayments', async (_, { rejectWithValue }) => {
+});
+export const cleanupExpiredPayments = createAsyncThunk<CleanupExpiredPaymentsResponse, void>("payment/cleanupExpiredPayments", async (_, { rejectWithValue }) => {
   try {
     const { data } = await api.cleanupExpiredPayments();
     if (data.success) {
       toast.success(data.message);
       return data;
-    }
-    else {
+    } else {
       toast.error(data.message);
       return rejectWithValue(data.message);
     }
-  }
-  catch (err: unknown) {
-    const message = getErrorMessage(err, 'Failed to cleanup expired payments');
+  } catch (err: unknown) {
+    const message = getErrorMessage(err, "Failed to cleanup expired payments");
     toast.error(message);
     return rejectWithValue(message);
   }
-})
+});
 
 // Slice
 const paymentsSlice = createSlice({
-  name: 'payments',
+  name: "payments",
   initialState,
   reducers: {
     clearError: (state) => {
@@ -138,7 +94,7 @@ const paymentsSlice = createSlice({
       state.pagination = initialState.pagination;
     },
     updatePayment: (state, action: PayloadAction<IPayment>) => {
-      const index = state.payments.findIndex(p => p.paymentId === action.payload.paymentId);
+      const index = state.payments.findIndex((p) => p.paymentId === action.payload.paymentId);
       if (index !== -1) {
         state.payments[index] = action.payload as any;
       }
@@ -223,13 +179,6 @@ const paymentsSlice = createSlice({
   },
 });
 
-export const {
-  clearError,
-  clearCurrentPayment,
-  clearPayments,
-  updatePayment,
-  addPayment,
-  resetPaymentsState,
-} = paymentsSlice.actions;
+export const { clearError, clearCurrentPayment, clearPayments, updatePayment, addPayment, resetPaymentsState } = paymentsSlice.actions;
 
 export default paymentsSlice.reducer;

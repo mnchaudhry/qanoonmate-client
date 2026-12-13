@@ -1,13 +1,15 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Award, BookOpen, Trophy, FileText, Edit } from "lucide-react";
-import { LawyerProfile } from "@/lib/types/profile.types";
+import { Award, BookOpen, Edit, FileText, Trophy } from "lucide-react";
 import { useSelector } from "react-redux";
-import { RootState } from "@/store/store";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { LawyerProfile } from "@/lib/types/profile.types";
+import type { RootState } from "@/store/store";
 import { useEditModal } from "../edit/edit-modal-context";
 import { EditPortfolioModal } from "../edit/edit-portfolio-modal";
+import { listKey } from "@/utils/list-key";
+
 
 interface PortfolioProps {
   lawyer: LawyerProfile;
@@ -18,11 +20,7 @@ export function Portfolio({ lawyer }: PortfolioProps) {
   const isOwnProfile = user?.email === lawyer.personalInfo.email;
   const { isPortfolioModalOpen, openPortfolioModal, closeAllModals } = useEditModal();
 
-  const hasContent =
-    lawyer.portfolio.notableCases.length > 0 ||
-    lawyer.portfolio.publications.length > 0 ||
-    lawyer.portfolio.awards.length > 0 ||
-    lawyer.portfolio.caseStudies.length > 0;
+  const hasContent = lawyer.portfolio.notableCases.length > 0 || lawyer.portfolio.publications.length > 0 || lawyer.portfolio.awards.length > 0 || lawyer.portfolio.caseStudies.length > 0;
 
   if (!hasContent) {
     return (
@@ -33,12 +31,7 @@ export function Portfolio({ lawyer }: PortfolioProps) {
               <Award className="w-4 h-4 text-gray-600" />
               Portfolio & Achievements
             </div>
-            {isOwnProfile && (
-              <Edit 
-                className="w-4 h-4 text-muted-foreground cursor-pointer hover:text-primary" 
-                onClick={openPortfolioModal}
-              />
-            )}
+            {isOwnProfile && <Edit className="w-4 h-4 text-muted-foreground cursor-pointer hover:text-primary" onClick={openPortfolioModal} />}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -46,12 +39,8 @@ export function Portfolio({ lawyer }: PortfolioProps) {
             <div className="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-4">
               <Award className="w-6 h-6 text-amber-600" />
             </div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">
-              Portfolio Coming Soon
-            </h3>
-            <p className="text-gray-600 max-w-md mx-auto text-sm">
-              This lawyer is working on showcasing their notable cases, publications, and professional achievements.
-            </p>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">Portfolio Coming Soon</h3>
+            <p className="text-gray-600 max-w-md mx-auto text-sm">This lawyer is working on showcasing their notable cases, publications, and professional achievements.</p>
           </div>
         </CardContent>
       </Card>
@@ -75,8 +64,8 @@ export function Portfolio({ lawyer }: PortfolioProps) {
               Notable Cases
             </h4>
             <div className="space-y-3">
-              {lawyer.portfolio.notableCases.slice(0, 3).map((case_, index) => (
-                <div key={index} className="p-3 bg-gray-50 rounded-lg border border-gray-100">
+              {lawyer.portfolio.notableCases.slice(0, 3).map((case_) => (
+                <div key={listKey(case_)} className="p-3 bg-gray-50 rounded-lg border border-gray-100">
                   <div className="flex items-start justify-between mb-2">
                     <h5 className="font-medium text-gray-900 text-sm">{case_.title}</h5>
                     <Badge variant="outline" className="text-xs">
@@ -108,8 +97,8 @@ export function Portfolio({ lawyer }: PortfolioProps) {
               Publications
             </h4>
             <div className="space-y-2">
-              {lawyer.portfolio.publications.slice(0, 3).map((pub, index) => (
-                <div key={index} className="p-3 bg-gray-50 rounded-lg border border-gray-100">
+              {lawyer.portfolio.publications.slice(0, 3).map((pub) => (
+                <div key={listKey(pub)} className="p-3 bg-gray-50 rounded-lg border border-gray-100">
                   <div className="flex items-start justify-between mb-1">
                     <h5 className="font-medium text-gray-900 text-sm">{pub.title}</h5>
                     <Badge variant="outline" className="text-xs">
@@ -134,8 +123,8 @@ export function Portfolio({ lawyer }: PortfolioProps) {
               Awards & Recognition
             </h4>
             <div className="space-y-2">
-              {lawyer.portfolio.awards.slice(0, 3).map((award, index) => (
-                <div key={index} className="p-3 bg-gray-50 rounded-lg border border-gray-100">
+              {lawyer.portfolio.awards.slice(0, 3).map((award) => (
+                <div key={listKey(award)} className="p-3 bg-gray-50 rounded-lg border border-gray-100">
                   <div className="flex items-start justify-between mb-1">
                     <h5 className="font-medium text-gray-900 text-sm">{award.title}</h5>
                     <Badge variant="outline" className="text-xs">
@@ -143,9 +132,7 @@ export function Portfolio({ lawyer }: PortfolioProps) {
                     </Badge>
                   </div>
                   <p className="text-xs text-gray-600">{award.organization}</p>
-                  {award.description && (
-                    <p className="text-xs text-gray-500 mt-1">{award.description}</p>
-                  )}
+                  {award.description && <p className="text-xs text-gray-500 mt-1">{award.description}</p>}
                 </div>
               ))}
             </div>
@@ -160,8 +147,8 @@ export function Portfolio({ lawyer }: PortfolioProps) {
               Case Studies
             </h4>
             <div className="space-y-3">
-              {lawyer.portfolio.caseStudies.slice(0, 2).map((study, index) => (
-                <div key={index} className="p-3 bg-gray-50 rounded-lg border border-gray-100">
+              {lawyer.portfolio.caseStudies.slice(0, 2).map((study) => (
+                <div key={listKey(study)} className="p-3 bg-gray-50 rounded-lg border border-gray-100">
                   <h5 className="font-medium text-gray-900 text-sm mb-2">{study.title}</h5>
                   <div className="space-y-2 text-xs text-gray-600">
                     <div>
@@ -185,12 +172,9 @@ export function Portfolio({ lawyer }: PortfolioProps) {
           </div>
         )}
       </CardContent>
-      
+
       {/* Edit Modal */}
-      <EditPortfolioModal 
-        isOpen={isPortfolioModalOpen} 
-        onClose={closeAllModals} 
-      />
+      <EditPortfolioModal isOpen={isPortfolioModalOpen} onClose={closeAllModals} />
     </Card>
   );
 }

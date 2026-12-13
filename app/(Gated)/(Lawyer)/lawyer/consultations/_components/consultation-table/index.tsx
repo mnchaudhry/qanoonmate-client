@@ -1,53 +1,32 @@
 "use client";
 
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
-import { cn, enumToLabel } from "@/lib/utils";
-import { ConsultationStatus } from "@/lib/enums";
 import { Calendar, Clock, Eye, FileText } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Link from "next/link";
-import { IConsultation } from "@/store/types/consultation.types";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { ConsultationStatus } from "@/lib/enums";
+import { cn, enumToLabel } from "@/lib/utils";
 import { useAppSelector } from "@/store/store";
+import type { IConsultation } from "@/store/types/consultation.types";
 
 const statusConfig: Record<ConsultationStatus, { color: string; icon?: any; label: string }> = {
-  [ConsultationStatus.PENDING]: {
-    color: "bg-yellow-50 text-yellow-700 border-yellow-200 dark:bg-yellow-950 dark:text-yellow-400 dark:border-yellow-800",
-    label: "Pending Review"
-  },
-  [ConsultationStatus.SCHEDULED]: {
-    color: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950 dark:text-blue-400 dark:border-blue-800",
-    label: "Scheduled"
-  },
-  [ConsultationStatus.COMPLETED]: {
-    color: "bg-green-50 text-green-700 border-green-200 dark:bg-green-950 dark:text-green-400 dark:border-green-800",
-    label: "Completed"
-  },
-  [ConsultationStatus.CANCELLED]: {
-    color: "bg-red-50 text-red-700 border-red-200 dark:bg-red-950 dark:text-red-400 dark:border-red-800",
-    label: "Cancelled"
-  },
-  [ConsultationStatus.NO_SHOW]: {
-    color: "bg-gray-50 text-gray-700 border-gray-200 dark:bg-gray-950 dark:text-gray-400 dark:border-gray-800",
-    label: "No Show"
-  },
-  [ConsultationStatus.RESCHEDULED]: {
-    color: "bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-950 dark:text-orange-400 dark:border-orange-800",
-    label: "Rescheduled"
-  },
-  [ConsultationStatus.IN_PROGRESS]: {
-    color: "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950 dark:text-purple-400 dark:border-purple-800",
-    label: "In Progress"
-  },
+  [ConsultationStatus.PENDING]: { color: "bg-yellow-50 text-yellow-700 border-yellow-200 dark:bg-yellow-950 dark:text-yellow-400 dark:border-yellow-800", label: "Pending Review" },
+  [ConsultationStatus.SCHEDULED]: { color: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950 dark:text-blue-400 dark:border-blue-800", label: "Scheduled" },
+  [ConsultationStatus.COMPLETED]: { color: "bg-green-50 text-green-700 border-green-200 dark:bg-green-950 dark:text-green-400 dark:border-green-800", label: "Completed" },
+  [ConsultationStatus.CANCELLED]: { color: "bg-red-50 text-red-700 border-red-200 dark:bg-red-950 dark:text-red-400 dark:border-red-800", label: "Cancelled" },
+  [ConsultationStatus.NO_SHOW]: { color: "bg-gray-50 text-gray-700 border-gray-200 dark:bg-gray-950 dark:text-gray-400 dark:border-gray-800", label: "No Show" },
+  [ConsultationStatus.RESCHEDULED]: { color: "bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-950 dark:text-orange-400 dark:border-orange-800", label: "Rescheduled" },
+  [ConsultationStatus.IN_PROGRESS]: { color: "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950 dark:text-purple-400 dark:border-purple-800", label: "In Progress" },
 };
 
 // Loading skeleton component
 const TableLoadingSkeleton = () => (
   <>
-    {Array.from({ length: 5 }).map((_, i) => (
-      <TableRow key={i} className="hover:bg-transparent">
+    {Array.from({ length: 5 }, (_, item) => item).map((item) => (
+      <TableRow key={item} className="hover:bg-transparent">
         <TableCell colSpan={7}>
           <div className="flex items-center gap-4 py-2">
             <div className="h-10 w-10 rounded-full bg-muted animate-pulse" />
@@ -69,43 +48,36 @@ interface RequestsTableProps {
 }
 
 export default function ConsultationRequestsTable({ onRetry }: RequestsTableProps) {
+  const { consultations, loading, error } = useAppSelector((state) => state.consultation);
 
-  //////////////////////////////////////////////////////////// VARIABLES //////////////////////////////////////////////////////////// 
-  const { consultations, loading: loading, error } = useAppSelector(state => state.consultation)
-
-  //////////////////////////////////////////////////////////// FUNCTIONS //////////////////////////////////////////////////////////// 
   const getClientInfo = (consultation: IConsultation) => {
-    if (typeof consultation?.client === 'object') {
+    if (typeof consultation?.client === "object") {
       const client = consultation?.client;
       return {
-        name: `${client.firstname || ''} ${client.lastname || ''}`.trim() || 'Unknown Client',
-        email: client.email || '',
-        avatar: client.profilePicture || '',
-        initials: `${client.firstname?.[0] || ''}${client.lastname?.[0] || ''}`.toUpperCase() || 'UC'
+        name: `${client.firstname || ""} ${client.lastname || ""}`.trim() || "Unknown Client",
+        email: client.email || "",
+        avatar: client.profilePicture || "",
+        initials: `${client.firstname?.[0] || ""}${client.lastname?.[0] || ""}`.toUpperCase() || "UC",
       };
     }
-    return {
-      name: 'Unknown Client',
-      email: '',
-      avatar: '',
-      initials: 'UC'
-    };
+    return { name: "Unknown Client", email: "", avatar: "", initials: "UC" };
   };
 
   const formatDateTime = (date: Date | string) => {
     const d = new Date(date);
-    const dateStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    const timeStr = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    const dateStr = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    const timeStr = d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
     return { date: dateStr, time: timeStr };
   };
 
-  //////////////////////////////////////////////////////////// RENDER //////////////////////////////////////////////////////////// 
   if (!loading && consultations.length === 0) {
     return (
       <div className="bg-background border !border-border rounded-lg p-10 text-center text-muted-foreground">
         <div className="text-2xl mb-2">No consultations found</div>
         <div className="mb-6">Try adjusting your search or filters.</div>
-        <Button variant="outline" size="sm" onClick={onRetry} className="border-border">Reset filters</Button>
+        <Button variant="outline" size="sm" onClick={onRetry} className="border-border">
+          Reset filters
+        </Button>
       </div>
     );
   }
@@ -146,10 +118,7 @@ export default function ConsultationRequestsTable({ onRetry }: RequestsTableProp
               consultations.map((consultation) => {
                 const client = getClientInfo(consultation);
                 const dateTime = formatDateTime(consultation.scheduledDate);
-                const statusInfo = statusConfig[consultation.status] || {
-                  color: "bg-muted text-muted-foreground border-border",
-                  label: enumToLabel(consultation.status)
-                };
+                const statusInfo = statusConfig[consultation.status] || { color: "bg-muted text-muted-foreground border-border", label: enumToLabel(consultation.status) };
 
                 return (
                   <TableRow key={consultation._id} className="border-b !border-border hover:bg-primary/5 transition-colors">
@@ -158,15 +127,11 @@ export default function ConsultationRequestsTable({ onRetry }: RequestsTableProp
                       <div className="flex items-center gap-3">
                         <Avatar className="h-10 w-10 border border-border">
                           <AvatarImage src={client.avatar} alt={client.name} />
-                          <AvatarFallback className="bg-primary/10 text-primary font-semibold text-sm">
-                            {client.initials}
-                          </AvatarFallback>
+                          <AvatarFallback className="bg-primary/10 text-primary font-semibold text-sm">{client.initials}</AvatarFallback>
                         </Avatar>
                         <div className="flex flex-col">
                           <span className="font-medium text-foreground text-sm">{client.name}</span>
-                          {client.email && (
-                            <span className="text-xs">{client.email}</span>
-                          )}
+                          {client.email && <span className="text-xs">{client.email}</span>}
                         </div>
                       </div>
                     </TableCell>
@@ -194,19 +159,14 @@ export default function ConsultationRequestsTable({ onRetry }: RequestsTableProp
 
                     {/* Status */}
                     <TableCell className="p-4 text-muted-foreground">
-                      <Badge
-                        variant="outline"
-                        className={cn("font-medium border", statusInfo.color)}
-                      >
+                      <Badge variant="outline" className={cn("font-medium border", statusInfo.color)}>
                         {statusInfo.label}
                       </Badge>
                     </TableCell>
 
                     {/* Fee */}
                     <TableCell className="p-4 text-muted-foreground">
-                      <span className="font-semibold text-foreground text-sm">
-                        Rs. {consultation.fee?.toLocaleString() || 'N/A'}
-                      </span>
+                      <span className="font-semibold text-foreground text-sm">Rs. {consultation.fee?.toLocaleString() || "N/A"}</span>
                     </TableCell>
 
                     {/* Details */}
@@ -229,12 +189,7 @@ export default function ConsultationRequestsTable({ onRetry }: RequestsTableProp
 
                     {/* Actions */}
                     <TableCell className="text-center py-4">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        asChild
-                        className="gap-2 hover:bg-primary hover:text-primary-foreground transition-colors border-border"
-                      >
+                      <Button variant="outline" size="sm" asChild className="gap-2 hover:bg-primary hover:text-primary-foreground transition-colors border-border">
                         <Link href={`/lawyer/consultations/${consultation._id}`}>
                           <Eye className="h-3.5 w-3.5" />
                           View
@@ -250,4 +205,4 @@ export default function ConsultationRequestsTable({ onRetry }: RequestsTableProp
       </div>
     </Card>
   );
-} 
+}

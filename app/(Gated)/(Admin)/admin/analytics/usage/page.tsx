@@ -1,11 +1,11 @@
 "use client";
-import { PageHeader } from '@/app/(Gated)/(Admin)/_components/page-header';
-import React, { useEffect, useState } from 'react';
-import { APIClient } from '@/store/api/axios';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
-import { StatCard, StatCardSkeleton } from '@/components/stat-card';
-import { BarChart3 } from 'lucide-react';
+import { BarChart3 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { PageHeader } from "@/app/(Gated)/(Admin)/_components/page-header";
+import { StatCard, StatCardSkeleton } from "@/components/stat-card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { APIClient } from "@/store/api/axios";
 
 const PlatformUsageAnalyticsPage = () => {
   const [loading, setLoading] = useState(true);
@@ -14,10 +14,9 @@ const PlatformUsageAnalyticsPage = () => {
   useEffect(() => {
     const fetchUsage = async () => {
       try {
-        const res = await APIClient.get('/analytics/usage');
+        const res = await APIClient.get("/analytics/usage");
         setData(res.data?.data);
-      } catch (e) {
-        console.log(e)
+      } catch (_e) {
         // noop
       } finally {
         setLoading(false);
@@ -32,20 +31,13 @@ const PlatformUsageAnalyticsPage = () => {
 
       <div className="grid md:grid-cols-3 gap-4">
         {loading ? (
-          <>  
+          <>
             <StatCardSkeleton />
             <StatCardSkeleton />
             <StatCardSkeleton />
           </>
         ) : (
-          data && data.byType.map((m) => (
-            <StatCard
-              key={m.type}
-              title={m.type}
-              value={m.count}
-              icon={BarChart3}
-            />
-          ))
+          data?.byType.map((m) => <StatCard key={m.type} title={m.type} value={m.count} icon={BarChart3} />)
         )}
       </div>
 
@@ -73,7 +65,7 @@ const PlatformUsageAnalyticsPage = () => {
         </CardContent>
       </Card>
     </div>
-  )
-}
+  );
+};
 
-export default PlatformUsageAnalyticsPage; 
+export default PlatformUsageAnalyticsPage;

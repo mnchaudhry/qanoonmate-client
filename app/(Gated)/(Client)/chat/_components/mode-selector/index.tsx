@@ -1,7 +1,7 @@
-import React from "react";
-import { MessageSquare, FileText, PenTool } from "lucide-react";
+import { FileText, MessageSquare, PenTool } from "lucide-react";
+import type React from "react";
 import { cn } from "@/lib/utils";
-import { ChatMode } from "@/store/reducers/ai-session-slice";
+import type { ChatMode } from "@/store/reducers/ai-session-slice";
 
 interface ModeSelectorProps {
   currentMode: ChatMode;
@@ -42,11 +42,7 @@ const modes = [
   },
 ];
 
-const ModeSelector: React.FC<ModeSelectorProps> = ({
-  currentMode,
-  onModeChange,
-  collapsed = false,
-}) => {
+const ModeSelector: React.FC<ModeSelectorProps> = ({ currentMode, onModeChange, collapsed = false }) => {
   if (collapsed) {
     return (
       <div className="flex flex-col gap-2 items-center">
@@ -60,18 +56,11 @@ const ModeSelector: React.FC<ModeSelectorProps> = ({
               title={`${mode.label}: ${mode.description}`}
               className={cn(
                 "w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 border",
-                isActive
-                  ? `${mode.bgColor} ${mode.borderColor} ${mode.color} shadow-md scale-105`
-                  : "border-border hover:border-primary/30 hover:bg-accent/50",
-                "hover:scale-110 active:scale-95"
+                isActive ? `${mode.bgColor} ${mode.borderColor} ${mode.color} shadow-md scale-105` : "border-border hover:border-primary/30 hover:bg-accent/50",
+                "hover:scale-110 active:scale-95",
               )}
-            >
-              <Icon
-                className={cn(
-                  "w-5 h-5",
-                  isActive ? mode.color : "text-muted-foreground"
-                )}
-              />
+             type="button">
+              <Icon className={cn("w-5 h-5", isActive ? mode.color : "text-muted-foreground")} />
             </button>
           );
         })}
@@ -96,45 +85,23 @@ const ModeSelector: React.FC<ModeSelectorProps> = ({
               className={cn(
                 "w-full group p-3 rounded-xl transition-all duration-200 border",
                 "flex items-start gap-3",
-                isActive
-                  ? `${mode.bgColor} ${mode.borderColor} shadow-md`
-                  : `border-border ${mode.hoverBg} hover:border-primary/20 hover:shadow-sm`,
-                "active:scale-[0.98]"
+                isActive ? `${mode.bgColor} ${mode.borderColor} shadow-md` : `border-border ${mode.hoverBg} hover:border-primary/20 hover:shadow-sm`,
+                "active:scale-[0.98]",
               )}
-            >
+             type="button">
               <div
                 className={cn(
                   "w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 transition-all duration-200",
-                  isActive
-                    ? `${mode.bgColor} ${mode.color}`
-                    : "bg-accent text-muted-foreground group-hover:bg-accent/80"
+                  isActive ? `${mode.bgColor} ${mode.color}` : "bg-accent text-muted-foreground group-hover:bg-accent/80",
                 )}
               >
                 <Icon className="w-5 h-5" />
               </div>
               <div className="flex-1 text-left">
-                <h4
-                  className={cn(
-                    "font-semibold text-sm mb-0.5 transition-colors",
-                    isActive
-                      ? mode.color
-                      : "text-foreground group-hover:text-primary"
-                  )}
-                >
-                  {mode.label}
-                </h4>
-                <p className="text-xs text-muted-foreground line-clamp-2">
-                  {mode.description}
-                </p>
+                <h4 className={cn("font-semibold text-sm mb-0.5 transition-colors", isActive ? mode.color : "text-foreground group-hover:text-primary")}>{mode.label}</h4>
+                <p className="text-xs text-muted-foreground line-clamp-2">{mode.description}</p>
               </div>
-              {isActive && (
-                <div
-                  className={cn(
-                    "w-2 h-2 rounded-full flex-shrink-0 mt-1.5",
-                    mode.color.replace("text-", "bg-")
-                  )}
-                />
-              )}
+              {isActive && <div className={cn("w-2 h-2 rounded-full flex-shrink-0 mt-1.5", mode.color.replace("text-", "bg-"))} />}
             </button>
           );
         })}

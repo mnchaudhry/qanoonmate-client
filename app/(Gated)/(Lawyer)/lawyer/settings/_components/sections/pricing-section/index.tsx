@@ -1,18 +1,22 @@
 "use client";
 
+import { Clock, DollarSign, MessageSquare, Phone, Plus, Save, Trash2, Users, Video } from "lucide-react";
 import { useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { Badge } from "@/components/ui/badge";
-import { DollarSign, Plus, Trash2, Save, Clock, Users, MessageSquare, Video, Phone } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import type { LawyerProfile, ProfileCompletionData } from "@/lib/types/profile.types";
 import { SectionHeader } from "../section-header";
 import { SubsectionHeader } from "../subsection-header";
-import { LawyerProfile, ProfileCompletionData } from "@/lib/types/profile.types";
+import type { PricingPackage } from "./pricing-section.types";
+import { listKey } from "@/utils/list-key";
+
+
 
 interface PricingSectionProps {
   profile: LawyerProfile;
@@ -20,78 +24,60 @@ interface PricingSectionProps {
   onUpdate: (updatedProfile: Partial<LawyerProfile>) => void;
 }
 
-interface PricingPackage {
-  id: string;
-  name: string;
-  description: string;
-  price: number;
-  currency: string;
-  duration: number;
-  features: string[];
-  isPopular: boolean;
-  consultationMode: string;
-}
+
 
 const CONSULTATION_MODES = [
-  { value: 'video', label: 'Video Call', icon: Video },
-  { value: 'phone', label: 'Phone Call', icon: Phone },
-  { value: 'in-person', label: 'In-Person', icon: Users },
-  { value: 'chat', label: 'Chat', icon: MessageSquare },
+  { value: "video", label: "Video Call", icon: Video },
+  { value: "phone", label: "Phone Call", icon: Phone },
+  { value: "in-person", label: "In-Person", icon: Users },
+  { value: "chat", label: "Chat", icon: MessageSquare },
 ];
 
 const DURATION_OPTIONS = [
-  { value: 15, label: '15 minutes' },
-  { value: 30, label: '30 minutes' },
-  { value: 45, label: '45 minutes' },
-  { value: 60, label: '1 hour' },
-  { value: 90, label: '1.5 hours' },
-  { value: 120, label: '2 hours' },
+  { value: 15, label: "15 minutes" },
+  { value: 30, label: "30 minutes" },
+  { value: 45, label: "45 minutes" },
+  { value: 60, label: "1 hour" },
+  { value: 90, label: "1.5 hours" },
+  { value: 120, label: "2 hours" },
 ];
 
-export function PricingSection({ }: PricingSectionProps) {
+export function PricingSection(_props: PricingSectionProps) {
   const [packages, setPackages] = useState<PricingPackage[]>([
     {
-      id: '1',
-      name: 'Initial Consultation',
-      description: 'First-time consultation to understand your case',
+      id: "1",
+      name: "Initial Consultation",
+      description: "First-time consultation to understand your case",
       price: 5000,
-      currency: 'PKR',
+      currency: "PKR",
       duration: 60,
-      features: ['Case analysis', 'Legal advice', 'Next steps guidance'],
+      features: ["Case analysis", "Legal advice", "Next steps guidance"],
       isPopular: true,
-      consultationMode: 'video'
+      consultationMode: "video",
     },
     {
-      id: '2',
-      name: 'Quick Legal Question',
-      description: 'Brief consultation for simple legal questions',
+      id: "2",
+      name: "Quick Legal Question",
+      description: "Brief consultation for simple legal questions",
       price: 2500,
-      currency: 'PKR',
+      currency: "PKR",
       duration: 30,
-      features: ['Quick advice', 'Basic guidance'],
+      features: ["Quick advice", "Basic guidance"],
       isPopular: false,
-      consultationMode: 'phone'
-    }
+      consultationMode: "phone",
+    },
   ]);
 
-  const [newPackage, setNewPackage] = useState<Partial<PricingPackage>>({
-    currency: 'PKR',
-    duration: 60,
-    consultationMode: 'video',
-    features: [],
-    isPopular: false
-  });
+  const [newPackage, setNewPackage] = useState<Partial<PricingPackage>>({ currency: "PKR", duration: 60, consultationMode: "video", features: [], isPopular: false });
 
   const [loading, setLoading] = useState(false);
 
   const handleSave = async () => {
     setLoading(true);
     try {
-      // TODO: Implement pricing update
-      console.log('Pricing updated:', packages);
-      
+      console.warn("pending");
     } catch (error) {
-      console.error('Error saving pricing:', error);
+      console.error("Error saving pricing:", error);
     } finally {
       setLoading(false);
     }
@@ -104,53 +90,43 @@ export function PricingSection({ }: PricingSectionProps) {
         name: newPackage.name,
         description: newPackage.description,
         price: newPackage.price,
-        currency: newPackage.currency || 'PKR',
+        currency: newPackage.currency || "PKR",
         duration: newPackage.duration,
         features: newPackage.features || [],
         isPopular: newPackage.isPopular || false,
-        consultationMode: newPackage.consultationMode || 'video'
+        consultationMode: newPackage.consultationMode || "video",
       };
-      setPackages(prev => [...prev, packageItem]);
-      setNewPackage({
-        currency: 'PKR',
-        duration: 60,
-        consultationMode: 'video',
-        features: [],
-        isPopular: false
-      });
+      setPackages((prev) => [...prev, packageItem]);
+      setNewPackage({ currency: "PKR", duration: 60, consultationMode: "video", features: [], isPopular: false });
     }
   };
 
   const removePackage = (id: string) => {
-    setPackages(prev => prev.filter(pkg => pkg.id !== id));
+    setPackages((prev) => prev.filter((pkg) => pkg.id !== id));
   };
 
   const togglePopular = (id: string) => {
-    setPackages(prev => prev.map(pkg => ({
-      ...pkg,
-      isPopular: pkg.id === id ? !pkg.isPopular : false // Only one can be popular
-    })));
+    setPackages((prev) =>
+      prev.map((pkg) => ({
+        ...pkg,
+        isPopular: pkg.id === id ? !pkg.isPopular : false, // Only one can be popular
+      })),
+    );
   };
 
   const addFeature = () => {
-    const feature = prompt('Enter feature:');
+    const feature = prompt("Enter feature:");
     if (feature) {
-      setNewPackage(prev => ({
-        ...prev,
-        features: [...(prev.features || []), feature]
-      }));
+      setNewPackage((prev) => ({ ...prev, features: [...(prev.features || []), feature] }));
     }
   };
 
   const removeFeature = (index: number) => {
-    setNewPackage(prev => ({
-      ...prev,
-      features: prev.features?.filter((_, i) => i !== index) || []
-    }));
+    setNewPackage((prev) => ({ ...prev, features: prev.features?.filter((_, i) => i !== index) || [] }));
   };
 
   const getModeIcon = (mode: string) => {
-    const modeConfig = CONSULTATION_MODES.find(m => m.value === mode);
+    const modeConfig = CONSULTATION_MODES.find((m) => m.value === mode);
     return modeConfig ? modeConfig.icon : Video;
   };
 
@@ -161,11 +137,7 @@ export function PricingSection({ }: PricingSectionProps) {
           title="Pricing & Packages"
           description="Set your consultation fees and create service packages"
           icon={<DollarSign className="w-4 h-4 text-primary" />}
-          action={{
-            label: "Save Changes",
-            onClick: handleSave,
-            variant: "default"
-          }}
+          action={{ label: "Save Changes", onClick: handleSave, variant: "default" }}
         />
         <CardContent className="space-y-4">
           {/* Current Packages */}
@@ -176,12 +148,8 @@ export function PricingSection({ }: PricingSectionProps) {
                 {packages.map((packageItem) => {
                   const ModeIcon = getModeIcon(packageItem.consultationMode);
                   return (
-                    <div key={packageItem.id} className={`p-4 border-2 rounded-lg relative ${packageItem.isPopular ? 'border-primary bg-primary/5' : 'border-border'}`}>
-                      {packageItem.isPopular && (
-                        <Badge className="absolute -top-2 left-4 bg-primary text-primary-foreground">
-                          Popular
-                        </Badge>
-                      )}
+                    <div key={packageItem.id} className={`p-4 border-2 rounded-lg relative ${packageItem.isPopular ? "border-primary bg-primary/5" : "border-border"}`}>
+                      {packageItem.isPopular && <Badge className="absolute -top-2 left-4 bg-primary text-primary-foreground">Popular</Badge>}
                       <div className="flex items-start justify-between mb-3">
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
@@ -196,19 +164,10 @@ export function PricingSection({ }: PricingSectionProps) {
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => togglePopular(packageItem.id)}
-                          >
-                            {packageItem.isPopular ? '⭐' : '☆'}
+                          <Button variant="ghost" size="sm" onClick={() => togglePopular(packageItem.id)}>
+                            {packageItem.isPopular ? "⭐" : "☆"}
                           </Button>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => removePackage(packageItem.id)}
-                            className="text-destructive hover:text-destructive"
-                          >
+                          <Button variant="ghost" size="sm" onClick={() => removePackage(packageItem.id)} className="text-destructive hover:text-destructive">
                             <Trash2 className="w-4 h-4" />
                           </Button>
                         </div>
@@ -219,12 +178,12 @@ export function PricingSection({ }: PricingSectionProps) {
                           {packageItem.currency} {packageItem.price.toLocaleString()}
                         </span>
                         <Badge variant="outline" className="capitalize">
-                          {packageItem.consultationMode.replace('-', ' ')}
+                          {packageItem.consultationMode.replace("-", " ")}
                         </Badge>
                       </div>
                       <div className="space-y-1">
-                        {packageItem.features.map((feature, index) => (
-                          <div key={index} className="flex items-center gap-2">
+                        {packageItem.features.map((feature) => (
+                          <div key={listKey(feature)} className="flex items-center gap-2">
                             <div className="w-1.5 h-1.5 bg-primary rounded-full" />
                             <span className="text-sm text-muted-foreground">{feature}</span>
                           </div>
@@ -245,28 +204,19 @@ export function PricingSection({ }: PricingSectionProps) {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label>Package Name</Label>
-                    <Input
-                      value={newPackage.name || ''}
-                      onChange={(e) => setNewPackage(prev => ({ ...prev, name: e.target.value }))}
-                      placeholder="e.g., Initial Consultation"
-                    />
+                    <Input value={newPackage.name || ""} onChange={(e) => setNewPackage((prev) => ({ ...prev, name: e.target.value }))} placeholder="e.g., Initial Consultation" />
                   </div>
                   <div className="space-y-2">
                     <Label>Price</Label>
-                    <Input
-                      type="number"
-                      value={newPackage.price || ''}
-                      onChange={(e) => setNewPackage(prev => ({ ...prev, price: parseInt(e.target.value) }))}
-                      placeholder="5000"
-                    />
+                    <Input type="number" value={newPackage.price || ""} onChange={(e) => setNewPackage((prev) => ({ ...prev, price: parseInt(e.target.value, 10) }))} placeholder="5000" />
                   </div>
                 </div>
 
                 <div className="space-y-2">
                   <Label>Description</Label>
                   <Textarea
-                    value={newPackage.description || ''}
-                    onChange={(e) => setNewPackage(prev => ({ ...prev, description: e.target.value }))}
+                    value={newPackage.description || ""}
+                    onChange={(e) => setNewPackage((prev) => ({ ...prev, description: e.target.value }))}
                     placeholder="Describe what this package includes"
                     rows={3}
                   />
@@ -275,7 +225,7 @@ export function PricingSection({ }: PricingSectionProps) {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="space-y-2">
                     <Label>Currency</Label>
-                    <Select value={newPackage.currency} onValueChange={(value) => setNewPackage(prev => ({ ...prev, currency: value }))}>
+                    <Select value={newPackage.currency} onValueChange={(value) => setNewPackage((prev) => ({ ...prev, currency: value }))}>
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
@@ -288,12 +238,12 @@ export function PricingSection({ }: PricingSectionProps) {
                   </div>
                   <div className="space-y-2">
                     <Label>Duration</Label>
-                    <Select value={newPackage.duration?.toString()} onValueChange={(value) => setNewPackage(prev => ({ ...prev, duration: parseInt(value) }))}>
+                    <Select value={newPackage.duration?.toString()} onValueChange={(value) => setNewPackage((prev) => ({ ...prev, duration: parseInt(value, 10) }))}>
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        {DURATION_OPTIONS.map(duration => (
+                        {DURATION_OPTIONS.map((duration) => (
                           <SelectItem key={duration.value} value={duration.value.toString()}>
                             {duration.label}
                           </SelectItem>
@@ -303,12 +253,12 @@ export function PricingSection({ }: PricingSectionProps) {
                   </div>
                   <div className="space-y-2">
                     <Label>Consultation Mode</Label>
-                    <Select value={newPackage.consultationMode} onValueChange={(value) => setNewPackage(prev => ({ ...prev, consultationMode: value }))}>
+                    <Select value={newPackage.consultationMode} onValueChange={(value) => setNewPackage((prev) => ({ ...prev, consultationMode: value }))}>
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        {CONSULTATION_MODES.map(mode => (
+                        {CONSULTATION_MODES.map((mode) => (
                           <SelectItem key={mode.value} value={mode.value}>
                             {mode.label}
                           </SelectItem>
@@ -322,25 +272,15 @@ export function PricingSection({ }: PricingSectionProps) {
                   <Label>Features</Label>
                   <div className="space-y-2">
                     {newPackage.features?.map((feature, index) => (
-                      <div key={index} className="flex items-center gap-2">
+                      <div key={listKey(feature)} className="flex items-center gap-2">
                         <div className="w-1.5 h-1.5 bg-primary rounded-full" />
                         <span className="text-sm text-foreground flex-1">{feature}</span>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => removeFeature(index)}
-                          className="text-destructive hover:text-destructive h-6 w-6 p-0"
-                        >
+                        <Button variant="ghost" size="sm" onClick={() => removeFeature(index)} className="text-destructive hover:text-destructive h-6 w-6 p-0">
                           <Trash2 className="w-3 h-3" />
                         </Button>
                       </div>
                     ))}
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={addFeature}
-                      className="w-full"
-                    >
+                    <Button variant="outline" size="sm" onClick={addFeature} className="w-full">
                       <Plus className="w-4 h-4 mr-2" />
                       Add Feature
                     </Button>
@@ -349,10 +289,7 @@ export function PricingSection({ }: PricingSectionProps) {
 
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Switch
-                      checked={newPackage.isPopular || false}
-                      onCheckedChange={(checked) => setNewPackage(prev => ({ ...prev, isPopular: checked }))}
-                    />
+                    <Switch checked={newPackage.isPopular || false} onCheckedChange={(checked) => setNewPackage((prev) => ({ ...prev, isPopular: checked }))} />
                     <Label>Mark as Popular</Label>
                   </div>
                   <Button onClick={addPackage} size="sm" className="bg-primary hover:bg-primary/90">
@@ -377,12 +314,7 @@ export function PricingSection({ }: PricingSectionProps) {
 
           {/* Save Button */}
           <div className="flex justify-end">
-            <Button
-              onClick={handleSave}
-              disabled={loading}
-              size="sm"
-              className="bg-primary hover:bg-primary/90"
-            >
+            <Button onClick={handleSave} disabled={loading} size="sm" className="bg-primary hover:bg-primary/90">
               {loading ? (
                 <>
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />

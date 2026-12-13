@@ -1,33 +1,26 @@
-import { useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { BarChart2, LineChart, AreaChart } from 'lucide-react';
-import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, BarElement, Title, Tooltip, Legend, Filler } from 'chart.js';
-// import { Line, Bar } from 'react-chartjs-2';
+import { BarElement, CategoryScale, Chart as ChartJS, Filler, Legend, LinearScale, LineElement, PointElement, Title, Tooltip } from "chart.js";
+import { AreaChart, BarChart2, LineChart } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
 
+// import { Line, Bar } from 'react-chartjs-2';
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, Title, Tooltip, Legend, Filler);
 
 const chartTypes = [
-  { value: 'line', icon: <LineChart className="w-5 h-5" /> },
-  { value: 'bar', icon: <BarChart2 className="w-5 h-5" /> },
-  { value: 'area', icon: <AreaChart className="w-5 h-5" /> },
+  { value: "line", icon: <LineChart className="w-5 h-5" /> },
+  { value: "bar", icon: <BarChart2 className="w-5 h-5" /> },
+  { value: "area", icon: <AreaChart className="w-5 h-5" /> },
 ];
 
 export default function EarningsChart() {
-  const [type, setType] = useState('line');
+  const [type, setType] = useState("line");
 
   return (
     <div className="relative w-full">
       {/* Chart type buttons */}
       <div className="absolute top-3 right-3 z-10 flex gap-2">
         {chartTypes.map((ct) => (
-          <Button
-            key={ct.value}
-            variant={type === ct.value ? 'default' : 'outline'}
-            size="icon"
-            className="rounded-full"
-            onClick={() => setType(ct.value)}
-            aria-label={ct.value + ' chart'}
-          >
+          <Button key={ct.value} variant={type === ct.value ? "default" : "outline"} size="icon" className="rounded-full" onClick={() => setType(ct.value)} aria-label={`${ct.value} chart`}>
             {ct.icon}
           </Button>
         ))}
@@ -39,4 +32,4 @@ export default function EarningsChart() {
       </div>
     </div>
   );
-} 
+}

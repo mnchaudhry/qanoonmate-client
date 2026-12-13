@@ -1,31 +1,11 @@
-import { Card, CardContent } from '@/components/ui/card';
-import { DollarSign, CheckCircle, Clock, TrendingUp } from 'lucide-react';
+import { CheckCircle, Clock, DollarSign, TrendingUp } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 
 const stats = [
-  {
-    label: 'Total Earnings',
-    value: 'Rs. 85,000',
-    icon: DollarSign,
-    iconColor: 'text-primary',
-  },
-  {
-    label: 'Completed Consultations',
-    value: '32',
-    icon: CheckCircle,
-    iconColor: 'text-emerald-600',
-  },
-  {
-    label: 'Pending Withdrawals',
-    value: 'Rs. 5,000',
-    icon: Clock,
-    iconColor: 'text-yellow-600',
-  },
-  {
-    label: 'Avg. Session Value',
-    value: 'Rs. 2,300',
-    icon: TrendingUp,
-    iconColor: 'text-blue-600',
-  },
+  { label: "Total Earnings", value: "Rs. 85,000", icon: DollarSign, iconColor: "text-primary" },
+  { label: "Completed Consultations", value: "32", icon: CheckCircle, iconColor: "text-emerald-600" },
+  { label: "Pending Withdrawals", value: "Rs. 5,000", icon: Clock, iconColor: "text-yellow-600" },
+  { label: "Avg. Session Value", value: "Rs. 2,300", icon: TrendingUp, iconColor: "text-blue-600" },
 ];
 
 export default function EarningsStatsStrip() {
@@ -48,4 +28,4 @@ export default function EarningsStatsStrip() {
       </div>
     </div>
   );
-} 
+}

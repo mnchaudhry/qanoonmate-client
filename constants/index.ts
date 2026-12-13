@@ -1,122 +1,96 @@
 import { About } from "./images";
 
-export const NEWS_API_URL = 'https://gnews.io/api/v4/search?q=Pakistan%20law&country=pk&lang=en&max=20&nullable=image&apikey=f469f54797e777cd2433cda4827aa52c'
+export const NEWS_API_URL = "https://gnews.io/api/v4/search?q=Pakistan%20law&country=pk&lang=en&max=20&nullable=image&apikey=f469f54797e777cd2433cda4827aa52c";
 
 export const breadcrumbLabels: Record<string, string> = {
-  "dashboard": "Dashboard",
-  "settings": "Settings",
-  "profile": "Profile",
-  "legaldb": "Legal Database",
+  dashboard: "Dashboard",
+  settings: "Settings",
+  profile: "Profile",
+  legaldb: "Legal Database",
   "law-categories": "Law Categories",
-  "acts": "Acts",
-  "sections": "Sections",
-  "clauses": "Clauses",
-  "subclauses": "Subclauses",
-  "info": "Information",
+  acts: "Acts",
+  sections: "Sections",
+  clauses: "Clauses",
+  subclauses: "Subclauses",
+  info: "Information",
   "terms-of-services": "Terms of Services",
   "privacy-policy": "Privacy Policy",
-}
+};
 
-import { Currency } from '@/lib/enums';
+import { Currency } from "@/lib/enums";
 
 // Credit-based pricing packages
 export const creditPackages = [
   {
-    id: 'starter',
-    name: 'Starter Package',
+    id: "starter",
+    name: "Starter Package",
     qcAmount: 50,
     price: 5,
     currency: Currency.USD,
-    description: 'Perfect for trying out premium features',
+    description: "Perfect for trying out premium features",
     popular: false,
     features: [
-      '200 AI chatbot queries (0.25 QC each)',
-      '25 document summaries (2 QC each)',
-      '50 knowledge base downloads (1 QC each)',
-      '10 minutes of consultation (5 QC per 10 min)',
-      'Access to all legal guides & dictionary',
-      'Bilingual interface (Urdu & English)'
+      "200 AI chatbot queries (0.25 QC each)",
+      "25 document summaries (2 QC each)",
+      "50 knowledge base downloads (1 QC each)",
+      "10 minutes of consultation (5 QC per 10 min)",
+      "Access to all legal guides & dictionary",
+      "Bilingual interface (Urdu & English)",
     ],
-    savings: null
+    savings: null,
   },
   {
-    id: 'standard',
-    name: 'Standard Package',
+    id: "standard",
+    name: "Standard Package",
     qcAmount: 120,
     price: 10,
     currency: Currency.USD,
-    description: 'Great value for regular users',
+    description: "Great value for regular users",
     popular: true,
     features: [
-      '480 AI chatbot queries (0.25 QC each)',
-      '60 document summaries (2 QC each)',
-      '120 knowledge base downloads (1 QC each)',
-      '24 minutes of consultation (5 QC per 10 min)',
-      '40 blog posts (3 QC each)',
-      'Priority customer support',
-      'Advanced AI features'
+      "480 AI chatbot queries (0.25 QC each)",
+      "60 document summaries (2 QC each)",
+      "120 knowledge base downloads (1 QC each)",
+      "24 minutes of consultation (5 QC per 10 min)",
+      "40 blog posts (3 QC each)",
+      "Priority customer support",
+      "Advanced AI features",
     ],
-    savings: 'Best Value'
+    savings: "Best Value",
   },
   {
-    id: 'premium',
-    name: 'Premium Package',
+    id: "premium",
+    name: "Premium Package",
     qcAmount: 300,
     price: 20,
     currency: Currency.USD,
-    description: 'Best value for power users',
+    description: "Best value for power users",
     popular: false,
     features: [
-      '1200 AI chatbot queries (0.25 QC each)',
-      '150 document summaries (2 QC each)',
-      '300 knowledge base downloads (1 QC each)',
-      '60 minutes of consultation (5 QC per 10 min)',
-      '100 blog posts (3 QC each)',
-      'Premium AI features & tone control',
-      'Priority support & consultation booking',
-      'Advanced analytics & insights'
+      "1200 AI chatbot queries (0.25 QC each)",
+      "150 document summaries (2 QC each)",
+      "300 knowledge base downloads (1 QC each)",
+      "60 minutes of consultation (5 QC per 10 min)",
+      "100 blog posts (3 QC each)",
+      "Premium AI features & tone control",
+      "Priority support & consultation booking",
+      "Advanced analytics & insights",
     ],
-    savings: 'Save 25%'
-  }
+    savings: "Save 25%",
+  },
 ];
 
 // Service pricing information
 export const servicePricing = [
-  {
-    service: 'AI Chatbot Queries',
-    price: '0.25 QC',
-    description: 'Get instant legal answers with AI-powered chatbot',
-    icon: '🤖'
-  },
-  {
-    service: 'Document Summarization',
-    price: '2 QC',
-    description: 'Summarize legal documents and contracts',
-    icon: '📄'
-  },
-  {
-    service: 'Knowledge Base Access',
-    price: '1 QC',
-    description: 'Download case laws, acts, and legal documents',
-    icon: '📚'
-  },
-  {
-    service: 'Lawyer Consultation',
-    price: '5 QC per 10 min',
-    description: 'Get expert legal advice from qualified lawyers',
-    icon: '⚖️'
-  },
-  {
-    service: 'Blog Publishing',
-    price: '3 QC',
-    description: 'Publish legal articles and insights',
-    icon: '✍️'
-  }
+  { service: "AI Chatbot Queries", price: "0.25 QC", description: "Get instant legal answers with AI-powered chatbot", icon: "🤖" },
+  { service: "Document Summarization", price: "2 QC", description: "Summarize legal documents and contracts", icon: "📄" },
+  { service: "Knowledge Base Access", price: "1 QC", description: "Download case laws, acts, and legal documents", icon: "📚" },
+  { service: "Lawyer Consultation", price: "5 QC per 10 min", description: "Get expert legal advice from qualified lawyers", icon: "⚖️" },
+  { service: "Blog Publishing", price: "3 QC", description: "Publish legal articles and insights", icon: "✍️" },
 ];
 
 // Legacy pricing plans (deprecated)
 export const pricingPlans = creditPackages;
-
 
 export const blogs = [
   {
@@ -279,4 +253,4 @@ export const blogs = [
     imageUrl: About,
     slug: "ai-transforming-legal",
   },
-]
+];

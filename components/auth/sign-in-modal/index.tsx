@@ -1,20 +1,19 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
-import { LogIn, User, Lock, Eye, EyeOff, AlertCircle, CreditCard, Coins, ArrowRight, Sparkles } from 'lucide-react';
-import { useDispatch, useSelector } from 'react-redux';
-import { RootState, AppDispatch } from '@/store/store';
-import { login } from '@/store/reducers/auth-slice';
-import { toast } from 'react-hot-toast';
-import { useRouter } from 'next/navigation';
-import { UserRole } from '@/lib/enums';
-import Link from 'next/link';
+import { useSignInModal } from "./use-sign-in-modal";
+
+import { AlertCircle, ArrowRight, Coins, CreditCard, Eye, EyeOff, Lock, LogIn, Sparkles, User } from "lucide-react";
+import Link from "next/link";
+import type React from "react";
+import { toast } from "react-hot-toast";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+import { UserRole } from "@/lib/enums";
+import { login } from "@/store/reducers/auth-slice";
 
 interface SignInModalProps {
   isOpen: boolean;
@@ -26,32 +25,31 @@ interface SignInModalProps {
   redirectAfterLogin?: string;
 }
 
-export const SignInModal: React.FC<SignInModalProps> = ({ isOpen, onClose, onSuccess, title = "Sign In Required", description = "Please sign in to continue with your request", showBenefits = true, redirectAfterLogin }) => {
+export const SignInModal: React.FC<SignInModalProps> = ({
+  isOpen,
+  onClose,
+  onSuccess,
+  title = "Sign In Required",
+  description = "Please sign in to continue with your request",
+  showBenefits = true,
+  redirectAfterLogin,
+}) => {
+  const { dispatch, router, isLoading, error, formData, setFormData, showPassword, setShowPassword, formErrors, setFormErrors } = useSignInModal();
 
-  //////////////////////////////////////////////// VARIABLES //////////////////////////////////////////////// 
-  const dispatch = useDispatch<AppDispatch>();
-  const router = useRouter();
-  const { isLoading, error } = useSelector((state: RootState) => state.auth);
 
-  //////////////////////////////////////////////// STATES //////////////////////////////////////////////// 
-  const [formData, setFormData] = useState({ email: '', password: '' });
-  const [showPassword, setShowPassword] = useState(false);
-  const [formErrors, setFormErrors] = useState<Record<string, string>>({});
-
-  //////////////////////////////////////////////// FUNCTIONS //////////////////////////////////////////////// 
   const validateForm = (): boolean => {
     const errors: Record<string, string> = {};
 
     if (!formData.email.trim()) {
-      errors.email = 'Email is required';
+      errors.email = "Email is required";
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      errors.email = 'Email is invalid';
+      errors.email = "Email is invalid";
     }
 
     if (!formData.password.trim()) {
-      errors.password = 'Password is required';
+      errors.password = "Password is required";
     } else if (formData.password.length < 6) {
-      errors.password = 'Password must be at least 6 characters';
+      errors.password = "Password must be at least 6 characters";
     }
 
     setFormErrors(errors);
@@ -68,7 +66,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ isOpen, onClose, onSuc
     try {
       await dispatch(login({ role: UserRole.ANY, data: { email: formData.email, password: formData.password } })).unwrap();
 
-      toast.success('Welcome back!');
+      toast.success("Welcome back!");
 
       // Close modal and execute success callback
       onClose();
@@ -80,25 +78,22 @@ export const SignInModal: React.FC<SignInModalProps> = ({ isOpen, onClose, onSuc
       if (redirectAfterLogin) {
         router.push(redirectAfterLogin);
       }
-    } catch (error: any) {
-      console.log(error?.message || 'Failed to sign in');
-    }
+    } catch (_error: any) {}
   };
 
   const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({ ...prev, [field]: value }));
     // Clear error when user starts typing
     if (formErrors[field]) {
-      setFormErrors(prev => ({ ...prev, [field]: '' }));
+      setFormErrors((prev) => ({ ...prev, [field]: "" }));
     }
   };
 
   const handleForgotPassword = () => {
     onClose();
-    router.push('/auth/forgot-password');
+    router.push("/auth/forgot-password");
   };
 
-  //////////////////////////////////////////////// RENDER //////////////////////////////////////////////// 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-md">
@@ -107,9 +102,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ isOpen, onClose, onSuc
             <LogIn className="h-5 w-5 text-primary" />
             <span>{title}</span>
           </DialogTitle>
-          <DialogDescription>
-            {description}
-          </DialogDescription>
+          <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
 
         <div className="space-y-6">
@@ -121,9 +114,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ isOpen, onClose, onSuc
                   <Sparkles className="h-4 w-4 text-primary" />
                   <span>Unlock Premium Features</span>
                 </CardTitle>
-                <CardDescription className="text-xs">
-                  Sign in to access all QanoonMate features
-                </CardDescription>
+                <CardDescription className="text-xs">Sign in to access all QanoonMate features</CardDescription>
               </CardHeader>
               <CardContent className="pt-0">
                 <div className="grid grid-cols-2 gap-2 text-xs">
@@ -159,9 +150,9 @@ export const SignInModal: React.FC<SignInModalProps> = ({ isOpen, onClose, onSuc
                 id="email"
                 type="email"
                 value={formData.email}
-                onChange={(e) => handleInputChange('email', e.target.value)}
+                onChange={(e) => handleInputChange("email", e.target.value)}
                 placeholder="Enter your email"
-                className={formErrors.email ? 'border-red-500' : ''}
+                className={formErrors.email ? "border-red-500" : ""}
               />
               {formErrors.email && (
                 <p className="text-sm text-red-600 flex items-center space-x-1">
@@ -179,24 +170,14 @@ export const SignInModal: React.FC<SignInModalProps> = ({ isOpen, onClose, onSuc
               <div className="relative">
                 <Input
                   id="password"
-                  type={showPassword ? 'text' : 'password'}
+                  type={showPassword ? "text" : "password"}
                   value={formData.password}
-                  onChange={(e) => handleInputChange('password', e.target.value)}
+                  onChange={(e) => handleInputChange("password", e.target.value)}
                   placeholder="Enter your password"
-                  className={formErrors.password ? 'border-red-500 pr-10' : 'pr-10'}
+                  className={formErrors.password ? "border-red-500 pr-10" : "pr-10"}
                 />
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-                  onClick={() => setShowPassword(!showPassword)}
-                >
-                  {showPassword ? (
-                    <EyeOff className="h-4 w-4 text-gray-400" />
-                  ) : (
-                    <Eye className="h-4 w-4 text-gray-400" />
-                  )}
+                <Button type="button" variant="ghost" size="sm" className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent" onClick={() => setShowPassword(!showPassword)}>
+                  {showPassword ? <EyeOff className="h-4 w-4 text-gray-400" /> : <Eye className="h-4 w-4 text-gray-400" />}
                 </Button>
               </div>
               {formErrors.password && (
@@ -217,11 +198,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ isOpen, onClose, onSuc
               </div>
             )}
 
-            <Button
-              type="submit"
-              className="w-full"
-              disabled={isLoading}
-            >
+            <Button type="submit" className="w-full" disabled={isLoading}>
               {isLoading ? (
                 <>
                   <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
@@ -239,11 +216,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ isOpen, onClose, onSuc
           {/* Additional Actions */}
           <div className="space-y-3">
             <div className="flex items-center justify-between text-sm">
-              <Button
-                variant="link"
-                onClick={handleForgotPassword}
-                className="p-0 h-auto text-xs"
-              >
+              <Button variant="link" onClick={handleForgotPassword} className="p-0 h-auto text-xs">
                 Forgot your password?
               </Button>
             </div>
@@ -252,17 +225,14 @@ export const SignInModal: React.FC<SignInModalProps> = ({ isOpen, onClose, onSuc
 
             <div className="text-center">
               <p className="text-sm text-gray-600 mb-2">
-                Don&apos;t have an account? <Link
-                  href='/auth/sign-up'
-                  onClick={() => onClose()}
-                  className='hover:underline text-primary'
-                >Create Account</Link>
+                Don&apos;t have an account?{" "}
+                <Link href="/auth/sign-up" onClick={() => onClose()} className="hover:underline text-primary">
+                  Create Account
+                </Link>
               </p>
             </div>
           </div>
         </div>
-
-
       </DialogContent>
     </Dialog>
   );

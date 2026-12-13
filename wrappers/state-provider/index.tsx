@@ -1,37 +1,31 @@
-"use client"
+"use client";
 
-import { ContextProvider } from '@/context/use-state-context'
-import store, { persistor } from '@/store/store'
-import React, { ReactNode, useEffect } from 'react'
-import { Provider } from 'react-redux'
-import { PersistGate } from 'redux-persist/integration/react'
-import { SocketProvider } from '@/context/use-socket-context'
-import AuthProvider from '../auth-provider'
-import HydrationProvider from '../hydration-provider'
-import TokenRefreshProvider from '../token-refresh-provider'
-import { ThemeProvider } from '../theme-provider'
-import { setupInterceptors } from '@/store/api/interceptors'
+import { useStateProvider } from "./use-state-provider";
+
+import { type ReactNode } from "react";
+import { Provider } from "react-redux";
+import { PersistGate } from "redux-persist/integration/react";
+import { SocketProvider } from "@/context/use-socket-context";
+import { ContextProvider } from "@/context/use-state-context";
+import store, { persistor } from "@/store/store";
+import AuthProvider from "../auth-provider";
+import HydrationProvider from "../hydration-provider";
+import { ThemeProvider } from "../theme-provider";
+import TokenRefreshProvider from "../token-refresh-provider";
 
 const StateProvider = ({ children }: { children: ReactNode }) => {
-  // Set up axios interceptors after store is available
-  useEffect(() => {
-    setupInterceptors(store);
-  }, []);
+  useStateProvider();
+
 
   return (
-    <Provider store={store} >
+    <Provider store={store}>
       <HydrationProvider>
         <PersistGate loading={null} persistor={persistor}>
           <AuthProvider>
             <ContextProvider>
               <SocketProvider>
                 <TokenRefreshProvider>
-                  <ThemeProvider
-                    attribute="class"
-                    defaultTheme="light"
-                    enableSystem
-                    disableTransitionOnChange
-                  >
+                  <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
                     {children}
                   </ThemeProvider>
                 </TokenRefreshProvider>
@@ -41,7 +35,7 @@ const StateProvider = ({ children }: { children: ReactNode }) => {
         </PersistGate>
       </HydrationProvider>
     </Provider>
-  )
-}
+  );
+};
 
-export default StateProvider
+export default StateProvider;

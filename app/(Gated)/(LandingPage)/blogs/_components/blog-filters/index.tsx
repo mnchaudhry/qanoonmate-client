@@ -1,45 +1,39 @@
-'use client'
+"use client";
 
-import React from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown } from "lucide-react";
 
 const categories = [
-  'all',
-  'Employment Law',
-  'Startup Law',
-  'Personal Law',
-  'Real Estate',
-  'Freelance',
-  'Business Law',
-  'Tech Law',
-  'Estate Planning',
-  'Creative Rights',
-  'Legal Tech',
-  'Workplace Law',
-  'Nonprofit',
-  'Contract Law',
-  'AI & Law',
-  'Employee Law',
-  'Legal Basics',
-  'Internet Law',
-  'Business Tools'
-]
+  "all",
+  "Employment Law",
+  "Startup Law",
+  "Personal Law",
+  "Real Estate",
+  "Freelance",
+  "Business Law",
+  "Tech Law",
+  "Estate Planning",
+  "Creative Rights",
+  "Legal Tech",
+  "Workplace Law",
+  "Nonprofit",
+  "Contract Law",
+  "AI & Law",
+  "Employee Law",
+  "Legal Basics",
+  "Internet Law",
+  "Business Tools",
+];
 
-const sortOptions = ['Newest', 'Oldest', 'Most Popular', 'Most Liked']
+const sortOptions = ["Newest", "Oldest", "Most Popular", "Most Liked"];
 
 interface BlogFiltersProps {
-  selectedCategory: string
-  onCategoryChange: (category: string) => void
-  selectedSort?: string
-  onSortChange?: (sort: string) => void
+  selectedCategory: string;
+  onCategoryChange: (category: string) => void;
+  selectedSort?: string;
+  onSortChange?: (sort: string) => void;
 }
 
-const BlogFilters = ({ 
-  selectedCategory, 
-  onCategoryChange, 
-  selectedSort = 'Newest',
-  onSortChange 
-}: BlogFiltersProps) => {
+const BlogFilters = ({ selectedCategory, onCategoryChange, selectedSort = "Newest", onSortChange }: BlogFiltersProps) => {
   return (
     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-sm text-muted-foreground mt-4 mb-6">
       {/* Category Filters */}
@@ -49,12 +43,10 @@ const BlogFilters = ({
             key={category}
             onClick={() => onCategoryChange(category)}
             className={`px-4 py-1.5 rounded-full border text-sm transition ${
-              selectedCategory === category
-                ? 'bg-green-600 text-white border-green-600'
-                : 'border-gray-300 hover:bg-gray-100 hover:border-gray-400'
+              selectedCategory === category ? "bg-green-600 text-white border-green-600" : "border-gray-300 hover:bg-gray-100 hover:border-gray-400"
             }`}
-          >
-            {category === 'all' ? 'All Categories' : category}
+           type="button">
+            {category === "all" ? "All Categories" : category}
           </button>
         ))}
       </div>
@@ -77,7 +69,7 @@ const BlogFilters = ({
         </div>
       )}
     </div>
-  )
-}
+  );
+};
 
-export default BlogFilters
+export default BlogFilters;

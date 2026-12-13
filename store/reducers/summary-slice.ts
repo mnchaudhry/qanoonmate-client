@@ -1,199 +1,99 @@
-import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
-import {
-  uploadSummaryDocument,
-  createTextSummary,
-  getUserSummaries,
-  getSummaryStats,
-  getSummaryByIdNew,
-  updateSummaryDetails,
-  retrySummary,
-  exportSummary,
-  deleteSummaryNew,
-} from "../api";
-import { Summary } from "@/store/types/api";
+import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { Summary } from "@/store/types/api.types";
+import { createTextSummary, deleteSummaryNew, exportSummary, getSummaryByIdNew, getSummaryStats, getUserSummaries, retrySummary, updateSummaryDetails, uploadSummaryDocument } from "../api";
+import type { SummaryProgress, SummaryState } from "./summary-slice.types";
+export type { SummaryStats, SummaryProgress, SummaryState } from "./summary-slice.types";
 
-export interface SummaryStats {
-  total: number;
-  completed: number;
-  processing: number;
-  failed: number;
-  avgCompressionRatio: number;
-  totalOriginalLength: number;
-  totalSummaryLength: number;
-}
 
-export interface SummaryProgress {
-  stage: string;
-  message: string;
-  progress: number;
-  summaryId?: string;
-  metadata?: any;
-}
 
-export interface SummaryState {
-  summaries: Summary[];
-  currentSummary: Summary | null;
-  stats: SummaryStats | null;
-  loading: boolean;
-  error: string | null;
-  uploadProgress: number;
-  processingSummaries: string[];
-  progress: number;
-  streamingSummary: string;
-}
 
-const initialState: SummaryState = {
-  summaries: [],
-  currentSummary: null,
-  stats: null,
-  loading: false,
-  error: null,
-  uploadProgress: 0,
-  processingSummaries: [],
-  progress: 0,
-  streamingSummary: "",
-};
+
+
+
+
+const initialState: SummaryState = { summaries: [], currentSummary: null, stats: null, loading: false, error: null, uploadProgress: 0, processingSummaries: [], progress: 0, streamingSummary: "" };
 
 // Async thunks
-export const uploadDocument = createAsyncThunk(
-  "summary/uploadDocument",
-  async (formData: FormData, { rejectWithValue }) => {
-    try {
-      const { data } = await uploadSummaryDocument(formData);
-      console.log("uploadDocument", data);
-      return data.data;
-    } catch (error: any) {
-      return rejectWithValue(
-        error.response?.data?.message || "Failed to upload document"
-      );
-    }
+export const uploadDocument = createAsyncThunk("summary/uploadDocument", async (formData: FormData, { rejectWithValue }) => {
+  try {
+    const { data } = await uploadSummaryDocument(formData);
+    return data.data;
+  } catch (error: any) {
+    return rejectWithValue(error.response?.data?.message || "Failed to upload document");
   }
-);
+});
 
-export const createSummary = createAsyncThunk(
-  "summary/createSummary",
-  async (formData: any, { rejectWithValue }) => {
-    try {
-      const { data } = await createTextSummary(formData);
-      console.log("summary data", data);
-      return data.data;
-    } catch (error: any) {
-      return rejectWithValue(
-        error.response?.data?.message || "Failed to create summary"
-      );
-    }
+export const createSummary = createAsyncThunk("summary/createSummary", async (formData: any, { rejectWithValue }) => {
+  try {
+    const { data } = await createTextSummary(formData);
+    return data.data;
+  } catch (error: any) {
+    return rejectWithValue(error.response?.data?.message || "Failed to create summary");
   }
-);
+});
 
-export const fetchUserSummaries = createAsyncThunk(
-  "summary/fetchUserSummaries",
-  async (params: any, { rejectWithValue }) => {
-    try {
-      const { data } = await getUserSummaries(params);
-      return data;
-    } catch (error: any) {
-      return rejectWithValue(
-        error.response?.data?.message || "Failed to fetch summaries"
-      );
-    }
+export const fetchUserSummaries = createAsyncThunk("summary/fetchUserSummaries", async (params: any, { rejectWithValue }) => {
+  try {
+    const { data } = await getUserSummaries(params);
+    return data;
+  } catch (error: any) {
+    return rejectWithValue(error.response?.data?.message || "Failed to fetch summaries");
   }
-);
+});
 
-export const fetchSummaryStats = createAsyncThunk(
-  "summary/fetchSummaryStats",
-  async (_, { rejectWithValue }) => {
-    try {
-      const { data } = await getSummaryStats();
-      return data?.data;
-    } catch (error: any) {
-      return rejectWithValue(
-        error.response?.data?.message || "Failed to fetch summary stats"
-      );
-    }
+export const fetchSummaryStats = createAsyncThunk("summary/fetchSummaryStats", async (_, { rejectWithValue }) => {
+  try {
+    const { data } = await getSummaryStats();
+    return data?.data;
+  } catch (error: any) {
+    return rejectWithValue(error.response?.data?.message || "Failed to fetch summary stats");
   }
-);
+});
 
-export const fetchSummaryById = createAsyncThunk(
-  "summary/fetchSummaryById",
-  async (id: string, { rejectWithValue }) => {
-    try {
-      const { data } = await getSummaryByIdNew(id);
-      return data;
-    } catch (error: any) {
-      return rejectWithValue(
-        error.response?.data?.message || "Failed to fetch summary"
-      );
-    }
+export const fetchSummaryById = createAsyncThunk("summary/fetchSummaryById", async (id: string, { rejectWithValue }) => {
+  try {
+    const { data } = await getSummaryByIdNew(id);
+    return data;
+  } catch (error: any) {
+    return rejectWithValue(error.response?.data?.message || "Failed to fetch summary");
   }
-);
+});
 
-export const updateSummary = createAsyncThunk(
-  "summary/updateSummary",
-  async (
-    {
-      id,
-      formData,
-    }: {
-      id: string;
-      formData: { title?: string; metadata?: any; settings?: any };
-    },
-    { rejectWithValue }
-  ) => {
-    try {
-      const { data } = await updateSummaryDetails(id, formData);
-      return data;
-    } catch (error: any) {
-      return rejectWithValue(
-        error.response?.data?.message || "Failed to update summary"
-      );
-    }
+export const updateSummary = createAsyncThunk("summary/updateSummary", async ({ id, formData }: { id: string; formData: { title?: string; metadata?: any; settings?: any } }, { rejectWithValue }) => {
+  try {
+    const { data } = await updateSummaryDetails(id, formData);
+    return data;
+  } catch (error: any) {
+    return rejectWithValue(error.response?.data?.message || "Failed to update summary");
   }
-);
+});
 
-export const retrySummaryProcessing = createAsyncThunk(
-  "summary/retrySummary",
-  async (id: string, { rejectWithValue }) => {
-    try {
-      const { data } = await retrySummary(id);
-      return data;
-    } catch (error: any) {
-      return rejectWithValue(
-        error.response?.data?.message || "Failed to retry summary"
-      );
-    }
+export const retrySummaryProcessing = createAsyncThunk("summary/retrySummary", async (id: string, { rejectWithValue }) => {
+  try {
+    const { data } = await retrySummary(id);
+    return data;
+  } catch (error: any) {
+    return rejectWithValue(error.response?.data?.message || "Failed to retry summary");
   }
-);
+});
 
-export const deleteSummary = createAsyncThunk(
-  "summary/deleteSummary",
-  async (id: string, { rejectWithValue }) => {
-    try {
-      await deleteSummaryNew(id);
-      return id;
-    } catch (error: any) {
-      return rejectWithValue(
-        error.response?.data?.message || "Failed to delete summary"
-      );
-    }
+export const deleteSummary = createAsyncThunk("summary/deleteSummary", async (id: string, { rejectWithValue }) => {
+  try {
+    await deleteSummaryNew(id);
+    return id;
+  } catch (error: any) {
+    return rejectWithValue(error.response?.data?.message || "Failed to delete summary");
   }
-);
+});
 
-export const exportSummaryData = createAsyncThunk(
-  "summary/exportSummary",
-  async (
-    { id, format }: { id: string; format?: string },
-    { rejectWithValue }
-  ) => {
-    try {
-      const { data } = await exportSummary(id, format);
-      return data;
-    } catch (error: any) {
-      return rejectWithValue(
-        error.response?.data?.message || "Failed to export summary"
-      );
-    }
+export const exportSummaryData = createAsyncThunk("summary/exportSummary", async ({ id, format }: { id: string; format?: string }, { rejectWithValue }) => {
+  try {
+    const { data } = await exportSummary(id, format);
+    return data;
+  } catch (error: any) {
+    return rejectWithValue(error.response?.data?.message || "Failed to export summary");
   }
-);
+});
 
 const summarySlice = createSlice({
   name: "summary",
@@ -208,9 +108,7 @@ const summarySlice = createSlice({
       }
     },
     removeProcessingSummary: (state, action: PayloadAction<string>) => {
-      state.processingSummaries = state.processingSummaries.filter(
-        (id) => id !== action.payload
-      );
+      state.processingSummaries = state.processingSummaries.filter((id) => id !== action.payload);
     },
     updateSummaryProgress: (state, action: PayloadAction<SummaryProgress>) => {
       const { summaryId, progress } = action.payload;
@@ -222,15 +120,12 @@ const summarySlice = createSlice({
       }
     },
     updateSummaryInRealTime: (state, action: PayloadAction<Summary>) => {
-      console.log("updateSummaryInRealTime", action.payload);
       // Ensure summaries array exists
       if (!state.summaries) {
         state.summaries = [];
       }
 
-      const index = state.summaries.findIndex(
-        (s) => s._id === action.payload._id
-      );
+      const index = state.summaries.findIndex((s) => s._id === action.payload._id);
       if (index !== -1) {
         state.summaries[index] = action.payload;
       } else {
@@ -251,7 +146,6 @@ const summarySlice = createSlice({
     },
     // Socket event handlers
     handleSummaryProgress: (state, action: PayloadAction<SummaryProgress>) => {
-      console.log("handleSummaryProgress", action.payload);
       const { summaryId, progress } = action.payload;
       if (summaryId) {
         // Ensure summaries array exists
@@ -264,28 +158,16 @@ const summarySlice = createSlice({
           summary.status = progress >= 100 ? "completed" : "processing";
         }
         if (state.currentSummary?._id === summaryId) {
-          state.currentSummary.status =
-            progress >= 100 ? "completed" : "processing";
+          state.currentSummary.status = progress >= 100 ? "completed" : "processing";
         }
       }
       state.progress = progress;
     },
-    handleSummaryStream: (
-      state,
-      action: PayloadAction<{ summaryId: string; content: string }>
-    ) => {
-      console.log("handleSummaryStream", action.payload.content);
-      // if (
-      //   state.currentSummary?._id === action.payload.summaryId
-      // ) {
-        console.log("handleSummaryStream", action.payload);
-        state.streamingSummary = action.payload.content;
+    handleSummaryStream: (state, action: PayloadAction<{ summaryId: string; content: string }>) => {
+      state.streamingSummary = action.payload.content;
       // }
     },
-    handleSummaryComplete: (
-      state,
-      action: PayloadAction<{ summary: Summary }>
-    ) => {
+    handleSummaryComplete: (state, action: PayloadAction<{ summary: Summary }>) => {
       const { summary } = action.payload;
       // Ensure summaries array exists
       if (!state.summaries) {
@@ -304,16 +186,11 @@ const summarySlice = createSlice({
       }
 
       // Remove from processing list
-      state.processingSummaries = state.processingSummaries.filter(
-        (id) => id !== summary._id
-      );
+      state.processingSummaries = state.processingSummaries.filter((id) => id !== summary._id);
       state.progress = 100;
       state.streamingSummary = "";
     },
-    handleSummaryError: (
-      state,
-      action: PayloadAction<{ summaryId: string; error: string }>
-    ) => {
+    handleSummaryError: (state, action: PayloadAction<{ summaryId: string; error: string }>) => {
       const { summaryId, error } = action.payload;
       // Ensure summaries array exists
       if (!state.summaries) {
@@ -332,14 +209,9 @@ const summarySlice = createSlice({
       }
 
       // Remove from processing list
-      state.processingSummaries = state.processingSummaries.filter(
-        (id) => id !== summaryId
-      );
+      state.processingSummaries = state.processingSummaries.filter((id) => id !== summaryId);
     },
-    handleSummaryAbort: (
-      state,
-      action: PayloadAction<{ summaryId: string }>
-    ) => {
+    handleSummaryAbort: (state, action: PayloadAction<{ summaryId: string }>) => {
       const { summaryId } = action.payload;
       // Ensure summaries array exists
       if (!state.summaries) {
@@ -356,9 +228,7 @@ const summarySlice = createSlice({
       }
 
       // Remove from processing list
-      state.processingSummaries = state.processingSummaries.filter(
-        (id) => id !== summaryId
-      );
+      state.processingSummaries = state.processingSummaries.filter((id) => id !== summaryId);
     },
     setCurrentSummary: (state, action: PayloadAction<Summary>) => {
       state.currentSummary = action.payload;
@@ -397,9 +267,9 @@ const summarySlice = createSlice({
         if (!state.summaries) {
           state.summaries = [];
         }
-        // @ts-ignore
+        // @ts-expect-error
         state.summaries.unshift(action.payload!);
-        // @ts-ignore
+        // @ts-expect-error
         state.currentSummary = action.payload!;
       })
       .addCase(createSummary.rejected, (state, action) => {
@@ -442,7 +312,7 @@ const summarySlice = createSlice({
       })
       .addCase(fetchSummaryById.fulfilled, (state, action) => {
         state.loading = false;
-        // @ts-ignore
+        // @ts-expect-error
         state.currentSummary = action.payload!;
       })
       .addCase(fetchSummaryById.rejected, (state, action) => {
@@ -459,9 +329,7 @@ const summarySlice = createSlice({
       .addCase(updateSummary.fulfilled, (state, action) => {
         state.loading = false;
         const updatedSummary = action.payload;
-        const index = state.summaries.findIndex(
-          (s) => s._id === updatedSummary._id
-        );
+        const index = state.summaries.findIndex((s) => s._id === updatedSummary._id);
         if (index !== -1) {
           state.summaries[index] = updatedSummary;
         }
@@ -480,7 +348,7 @@ const summarySlice = createSlice({
         state.loading = true;
         state.error = null;
       })
-      .addCase(retrySummaryProcessing.fulfilled, (state, action) => {
+      .addCase(retrySummaryProcessing.fulfilled, (state, _action) => {
         state.loading = false;
         // Summary will be updated via socket events
       })
@@ -497,9 +365,7 @@ const summarySlice = createSlice({
       })
       .addCase(deleteSummary.fulfilled, (state, action) => {
         state.loading = false;
-        state.summaries = state.summaries.filter(
-          (s) => s._id !== action.payload
-        );
+        state.summaries = state.summaries.filter((s) => s._id !== action.payload);
         if (state.currentSummary?._id === action.payload) {
           state.currentSummary = null;
         }

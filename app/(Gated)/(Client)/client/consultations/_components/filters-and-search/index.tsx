@@ -1,7 +1,7 @@
 "use client";
 
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, } from "@/components/ui/select";
 import SearchBar from "@/components/search-bar";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import ViewToggle from "@/components/view-toggle";
 import { ConsultationStatus } from "@/lib/enums";
 
@@ -12,31 +12,21 @@ interface FiltersAndSearchProps {
   setStatusFilter: (status: string) => void;
   sortBy: string;
   setSortBy: (sort: string) => void;
-  view: 'list' | 'grid';
-  setView: (view: 'list' | 'grid') => void;
+  view: "list" | "grid";
+  setView: (view: "list" | "grid") => void;
 }
 
-export default function FiltersAndSearch({ searchQuery, setSearchQuery, statusFilter, setStatusFilter, sortBy, setSortBy, view, setView, }: FiltersAndSearchProps) {
+export default function FiltersAndSearch({ searchQuery, setSearchQuery, statusFilter, setStatusFilter, sortBy, setSortBy, view, setView }: FiltersAndSearchProps) {
 
-  //////////////////////////////////////////////// STATE /////////////////////////////////////////////////
-
-  //////////////////////////////////////////////// RENDER /////////////////////////////////////////////////
   return (
     <div className="flex flex-col md:flex-row justify-between gap-4 mb-4">
       {/* Search */}
-      <SearchBar
-        value={searchQuery}
-        onChange={(e) => setSearchQuery(e.target.value)}
-        containerClassName="max-w-md w-full mb-0 mx-0"
-      />
+      <SearchBar value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} containerClassName="max-w-md w-full mb-0 mx-0" />
 
       <div className="flex gap-4">
         {/* Status Filter */}
         <div className="w-full md:w-48">
-          <Select
-            value={statusFilter}
-            onValueChange={setStatusFilter}
-          >
+          <Select value={statusFilter} onValueChange={setStatusFilter}>
             <SelectTrigger className="h-10">
               <SelectValue placeholder="Filter by Status" />
             </SelectTrigger>
@@ -55,10 +45,7 @@ export default function FiltersAndSearch({ searchQuery, setSearchQuery, statusFi
 
         {/* Sort By */}
         <div className="w-full md:w-48">
-          <Select
-            value={sortBy}
-            onValueChange={setSortBy}
-          >
+          <Select value={sortBy} onValueChange={setSortBy}>
             <SelectTrigger className="h-10">
               <SelectValue placeholder="Sort by Date" />
             </SelectTrigger>

@@ -1,84 +1,74 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Progress } from "@/components/ui/progress"
-import { CheckCircle, Circle, AlertCircle, Shield } from "lucide-react"
-import { useSelector } from "react-redux"
-import { RootState } from "@/store/store"
-import { ILawyer } from "@/store/types/lawyer.types"
-
+import { AlertCircle, CheckCircle, Circle, Shield } from "lucide-react";
+import { useState } from "react";
+import { useSelector } from "react-redux";
+import { EditAvailabilityModal } from "@/app/(Gated)/(LandingPage)/lawyers/[username]/_components/edit/edit-availability-modal";
+import { EditContactModal } from "@/app/(Gated)/(LandingPage)/lawyers/[username]/_components/edit/edit-contact-modal";
+import { EditCredentialsModal } from "@/app/(Gated)/(LandingPage)/lawyers/[username]/_components/edit/edit-credentials-modal";
+import { EditExpertiseModal } from "@/app/(Gated)/(LandingPage)/lawyers/[username]/_components/edit/edit-expertise-modal";
+import { EditModalProvider } from "@/app/(Gated)/(LandingPage)/lawyers/[username]/_components/edit/edit-modal-context";
 // Import edit modals
-import { EditOverviewModal } from "@/app/(Gated)/(LandingPage)/lawyers/[username]/_components/edit/edit-overview-modal"
-import { EditExpertiseModal } from "@/app/(Gated)/(LandingPage)/lawyers/[username]/_components/edit/edit-expertise-modal"
-import { EditCredentialsModal } from "@/app/(Gated)/(LandingPage)/lawyers/[username]/_components/edit/edit-credentials-modal"
-import { EditPortfolioModal } from "@/app/(Gated)/(LandingPage)/lawyers/[username]/_components/edit/edit-portfolio-modal"
-import { EditContactModal } from "@/app/(Gated)/(LandingPage)/lawyers/[username]/_components/edit/edit-contact-modal"
-import { EditAvailabilityModal } from "@/app/(Gated)/(LandingPage)/lawyers/[username]/_components/edit/edit-availability-modal"
-import { EditModalProvider } from "@/app/(Gated)/(LandingPage)/lawyers/[username]/_components/edit/edit-modal-context"
-import { getProgressSteps } from "@/lib/utils/profile-completion"
+import { EditOverviewModal } from "@/app/(Gated)/(LandingPage)/lawyers/[username]/_components/edit/edit-overview-modal";
+import { EditPortfolioModal } from "@/app/(Gated)/(LandingPage)/lawyers/[username]/_components/edit/edit-portfolio-modal";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { getProgressSteps } from "@/lib/utils/profile-completion";
+import type { RootState } from "@/store/store";
+import type { ILawyer } from "@/store/types/lawyer.types";
+import type { ProgressStep } from "./profile-progress.types";
 
-interface ProgressStep {
-  id: string
-  title: string
-  description: string
-  icon: React.ComponentType<any>
-  status: 'completed' | 'pending' | 'current'
-  action?: {
-    href?: string
-    isExternal?: boolean
-    modalId?: string
-  }
-}
+
+
 
 export default function ProfileProgress() {
-  const { user } = useSelector((state: RootState) => state.auth)
-  const lawyer = user as ILawyer
-  const [activeModal, setActiveModal] = useState<string | null>(null)
+  const { user } = useSelector((state: RootState) => state.auth);
+  const lawyer = user as ILawyer;
+  const [activeModal, setActiveModal] = useState<string | null>(null);
 
-  if (!lawyer || lawyer.role !== 'lawyer') {
-    return null
+  if (lawyer?.role !== "lawyer") {
+    return null;
   }
 
   const openModal = (modalId: string) => {
-    setActiveModal(modalId)
-  }
+    setActiveModal(modalId);
+  };
 
   const closeModal = () => {
-    setActiveModal(null)
-  }
+    setActiveModal(null);
+  };
 
   const getProgressStepsData = (): ProgressStep[] => {
-    if (!lawyer) return []
-    return getProgressSteps(lawyer)
-  }
+    if (!lawyer) return [];
+    return getProgressSteps(lawyer);
+  };
 
-  const steps = getProgressStepsData()
-  const completedSteps = steps.filter(step => step.status === 'completed').length
-  const totalSteps = steps.length
-  const progressPercentage = (completedSteps / totalSteps) * 100
+  const steps = getProgressStepsData();
+  const completedSteps = steps.filter((step) => step.status === "completed").length;
+  const totalSteps = steps.length;
+  const progressPercentage = (completedSteps / totalSteps) * 100;
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case 'completed':
-        return <CheckCircle className="w-5 h-5 text-primary" />
-      case 'current':
-        return <AlertCircle className="w-5 h-5 text-amber-600" />
+      case "completed":
+        return <CheckCircle className="w-5 h-5 text-primary" />;
+      case "current":
+        return <AlertCircle className="w-5 h-5 text-amber-600" />;
       default:
-        return <Circle className="w-5 h-5 text-muted-foreground" />
+        return <Circle className="w-5 h-5 text-muted-foreground" />;
     }
-  }
+  };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'completed':
-        return 'text-primary'
-      case 'current':
-        return 'text-amber-600'
+      case "completed":
+        return "text-primary";
+      case "current":
+        return "text-amber-600";
       default:
-        return 'text-muted-foreground'
+        return "text-muted-foreground";
     }
-  }
+  };
 
   return (
     <EditModalProvider lawyer={lawyer}>
@@ -91,13 +81,12 @@ export default function ProfileProgress() {
           <div className="space-y-2">
             <div className="flex justify-between text-sm">
               <span className="text-muted-foreground">Completion</span>
-              <span className="font-medium">{completedSteps}/{totalSteps} steps</span>
+              <span className="font-medium">
+                {completedSteps}/{totalSteps} steps
+              </span>
             </div>
             <Progress value={progressPercentage} className="h-2" />
-            <p className="text-xs text-muted-foreground">
-              {progressPercentage === 100 ? 'Profile complete!' :
-                `${Math.round(progressPercentage)}% complete`}
-            </p>
+            <p className="text-xs text-muted-foreground">{progressPercentage === 100 ? "Profile complete!" : `${Math.round(progressPercentage)}% complete`}</p>
           </div>
         </CardHeader>
 
@@ -105,37 +94,31 @@ export default function ProfileProgress() {
           {steps.map((step) => {
             return (
               <div key={step.id} className="flex items-start gap-3">
-                <div className="flex-shrink-0 mt-0.5">
-                  {getStatusIcon(step.status)}
-                </div>
+                <div className="flex-shrink-0 mt-0.5">{getStatusIcon(step.status)}</div>
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center justify-between w-full">
-                      {
-                        step.action && (step.status === 'current' || step.status === 'pending')
-                          ?
-                          <span onClick={() => {
+                      {step.action && (step.status === "current" || step.status === "pending") ? (
+                        <button
+                          onClick={() => {
                             if (step.action?.modalId) {
-                              openModal(step.action.modalId)
+                              openModal(step.action.modalId);
                             }
-                          }} className={`text-sm font-medium cursor-pointer hover:underline ${getStatusColor(step.status)}`}>
-                            {step.title}
-                          </span>
-                          :
-                          <span className={`text-sm font-medium ${getStatusColor(step.status)}`}>
-                            {step.title}
-                          </span>
-
-                      }
+                          }}
+                          className={`text-sm font-medium cursor-pointer hover:underline ${getStatusColor(step.status)}`}
+                         type="button">
+                          {step.title}
+                        </button>
+                      ) : (
+                        <span className={`text-sm font-medium ${getStatusColor(step.status)}`}>{step.title}</span>
+                      )}
                     </div>
                   </div>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {step.description}
-                  </p>
+                  <p className="text-xs text-muted-foreground mt-1">{step.description}</p>
                 </div>
               </div>
-            )
+            );
           })}
 
           {progressPercentage < 100 && (
@@ -144,12 +127,8 @@ export default function ProfileProgress() {
                 <div className="flex items-start gap-2">
                   <AlertCircle className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
                   <div>
-                    <p className="text-sm font-medium text-foreground">
-                      Complete your profile
-                    </p>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      Finish setting up your profile to unlock all features and increase client trust.
-                    </p>
+                    <p className="text-sm font-medium text-foreground">Complete your profile</p>
+                    <p className="text-xs text-muted-foreground mt-1">Finish setting up your profile to unlock all features and increase client trust.</p>
                   </div>
                 </div>
               </div>
@@ -162,12 +141,8 @@ export default function ProfileProgress() {
                 <div className="flex items-start gap-2">
                   <CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                   <div>
-                    <p className="text-sm font-medium text-foreground">
-                      Profile Complete!
-                    </p>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      Your profile is fully set up. You now have access to all platform features.
-                    </p>
+                    <p className="text-sm font-medium text-foreground">Profile Complete!</p>
+                    <p className="text-xs text-muted-foreground mt-1">Your profile is fully set up. You now have access to all platform features.</p>
                   </div>
                 </div>
               </div>
@@ -177,12 +152,12 @@ export default function ProfileProgress() {
       </Card>
 
       {/* Edit Modals */}
-      <EditOverviewModal isOpen={activeModal === 'overview'} onClose={closeModal} />
-      <EditExpertiseModal isOpen={activeModal === 'expertise'} onClose={closeModal} />
-      <EditCredentialsModal isOpen={activeModal === 'credentials'} onClose={closeModal} />
-      <EditPortfolioModal isOpen={activeModal === 'portfolio'} onClose={closeModal} />
-      <EditContactModal isOpen={activeModal === 'contact'} onClose={closeModal} />
-      <EditAvailabilityModal isOpen={activeModal === 'availability'} onClose={closeModal} />
+      <EditOverviewModal isOpen={activeModal === "overview"} onClose={closeModal} />
+      <EditExpertiseModal isOpen={activeModal === "expertise"} onClose={closeModal} />
+      <EditCredentialsModal isOpen={activeModal === "credentials"} onClose={closeModal} />
+      <EditPortfolioModal isOpen={activeModal === "portfolio"} onClose={closeModal} />
+      <EditContactModal isOpen={activeModal === "contact"} onClose={closeModal} />
+      <EditAvailabilityModal isOpen={activeModal === "availability"} onClose={closeModal} />
     </EditModalProvider>
-  )
+  );
 }

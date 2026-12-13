@@ -1,149 +1,120 @@
-"use client"
+"use client";
 
-import React, { useEffect, useState } from 'react'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { User, Check, Lock, Upload, Phone, Mail } from 'lucide-react'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { SubsectionHeader } from '../sections/subsection-header'
-import { updateClientProfile } from '@/store/reducers/client-slice'
-import { updateProfile } from '@/store/reducers/auth-slice'
-import { useDispatch, useSelector } from 'react-redux'
-import { AppDispatch, RootState } from '@/store/store'
-import { IClient } from '@/store/types/client.types'
-import { SectionHeader } from '../section-header'
+import { Check, Lock, Mail, Phone, Upload, User } from "lucide-react";
+import type React from "react";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { updateProfile } from "@/store/reducers/auth-slice";
+import { updateClientProfile } from "@/store/reducers/client-slice";
+import type { AppDispatch, RootState } from "@/store/store";
+import type { IClient } from "@/store/types/client.types";
+import { SectionHeader } from "../section-header";
+import { SubsectionHeader } from "../sections/subsection-header";
 
 const ProfileInformation = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  const { user } = useSelector((state: RootState) => state.auth);
+  const client = user as IClient;
 
-  //////////////////////////////////////////////// VARIABLES /////////////////////////////////////////////////
-  const dispatch = useDispatch<AppDispatch>()
-  const { user } = useSelector((state: RootState) => state.auth)
-  const client = user as IClient
-
-  //////////////////////////////////////////////// STATE /////////////////////////////////////////////////
   const [formData, setFormData] = useState({
-    firstname: client?.firstname || '',
-    lastname: client?.lastname || '',
-    email: client?.email || '',
-    phone: client?.phone || '',
-    bio: client?.bio || '',
-    city: client?.location?.city || '',
-    province: client?.location?.province || '',
-    profilePicture: client?.profilePicture || ''
-  })
-  const [preview, setPreview] = useState<string | null>(null)
-  const [file, setFile] = useState<File | null>(null)
-  const [loading, setLoading] = useState(false)
+    firstname: client?.firstname || "",
+    lastname: client?.lastname || "",
+    email: client?.email || "",
+    phone: client?.phone || "",
+    bio: client?.bio || "",
+    city: client?.location?.city || "",
+    province: client?.location?.province || "",
+    profilePicture: client?.profilePicture || "",
+  });
+  const [preview, setPreview] = useState<string | null>(null);
+  const [file, setFile] = useState<File | null>(null);
+  const [loading, setLoading] = useState(false);
 
-  //////////////////////////////////////////////// EFFECTS /////////////////////////////////////////////////
   useEffect(() => {
     if (client) {
       setFormData({
-        firstname: client.firstname || '',
-        lastname: client.lastname || '',
-        email: client.email || '',
-        phone: client.phone || '',
-        bio: client.bio || '',
-        city: client.location?.city || '',
-        province: client.location?.province || '',
-        profilePicture: client.profilePicture || ''
-      })
+        firstname: client.firstname || "",
+        lastname: client.lastname || "",
+        email: client.email || "",
+        phone: client.phone || "",
+        bio: client.bio || "",
+        city: client.location?.city || "",
+        province: client.location?.province || "",
+        profilePicture: client.profilePicture || "",
+      });
     }
-  }, [client])
+  }, [client]);
 
-  //////////////////////////////////////////////// FUNCTIONS /////////////////////////////////////////////////
   const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }))
-  }
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
 
   const handlePicChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
+    const file = e.target.files?.[0];
     if (file) {
-      const url = URL.createObjectURL(file)
-      setPreview(url)
-      setFile(file)
+      const url = URL.createObjectURL(file);
+      setPreview(url);
+      setFile(file);
     }
-  }
+  };
 
   const handleSubmit = async () => {
     if (!client?._id) return;
-    setLoading(true)
+    setLoading(true);
 
     try {
       // Update client profile
-      const updateData = {
-        firstname: formData.firstname,
-        lastname: formData.lastname,
-        phone: formData.phone,
-        bio: formData.bio,
-        location: {
-          city: formData.city,
-          province: formData.province
-        }
-      }
+      const updateData = { firstname: formData.firstname, lastname: formData.lastname, phone: formData.phone, bio: formData.bio, location: { city: formData.city, province: formData.province } };
 
-      await dispatch(updateClientProfile(updateData)).unwrap()
+      await dispatch(updateClientProfile(updateData)).unwrap();
 
       // Also update auth state if there's a file upload
       if (file) {
-        const authUpdateData = {
-          firstname: formData.firstname,
-          lastname: formData.lastname,
-          phone: formData.phone,
-          location: JSON.stringify({ city: formData.city, province: formData.province })
-        }
-        await dispatch(updateProfile({ data: authUpdateData, file })).unwrap()
+        const authUpdateData = { firstname: formData.firstname, lastname: formData.lastname, phone: formData.phone, location: JSON.stringify({ city: formData.city, province: formData.province }) };
+        await dispatch(updateProfile({ data: authUpdateData, file })).unwrap();
       }
     } catch (error) {
-      console.error('Error updating profile:', error)
+      console.error("Error updating profile:", error);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
-  //////////////////////////////////////////////// RENDER /////////////////////////////////////////////////
   return (
     <div className="space-y-6">
-
-      <SectionHeader
-        title="Profile Information"
-        description="Update your personal details and contact information"
-        icon={<User className="h-5 w-5 text-primary" />}
-      />
+      <SectionHeader title="Profile Information" description="Update your personal details and contact information" icon={<User className="h-5 w-5 text-primary" />} />
 
       <div className="space-y-6">
         {/* Profile Picture */}
         <Card>
           <CardHeader className="pb-4">
-            <SubsectionHeader
-              title="Profile Picture"
-              description="Upload your profile photo"
-            />
+            <SubsectionHeader title="Profile Picture" description="Upload your profile photo" />
           </CardHeader>
           <CardContent>
             <div className="flex flex-col items-center gap-4">
               <Avatar className="w-24 h-24">
                 <AvatarImage src={preview || formData.profilePicture || client?.profilePicture || undefined} alt="Profile" />
-                <AvatarFallback className="text-2xl">{formData.firstname[0]}{formData.lastname[0]}</AvatarFallback>
+                <AvatarFallback className="text-2xl">
+                  {formData.firstname[0]}
+                  {formData.lastname[0]}
+                </AvatarFallback>
               </Avatar>
               <label htmlFor="profile-pic-upload">
-                <input
-                  id="profile-pic-upload"
-                  type="file"
-                  accept="image/jpeg,image/jpg,image/png"
-                  className="hidden"
-                  onChange={handlePicChange}
-                />
+                <input id="profile-pic-upload" type="file" accept="image/jpeg,image/jpg,image/png" className="hidden" onChange={handlePicChange} />
                 <Button asChild variant="outline" size="sm">
-                  <span><Upload className="w-4 h-4 mr-2" />Upload New Photo</span>
+                  <span>
+                    <Upload className="w-4 h-4 mr-2" />
+                    Upload New Photo
+                  </span>
                 </Button>
               </label>
-              <p className="text-xs text-slate-500 text-center">
-                Supports JPEG, JPG, PNG formats
-              </p>
+              <p className="text-xs text-slate-500 text-center">Supports JPEG, JPG, PNG formats</p>
             </div>
           </CardContent>
         </Card>
@@ -151,30 +122,17 @@ const ProfileInformation = () => {
         {/* Basic Information */}
         <Card>
           <CardHeader className="pb-4">
-            <SubsectionHeader
-              title="Basic Information"
-              description="Your personal details and contact information"
-            />
+            <SubsectionHeader title="Basic Information" description="Your personal details and contact information" />
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="firstname">First Name</Label>
-                <Input
-                  id="firstname"
-                  value={formData.firstname}
-                  onChange={(e) => handleInputChange('firstname', e.target.value)}
-                  placeholder="Enter your first name"
-                />
+                <Input id="firstname" value={formData.firstname} onChange={(e) => handleInputChange("firstname", e.target.value)} placeholder="Enter your first name" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="lastname">Last Name</Label>
-                <Input
-                  id="lastname"
-                  value={formData.lastname}
-                  onChange={(e) => handleInputChange('lastname', e.target.value)}
-                  placeholder="Enter your last name"
-                />
+                <Input id="lastname" value={formData.lastname} onChange={(e) => handleInputChange("lastname", e.target.value)} placeholder="Enter your last name" />
               </div>
             </div>
 
@@ -182,12 +140,7 @@ const ProfileInformation = () => {
               <Label htmlFor="email">Email Address</Label>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
-                <Input
-                  id="email"
-                  value={formData.email}
-                  disabled
-                  className="pl-10 bg-slate-50"
-                />
+                <Input id="email" value={formData.email} disabled className="pl-10 bg-slate-50" />
               </div>
               <div className="flex items-center gap-2 text-sm text-slate-500">
                 <Lock className="w-4 h-4" />
@@ -199,24 +152,13 @@ const ProfileInformation = () => {
               <Label htmlFor="phone">Phone Number</Label>
               <div className="relative">
                 <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
-                <Input
-                  id="phone"
-                  value={formData.phone}
-                  onChange={(e) => handleInputChange('phone', e.target.value)}
-                  placeholder="Enter your phone number"
-                  className="pl-10"
-                />
+                <Input id="phone" value={formData.phone} onChange={(e) => handleInputChange("phone", e.target.value)} placeholder="Enter your phone number" className="pl-10" />
               </div>
             </div>
 
             <div className="space-y-2">
               <Label htmlFor="bio">Bio</Label>
-              <Input
-                id="bio"
-                value={formData.bio}
-                onChange={(e) => handleInputChange('bio', e.target.value)}
-                placeholder="Tell us about yourself"
-              />
+              <Input id="bio" value={formData.bio} onChange={(e) => handleInputChange("bio", e.target.value)} placeholder="Tell us about yourself" />
               <p className="text-xs text-slate-500">A brief description about yourself</p>
             </div>
           </CardContent>
@@ -225,25 +167,17 @@ const ProfileInformation = () => {
         {/* Location Information */}
         <Card>
           <CardHeader className="pb-4">
-            <SubsectionHeader
-              title="Location"
-              description="Your city and province information"
-            />
+            <SubsectionHeader title="Location" description="Your city and province information" />
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="city">City</Label>
-                <Input
-                  id="city"
-                  value={formData.city}
-                  onChange={(e) => handleInputChange('city', e.target.value)}
-                  placeholder="Enter your city"
-                />
+                <Input id="city" value={formData.city} onChange={(e) => handleInputChange("city", e.target.value)} placeholder="Enter your city" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="province">Province</Label>
-                <Select value={formData.province} onValueChange={(value) => handleInputChange('province', value)}>
+                <Select value={formData.province} onValueChange={(value) => handleInputChange("province", value)}>
                   <SelectTrigger>
                     <SelectValue placeholder="Select province" />
                   </SelectTrigger>
@@ -266,12 +200,12 @@ const ProfileInformation = () => {
         <div className="flex justify-end pt-4">
           <Button onClick={handleSubmit} disabled={loading} size="lg">
             <Check className="h-4 w-4 mr-2" />
-            {loading ? 'Updating...' : 'Save Changes'}
+            {loading ? "Updating..." : "Save Changes"}
           </Button>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default ProfileInformation
+export default ProfileInformation;

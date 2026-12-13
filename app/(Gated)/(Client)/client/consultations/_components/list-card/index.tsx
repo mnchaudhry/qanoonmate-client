@@ -1,48 +1,72 @@
 "use client";
 
 import { format } from "date-fns";
-import { Calendar, Clock, MapPin, Tag, CreditCard, Video, FileText, MessageSquare } from "lucide-react";
+import { Calendar, Clock, CreditCard, FileText, MapPin, MessageSquare, Tag, Video } from "lucide-react";
+import Link from "next/link";
+import { useDispatch } from "react-redux";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { useDispatch } from "react-redux";
-import { AppDispatch } from "@/store/store";
-import { cancelConsultation } from "@/store/reducers/consultation-slice";
-import { ILawyer } from "@/store/types/lawyer.types";
-import { CancellationReason, ConsultationStatus } from "@/lib/enums";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import Link from "next/link";
-import { IConsultation } from "@/store/types/consultation.types";
 import { Separator } from "@/components/ui/separator";
+import { CancellationReason, ConsultationStatus } from "@/lib/enums";
+import { cancelConsultation } from "@/store/reducers/consultation-slice";
+import type { AppDispatch } from "@/store/store";
+import type { IConsultation } from "@/store/types/consultation.types";
+import type { ILawyer } from "@/store/types/lawyer.types";
 
 interface ConsultationCardProps {
   consultation: IConsultation;
 }
 
 export default function ConsultationCard({ consultation }: ConsultationCardProps) {
-
-  /////////////////////////////////////////////// VARIABLES ///////////////////////////////////////////////
   const dispatch = useDispatch<AppDispatch>();
 
-  /////////////////////////////////////////////// FUNCTIONS ///////////////////////////////////////////////
 
-  /////////////////////////////////////////////// FUNCTIONS ///////////////////////////////////////////////
   const getStatusBadge = () => {
     switch (consultation.status) {
       case ConsultationStatus.SCHEDULED:
-        return <Badge variant="outline" className="bg-green-100 text-green-800 border-green-200">Confirmed</Badge>;
+        return (
+          <Badge variant="outline" className="bg-green-100 text-green-800 border-green-200">
+            Confirmed
+          </Badge>
+        );
       case ConsultationStatus.COMPLETED:
-        return <Badge variant="outline" className="bg-blue-100 text-blue-800 border-blue-200">Completed</Badge>;
+        return (
+          <Badge variant="outline" className="bg-blue-100 text-blue-800 border-blue-200">
+            Completed
+          </Badge>
+        );
       case ConsultationStatus.CANCELLED:
-        return <Badge variant="outline" className="bg-red-100 text-red-800 border-red-200">Cancelled</Badge>;
+        return (
+          <Badge variant="outline" className="bg-red-100 text-red-800 border-red-200">
+            Cancelled
+          </Badge>
+        );
       case ConsultationStatus.RESCHEDULED:
-        return <Badge variant="outline" className="bg-yellow-100 text-yellow-800 border-yellow-200">Rescheduled</Badge>;
+        return (
+          <Badge variant="outline" className="bg-yellow-100 text-yellow-800 border-yellow-200">
+            Rescheduled
+          </Badge>
+        );
       case ConsultationStatus.PENDING:
-        return <Badge variant="outline" className="bg-gray-100 text-gray-800 border-gray-200">Pending</Badge>;
+        return (
+          <Badge variant="outline" className="bg-gray-100 text-gray-800 border-gray-200">
+            Pending
+          </Badge>
+        );
       case ConsultationStatus.IN_PROGRESS:
-        return <Badge variant="outline" className="bg-blue-100 text-blue-800 border-blue-200">In Progress</Badge>;
+        return (
+          <Badge variant="outline" className="bg-blue-100 text-blue-800 border-blue-200">
+            In Progress
+          </Badge>
+        );
       case ConsultationStatus.NO_SHOW:
-        return <Badge variant="outline" className="bg-red-100 text-red-800 border-red-200">No Show</Badge>;
+        return (
+          <Badge variant="outline" className="bg-red-100 text-red-800 border-red-200">
+            No Show
+          </Badge>
+        );
       default:
         return <Badge variant="outline">Unknown</Badge>;
     }
@@ -54,7 +78,6 @@ export default function ConsultationCard({ consultation }: ConsultationCardProps
     }
   };
 
-  /////////////////////////////////////////////// RETURN ///////////////////////////////////////////////
   return (
     <Card className="border border-border bg-background rounded-lg shadow-sm hover:shadow-md transition-all duration-200">
       <CardContent className="p-4">
@@ -88,9 +111,7 @@ export default function ConsultationCard({ consultation }: ConsultationCardProps
               </div>
             </div>
           </div>
-          <div className="shrink-0">
-            {getStatusBadge()}
-          </div>
+          <div className="shrink-0">{getStatusBadge()}</div>
         </div>
 
         <Separator className="my-3" />
@@ -103,9 +124,7 @@ export default function ConsultationCard({ consultation }: ConsultationCardProps
             </div>
             <div className="min-w-0">
               <p className="text-xs text-muted-foreground">Date</p>
-              <p className="text-xs font-medium truncate">
-                {consultation.scheduledDate ? format(new Date(consultation.scheduledDate), "dd MMM yyyy") : "Not set"}
-              </p>
+              <p className="text-xs font-medium truncate">{consultation.scheduledDate ? format(new Date(consultation.scheduledDate), "dd MMM yyyy") : "Not set"}</p>
             </div>
           </div>
 
@@ -164,13 +183,17 @@ export default function ConsultationCard({ consultation }: ConsultationCardProps
               {consultation.documents?.length > 0 && (
                 <div className="flex items-center gap-1">
                   <FileText className="h-3.5 w-3.5" />
-                  <span>{consultation.documents.length} doc{consultation.documents.length !== 1 ? 's' : ''}</span>
+                  <span>
+                    {consultation.documents.length} doc{consultation.documents.length !== 1 ? "s" : ""}
+                  </span>
                 </div>
               )}
               {consultation.notes?.length > 0 && (
                 <div className="flex items-center gap-1">
                   <MessageSquare className="h-3.5 w-3.5" />
-                  <span>{consultation.notes.length} note{consultation.notes.length !== 1 ? 's' : ''}</span>
+                  <span>
+                    {consultation.notes.length} note{consultation.notes.length !== 1 ? "s" : ""}
+                  </span>
                 </div>
               )}
             </div>
@@ -180,9 +203,7 @@ export default function ConsultationCard({ consultation }: ConsultationCardProps
         {/* Case Description */}
         {consultation.description && (
           <div>
-            <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
-              {consultation.description}
-            </p>
+            <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">{consultation.description}</p>
           </div>
         )}
       </CardContent>
@@ -215,12 +236,7 @@ export default function ConsultationCard({ consultation }: ConsultationCardProps
             <Button variant="outline" size="sm" className="h-8">
               Reschedule
             </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="text-destructive border-destructive hover:bg-destructive/10 hover:text-destructive h-8"
-              onClick={handleCancel}
-            >
+            <Button variant="outline" size="sm" className="text-destructive border-destructive hover:bg-destructive/10 hover:text-destructive h-8" onClick={handleCancel}>
               Cancel
             </Button>
           </>

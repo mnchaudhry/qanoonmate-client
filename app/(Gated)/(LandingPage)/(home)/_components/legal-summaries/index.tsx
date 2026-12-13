@@ -1,128 +1,79 @@
 "use client";
 
-import React, { useState } from 'react';
-import { FileText, BookOpen, MessageSquareText, ArchiveRestore, Sparkles, Wand2, ShieldAlert, ArrowRight, Play, ExternalLink } from 'lucide-react';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import SectionHeading from '../section-heading';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { useRouter } from 'next/navigation';
-import { useAnalytics } from '@/hooks/use-analytics';
+import { ArchiveRestore, ArrowRight, BookOpen, ExternalLink, FileText, MessageSquareText, Play, ShieldAlert, Sparkles, Wand2 } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import type React from "react";
+import { useState } from "react";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useAnalytics } from "@/hooks/use-analytics";
+import SectionHeading from "../section-heading";
+import type { SummaryModeKey } from "./legal-summaries.types";
+import { listKey } from "@/utils/list-key";
 
-type SummaryModeKey = 'act' | 'case' | 'document' | 'topic';
 
-const MODES: Array<{
-  key: SummaryModeKey;
-  title: string;
-  description: string;
-  icon: React.ComponentType<{ className?: string }>
-  examples: string[];
-  features: string[];
-  color: string;
-}> = [
-    {
-      key: 'act',
-      title: 'Act & Section Summaries',
-      description: 'Get structured, plain‑language summaries of Acts and their Sections with key points, penalties, and practical use.',
-      icon: BookOpen,
-      examples: [
-        'Summarize Section 489‑F PPC with key penalties',
-        'Outline the objectives of the Code of Civil Procedure',
-        'What are exceptions in Section 97 of QSO?',
-      ],
-      features: [
-        'Section-by-section breakdown',
-        'Key penalties and punishments',
-        'Practical application examples',
-        'Cross-references to related laws'
-      ],
-      color: 'from-primary to-muted-foreground'
-    },
-    {
-      key: 'case',
-      title: 'Case Law Judgement Breakdown',
-      description: 'Digest holdings, ratio decidendi, citations, and implications for litigation strategy.',
-      icon: MessageSquareText,
-      examples: [
-        'Break down PLD 2020 SC 1 (key holdings)',
-        'Summarize a 2021 IHC bail decision with reasoning',
-        'List precedents cited in a 2019 LHC property dispute',
-      ],
-      features: [
-        'Key legal principles extracted',
-        'Precedent analysis',
-        'Litigation strategy insights',
-        'Citation management'
-      ],
-      color: 'from-foreground to-primary/70'
-    },
-    {
-      key: 'document',
-      title: 'Document Analysis',
-      description: 'Upload a legal document and receive a concise summary with parties, issues, and action items.',
-      icon: FileText,
-      examples: [
-        'Summarize this sale agreement into 5 bullet points',
-        'Extract parties, dates, and obligations from this draft',
-        'Is there any unusual clause I should know?',
-      ],
-      features: [
-        'Document structure analysis',
-        'Key clause identification',
-        'Risk assessment',
-        'Action item extraction'
-      ],
-      color: 'from-primary-dark to-primary/30'
-    },
-    {
-      key: 'topic',
-      title: 'Topic Explanations',
-      description: 'Deep dives into topics like Succession, Property Transfer, Contracts, Evidence, and more.',
-      icon: ArchiveRestore,
-      examples: [
-        'Explain the basics of Muslim inheritance shares',
-        'How does specific performance work in Pakistan?',
-        'What is the limitation for a recovery suit?',
-      ],
-      features: [
-        'Comprehensive topic coverage',
-        'Step-by-step procedures',
-        'Common pitfalls and solutions',
-        'Related legal concepts'
-      ],
-      color: 'from-primary/80 to-accent'
-    },
-  ];
+
+
+
+const MODES: Array<{ key: SummaryModeKey; title: string; description: string; icon: React.ComponentType<{ className?: string }>; examples: string[]; features: string[]; color: string }> = [
+  {
+    key: "act",
+    title: "Act & Section Summaries",
+    description: "Get structured, plain‑language summaries of Acts and their Sections with key points, penalties, and practical use.",
+    icon: BookOpen,
+    examples: ["Summarize Section 489‑F PPC with key penalties", "Outline the objectives of the Code of Civil Procedure", "What are exceptions in Section 97 of QSO?"],
+    features: ["Section-by-section breakdown", "Key penalties and punishments", "Practical application examples", "Cross-references to related laws"],
+    color: "from-primary to-muted-foreground",
+  },
+  {
+    key: "case",
+    title: "Case Law Judgement Breakdown",
+    description: "Digest holdings, ratio decidendi, citations, and implications for litigation strategy.",
+    icon: MessageSquareText,
+    examples: ["Break down PLD 2020 SC 1 (key holdings)", "Summarize a 2021 IHC bail decision with reasoning", "List precedents cited in a 2019 LHC property dispute"],
+    features: ["Key legal principles extracted", "Precedent analysis", "Litigation strategy insights", "Citation management"],
+    color: "from-foreground to-primary/70",
+  },
+  {
+    key: "document",
+    title: "Document Analysis",
+    description: "Upload a legal document and receive a concise summary with parties, issues, and action items.",
+    icon: FileText,
+    examples: ["Summarize this sale agreement into 5 bullet points", "Extract parties, dates, and obligations from this draft", "Is there any unusual clause I should know?"],
+    features: ["Document structure analysis", "Key clause identification", "Risk assessment", "Action item extraction"],
+    color: "from-primary-dark to-primary/30",
+  },
+  {
+    key: "topic",
+    title: "Topic Explanations",
+    description: "Deep dives into topics like Succession, Property Transfer, Contracts, Evidence, and more.",
+    icon: ArchiveRestore,
+    examples: ["Explain the basics of Muslim inheritance shares", "How does specific performance work in Pakistan?", "What is the limitation for a recovery suit?"],
+    features: ["Comprehensive topic coverage", "Step-by-step procedures", "Common pitfalls and solutions", "Related legal concepts"],
+    color: "from-primary/80 to-accent",
+  },
+];
 
 const LegalSummaries: React.FC = () => {
-  const [active, setActive] = useState<SummaryModeKey>('act');
+  const [active, setActive] = useState<SummaryModeKey>("act");
   const router = useRouter();
   const { trackSummariesTabSwitch, trackCTA } = useAnalytics();
 
   const handleNavigateToSummarizer = () => {
-    trackCTA({
-      section: 'summaries_preview',
-      ctaName: 'start_using_summarizer',
-      destination: `/summarizers?mode=${active}`,
-      extra: { mode: active },
-    });
+    trackCTA({ section: "summaries_preview", ctaName: "start_using_summarizer", destination: `/summarizers?mode=${active}`, extra: { mode: active } });
     const searchParams = new URLSearchParams();
-    searchParams.set('mode', active);
+    searchParams.set("mode", active);
     router.push(`/summarizers?${searchParams.toString()}`);
   };
 
   const handleTryExample = (example: string) => {
-    trackCTA({
-      section: 'summaries_preview',
-      ctaName: 'try_example',
-      destination: `/summarizers?mode=${active}`,
-      extra: { example, mode: active },
-    });
+    trackCTA({ section: "summaries_preview", ctaName: "try_example", destination: `/summarizers?mode=${active}`, extra: { example, mode: active } });
     const searchParams = new URLSearchParams();
-    searchParams.set('mode', active);
-    searchParams.set('example', encodeURIComponent(example));
+    searchParams.set("mode", active);
+    searchParams.set("example", encodeURIComponent(example));
     router.push(`/summarizers?${searchParams.toString()}`);
   };
 
@@ -174,8 +125,8 @@ const LegalSummaries: React.FC = () => {
                     <div>
                       <h4 className="font-medium text-foreground mb-3">What you&apos;ll get:</h4>
                       <div className="space-y-2">
-                        {mode.features.map((feature, i) => (
-                          <div key={i} className="flex items-center gap-2 text-sm text-muted-foreground">
+                        {mode.features.map((feature) => (
+                          <div key={listKey(feature)} className="flex items-center gap-2 text-sm text-muted-foreground">
                             <div className="w-1.5 h-1.5 bg-primary rounded-full"></div>
                             <span>{feature}</span>
                           </div>
@@ -187,16 +138,10 @@ const LegalSummaries: React.FC = () => {
                     <div>
                       <h4 className="font-medium text-foreground mb-3">Try these examples:</h4>
                       <div className="space-y-2">
-                        {mode.examples.map((ex, i) => (
-                          <button
-                            key={i}
-                            onClick={() => handleTryExample(ex)}
-                            className="w-full text-left p-3 rounded-lg bg-muted/50 hover:bg-muted transition-colors group"
-                          >
+                        {mode.examples.map((ex) => (
+                          <button key={listKey(ex)} onClick={() => handleTryExample(ex)} className="w-full text-left p-3 rounded-lg bg-muted/50 hover:bg-muted transition-colors group" type="button">
                             <div className="flex items-center justify-between">
-                              <span className="text-sm text-foreground group-hover:text-primary transition-colors">
-                                {ex}
-                              </span>
+                              <span className="text-sm text-foreground group-hover:text-primary transition-colors">{ex}</span>
                               <Play className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
                             </div>
                           </button>
@@ -226,14 +171,8 @@ const LegalSummaries: React.FC = () => {
                               <Wand2 className="h-8 w-8 text-muted-foreground" />
                             </div>
                             <h4 className="font-medium text-foreground mb-2">Interactive Preview</h4>
-                            <p className="text-sm text-muted-foreground mb-4">
-                              Click any example above to see this tool in action
-                            </p>
-                            <Button
-                              onClick={handleNavigateToSummarizer}
-                              className="w-full"
-                              variant="outline"
-                            >
+                            <p className="text-sm text-muted-foreground mb-4">Click any example above to see this tool in action</p>
+                            <Button onClick={handleNavigateToSummarizer} className="w-full" variant="outline">
                               <ExternalLink className="h-4 w-4 mr-2" />
                               Open Full Tool
                             </Button>
@@ -255,9 +194,7 @@ const LegalSummaries: React.FC = () => {
               <Sparkles className="h-6 w-6 text-primary" />
             </div>
             <h4 className="font-semibold text-foreground mb-2">AI-Powered</h4>
-            <p className="text-sm text-muted-foreground">
-              Advanced AI trained on Pakistani legal system for accurate, contextual summaries
-            </p>
+            <p className="text-sm text-muted-foreground">Advanced AI trained on Pakistani legal system for accurate, contextual summaries</p>
           </Card>
 
           <Card className="text-center p-6 border-0 bg-background/50">
@@ -265,9 +202,7 @@ const LegalSummaries: React.FC = () => {
               <FileText className="h-6 w-6 text-primary" />
             </div>
             <h4 className="font-semibold text-foreground mb-2">Multiple Formats</h4>
-            <p className="text-sm text-muted-foreground">
-              Get summaries in bullet points, paragraphs, or structured formats based on your needs
-            </p>
+            <p className="text-sm text-muted-foreground">Get summaries in bullet points, paragraphs, or structured formats based on your needs</p>
           </Card>
 
           <Card className="text-center p-6 border-0 bg-background/50">
@@ -275,9 +210,7 @@ const LegalSummaries: React.FC = () => {
               <ShieldAlert className="h-6 w-6 text-primary" />
             </div>
             <h4 className="font-semibold text-foreground mb-2">Secure & Private</h4>
-            <p className="text-sm text-muted-foreground">
-              Your legal documents and queries are encrypted and never shared with third parties
-            </p>
+            <p className="text-sm text-muted-foreground">Your legal documents and queries are encrypted and never shared with third parties</p>
           </Card>
         </div>
 
@@ -295,30 +228,15 @@ const LegalSummaries: React.FC = () => {
         {/* Final CTA */}
         <div className="text-center mt-16">
           <div className="max-w-2xl mx-auto">
-            <h3 className="text-2xl font-bold text-foreground mb-4">
-              Transform Your Legal Research Today
-            </h3>
-            <p className="text-muted-foreground mb-6">
-              Join thousands of legal professionals who trust our AI summarizer for quick, accurate, and reliable legal insights.
-            </p>
+            <h3 className="text-2xl font-bold text-foreground mb-4">Transform Your Legal Research Today</h3>
+            <p className="text-muted-foreground mb-6">Join thousands of legal professionals who trust our AI summarizer for quick, accurate, and reliable legal insights.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                onClick={handleNavigateToSummarizer}
-                className="flex items-center gap-2 px-8 py-3"
-              >
+              <Button size="lg" onClick={handleNavigateToSummarizer} className="flex items-center gap-2 px-8 py-3">
                 <Wand2 className="h-5 w-5" />
                 Start Using Summarizer
                 <ArrowRight className="h-4 w-4" />
               </Button>
-              <Link
-                href="/summarizers#pricing"
-                onClick={() => trackCTA({
-                  section: 'summaries_preview',
-                  ctaName: 'view_pricing',
-                  destination: '/summarizers#pricing',
-                })}
-              >
+              <Link href="/summarizers#pricing" onClick={() => trackCTA({ section: "summaries_preview", ctaName: "view_pricing", destination: "/summarizers#pricing" })}>
                 <Button variant="outline" size="lg" className="px-8 py-3">
                   View Pricing
                 </Button>

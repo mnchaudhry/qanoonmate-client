@@ -1,22 +1,15 @@
-import { MoreVertical } from 'lucide-react'
+import { MoreVertical } from "lucide-react";
 
 interface ConsultationsSummaryStatsProps {
-  totalCount: number
-  completedCount: number
-  cancelledCount: number
-  disputedCount: number
-  missedCount: number
-  totalRevenue: number
+  totalCount: number;
+  completedCount: number;
+  cancelledCount: number;
+  disputedCount: number;
+  missedCount: number;
+  totalRevenue: number;
 }
 
-const ConsultationsSummaryStats = ({
-  totalCount,
-  completedCount,
-  cancelledCount,
-  disputedCount,
-  missedCount,
-  totalRevenue
-}: ConsultationsSummaryStatsProps) => {
+const ConsultationsSummaryStats = ({ totalCount, completedCount, cancelledCount, disputedCount, missedCount, totalRevenue }: ConsultationsSummaryStatsProps) => {
   return (
     <div className="bg-card border !border-border rounded-lg p-6">
       <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center">
@@ -50,7 +43,7 @@ const ConsultationsSummaryStats = ({
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default ConsultationsSummaryStats
+export default ConsultationsSummaryStats;

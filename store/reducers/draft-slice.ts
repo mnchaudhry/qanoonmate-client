@@ -1,86 +1,70 @@
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import * as api from '../api';
-import toast from 'react-hot-toast';
-import { Draft, GetDraftsRequest } from '@/store/types/api';
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import toast from "react-hot-toast";
+import type { Draft, GetDraftsRequest } from "@/store/types/api.types";
+import * as api from "../api";
+import type { DraftState } from "./draft-slice.types";
 
-interface DraftState {
-  drafts: Draft[];
-  selectedDraft: Draft | null;
-  isLoading: boolean;
-  error: string | null;
-  currentPage: number;
-  totalPages: number;
-  totalCount: number;
-}
 
-const initialState: DraftState = {
-  drafts: [],
-  selectedDraft: null,
-  isLoading: false,
-  error: null,
-  currentPage: 1,
-  totalPages: 1,
-  totalCount: 0,
-};
+
+
+const initialState: DraftState = { drafts: [], selectedDraft: null, isLoading: false, error: null, currentPage: 1, totalPages: 1, totalCount: 0 };
 
 // Using GetDraftsRequest from API types to avoid circular dependency
-
-export const getDrafts = createAsyncThunk('draft/getDrafts', async (params: GetDraftsRequest = {}) => {
+export const getDrafts = createAsyncThunk("draft/getDrafts", async (params: GetDraftsRequest = {}) => {
   try {
     const { data } = await api.getDrafts(params);
     return data;
   } catch (err: any) {
-    toast.error(err?.response?.data?.message || 'Failed to fetch drafts');
+    toast.error(err?.response?.data?.message || "Failed to fetch drafts");
     throw err;
   }
 });
 
-export const getDraftById = createAsyncThunk('draft/getDraftById', async (id: string) => {
+export const getDraftById = createAsyncThunk("draft/getDraftById", async (id: string) => {
   try {
     const { data } = await api.getDraft(id);
     return data?.data as Draft;
   } catch (err: any) {
-    toast.error(err?.response?.data?.message || 'Failed to fetch draft');
+    toast.error(err?.response?.data?.message || "Failed to fetch draft");
     throw err;
   }
 });
 
-export const createDraft = createAsyncThunk('draft/createDraft', async (formData: FormData) => {
+export const createDraft = createAsyncThunk("draft/createDraft", async (formData: FormData) => {
   try {
     const { data } = await api.uploadDraft(formData);
     if (data?.success) toast.success(data?.message);
     return data?.data;
   } catch (err: any) {
-    toast.error(err?.response?.data?.message || 'Failed to create draft');
+    toast.error(err?.response?.data?.message || "Failed to create draft");
     throw err;
   }
 });
 
-export const updateDraft = createAsyncThunk('draft/updateDraft', async ({ id, formData }: { id: string, formData: any }) => {
+export const updateDraft = createAsyncThunk("draft/updateDraft", async ({ id, formData }: { id: string; formData: any }) => {
   try {
     const { data } = await api.updateDraft(id, formData);
     if (data?.success) toast.success(data?.message);
     return data?.data;
   } catch (err: any) {
-    toast.error(err?.response?.data?.message || 'Failed to update draft');
+    toast.error(err?.response?.data?.message || "Failed to update draft");
     throw err;
   }
-}
-);
+});
 
-export const deleteDraft = createAsyncThunk('draft/deleteDraft', async (id: string) => {
+export const deleteDraft = createAsyncThunk("draft/deleteDraft", async (id: string) => {
   try {
     const { data } = await api.deleteDraft(id);
     if (data?.success) toast.success(data?.message);
     return { id };
   } catch (err: any) {
-    toast.error(err?.response?.data?.message || 'Failed to delete draft');
+    toast.error(err?.response?.data?.message || "Failed to delete draft");
     throw err;
   }
 });
 
 const draftSlice = createSlice({
-  name: 'draft',
+  name: "draft",
   initialState,
   reducers: {
     clearError: (state) => {
@@ -109,7 +93,7 @@ const draftSlice = createSlice({
       })
       .addCase(getDrafts.rejected, (state, action) => {
         state.isLoading = false;
-        state.error = action.error.message || 'Failed to fetch drafts';
+        state.error = action.error.message || "Failed to fetch drafts";
       })
 
       // Get Draft by ID
@@ -123,7 +107,7 @@ const draftSlice = createSlice({
       })
       .addCase(getDraftById.rejected, (state, action) => {
         state.isLoading = false;
-        state.error = action.error.message || 'Failed to fetch draft';
+        state.error = action.error.message || "Failed to fetch draft";
       })
 
       // Create Draft
@@ -136,7 +120,7 @@ const draftSlice = createSlice({
       })
       .addCase(createDraft.rejected, (state, action) => {
         state.isLoading = false;
-        state.error = action.error.message || 'Failed to create draft';
+        state.error = action.error.message || "Failed to create draft";
       })
 
       // Update Draft
@@ -147,7 +131,7 @@ const draftSlice = createSlice({
       .addCase(updateDraft.fulfilled, (state, action) => {
         state.isLoading = false;
         if (action.payload) {
-          const index = state.drafts.findIndex(draft => draft._id === action.payload._id);
+          const index = state.drafts.findIndex((draft) => draft._id === action.payload._id);
           if (index !== -1) {
             state.drafts[index] = action.payload;
           }
@@ -158,7 +142,7 @@ const draftSlice = createSlice({
       })
       .addCase(updateDraft.rejected, (state, action) => {
         state.isLoading = false;
-        state.error = action.error.message || 'Failed to update draft';
+        state.error = action.error.message || "Failed to update draft";
       })
 
       // Delete Draft
@@ -169,7 +153,7 @@ const draftSlice = createSlice({
       .addCase(deleteDraft.fulfilled, (state, action) => {
         state.isLoading = false;
         if (action.payload?.id) {
-          state.drafts = state.drafts.filter(draft => draft._id !== action.payload.id);
+          state.drafts = state.drafts.filter((draft) => draft._id !== action.payload.id);
           if (state.selectedDraft?._id === action.payload.id) {
             state.selectedDraft = null;
           }
@@ -177,7 +161,7 @@ const draftSlice = createSlice({
       })
       .addCase(deleteDraft.rejected, (state, action) => {
         state.isLoading = false;
-        state.error = action.error.message || 'Failed to delete draft';
+        state.error = action.error.message || "Failed to delete draft";
       });
   },
 });

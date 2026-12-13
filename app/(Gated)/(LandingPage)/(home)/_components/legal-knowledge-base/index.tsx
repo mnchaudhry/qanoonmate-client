@@ -1,97 +1,69 @@
-"use client"
+"use client";
 
-import React from 'react'
-import Link from 'next/link'
-import Image from 'next/image'
-import { useRouter } from 'next/navigation'
+import { ArrowRight, BookOpenCheck, BookText, FileText, Lightbulb, MessageSquare, Scale, Search } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import React from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useAnalytics } from "@/hooks/use-analytics";
+import SectionHeading from "../section-heading";
+import type { Category } from "./legal-knowledge-base.types";
 
-import SectionHeading from '../section-heading'
-import { Input } from '@/components/ui/input'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { useAnalytics } from '@/hooks/use-analytics'
 
-import {
-  BookText,
-  Scale,
-  BookOpenCheck,
-  FileText,
-  Lightbulb,
-  MessageSquare,
-  Search,
-  ArrowRight,
-} from 'lucide-react'
 
-type Category = {
-  key: string
-  title: string
-  description: string
-  href: string
-  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>
-  image?: string
-}
 
 const CATEGORIES: Category[] = [
   {
-    key: 'acts',
-    title: 'Acts & Statutes',
-    description:
-      'Categorized national laws and legislative acts with concise summaries and amendments.',
-    href: '/knowledgebase/acts',
+    key: "acts",
+    title: "Acts & Statutes",
+    description: "Categorized national laws and legislative acts with concise summaries and amendments.",
+    href: "/knowledgebase/acts",
     icon: BookText,
-    image: '/Pictures/instantlegalconsult.jpg',
+    image: "/Pictures/instantlegalconsult.jpg",
   },
   {
-    key: 'case-laws',
-    title: 'Case Laws',
-    description:
-      'Landmark judgments and indexed decisions from High Courts and Supreme Court.',
-    href: '/knowledgebase/case-laws',
+    key: "case-laws",
+    title: "Case Laws",
+    description: "Landmark judgments and indexed decisions from High Courts and Supreme Court.",
+    href: "/knowledgebase/case-laws",
     icon: Scale,
-    image: '/Pictures/docanalysis.jpg',
+    image: "/Pictures/docanalysis.jpg",
   },
   {
-    key: 'guides',
-    title: 'Legal Guides',
-    description:
-      'Step‑by‑step explainers that simplify complex legal topics for quick grasp.',
-    href: '/knowledgebase/guides',
+    key: "guides",
+    title: "Legal Guides",
+    description: "Step‑by‑step explainers that simplify complex legal topics for quick grasp.",
+    href: "/knowledgebase/guides",
     icon: Lightbulb,
-    image: '/Pictures/aipow.jpg',
+    image: "/Pictures/aipow.jpg",
   },
   {
-    key: 'dictionary',
-    title: 'Dictionary',
-    description:
-      'Plain‑language definitions of legal terms with examples and related concepts.',
-    href: '/knowledgebase/dictionary',
+    key: "dictionary",
+    title: "Dictionary",
+    description: "Plain‑language definitions of legal terms with examples and related concepts.",
+    href: "/knowledgebase/dictionary",
     icon: BookOpenCheck,
-    image: '/Pictures/about.jpg',
+    image: "/Pictures/about.jpg",
   },
   {
-    key: 'drafts',
-    title: 'Draft Templates',
-    description:
-      'Ready‑to‑use petition, contract, and application templates with guidance.',
-    href: '/knowledgebase/drafts',
+    key: "drafts",
+    title: "Draft Templates",
+    description: "Ready‑to‑use petition, contract, and application templates with guidance.",
+    href: "/knowledgebase/drafts",
     icon: FileText,
-    image: '/Pictures/docanalysis.jpg',
+    image: "/Pictures/docanalysis.jpg",
   },
-  {
-    key: 'faqs',
-    title: 'FAQs',
-    description: 'Frequently asked questions distilled by topic and audience.',
-    href: '/knowledgebase/faqs',
-    icon: MessageSquare,
-    image: '/Pictures/lawyerconnection.jpg',
-  },
-]
+  { key: "faqs", title: "FAQs", description: "Frequently asked questions distilled by topic and audience.", href: "/knowledgebase/faqs", icon: MessageSquare, image: "/Pictures/lawyerconnection.jpg" },
+];
 
 function CategoryCard({ category }: { category: Category }) {
-  const Icon = category.icon
-  const { trackKBCardClick } = useAnalytics()
+  const Icon = category.icon;
+  const { trackKBCardClick } = useAnalytics();
   return (
     <Card className="group overflow-hidden transition-all hover:-translate-y-0.5 hover:shadow-lg hover:border-primary/20">
       <div className="relative h-32 sm:h-40 w-full overflow-hidden">
@@ -122,20 +94,18 @@ function CategoryCard({ category }: { category: Category }) {
             href={category.href}
             className="inline-flex items-center gap-1 text-primary hover:text-primary/90 text-sm"
             aria-label={`Browse ${category.title}`}
-            onClick={() => trackKBCardClick({
-              categoryKey: category.key,
-              title: category.title,
-              destination: category.href,
-            })}
+            onClick={() => trackKBCardClick({ categoryKey: category.key, title: category.title, destination: category.href })}
           >
             Browse
             <ArrowRight className="h-3 w-3 sm:h-4 sm:w-4" />
-        </Link>
-          <Badge variant="outline" className="text-xs">Updated</Badge>
+          </Link>
+          <Badge variant="outline" className="text-xs">
+            Updated
+          </Badge>
         </div>
       </CardContent>
     </Card>
-  )
+  );
 }
 
 function Stat({ label, value, icon: Icon }: { label: string; value: string; icon: React.ComponentType<React.SVGProps<SVGSVGElement>> }) {
@@ -149,32 +119,28 @@ function Stat({ label, value, icon: Icon }: { label: string; value: string; icon
         <div className="text-base sm:text-lg font-semibold truncate">{value}</div>
       </div>
     </div>
-  )
+  );
 }
 
 const LegalKnowledgeBase: React.FC = () => {
-  const router = useRouter()
-  const { trackKBSearch, trackKBTabSwitch } = useAnalytics()
-  const [query, setQuery] = React.useState('')
-  const [active, setActive] = React.useState<string>('all')
+  const router = useRouter();
+  const { trackKBSearch, trackKBTabSwitch } = useAnalytics();
+  const [query, setQuery] = React.useState("");
+  const [active, setActive] = React.useState<string>("all");
 
   const onSearch = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const trimmed = query.trim()
-    trackKBSearch({
-      section: active as any,
-      query: trimmed,
-      filters: { source: 'landing_kb_preview' },
-    })
-    const target = active === 'all' ? '/knowledgebase' : `/knowledgebase/${active}`
-    const href = trimmed ? `${target}?q=${encodeURIComponent(trimmed)}` : target
-    router.push(href)
-  }
+    e.preventDefault();
+    const trimmed = query.trim();
+    trackKBSearch({ section: active as any, query: trimmed, filters: { source: "landing_kb_preview" } });
+    const target = active === "all" ? "/knowledgebase" : `/knowledgebase/${active}`;
+    const href = trimmed ? `${target}?q=${encodeURIComponent(trimmed)}` : target;
+    router.push(href);
+  };
 
   const handleTabChange = (val: string) => {
-    setActive(val)
-    trackKBTabSwitch({ tabKey: val })
-  }
+    setActive(val);
+    trackKBTabSwitch({ tabKey: val });
+  };
 
   return (
     <section className="bg-neutral">
@@ -196,10 +162,7 @@ const LegalKnowledgeBase: React.FC = () => {
                 {/* Scrollable tabs on mobile */}
                 <div className="relative">
                   <TabsList className="flex w-full overflow-x-auto no-scrollbar gap-1 sm:gap-2 rounded-lg bg-background/60 p-1.5 shadow-sm backdrop-blur">
-                    <TabsTrigger 
-                      value="all" 
-                      className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground whitespace-nowrap flex-shrink-0 px-2 sm:px-3 py-1.5 text-sm"
-                    >
+                    <TabsTrigger value="all" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground whitespace-nowrap flex-shrink-0 px-2 sm:px-3 py-1.5 text-sm">
                       All
                     </TabsTrigger>
                     {CATEGORIES.map((c) => (
@@ -264,9 +227,7 @@ const LegalKnowledgeBase: React.FC = () => {
           <Card className="lg:col-span-2 border-primary/10">
             <CardHeader className="pb-3 sm:pb-6">
               <CardTitle className="text-lg sm:text-xl">Not sure where to start?</CardTitle>
-              <CardDescription className="text-sm sm:text-base">
-                Explore everything in one place. Filter by category, topic, or query on the main knowledgebase page.
-              </CardDescription>
+              <CardDescription className="text-sm sm:text-base">Explore everything in one place. Filter by category, topic, or query on the main knowledgebase page.</CardDescription>
             </CardHeader>
             <CardContent className="pt-0">
               <Button asChild variant="outline" className="shadow-sm w-full sm:w-auto">
@@ -286,19 +247,21 @@ const LegalKnowledgeBase: React.FC = () => {
             </CardHeader>
             <CardContent className="flex flex-col sm:flex-row gap-2 pt-0">
               <Button asChild size="sm" variant="secondary" className="w-full sm:w-auto">
-                <Link href="/chatbot" aria-label="Open AI legal assistant">AI Assistant</Link>
+                <Link href="/chatbot" aria-label="Open AI legal assistant">
+                  AI Assistant
+                </Link>
               </Button>
               <Button asChild size="sm" variant="outline" className="shadow-sm w-full sm:w-auto">
-                <Link href="/lawyers" aria-label="Find a lawyer">Find a Lawyer</Link>
+                <Link href="/lawyers" aria-label="Find a lawyer">
+                  Find a Lawyer
+                </Link>
               </Button>
             </CardContent>
           </Card>
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default LegalKnowledgeBase
-
-
+export default LegalKnowledgeBase;

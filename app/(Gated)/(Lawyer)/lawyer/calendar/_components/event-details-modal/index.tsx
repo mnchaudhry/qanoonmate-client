@@ -1,18 +1,20 @@
-import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
-import { Edit, Trash2, Calendar, Save, X, Clock, Tag, User, MapPin, Video, CheckCircle, XCircle, PlayCircle, AlertTriangle } from 'lucide-react';
-import { CalendarEvent } from '../../page';
-import { ConsultationStatus } from '@/lib/enums';
-import { enumToLabel } from '@/lib/utils';
-import { Alert, AlertDescription } from '@/components/ui/alert';
+import { AlertTriangle, Calendar, CheckCircle, Clock, Edit, MapPin, PlayCircle, Save, Tag, Trash2, User, Video, X, XCircle } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { ConsultationStatus } from "@/lib/enums";
+import { enumToLabel } from "@/lib/utils";
+import type { CalendarEvent } from "../../page";
+import { listKey } from "@/utils/list-key";
+
 
 interface Props {
   event: CalendarEvent | null;
@@ -27,17 +29,17 @@ const EventDetailsModal = ({ event, isOpen, onClose, onSave, onDelete }: Props) 
   const [isEditing, setIsEditing] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [formData, setFormData] = useState<Partial<CalendarEvent>>({
-    title: '',
-    date: '',
-    startTime: '',
-    endTime: '',
-    location: '',
-    type: 'consultation',
+    title: "",
+    date: "",
+    startTime: "",
+    endTime: "",
+    location: "",
+    type: "consultation",
     tags: [],
-    notes: '',
-    clientName: '',
-    judgeName: '',
-    venue: ''
+    notes: "",
+    clientName: "",
+    judgeName: "",
+    venue: "",
   });
 
   useEffect(() => {
@@ -46,24 +48,24 @@ const EventDetailsModal = ({ event, isOpen, onClose, onSave, onDelete }: Props) 
       setIsEditing(false);
     } else {
       setFormData({
-        title: '',
-        date: new Date().toISOString().split('T')[0],
-        startTime: '',
-        endTime: '',
-        location: '',
-        type: 'consultation',
+        title: "",
+        date: new Date().toISOString().split("T")[0],
+        startTime: "",
+        endTime: "",
+        location: "",
+        type: "consultation",
         tags: [],
-        notes: '',
-        clientName: '',
-        judgeName: '',
-        venue: ''
+        notes: "",
+        clientName: "",
+        judgeName: "",
+        venue: "",
       });
       setIsEditing(true);
     }
   }, [event]);
 
   const handleInputChange = (field: keyof CalendarEvent, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleSave = () => {
@@ -80,23 +82,23 @@ const EventDetailsModal = ({ event, isOpen, onClose, onSave, onDelete }: Props) 
   };
 
   const formatTime = (time: string) => {
-    const [hour, minute] = time.split(':');
-    const hourNum = parseInt(hour);
-    const ampm = hourNum >= 12 ? 'PM' : 'AM';
+    const [hour, minute] = time.split(":");
+    const hourNum = parseInt(hour, 10);
+    const ampm = hourNum >= 12 ? "PM" : "AM";
     const displayHour = hourNum > 12 ? hourNum - 12 : hourNum === 0 ? 12 : hourNum;
     return `${displayHour}:${minute} ${ampm}`;
   };
 
   const getTypeColor = (type: string) => {
     switch (type) {
-      case 'case':
-        return 'bg-primary-100 text-primary-800';
-      case 'consultation':
-        return 'bg-secondary-100 text-secondary-800';
-      case 'review':
-        return 'bg-accent-100 text-accent-800';
+      case "case":
+        return "bg-primary-100 text-primary-800";
+      case "consultation":
+        return "bg-secondary-100 text-secondary-800";
+      case "review":
+        return "bg-accent-100 text-accent-800";
       default:
-        return 'bg-primary-100 text-primary-800';
+        return "bg-primary-100 text-primary-800";
     }
   };
 
@@ -104,16 +106,16 @@ const EventDetailsModal = ({ event, isOpen, onClose, onSave, onDelete }: Props) 
     if (!status) return null;
 
     const statusConfig: Partial<Record<ConsultationStatus, { color: string; icon: any }>> = {
-      [ConsultationStatus.PENDING]: { color: 'bg-yellow-100 text-yellow-800', icon: Clock },
-      [ConsultationStatus.SCHEDULED]: { color: 'bg-blue-100 text-blue-800', icon: Calendar },
-      [ConsultationStatus.IN_PROGRESS]: { color: 'bg-purple-100 text-purple-800', icon: PlayCircle },
-      [ConsultationStatus.COMPLETED]: { color: 'bg-green-100 text-green-800', icon: CheckCircle },
-      [ConsultationStatus.CANCELLED]: { color: 'bg-red-100 text-red-800', icon: XCircle },
-      [ConsultationStatus.NO_SHOW]: { color: 'bg-orange-100 text-orange-800', icon: AlertTriangle },
+      [ConsultationStatus.PENDING]: { color: "bg-yellow-100 text-yellow-800", icon: Clock },
+      [ConsultationStatus.SCHEDULED]: { color: "bg-blue-100 text-blue-800", icon: Calendar },
+      [ConsultationStatus.IN_PROGRESS]: { color: "bg-purple-100 text-purple-800", icon: PlayCircle },
+      [ConsultationStatus.COMPLETED]: { color: "bg-green-100 text-green-800", icon: CheckCircle },
+      [ConsultationStatus.CANCELLED]: { color: "bg-red-100 text-red-800", icon: XCircle },
+      [ConsultationStatus.NO_SHOW]: { color: "bg-orange-100 text-orange-800", icon: AlertTriangle },
     };
 
     // Safe lookup with fallback in case the enum has additional values (e.g. rescheduled)
-    const config = statusConfig[status] ?? { color: 'bg-primary-100 text-primary-800', icon: Clock };
+    const config = statusConfig[status] ?? { color: "bg-primary-100 text-primary-800", icon: Clock };
     const Icon = config.icon || Clock;
 
     return (
@@ -124,39 +126,31 @@ const EventDetailsModal = ({ event, isOpen, onClose, onSave, onDelete }: Props) 
     );
   };
 
-  const handleQuickAction = async (action: 'confirm' | 'start' | 'complete' | 'cancel' | 'join') => {
+  const handleQuickAction = async (action: "confirm" | "start" | "complete" | "cancel" | "join") => {
     setIsProcessing(true);
     try {
-      const consultationId = event?.consultation?._id;
+      const _consultationId = event?.consultation?._id;
 
       switch (action) {
-        case 'confirm':
-          // TODO: Dispatch confirm consultation action
-          console.log('Confirming consultation:', consultationId);
+        case "confirm":
           break;
-        case 'start':
-          // TODO: Dispatch start consultation action
-          console.log('Starting consultation:', consultationId);
+        case "start":
           break;
-        case 'complete':
-          // TODO: Dispatch complete consultation action
-          console.log('Completing consultation:', consultationId);
+        case "complete":
           break;
-        case 'cancel':
-          if (confirm('Are you sure you want to cancel this consultation?')) {
-            // TODO: Dispatch cancel consultation action
-            console.log('Cancelling consultation:', consultationId);
+        case "cancel":
+          if (confirm("Are you sure you want to cancel this consultation?")) {
           }
           break;
-        case 'join':
+        case "join":
           if (event?.consultation?.meetingLink) {
-            window.open(event.consultation.meetingLink, '_blank');
+            window.open(event.consultation.meetingLink, "_blank");
           }
           break;
       }
       onClose();
     } catch (error) {
-      console.error('Action failed:', error);
+      console.error("Action failed:", error);
     } finally {
       setIsProcessing(false);
     }
@@ -172,15 +166,10 @@ const EventDetailsModal = ({ event, isOpen, onClose, onSave, onDelete }: Props) 
 
     if (status === ConsultationStatus.PENDING) {
       actions.push(
-        <Button
-          key="confirm"
-          onClick={() => handleQuickAction('confirm')}
-          disabled={isProcessing}
-          className="bg-green-600 hover:bg-green-700 text-white gap-2"
-        >
+        <Button key="confirm" onClick={() => handleQuickAction("confirm")} disabled={isProcessing} className="bg-green-600 hover:bg-green-700 text-white gap-2">
           <CheckCircle className="w-4 h-4" />
           Confirm
-        </Button>
+        </Button>,
       );
     }
 
@@ -191,28 +180,18 @@ const EventDetailsModal = ({ event, isOpen, onClose, onSave, onDelete }: Props) 
 
       if (timeDiff <= 15 && timeDiff >= -30) {
         actions.push(
-          <Button
-            key="start"
-            onClick={() => handleQuickAction('start')}
-            disabled={isProcessing}
-            className="bg-purple-600 hover:bg-purple-700 text-white gap-2"
-          >
+          <Button key="start" onClick={() => handleQuickAction("start")} disabled={isProcessing} className="bg-purple-600 hover:bg-purple-700 text-white gap-2">
             <PlayCircle className="w-4 h-4" />
             Start
-          </Button>
+          </Button>,
         );
 
         if (consultation.meetingLink) {
           actions.push(
-            <Button
-              key="join"
-              onClick={() => handleQuickAction('join')}
-              disabled={isProcessing}
-              className="bg-blue-600 hover:bg-blue-700 text-white gap-2"
-            >
+            <Button key="join" onClick={() => handleQuickAction("join")} disabled={isProcessing} className="bg-blue-600 hover:bg-blue-700 text-white gap-2">
               <Video className="w-4 h-4" />
               Join Meeting
-            </Button>
+            </Button>,
           );
         }
       }
@@ -220,44 +199,28 @@ const EventDetailsModal = ({ event, isOpen, onClose, onSave, onDelete }: Props) 
 
     if (status === ConsultationStatus.IN_PROGRESS) {
       actions.push(
-        <Button
-          key="complete"
-          onClick={() => handleQuickAction('complete')}
-          disabled={isProcessing}
-          className="bg-green-600 hover:bg-green-700 text-white gap-2"
-        >
+        <Button key="complete" onClick={() => handleQuickAction("complete")} disabled={isProcessing} className="bg-green-600 hover:bg-green-700 text-white gap-2">
           <CheckCircle className="w-4 h-4" />
           Mark Complete
-        </Button>
+        </Button>,
       );
 
       if (consultation.meetingLink) {
         actions.push(
-          <Button
-            key="join"
-            onClick={() => handleQuickAction('join')}
-            disabled={isProcessing}
-            className="bg-blue-600 hover:bg-blue-700 text-white gap-2"
-          >
+          <Button key="join" onClick={() => handleQuickAction("join")} disabled={isProcessing} className="bg-blue-600 hover:bg-blue-700 text-white gap-2">
             <Video className="w-4 h-4" />
             Rejoin Meeting
-          </Button>
+          </Button>,
         );
       }
     }
 
     if ([ConsultationStatus.PENDING, ConsultationStatus.SCHEDULED].includes(status)) {
       actions.push(
-        <Button
-          key="cancel"
-          onClick={() => handleQuickAction('cancel')}
-          disabled={isProcessing}
-          variant="destructive"
-          className="gap-2"
-        >
+        <Button key="cancel" onClick={() => handleQuickAction("cancel")} disabled={isProcessing} variant="destructive" className="gap-2">
           <XCircle className="w-4 h-4" />
           Cancel
-        </Button>
+        </Button>,
       );
     }
 
@@ -270,7 +233,7 @@ const EventDetailsModal = ({ event, isOpen, onClose, onSave, onDelete }: Props) 
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Calendar className="w-5 h-5 text-primary-600" />
-            {isEditing ? (event ? 'Edit Event' : 'Add New Event') : 'Event Details'}
+            {isEditing ? (event ? "Edit Event" : "Add New Event") : "Event Details"}
           </DialogTitle>
         </DialogHeader>
 
@@ -281,19 +244,11 @@ const EventDetailsModal = ({ event, isOpen, onClose, onSave, onDelete }: Props) 
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="title">Event Title</Label>
-                  <Input
-                    id="title"
-                    value={formData.title}
-                    onChange={(e) => handleInputChange('title', e.target.value)}
-                    className="border-secondary-200"
-                  />
+                  <Input id="title" value={formData.title} onChange={(e) => handleInputChange("title", e.target.value)} className="border-secondary-200" />
                 </div>
                 <div>
                   <Label htmlFor="type">Event Type</Label>
-                  <Select
-                    value={formData.type}
-                    onValueChange={(value) => handleInputChange('type', value)}
-                  >
+                  <Select value={formData.type} onValueChange={(value) => handleInputChange("type", value)}>
                     <SelectTrigger className="border-secondary-200">
                       <SelectValue />
                     </SelectTrigger>
@@ -309,96 +264,50 @@ const EventDetailsModal = ({ event, isOpen, onClose, onSave, onDelete }: Props) 
               <div className="grid grid-cols-3 gap-4">
                 <div>
                   <Label htmlFor="date">Date</Label>
-                  <Input
-                    id="date"
-                    type="date"
-                    value={formData.date}
-                    onChange={(e) => handleInputChange('date', e.target.value)}
-                    className="border-secondary-200"
-                  />
+                  <Input id="date" type="date" value={formData.date} onChange={(e) => handleInputChange("date", e.target.value)} className="border-secondary-200" />
                 </div>
                 <div>
                   <Label htmlFor="startTime">Start Time</Label>
-                  <Input
-                    id="startTime"
-                    type="time"
-                    value={formData.startTime}
-                    onChange={(e) => handleInputChange('startTime', e.target.value)}
-                    className="border-secondary-200"
-                  />
+                  <Input id="startTime" type="time" value={formData.startTime} onChange={(e) => handleInputChange("startTime", e.target.value)} className="border-secondary-200" />
                 </div>
                 <div>
                   <Label htmlFor="endTime">End Time</Label>
-                  <Input
-                    id="endTime"
-                    type="time"
-                    value={formData.endTime}
-                    onChange={(e) => handleInputChange('endTime', e.target.value)}
-                    className="border-secondary-200"
-                  />
+                  <Input id="endTime" type="time" value={formData.endTime} onChange={(e) => handleInputChange("endTime", e.target.value)} className="border-secondary-200" />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="location">Location</Label>
-                  <Input
-                    id="location"
-                    value={formData.location}
-                    onChange={(e) => handleInputChange('location', e.target.value)}
-                    className="border-secondary-200"
-                  />
+                  <Input id="location" value={formData.location} onChange={(e) => handleInputChange("location", e.target.value)} className="border-secondary-200" />
                 </div>
               </div>
 
-              {formData.type === 'consultation' && (
+              {formData.type === "consultation" && (
                 <div>
                   <Label htmlFor="clientName">Client Name</Label>
-                  <Input
-                    id="clientName"
-                    value={formData.clientName}
-                    onChange={(e) => handleInputChange('clientName', e.target.value)}
-                    className="border-secondary-200"
-                  />
+                  <Input id="clientName" value={formData.clientName} onChange={(e) => handleInputChange("clientName", e.target.value)} className="border-secondary-200" />
                 </div>
               )}
 
-              {formData.type === 'case' && (
+              {formData.type === "case" && (
                 <div>
                   <Label htmlFor="judgeName">Judge Name</Label>
-                  <Input
-                    id="judgeName"
-                    value={formData.judgeName}
-                    onChange={(e) => handleInputChange('judgeName', e.target.value)}
-                    className="border-secondary-200"
-                  />
+                  <Input id="judgeName" value={formData.judgeName} onChange={(e) => handleInputChange("judgeName", e.target.value)} className="border-secondary-200" />
                 </div>
               )}
 
               <div>
                 <Label htmlFor="notes">Notes</Label>
-                <Textarea
-                  id="notes"
-                  value={formData.notes}
-                  onChange={(e) => handleInputChange('notes', e.target.value)}
-                  className="border-secondary-200"
-                  rows={3}
-                />
+                <Textarea id="notes" value={formData.notes} onChange={(e) => handleInputChange("notes", e.target.value)} className="border-secondary-200" rows={3} />
               </div>
 
               <div className="flex justify-end gap-2">
-                <Button
-                  variant="outline"
-                  onClick={() => setIsEditing(false)}
-                  className="border-secondary-200"
-                >
+                <Button variant="outline" onClick={() => setIsEditing(false)} className="border-secondary-200">
                   <X className="w-4 h-4 mr-2" />
                   Cancel
                 </Button>
-                <Button
-                  onClick={handleSave}
-                  className="bg-primary-600 hover:bg-primary-700 text-primary-50"
-                >
+                <Button onClick={handleSave} className="bg-primary-600 hover:bg-primary-700 text-primary-50">
                   <Save className="w-4 h-4 mr-2" />
                   Save
                 </Button>
@@ -411,9 +320,7 @@ const EventDetailsModal = ({ event, isOpen, onClose, onSave, onDelete }: Props) 
               {event?.status && [ConsultationStatus.SCHEDULED].includes(event.status) && (
                 <Alert className="border-blue-200 bg-blue-50">
                   <Clock className="h-4 w-4 text-blue-600" />
-                  <AlertDescription className="text-blue-800">
-                    This consultation is confirmed. Make sure to join on time.
-                  </AlertDescription>
+                  <AlertDescription className="text-blue-800">This consultation is confirmed. Make sure to join on time.</AlertDescription>
                 </Alert>
               )}
 
@@ -422,14 +329,10 @@ const EventDetailsModal = ({ event, isOpen, onClose, onSave, onDelete }: Props) 
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
-                        <h3 className="text-xl font-semibold text-foreground">
-                          {formData.title}
-                        </h3>
+                        <h3 className="text-xl font-semibold text-foreground">{formData.title}</h3>
                         {getStatusBadge(event?.status)}
                       </div>
-                      <Badge className={getTypeColor(formData.type || 'consultation')}>
-                        {formData.type}
-                      </Badge>
+                      <Badge className={getTypeColor(formData.type || "consultation")}>{formData.type}</Badge>
                     </div>
                   </div>
 
@@ -439,12 +342,7 @@ const EventDetailsModal = ({ event, isOpen, onClose, onSave, onDelete }: Props) 
                       <Calendar className="w-5 h-5 text-primary" />
                       <div>
                         <p className="text-sm font-medium text-foreground">
-                          {formData.date && new Date(formData.date).toLocaleDateString('en-US', {
-                            weekday: 'long',
-                            year: 'numeric',
-                            month: 'long',
-                            day: 'numeric'
-                          })}
+                          {formData.date && new Date(formData.date).toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
                         </p>
                         <p className="text-sm text-muted-foreground">
                           {formData.startTime && formatTime(formData.startTime)} – {formData.endTime && formatTime(formData.endTime)}
@@ -470,12 +368,7 @@ const EventDetailsModal = ({ event, isOpen, onClose, onSave, onDelete }: Props) 
                           <Video className="w-5 h-5 text-primary" />
                           <div className="flex-1">
                             <p className="text-sm font-medium text-foreground">Online Meeting</p>
-                            <a
-                              href={event.consultation.meetingLink}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-xs text-primary hover:underline"
-                            >
+                            <a href={event.consultation.meetingLink} target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:underline">
                               {event.consultation.meetingLink}
                             </a>
                           </div>
@@ -501,8 +394,8 @@ const EventDetailsModal = ({ event, isOpen, onClose, onSave, onDelete }: Props) 
                       <div className="flex items-start gap-3 p-3 bg-muted rounded-lg">
                         <Tag className="w-5 h-5 text-primary mt-0.5" />
                         <div className="flex flex-wrap gap-2">
-                          {formData.tags.map((tag, index) => (
-                            <Badge key={index} variant="secondary" className="text-xs">
+                          {formData.tags.map((tag) => (
+                            <Badge key={listKey(tag)} variant="secondary" className="text-xs">
                               {tag}
                             </Badge>
                           ))}
@@ -528,9 +421,7 @@ const EventDetailsModal = ({ event, isOpen, onClose, onSave, onDelete }: Props) 
                           </div>
                           <div>
                             <p className="text-muted-foreground">Fee</p>
-                            <p className="font-medium text-foreground">
-                              PKR {event.consultation.fee?.toLocaleString() || 'N/A'}
-                            </p>
+                            <p className="font-medium text-foreground">PKR {event.consultation.fee?.toLocaleString() || "N/A"}</p>
                           </div>
                         </div>
                       </div>
@@ -550,30 +441,18 @@ const EventDetailsModal = ({ event, isOpen, onClose, onSave, onDelete }: Props) 
               {/* Action Buttons */}
               <div className="flex justify-between gap-2">
                 <div className="flex gap-2">
-                  <Button
-                    variant="outline"
-                    onClick={() => setIsEditing(true)}
-                    className="gap-2"
-                  >
+                  <Button variant="outline" onClick={() => setIsEditing(true)} className="gap-2">
                     <Edit className="w-4 h-4" />
                     Edit
                   </Button>
                   {event?.consultation && (
-                    <Button
-                      variant="outline"
-                      onClick={() => router.push(`/lawyer/consultations/${event.consultation?._id}`)}
-                      className="gap-2"
-                    >
+                    <Button variant="outline" onClick={() => router.push(`/lawyer/consultations/${event.consultation?._id}`)} className="gap-2">
                       View Details
                     </Button>
                   )}
                 </div>
                 {event && (
-                  <Button
-                    variant="outline"
-                    onClick={handleDelete}
-                    className="gap-2 text-destructive hover:bg-destructive/10"
-                  >
+                  <Button variant="outline" onClick={handleDelete} className="gap-2 text-destructive hover:bg-destructive/10">
                     <Trash2 className="w-4 h-4" />
                     Delete
                   </Button>

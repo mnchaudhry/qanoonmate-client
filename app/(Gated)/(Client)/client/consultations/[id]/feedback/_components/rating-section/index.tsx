@@ -1,11 +1,11 @@
 "use client";
 
+import { Star } from "lucide-react";
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
-import { Star } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 interface RatingSectionProps {
   rating: number;
@@ -16,24 +16,11 @@ interface RatingSectionProps {
   setOtherFeedback: (feedback: string) => void;
 }
 
-export default function RatingSection({
-  rating,
-  setRating,
-  feedbackAttributes,
-  setFeedbackAttributes,
-  otherFeedback,
-  setOtherFeedback,
-}: RatingSectionProps) {
+export default function RatingSection({ rating, setRating, feedbackAttributes, setFeedbackAttributes, otherFeedback, setOtherFeedback }: RatingSectionProps) {
   const [hoveredRating, setHoveredRating] = useState(0);
 
   // Predefined feedback options
-  const feedbackOptions = [
-    "Lawyer was knowledgeable",
-    "Lawyer was respectful and professional",
-    "Lawyer explained the matter clearly",
-    "Consultation started on time",
-    "Value for money",
-  ];
+  const feedbackOptions = ["Lawyer was knowledgeable", "Lawyer was respectful and professional", "Lawyer explained the matter clearly", "Consultation started on time", "Value for money"];
 
   // Handle checkbox change
   const handleCheckboxChange = (option: string) => {
@@ -69,20 +56,14 @@ export default function RatingSection({
             {[1, 2, 3, 4, 5].map((star) => (
               <Star
                 key={star}
-                className={`h-8 w-8 cursor-pointer mr-1 ${
-                  star <= (hoveredRating || rating)
-                    ? "fill-yellow-400 text-yellow-400"
-                    : "text-gray-300"
-                }`}
+                className={`h-8 w-8 cursor-pointer mr-1 ${star <= (hoveredRating || rating) ? "fill-yellow-400 text-yellow-400" : "text-gray-300"}`}
                 onMouseEnter={() => setHoveredRating(star)}
                 onMouseLeave={() => setHoveredRating(0)}
                 onClick={() => setRating(star)}
               />
             ))}
           </div>
-          <p className="text-sm text-gray-500 text-center md:text-left">
-            Hover to highlight, click to select
-          </p>
+          <p className="text-sm text-gray-500 text-center md:text-left">Hover to highlight, click to select</p>
         </div>
 
         {/* Feedback Checkboxes */}
@@ -94,11 +75,7 @@ export default function RatingSection({
           <div className="space-y-3">
             {feedbackOptions.map((option) => (
               <div key={option} className="flex items-center space-x-2">
-                <Checkbox
-                  id={`option-${option}`}
-                  checked={feedbackAttributes.includes(option)}
-                  onCheckedChange={() => handleCheckboxChange(option)}
-                />
+                <Checkbox id={`option-${option}`} checked={feedbackAttributes.includes(option)} onCheckedChange={() => handleCheckboxChange(option)} />
                 <Label htmlFor={`option-${option}`} className="text-sm font-normal">
                   {option}
                 </Label>
@@ -106,12 +83,7 @@ export default function RatingSection({
             ))}
 
             <div className="flex items-start space-x-2">
-              <Checkbox
-                id="option-other"
-                checked={feedbackAttributes.includes("Other")}
-                onCheckedChange={handleOtherCheckboxChange}
-                className="mt-2"
-              />
+              <Checkbox id="option-other" checked={feedbackAttributes.includes("Other")} onCheckedChange={handleOtherCheckboxChange} className="mt-2" />
               <div className="grid gap-1.5">
                 <Label htmlFor="option-other" className="text-sm font-normal">
                   Other:

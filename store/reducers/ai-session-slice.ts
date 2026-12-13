@@ -1,217 +1,129 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import * as api from "../api";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import toast from "react-hot-toast";
-import { AIChatSession } from "@/store/types/api";
 import { getErrorMessage, groupChatsByDate } from "@/lib/utils";
-import { AIChatMessage } from "@/lib/interfaces";
+import * as api from "../api";
+import type { SessionState } from "./ai-session-slice.types";
+export type { ChatMode, SidebarChatItem } from "./ai-session-slice.types";
 
-export type ChatMode = "chat" | "summarizer" | "drafting";
 
-interface SessionState {
-  aiConfidence: number;
-  quickAction: string;
-  references: string[];
-  cases: string[];
-  referencedLinks: string[];
-  legalContext: string;
-  sessions: AIChatSession[];
-  sidebarSessions: SidebarChatItem[];
-  currentSession: AIChatSession | null;
-  currentSessionId: string | null;
-  messages: AIChatMessage[];
-  currentMessage: AIChatMessage | null;
-  isLoading: boolean;
-  isStreaming: boolean;
-  isMetadataLoading: boolean;
-  error: string | null;
-  sessionMetadata: {
-    interactionCount: number;
-    lastModified: string; // Store as ISO string for serializability
-    sessionDuration: number;
-  };
-  streamingMessage: AIChatMessage | null;
-  regeneratingMessageId: string | null;
-  chatMode: ChatMode;
-}
 
-export interface SidebarChatItem {
-  section: string;
-  items: AIChatSession[];
-}
 
-export const getChatSessions = createAsyncThunk(
-  "aiSessions/getChatSessions",
-  async (_, { rejectWithValue }) => {
-    try {
-      const { data } = await api.getChatSessions();
-      if (!data?.success) toast.error(data?.message);
-      return data?.data;
-    } catch (error: any) {
-      const message = getErrorMessage(error, "Failed to fetch chat sessions.");
-      return rejectWithValue(message);
-    }
+
+
+
+
+export const getChatSessions = createAsyncThunk("aiSessions/getChatSessions", async (_, { rejectWithValue }) => {
+  try {
+    const { data } = await api.getChatSessions();
+    if (!data?.success) toast.error(data?.message);
+    return data?.data;
+  } catch (error: any) {
+    const message = getErrorMessage(error, "Failed to fetch chat sessions.");
+    return rejectWithValue(message);
   }
-);
+});
 
-export const getChatSession = createAsyncThunk(
-  "aiSessions/getChatSession",
-  async (id: string, { rejectWithValue }) => {
-    try {
-      const { data } = await api.getChatSession(id);
-      if (!data?.success) toast.error(data?.message);
-      return data?.data;
-    } catch (error: any) {
-      const message = getErrorMessage(
-        error,
-        `Failed to retrieve chat session with ID: ${id}.`
-      );
-      return rejectWithValue(message);
-    }
+export const getChatSession = createAsyncThunk("aiSessions/getChatSession", async (id: string, { rejectWithValue }) => {
+  try {
+    const { data } = await api.getChatSession(id);
+    if (!data?.success) toast.error(data?.message);
+    return data?.data;
+  } catch (error: any) {
+    const message = getErrorMessage(error, `Failed to retrieve chat session with ID: ${id}.`);
+    return rejectWithValue(message);
   }
-);
+});
 
-export const getMyChatSessions = createAsyncThunk(
-  "aiSessions/getMyChatSessions",
-  async (userId: string | null, { rejectWithValue }) => {
-    try {
-      if (!userId) {
-        throw new Error("Id not provided in the req");
-      }
-      const { data } = await api.getMyChatSessions(userId);
-      if (!data?.success) toast.error(data?.message);
-      return data?.data;
-    } catch (error: any) {
-      const message = getErrorMessage(
-        error,
-        "Failed to fetch your chat sessions."
-      );
-      return rejectWithValue(message);
+export const getMyChatSessions = createAsyncThunk("aiSessions/getMyChatSessions", async (userId: string | null, { rejectWithValue }) => {
+  try {
+    if (!userId) {
+      throw new Error("Id not provided in the req");
     }
+    const { data } = await api.getMyChatSessions(userId);
+    if (!data?.success) toast.error(data?.message);
+    return data?.data;
+  } catch (error: any) {
+    const message = getErrorMessage(error, "Failed to fetch your chat sessions.");
+    return rejectWithValue(message);
   }
-);
+});
 
-export const renameSession = createAsyncThunk(
-  "aiSessions/renameSession",
-  async (formData: { id: string; title: string }, { rejectWithValue }) => {
-    try {
-      const { data } = await api.renameSession(formData);
-      if (data?.success) toast.success(data?.message);
-      return data?.data;
-    } catch (error: any) {
-      const message = getErrorMessage(
-        error,
-        `Unable to rename session with ID: ${formData.id}.`
-      );
-      return rejectWithValue(message);
-    }
+export const renameSession = createAsyncThunk("aiSessions/renameSession", async (formData: { id: string; title: string }, { rejectWithValue }) => {
+  try {
+    const { data } = await api.renameSession(formData);
+    if (data?.success) toast.success(data?.message);
+    return data?.data;
+  } catch (error: any) {
+    const message = getErrorMessage(error, `Unable to rename session with ID: ${formData.id}.`);
+    return rejectWithValue(message);
   }
-);
+});
 
-export const deleteSession = createAsyncThunk(
-  "aiSessions/deleteSession",
-  async (id: string, { rejectWithValue }) => {
-    try {
-      const { data } = await api.deleteSession(id);
-      if (data?.success) toast.success(data?.message);
-      return id;
-    } catch (error: any) {
-      const message = getErrorMessage(
-        error,
-        `Failed to delete session with ID: ${id}.`
-      );
-      return rejectWithValue(message);
-    }
+export const deleteSession = createAsyncThunk("aiSessions/deleteSession", async (id: string, { rejectWithValue }) => {
+  try {
+    const { data } = await api.deleteSession(id);
+    if (data?.success) toast.success(data?.message);
+    return id;
+  } catch (error: any) {
+    const message = getErrorMessage(error, `Failed to delete session with ID: ${id}.`);
+    return rejectWithValue(message);
   }
-);
+});
 
-export const getMessage = createAsyncThunk(
-  "aiMessage/getAIMessage",
-  async (messageId: string, { rejectWithValue }) => {
-    try {
-      const { data } = await api.getMessage(messageId);
-      if (!data?.success) toast.error(data?.message);
-      return data?.data;
-    } catch (error: any) {
-      const message = getErrorMessage(
-        error,
-        `Could not retrieve message with ID: ${messageId}.`
-      );
-      return rejectWithValue(message);
-    }
+export const getMessage = createAsyncThunk("aiMessage/getAIMessage", async (messageId: string, { rejectWithValue }) => {
+  try {
+    const { data } = await api.getMessage(messageId);
+    if (!data?.success) toast.error(data?.message);
+    return data?.data;
+  } catch (error: any) {
+    const message = getErrorMessage(error, `Could not retrieve message with ID: ${messageId}.`);
+    return rejectWithValue(message);
   }
-);
+});
 
-export const getMessagesBySession = createAsyncThunk(
-  "aiMessage/getMessagesBySession",
-  async (sessionId: string, { rejectWithValue }) => {
-    try {
-      const { data } = await api.getMessagesBySession(sessionId);
-      if (!data?.success) toast.error(data?.message);
-      return data?.data;
-    } catch (error: any) {
-      const message = getErrorMessage(
-        error,
-        `Unable to fetch messages for session ID: ${sessionId}.`
-      );
-      return rejectWithValue(message);
-    }
+export const getMessagesBySession = createAsyncThunk("aiMessage/getMessagesBySession", async (sessionId: string, { rejectWithValue }) => {
+  try {
+    const { data } = await api.getMessagesBySession(sessionId);
+    if (!data?.success) toast.error(data?.message);
+    return data?.data;
+  } catch (error: any) {
+    const message = getErrorMessage(error, `Unable to fetch messages for session ID: ${sessionId}.`);
+    return rejectWithValue(message);
   }
-);
+});
 
-export const getChatMetadataBySession = createAsyncThunk(
-  "aiMessage/getChatMetadataBySession",
-  async (sessionId: string, { rejectWithValue }) => {
-    try {
-      const { data } = await api.getChatMetadataBySession(sessionId);
-      return data?.data;
-    } catch (err: any) {
-      const message = getErrorMessage(
-        err,
-        `Could not load metadata with session ID: ${sessionId}.`
-      );
-      return rejectWithValue(message);
-    }
+export const getChatMetadataBySession = createAsyncThunk("aiMessage/getChatMetadataBySession", async (sessionId: string, { rejectWithValue }) => {
+  try {
+    const { data } = await api.getChatMetadataBySession(sessionId);
+    return data?.data;
+  } catch (err: any) {
+    const message = getErrorMessage(err, `Could not load metadata with session ID: ${sessionId}.`);
+    return rejectWithValue(message);
   }
-);
+});
 
-export const updateMessage = createAsyncThunk(
-  "aiMessage/updateMessage",
-  async (
-    formData: { id: string; content: string; isStreaming: boolean },
-    { rejectWithValue }
-  ) => {
-    try {
-      const { data } = await api.updateAIMessage(formData);
-      if (data?.success) toast.success(data?.message);
-      return data?.data;
-    } catch (error: any) {
-      const message = getErrorMessage(
-        error,
-        `Failed to update message with ID: ${formData.id}.`
-      );
-      return rejectWithValue(message);
-    }
+export const updateMessage = createAsyncThunk("aiMessage/updateMessage", async (formData: { id: string; content: string; isStreaming: boolean }, { rejectWithValue }) => {
+  try {
+    const { data } = await api.updateAIMessage(formData);
+    if (data?.success) toast.success(data?.message);
+    return data?.data;
+  } catch (error: any) {
+    const message = getErrorMessage(error, `Failed to update message with ID: ${formData.id}.`);
+    return rejectWithValue(message);
   }
-);
+});
 
-export const deleteMessage = createAsyncThunk(
-  "aiMessage/deleteMessage",
-  async (messageId: string, { rejectWithValue }) => {
-    try {
-      const { data } = await api.deleteAIMessage(messageId);
-      if (data?.success) toast.success(data?.message);
-      return data?.data;
-    } catch (error: any) {
-      const message = getErrorMessage(
-        error,
-        `Could not delete message with ID: ${messageId}.`
-      );
-      return rejectWithValue(message);
-    }
+export const deleteMessage = createAsyncThunk("aiMessage/deleteMessage", async (messageId: string, { rejectWithValue }) => {
+  try {
+    const { data } = await api.deleteAIMessage(messageId);
+    if (data?.success) toast.success(data?.message);
+    return data?.data;
+  } catch (error: any) {
+    const message = getErrorMessage(error, `Could not delete message with ID: ${messageId}.`);
+    return rejectWithValue(message);
   }
-);
+});
 
-////////////////////////////////////////////////////////// REDUCER ////////////////////////////////////////////////////////////
 
 const initialState: SessionState = {
   aiConfidence: 100,
@@ -255,11 +167,7 @@ const aiSessionSlice = createSlice({
       state.legalContext = "";
       state.cases = [];
       state.references = [];
-      state.sessionMetadata = {
-        interactionCount: 0,
-        lastModified: new Date().toISOString(),
-        sessionDuration: 0,
-      };
+      state.sessionMetadata = { interactionCount: 0, lastModified: new Date().toISOString(), sessionDuration: 0 };
       state.currentSession = null;
       state.currentSessionId = null;
       state.messages = [];
@@ -307,9 +215,7 @@ const aiSessionSlice = createSlice({
     },
     updateBotMessage: (state, action) => {
       // update bot message with new responses (for regeneration)
-      const idx = state.messages.findIndex(
-        (msg) => msg._id === action.payload._id
-      );
+      const idx = state.messages.findIndex((msg) => msg._id === action.payload._id);
       if (idx !== -1) {
         state.messages[idx] = { ...state.messages[idx], ...action.payload };
         if (state.streamingMessage?._id === action.payload._id) {
@@ -323,7 +229,7 @@ const aiSessionSlice = createSlice({
       // Find the message in the messages array
       let messageIndex = -1;
       for (let i = state.messages.length - 1; i >= 0; i--) {
-        if (state.messages[i]._id == id) {
+        if (state.messages[i]._id === id) {
           messageIndex = i;
         }
       }
@@ -344,9 +250,7 @@ const aiSessionSlice = createSlice({
       }
     },
     removeAIMessage: (state, action) => {
-      state.messages = state.messages.filter(
-        (msg) => msg._id !== action.payload
-      );
+      state.messages = state.messages.filter((msg) => msg._id !== action.payload);
     },
     setIsLoading: (state, action) => {
       state.isLoading = action.payload;
@@ -384,25 +288,7 @@ const aiSessionSlice = createSlice({
       state.sessionMetadata.sessionDuration += action.payload;
     },
     setStreamingMessage: (state, action) => {
-      // Remove placeholder if present (same _id and empty content)
-      // const idx = state.messages.findIndex(
-      //   (msg) =>
-      //     msg._id === action.payload._id &&
-      //     (!msg.content || msg.content.trim() === "")
-      // );
-      // let idx = -1
-      // for (let i = state.messages.length - 1; i >= 0; i--) {
-      //   const msg = state.messages[i]
-      //   if (msg._id === action.payload._id &&
-      //     (!msg.content || msg.content.trim() === "")) {
-      //     idx = i
-      //     break
-      //   }
-      // }
-
-      // if (idx !== -1) {
-      //   state.messages.splice(idx, 1);
-      // }
+      // Remove placeholder if present (same _id and empty content) const idx = state.messages.findIndex( (msg) => msg._id === action.payload._id && (!msg.content || msg.content.trim() === "") ); let idx = -1 for (let i = state.messages.length - 1; i >= 0; i--) { const msg = state.messages[i] if (msg._id === action.payload._id && (!msg.content || msg.content.trim() === "")) { idx = i break } } if (idx !== -1) { state.messages.splice(idx, 1); }
       if (state.messages[state.messages.length - 1].content.trim() === "") {
         state.messages.splice(state.messages.length - 1, 1);
       }
@@ -418,7 +304,6 @@ const aiSessionSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      //////////////////////////////////////////////////////// AI Sessions
       .addCase(getMyChatSessions.pending, (state) => {
         state.isLoading = true;
       })
@@ -464,9 +349,7 @@ const aiSessionSlice = createSlice({
       })
       .addCase(renameSession.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.sessions = state.sessions.map((s) =>
-          s._id == action.payload?._id ? action.payload : s
-        );
+        state.sessions = state.sessions.map((s) => (s._id === action.payload?._id ? action.payload : s));
         if (state.currentSession?._id === action.payload?._id) {
           state.currentSession = action.payload || null;
         }
@@ -482,9 +365,7 @@ const aiSessionSlice = createSlice({
       })
       .addCase(deleteSession.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.sessions = state.sessions.filter(
-          (aiSession) => aiSession._id !== action.payload
-        );
+        state.sessions = state.sessions.filter((aiSession) => aiSession._id !== action.payload);
         if (state.currentSession?._id === action.payload) {
           state.currentSession = null;
         }
@@ -495,7 +376,6 @@ const aiSessionSlice = createSlice({
         state.error = action.payload as string;
       })
 
-      //////////////////////////////////////////////////////// AI Messagess
       .addCase(getMessage.pending, (state) => {
         state.isLoading = true;
       })
@@ -525,9 +405,7 @@ const aiSessionSlice = createSlice({
       })
       .addCase(updateMessage.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.messages = state.messages.map((msg) =>
-          msg._id === action.payload?._id ? action.payload : msg
-        );
+        state.messages = state.messages.map((msg) => (msg._id === action.payload?._id ? action.payload : msg));
         if (state.currentMessage?._id === action.payload?._id) {
           state.currentMessage = action.payload;
         }
@@ -542,9 +420,7 @@ const aiSessionSlice = createSlice({
       })
       .addCase(deleteMessage.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.messages = state.messages.filter(
-          (msg) => msg._id !== action.payload
-        );
+        state.messages = state.messages.filter((msg) => msg._id !== action.payload);
         if (state.currentMessage?._id === action.payload) {
           state.currentMessage = null;
         }

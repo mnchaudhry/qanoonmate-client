@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileText } from "lucide-react";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
-import { IConsultation } from "@/store/types/consultation.types";
+import type { IConsultation } from "@/store/types/consultation.types";
 
 interface ConsultationPurposeProps {
   consultation: IConsultation;
@@ -16,8 +16,7 @@ export default function ConsultationPurpose({ consultation }: ConsultationPurpos
   const [notes, setNotes] = useState(consultation.description || "");
 
   const handleSave = () => {
-    // Here you would dispatch an action to save the updated notes
-    // dispatch(updateConsultationNotes({ id: consultation._id, notes }));
+    // Here you would dispatch an action to save the updated notes dispatch(updateConsultationNotes({ id: consultation._id, notes }));
     setIsEditing(false);
   };
 
@@ -31,12 +30,7 @@ export default function ConsultationPurpose({ consultation }: ConsultationPurpos
           </CardTitle>
 
           {!isEditing && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setIsEditing(true)}
-              className="text-blue-600"
-            >
+            <Button variant="ghost" size="sm" onClick={() => setIsEditing(true)} className="text-blue-600">
               Edit
             </Button>
           )}
@@ -45,12 +39,7 @@ export default function ConsultationPurpose({ consultation }: ConsultationPurpos
       <CardContent className="p-4">
         {isEditing ? (
           <div className="space-y-2">
-            <Textarea
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              className="min-h-[100px]"
-              placeholder="Describe the purpose of your consultation..."
-            />
+            <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} className="min-h-[100px]" placeholder="Describe the purpose of your consultation..." />
             <div className="flex justify-end space-x-2">
               <Button
                 variant="outline"
@@ -62,18 +51,13 @@ export default function ConsultationPurpose({ consultation }: ConsultationPurpos
               >
                 Cancel
               </Button>
-              <Button
-                size="sm"
-                onClick={handleSave}
-              >
+              <Button size="sm" onClick={handleSave}>
                 Save
               </Button>
             </div>
           </div>
         ) : (
-          <p className="text-gray-700">
-            {notes || "No consultation purpose specified."}
-          </p>
+          <p className="text-gray-700">{notes || "No consultation purpose specified."}</p>
         )}
       </CardContent>
     </Card>

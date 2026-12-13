@@ -1,15 +1,15 @@
 "use client";
 
-import { useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
-import { IConsultation } from "@/store/types/consultation.types";
-import { MessageSquare, Plus, Lock, Unlock } from "lucide-react";
 import { format, parseISO } from "date-fns";
+import { Lock, MessageSquare, Plus, Unlock } from "lucide-react";
+import { useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import type { IConsultation } from "@/store/types/consultation.types";
 
 interface NotesProps {
   consultation: IConsultation;
@@ -38,14 +38,10 @@ export default function Notes({ consultation, onAddNote, loading }: NotesProps) 
           <div>
             <CardTitle className="text-lg font-semibold text-foreground">Notes</CardTitle>
             <CardDescription className="text-muted-foreground">
-              {consultation.notes?.length || 0} note{(consultation.notes?.length || 0) !== 1 ? 's' : ''} added
+              {consultation.notes?.length || 0} note{(consultation.notes?.length || 0) !== 1 ? "s" : ""} added
             </CardDescription>
           </div>
-          <Button
-            size="sm"
-            onClick={() => setShowAddNote(!showAddNote)}
-            disabled={loading}
-          >
+          <Button size="sm" onClick={() => setShowAddNote(!showAddNote)} disabled={loading}>
             <Plus className="h-4 w-4 mr-2" />
             Add Note
           </Button>
@@ -55,24 +51,11 @@ export default function Notes({ consultation, onAddNote, loading }: NotesProps) 
         {/* Add Note Form */}
         {showAddNote && (
           <div className="p-4 bg-surface rounded-lg border border-border space-y-3">
-            <Textarea
-              placeholder="Write your note here..."
-              value={newNote}
-              onChange={(e) => setNewNote(e.target.value)}
-              rows={4}
-              className="resize-none"
-            />
+            <Textarea placeholder="Write your note here..." value={newNote} onChange={(e) => setNewNote(e.target.value)} rows={4} className="resize-none" />
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <Checkbox
-                  id="private"
-                  checked={isPrivate}
-                  onCheckedChange={(checked) => setIsPrivate(checked as boolean)}
-                />
-                <Label
-                  htmlFor="private"
-                  className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
-                >
+                <Checkbox id="private" checked={isPrivate} onCheckedChange={(checked) => setIsPrivate(checked as boolean)} />
+                <Label htmlFor="private" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer">
                   Make this note private (only visible to you)
                 </Label>
               </div>
@@ -89,11 +72,7 @@ export default function Notes({ consultation, onAddNote, loading }: NotesProps) 
                 >
                   Cancel
                 </Button>
-                <Button
-                  size="sm"
-                  onClick={handleAddNote}
-                  disabled={!newNote.trim() || loading}
-                >
+                <Button size="sm" onClick={handleAddNote} disabled={!newNote.trim() || loading}>
                   Save Note
                 </Button>
               </div>
@@ -105,14 +84,11 @@ export default function Notes({ consultation, onAddNote, loading }: NotesProps) 
         {consultation.notes && consultation.notes.length > 0 ? (
           <div className="space-y-3">
             {consultation.notes.map((note) => (
-              <div
-                key={note.id}
-                className="p-4 bg-surface rounded-lg border border-border"
-              >
+              <div key={note.id} className="p-4 bg-surface rounded-lg border border-border">
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex items-center gap-2">
                     <Badge variant="outline" className="text-xs">
-                      {note.createdBy === 'lawyer' ? 'You' : 'Client'}
+                      {note.createdBy === "lawyer" ? "You" : "Client"}
                     </Badge>
                     {note.isPrivate && (
                       <Badge variant="secondary" className="text-xs">
@@ -127,13 +103,9 @@ export default function Notes({ consultation, onAddNote, loading }: NotesProps) 
                       </Badge>
                     )}
                   </div>
-                  <span className="text-xs text-muted-foreground">
-                    {format(parseISO(note.createdAt.toString()), 'MMM d, yyyy h:mm a')}
-                  </span>
+                  <span className="text-xs text-muted-foreground">{format(parseISO(note.createdAt.toString()), "MMM d, yyyy h:mm a")}</span>
                 </div>
-                <p className="text-sm text-foreground leading-relaxed whitespace-pre-wrap">
-                  {note.content}
-                </p>
+                <p className="text-sm text-foreground leading-relaxed whitespace-pre-wrap">{note.content}</p>
               </div>
             ))}
           </div>
@@ -141,9 +113,7 @@ export default function Notes({ consultation, onAddNote, loading }: NotesProps) 
           <div className="text-center py-8">
             <MessageSquare className="h-12 w-12 text-muted-foreground mx-auto mb-3" />
             <p className="text-sm text-muted-foreground">No notes added yet</p>
-            <p className="text-xs text-muted-foreground mt-1">
-              Add notes to track important details about this consultation
-            </p>
+            <p className="text-xs text-muted-foreground mt-1">Add notes to track important details about this consultation</p>
           </div>
         )}
       </CardContent>

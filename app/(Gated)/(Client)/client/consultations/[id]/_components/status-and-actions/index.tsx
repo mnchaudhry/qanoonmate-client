@@ -1,24 +1,23 @@
 "use client";
 
+import { CheckCircle, Clock, RefreshCw, Video, XCircle } from "lucide-react";
 import { useState } from "react";
+import { useDispatch } from "react-redux";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, XCircle, Clock, RefreshCw, Video } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
-import { useDispatch } from "react-redux";
-import { AppDispatch } from "@/store/store";
-import { cancelConsultation } from "@/store/reducers/consultation-slice";
-import { CancellationReason, ConsultationStatus } from "@/lib/enums";
-import { IConsultation } from "@/store/types/consultation.types";
 import { useAnalytics } from "@/hooks/use-analytics";
+import { type CancellationReason, ConsultationStatus } from "@/lib/enums";
+import { cancelConsultation } from "@/store/reducers/consultation-slice";
+import type { AppDispatch } from "@/store/store";
+import type { IConsultation } from "@/store/types/consultation.types";
 
 interface StatusAndActionsProps {
   consultation: IConsultation;
 }
 
 export default function StatusAndActions({ consultation }: StatusAndActionsProps) {
-
   const dispatch = useDispatch<AppDispatch>();
   const [cancelReason, setCancelReason] = useState("");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -28,21 +27,21 @@ export default function StatusAndActions({ consultation }: StatusAndActionsProps
   const getStepStatus = (step: string) => {
     const status = consultation.status;
 
-    if (step === 'Requested') {
+    if (step === "Requested") {
       return "completed";
-    } else if (step === 'Accepted') {
+    } else if (step === "Accepted") {
       if (status === ConsultationStatus.SCHEDULED || status === ConsultationStatus.COMPLETED || status === ConsultationStatus.RESCHEDULED) {
         return "completed";
       }
       return "pending";
-    } else if (step === 'Scheduled') {
+    } else if (step === "Scheduled") {
       if (status === ConsultationStatus.COMPLETED) {
         return "completed";
       } else if (status === ConsultationStatus.SCHEDULED || status === ConsultationStatus.RESCHEDULED) {
         return "current";
       }
       return "pending";
-    } else if (step === 'Completed') {
+    } else if (step === "Completed") {
       if (status === ConsultationStatus.COMPLETED) {
         return "completed";
       }
@@ -73,27 +72,15 @@ export default function StatusAndActions({ consultation }: StatusAndActionsProps
       return;
     }
 
-    trackConsultationAction({
-      action: 'cancel',
-      consultationId: consultation._id,
-      reason: cancelReason,
-    });
+    trackConsultationAction({ action: "cancel", consultationId: consultation._id, reason: cancelReason });
 
-    dispatch(cancelConsultation({
-      id: consultation._id || "",
-      request: {
-        reason: cancelReason as CancellationReason,
-      }
-    }));
+    dispatch(cancelConsultation({ id: consultation._id || "", request: { reason: cancelReason as CancellationReason } }));
 
     setIsDialogOpen(false);
   };
 
   const handleJoinCall = () => {
-    trackConsultationJoinCall({
-      consultationId: consultation._id,
-      userRole: 'client',
-    });
+    trackConsultationJoinCall({ consultationId: consultation._id, userRole: "client" });
   };
 
   return (
@@ -110,12 +97,13 @@ export default function StatusAndActions({ consultation }: StatusAndActionsProps
           <div className="flex flex-wrap justify-between relative">
             <div className="absolute top-3 left-[15px] right-[15px] h-1 bg-gray-200 -z-10"></div>
 
-            {['Requested', 'Accepted', 'Scheduled', 'Completed'].map((step) => (
+            {["Requested", "Accepted", "Scheduled", "Completed"].map((step) => (
               <div key={step} className="flex flex-col items-center w-1/4 px-2">
-                <div className={`flex items-center justify-center rounded-full mb-2 ${getStepStatus(step) === "completed" ? "bg-green-100" :
-                  getStepStatus(step) === "current" ? "bg-amber-100" :
-                    "bg-gray-100"
-                  }`}>
+                <div
+                  className={`flex items-center justify-center rounded-full mb-2 ${
+                    getStepStatus(step) === "completed" ? "bg-green-100" : getStepStatus(step) === "current" ? "bg-amber-100" : "bg-gray-100"
+                  }`}
+                >
                   {getStepIcon(step)}
                 </div>
                 <span className="text-xs text-center">{step}</span>
@@ -134,9 +122,7 @@ export default function StatusAndActions({ consultation }: StatusAndActionsProps
 
           {consultation.status === ConsultationStatus.SCHEDULED && (
             <>
-              <Button variant="outline">
-                Reschedule
-              </Button>
+              <Button variant="outline">Reschedule</Button>
 
               <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                 <DialogTrigger asChild>
@@ -147,24 +133,14 @@ export default function StatusAndActions({ consultation }: StatusAndActionsProps
                 <DialogContent>
                   <DialogHeader>
                     <DialogTitle>Cancel Consultation</DialogTitle>
-                    <DialogDescription>
-                      Please provide a reason for cancellation. This will be shared with the lawyer.
-                    </DialogDescription>
+                    <DialogDescription>Please provide a reason for cancellation. This will be shared with the lawyer.</DialogDescription>
                   </DialogHeader>
-                  <Textarea
-                    placeholder="Reason for cancellation..."
-                    value={cancelReason}
-                    onChange={(e) => setCancelReason(e.target.value)}
-                    className="min-h-[100px]"
-                  />
+                  <Textarea placeholder="Reason for cancellation..." value={cancelReason} onChange={(e) => setCancelReason(e.target.value)} className="min-h-[100px]" />
                   <DialogFooter className="mt-4">
                     <Button variant="outline" onClick={() => setIsDialogOpen(false)}>
                       Back
                     </Button>
-                    <Button
-                      variant="destructive"
-                      onClick={handleCancelConsultation}
-                    >
+                    <Button variant="destructive" onClick={handleCancelConsultation}>
                       Cancel Consultation
                     </Button>
                   </DialogFooter>

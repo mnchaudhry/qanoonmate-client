@@ -1,14 +1,13 @@
-"use client"
+"use client";
 
-import { Button } from "@/components/ui/button"
-import { useAppSelector } from "@/store/store"
-import { Calendar } from "lucide-react"
-import { useRouter } from 'next/navigation'
+import { Calendar } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { useAppSelector } from "@/store/store";
 
 export default function DashboardHeader() {
-
   const router = useRouter();
-  const { user } = useAppSelector(state => state.auth);
+  const { user } = useAppSelector((state) => state.auth);
 
   return (
     <div className="flex items-center justify-between">
@@ -17,11 +16,11 @@ export default function DashboardHeader() {
         <p className="text-muted-foreground">Here&apos;s what&apos;s happening with your practice today.</p>
       </div>
       <div className="flex gap-3">
-        <Button onClick={() => router.push('/lawyer/calendar')} variant="outline" size="sm" className="border-primary/20 text-primary hover:bg-primary/5">
+        <Button onClick={() => router.push("/lawyer/calendar")} variant="outline" size="sm" className="border-primary/20 text-primary hover:bg-primary/5">
           <Calendar className="h-4 w-4 mr-2" />
           View Calendar
         </Button>
       </div>
     </div>
-  )
+  );
 }

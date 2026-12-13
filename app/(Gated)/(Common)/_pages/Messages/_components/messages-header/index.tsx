@@ -1,35 +1,31 @@
-import React from "react";
 import { Search } from "lucide-react";
+import type React from "react";
 import { Input } from "@/components/ui/input";
 
 interface MessagesHeaderProps {
-    searchQuery: string;
-    onSearchChange: (query: string) => void;
+  searchQuery: string;
+  onSearchChange: (query: string) => void;
 }
 
-const MessagesHeader: React.FC<MessagesHeaderProps> = ({ searchQuery, onSearchChange, }) => {
+const MessagesHeader: React.FC<MessagesHeaderProps> = ({ searchQuery, onSearchChange }) => {
+  return (
+    <div className="w-full space-y-4 px-4 py-5">
+      <div className="flex items-center gap-3">
+        <h1 className="text-2xl font-semibold text-foreground">Messages</h1>
+      </div>
 
-
-    return (
-        <div className="w-full space-y-4 px-4 py-5">
-
-            <div className="flex items-center gap-3">
-                <h1 className="text-2xl font-semibold text-foreground">Messages</h1>
-            </div>
-
-            <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
-                <Input
-                    type="text"
-                    placeholder="Search conversations..."
-                    value={searchQuery}
-                    onChange={(e) => onSearchChange(e.target.value)}
-                    className="pl-9 pr-4 h-10 bg-background/50 rounded-xl border-0 focus-visible:ring-1 focus-visible:ring-primary/20"
-                />
-            </div>
-
-        </div>
-    );
+      <div className="relative">
+        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
+        <Input
+          type="text"
+          placeholder="Search conversations..."
+          value={searchQuery}
+          onChange={(e) => onSearchChange(e.target.value)}
+          className="pl-9 pr-4 h-10 bg-background/50 rounded-xl border-0 focus-visible:ring-1 focus-visible:ring-primary/20"
+        />
+      </div>
+    </div>
+  );
 };
 
 export default MessagesHeader;

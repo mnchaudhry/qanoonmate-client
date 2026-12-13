@@ -1,15 +1,15 @@
-import React from "react";
+import { format } from "date-fns";
+import { Clock, Layout, Menu, MessageSquare, PanelRightOpen, Sparkles, Volume2, VolumeX, ZoomIn, ZoomOut } from "lucide-react";
+import Link from "next/link";
+import type React from "react";
+import { useSelector } from "react-redux";
+import Logo from "@/components/logo";
 import ProfileButton from "@/components/profile-button";
 import { Button } from "@/components/ui/button";
-import { Volume2, VolumeX, ZoomIn, ZoomOut, Layout, Sparkles, Menu, PanelRightOpen, Clock, MessageSquare, } from "lucide-react";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, } from "@/components/ui/dropdown-menu";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, } from "@/components/ui/tooltip";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { useSelector } from "react-redux";
-import { RootState } from "@/store/store";
-import Logo from "@/components/logo";
-import { format } from "date-fns";
-import Link from "next/link";
+import type { RootState } from "@/store/store";
 
 interface ChatNavbarProps {
   textSize: number;
@@ -17,27 +17,29 @@ interface ChatNavbarProps {
   isScreenReaderMode: boolean;
   setIsScreenReaderMode: React.Dispatch<React.SetStateAction<boolean>>;
   chatViewMode: "compact" | "card" | "timeline";
-  setChatViewMode: React.Dispatch<
-    React.SetStateAction<"compact" | "card" | "timeline">
-  >;
+  setChatViewMode: React.Dispatch<React.SetStateAction<"compact" | "card" | "timeline">>;
   aiConfidence?: number | null;
   onToggleSidebar?: () => void;
   onToggleRightbar?: () => void;
-  sessionMetadata?: {
-    interactionCount: number;
-    lastModified: string;
-    sessionDuration: number;
-  };
+  sessionMetadata?: { interactionCount: number; lastModified: string; sessionDuration: number };
 }
 
-const ChatbotNavbar: React.FC<ChatNavbarProps> = ({ textSize = 16, setTextSize, isScreenReaderMode, setIsScreenReaderMode, chatViewMode, setChatViewMode, aiConfidence, onToggleSidebar, onToggleRightbar, sessionMetadata, }) => {
-
-  ////////////////////////////////////////////////////////// VARIABLES ////////////////////////////////////////////////////////////////
+const ChatbotNavbar: React.FC<ChatNavbarProps> = ({
+  textSize = 16,
+  setTextSize,
+  isScreenReaderMode,
+  setIsScreenReaderMode,
+  chatViewMode,
+  setChatViewMode,
+  aiConfidence,
+  onToggleSidebar,
+  onToggleRightbar,
+  sessionMetadata,
+}) => {
   const reduxConfidence = useSelector((state: RootState) => state.aiSession.aiConfidence);
   const displayConfidence = aiConfidence ?? reduxConfidence ?? 0;
   const { isAuthenticated } = useSelector((state: RootState) => state.auth);
 
-  ////////////////////////////////////////////////////////// FUNCTIONS ////////////////////////////////////////////////////////////////
   const getConfidenceColor = (confidence: number) => {
     if (confidence >= 90) return "text-green-600";
     if (confidence >= 70) return "text-yellow-600";
@@ -55,7 +57,6 @@ const ChatbotNavbar: React.FC<ChatNavbarProps> = ({ textSize = 16, setTextSize, 
     document.documentElement.style.fontSize = `${size}px`;
   };
 
-  ////////////////////////////////////////////////////////// RENDER ////////////////////////////////////////////////////////////////
   return (
     <TooltipProvider>
       <div className="h-[56px] md:h-[64px] bg-neutral px-3 md:px-6 py-3 md:py-4 flex justify-between items-center">
@@ -83,9 +84,7 @@ const ChatbotNavbar: React.FC<ChatNavbarProps> = ({ textSize = 16, setTextSize, 
                   <TooltipTrigger asChild>
                     <div className="flex items-center gap-1.5 cursor-default">
                       <MessageSquare className="w-3.5 h-3.5 text-primary" />
-                      <span className="text-xs font-semibold text-primary">
-                        {sessionMetadata.interactionCount}
-                      </span>
+                      <span className="text-xs font-semibold text-primary">{sessionMetadata.interactionCount}</span>
                     </div>
                   </TooltipTrigger>
                   <TooltipContent side="bottom">
@@ -97,9 +96,7 @@ const ChatbotNavbar: React.FC<ChatNavbarProps> = ({ textSize = 16, setTextSize, 
                   <TooltipTrigger asChild>
                     <div className="flex items-center gap-1.5 cursor-default">
                       <Clock className="w-3.5 h-3.5 text-muted-foreground" />
-                      <span className="text-xs font-medium text-muted-foreground">
-                        {format(sessionMetadata.lastModified, "MMM d")}
-                      </span>
+                      <span className="text-xs font-medium text-muted-foreground">{format(sessionMetadata.lastModified, "MMM d")}</span>
                     </div>
                   </TooltipTrigger>
                   <TooltipContent side="bottom">
@@ -114,20 +111,12 @@ const ChatbotNavbar: React.FC<ChatNavbarProps> = ({ textSize = 16, setTextSize, 
               <TooltipTrigger asChild>
                 <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-primary/20 bg-primary/5 cursor-default select-none hover:bg-primary/10 transition-all duration-200 shadow-sm">
                   <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" />
-                  <span
-                    className={cn(
-                      "text-xs font-bold",
-                      getConfidenceColor(Number(displayConfidence))
-                    )}
-                  >
-                    {Number(displayConfidence)}%
-                  </span>
+                  <span className={cn("text-xs font-bold", getConfidenceColor(Number(displayConfidence)))}>{Number(displayConfidence)}%</span>
                 </div>
               </TooltipTrigger>
               <TooltipContent side="bottom">
                 <p className="font-medium">
-                  AI Confidence: {Number(displayConfidence)}% (
-                  {getConfidenceLabel(Number(displayConfidence))})
+                  AI Confidence: {Number(displayConfidence)}% ({getConfidenceLabel(Number(displayConfidence))})
                 </p>
               </TooltipContent>
             </Tooltip>
@@ -164,9 +153,7 @@ const ChatbotNavbar: React.FC<ChatNavbarProps> = ({ textSize = 16, setTextSize, 
                 <p>Decrease text size</p>
               </TooltipContent>
             </Tooltip>
-            <span className="text-xs text-muted-foreground w-10 text-center font-semibold bg-accent/30 rounded-md py-1">
-              {textSize}px
-            </span>
+            <span className="text-xs text-muted-foreground w-10 text-center font-semibold bg-accent/30 rounded-md py-1">{textSize}px</span>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
@@ -190,71 +177,43 @@ const ChatbotNavbar: React.FC<ChatNavbarProps> = ({ textSize = 16, setTextSize, 
                   variant="ghost"
                   size="sm"
                   onClick={() => setIsScreenReaderMode(!isScreenReaderMode)}
-                  className={cn(
-                    "h-8 w-8 p-0 transition-all duration-200",
-                    isScreenReaderMode &&
-                    "bg-primary/10 text-primary hover:bg-primary/20"
-                  )}
+                  className={cn("h-8 w-8 p-0 transition-all duration-200", isScreenReaderMode && "bg-primary/10 text-primary hover:bg-primary/20")}
                 >
-                  {isScreenReaderMode ? (
-                    <VolumeX className="w-4 h-4" />
-                  ) : (
-                    <Volume2 className="w-4 h-4" />
-                  )}
+                  {isScreenReaderMode ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="bottom">
-                <p>
-                  {isScreenReaderMode ? "Disable" : "Enable"} screen reader mode
-                </p>
+                <p>{isScreenReaderMode ? "Disable" : "Enable"} screen reader mode</p>
               </TooltipContent>
             </Tooltip>
 
             {/* View Mode */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-8 px-3 text-xs font-medium hover:bg-accent transition-all duration-200 "
-                >
+                <Button variant="ghost" size="sm" className="h-8 px-3 text-xs font-medium hover:bg-accent transition-all duration-200 ">
                   <Layout className="w-4 h-4 text-muted-foreground mr-1.5" />
                   {chatViewMode}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => setChatViewMode("card")}>
-                  Card View
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setChatViewMode("compact")}>
-                  Compact View
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setChatViewMode("timeline")}>
-                  Timeline View
-                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setChatViewMode("card")}>Card View</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setChatViewMode("compact")}>Compact View</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setChatViewMode("timeline")}>Timeline View</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-
           </div>
 
           {isAuthenticated ? (
-            <>
-              <ProfileButton />
-            </>
+            <ProfileButton />
           ) : (
             <div className="flex gap-3 ml-4">
-              <Button
-                variant="outline"
-                asChild
-                size='sm'
-              >
-                <Link href={`/auth/sign-in`} prefetch={true} passHref className='cursor-pointer'>
+              <Button variant="outline" asChild size="sm">
+                <Link href={`/auth/sign-in`} prefetch={true} passHref className="cursor-pointer">
                   Sign In
                 </Link>
               </Button>
             </div>
           )}
-
         </div>
       </div>
     </TooltipProvider>

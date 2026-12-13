@@ -1,12 +1,14 @@
-"use client"
+"use client";
 
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Skeleton } from "@/components/ui/skeleton"
-import { getAnalyticsPlatformUsage, getAnalyticsSearchTrends } from "@/store/api"
-import { ChevronRight, Search } from "lucide-react"
-import { useEffect, useState } from 'react'
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { ChevronRight, Search } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { getAnalyticsPlatformUsage, getAnalyticsSearchTrends } from "@/store/api";
+import { listKey } from "@/utils/list-key";
+
 
 export default function UsageAnalytics() {
   const [usageData, setUsageData] = useState<any[]>([]);
@@ -16,13 +18,10 @@ export default function UsageAnalytics() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [usageRes, searchRes] = await Promise.all([
-          getAnalyticsPlatformUsage({}),
-          getAnalyticsSearchTrends({})
-        ]);
+        const [usageRes, searchRes] = await Promise.all([getAnalyticsPlatformUsage({}), getAnalyticsSearchTrends({})]);
 
         const types = usageRes.data.data.byType || [];
-        setUsageData(types.map((t: any) => ({ name: t.type.replace('_', ' '), count: t.count })));
+        setUsageData(types.map((t: any) => ({ name: t.type.replace("_", " "), count: t.count })));
 
         const searches = searchRes.data.data.topSearches || [];
         if (searches.length > 0) {
@@ -40,22 +39,15 @@ export default function UsageAnalytics() {
   }, []);
 
   const metrics = [
-    {
-      title: "Top Searched Term",
-      value: topSearch,
-      icon: Search,
-      color: "text-primary"
-    },
+    { title: "Top Searched Term", value: topSearch, icon: Search, color: "text-primary" },
     // Keep other mocks for now or remove if irrelevant
-  ]
+  ];
 
   return (
     <Card className="border-border mb-6">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle className="text-lg font-semibold text-foreground">
-            System Usage
-          </CardTitle>
+          <CardTitle className="text-lg font-semibold text-foreground">System Usage</CardTitle>
           <Button variant="ghost" size="sm" className="text-primary hover:bg-primary/5">
             View Details
             <ChevronRight className="h-4 w-4 ml-1" />
@@ -75,10 +67,7 @@ export default function UsageAnalytics() {
                 <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
                 <XAxis dataKey="name" fontSize={12} tickLine={false} axisLine={false} />
                 <YAxis fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value}`} />
-                <Tooltip
-                  contentStyle={{ backgroundColor: 'var(--background)', borderColor: 'var(--border)' }}
-                  itemStyle={{ color: 'var(--foreground)' }}
-                />
+                <Tooltip contentStyle={{ backgroundColor: "var(--background)", borderColor: "var(--border)" }} itemStyle={{ color: "var(--foreground)" }} />
                 <Bar dataKey="count" fill="currentColor" className="fill-primary" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -87,8 +76,8 @@ export default function UsageAnalytics() {
 
         {/* Metrics Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {metrics.map((metric, index) => (
-            <div key={index} className="flex items-center space-x-3 p-3 bg-surface rounded-lg">
+          {metrics.map((metric) => (
+            <div key={listKey(metric)} className="flex items-center space-x-3 p-3 bg-surface rounded-lg">
               <div className={`w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center`}>
                 <metric.icon className={`h-5 w-5 ${metric.color}`} />
               </div>
@@ -101,5 +90,5 @@ export default function UsageAnalytics() {
         </div>
       </CardContent>
     </Card>
-  )
+  );
 }

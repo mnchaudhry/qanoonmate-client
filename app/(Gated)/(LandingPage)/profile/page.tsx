@@ -1,39 +1,29 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
-import { RootState } from "@/store/store";
-import { IUser } from "@/store/types/user.types";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { toast } from "react-hot-toast";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { User as UserIcon, Shield, Bell, Settings, Edit3, Camera, Calendar, MessageSquare, FileText, Star, MapPin, Globe, Phone, ChevronRight, ExternalLink } from "lucide-react";
-
-import PersonalInfo from "./_components/personal-info";
+import { Bell, Calendar, Camera, ChevronRight, Edit3, ExternalLink, FileText, Globe, MapPin, MessageSquare, Phone, Settings, Shield, Star, User as UserIcon } from "lucide-react";
 import Image from "next/image";
-
-interface ProfileStats {
-  consultations: number;
-  feedback: number;
-  documents: number;
-  rating: number;
-}
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import { toast } from "react-hot-toast";
+import { useSelector } from "react-redux";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import type { RootState } from "@/store/store";
+import type { IUser } from "@/store/types/user.types";
+import PersonalInfo from "./_components/personal-info";
+import type { ProfileStats } from "./profile.types";
 
 export default function ProfilePage() {
-  //////////////////////////////////////////////////// VARIABLES ////////////////////////////////////////////////////
   const authUser = useSelector((state: RootState) => (state as any)?.auth?.user as IUser | undefined);
 
-  //////////////////////////////////////////////////// STATES ////////////////////////////////////////////////////
   const [userData, setUser] = useState<IUser | null>(null);
   const [isClient, setIsClient] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [stats, setStats] = useState<ProfileStats | null>(null);
   const [isLoadingStats, setIsLoadingStats] = useState(true);
 
-  //////////////////////////////////////////////////// EFFECTS ////////////////////////////////////////////////////
   useEffect(() => {
     setIsClient(true);
   }, []);
@@ -42,57 +32,39 @@ export default function ProfilePage() {
     if (authUser) setUser(authUser);
   }, [authUser]);
 
-  useEffect(() => {
-    if (userData) {
-      fetchProfileStats();
-    }
-  }, [userData]);
-
-  //////////////////////////////////////////////////// FUNCTIONS ////////////////////////////////////////////////////
-  const fetchProfileStats = async () => {
+  const fetchProfileStats = useCallback(async () => {
     try {
-      const response = await fetch('/api/profile/me/stats', {
-        credentials: 'include'
-      });
+      const response = await fetch("/api/profile/me/stats", { credentials: "include" });
 
       if (response.ok) {
         const data = await response.json();
         setStats(data.data.stats);
       } else {
-        setStats({
-          consultations: 0,
-          feedback: 0,
-          documents: 0,
-          rating: 0
-        });
+        setStats({ consultations: 0, feedback: 0, documents: 0, rating: 0 });
       }
     } catch (error) {
-      console.error('Failed to fetch profile stats:', error);
-      setStats({
-        consultations: 0,
-        feedback: 0,
-        documents: 0,
-        rating: 0
-      });
+      console.error("Failed to fetch profile stats:", error);
+      setStats({ consultations: 0, feedback: 0, documents: 0, rating: 0 });
     } finally {
       setIsLoadingStats(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    if (userData) {
+      fetchProfileStats();
+    }
+  }, [userData, fetchProfileStats]);
 
   const handleUpdateUser = async (updatedData: Partial<IUser>) => {
     try {
-      const res = await fetch('/api/user/me', {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(updatedData),
-        credentials: "include",
-      });
+      const res = await fetch("/api/user/me", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(updatedData), credentials: "include" });
 
       if (!res.ok) throw new Error("Failed to update profile");
 
       const json = await res.json();
       const updated = (json?.data as IUser) || updatedData;
-      setUser(prev => (prev ? { ...prev, ...updated } as IUser : (updated as IUser)));
+      setUser((prev) => (prev ? ({ ...prev, ...updated } as IUser) : (updated as IUser)));
 
       toast.success("Profile updated successfully!");
       setIsEditing(false);
@@ -109,25 +81,18 @@ export default function ProfilePage() {
       if (file) {
         const fd = new FormData();
         fd.append("image", file);
-        const res = await fetch('/api/user/me/profile-picture', {
-          method: "POST",
-          body: fd,
-          credentials: "include",
-        });
+        const res = await fetch("/api/user/me/profile-picture", { method: "POST", body: fd, credentials: "include" });
 
         if (!res.ok) throw new Error("Upload failed");
 
         const json = await res.json();
         const url = json?.data?.url || json?.url;
-        if (url) setUser(prev => (prev ? { ...prev, profilePicture: url } : prev));
+        if (url) setUser((prev) => (prev ? { ...prev, profilePicture: url } : prev));
       } else {
-        const res = await fetch('/api/user/me/profile-picture', {
-          method: "DELETE",
-          credentials: "include",
-        });
+        const res = await fetch("/api/user/me/profile-picture", { method: "DELETE", credentials: "include" });
 
         if (!res.ok) throw new Error("Remove failed");
-        setUser(prev => (prev ? { ...prev, profilePicture: "" } : prev));
+        setUser((prev) => (prev ? { ...prev, profilePicture: "" } : prev));
       }
 
       toast.success("Profile photo updated successfully!");
@@ -142,22 +107,22 @@ export default function ProfilePage() {
   const getMemberSince = () => {
     if (!userData?.createdAt) return "Recently";
     const date = new Date(userData.createdAt);
-    return date.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long'
-    });
+    return date.toLocaleDateString("en-US", { year: "numeric", month: "long" });
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'active': return 'bg-emerald-100 text-emerald-800 border-emerald-200';
-      case 'pending': return 'bg-amber-100 text-amber-800 border-amber-200';
-      case 'suspended': return 'bg-rose-100 text-rose-800 border-rose-200';
-      default: return 'bg-slate-100 text-slate-800 border-slate-200';
+      case "active":
+        return "bg-emerald-100 text-emerald-800 border-emerald-200";
+      case "pending":
+        return "bg-amber-100 text-amber-800 border-amber-200";
+      case "suspended":
+        return "bg-rose-100 text-rose-800 border-rose-200";
+      default:
+        return "bg-slate-100 text-slate-800 border-slate-200";
     }
   };
 
-  //////////////////////////////////////////////////// RENDER ////////////////////////////////////////////////////
   if (!isClient) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50">
@@ -204,17 +169,11 @@ export default function ProfilePage() {
         <div className="mb-8">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
             <div>
-              <h1 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-slate-900 via-slate-800 to-slate-700 bg-clip-text text-transparent">
-                My Profile
-              </h1>
+              <h1 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-slate-900 via-slate-800 to-slate-700 bg-clip-text text-transparent">My Profile</h1>
               <p className="text-slate-600 mt-2">Your personal information and account details</p>
             </div>
             <div className="flex items-center gap-3">
-              <Button
-                variant="outline"
-                onClick={() => setIsEditing(!isEditing)}
-                className="flex items-center gap-2"
-              >
+              <Button variant="outline" onClick={() => setIsEditing(!isEditing)} className="flex items-center gap-2">
                 <Edit3 className="w-4 h-4" />
                 {isEditing ? "Cancel Edit" : "Edit Profile"}
               </Button>
@@ -230,9 +189,7 @@ export default function ProfilePage() {
                 </div>
                 <div>
                   <p className="text-sm text-slate-600">Consultations</p>
-                  <p className="text-xl font-semibold text-slate-900">
-                    {isLoadingStats ? "..." : stats?.consultations || 0}
-                  </p>
+                  <p className="text-xl font-semibold text-slate-900">{isLoadingStats ? "..." : stats?.consultations || 0}</p>
                 </div>
               </div>
             </div>
@@ -244,9 +201,7 @@ export default function ProfilePage() {
                 </div>
                 <div>
                   <p className="text-sm text-slate-600">Feedback</p>
-                  <p className="text-xl font-semibold text-slate-900">
-                    {isLoadingStats ? "..." : stats?.feedback || 0}
-                  </p>
+                  <p className="text-xl font-semibold text-slate-900">{isLoadingStats ? "..." : stats?.feedback || 0}</p>
                 </div>
               </div>
             </div>
@@ -258,9 +213,7 @@ export default function ProfilePage() {
                 </div>
                 <div>
                   <p className="text-sm text-slate-600">Documents</p>
-                  <p className="text-xl font-semibold text-slate-900">
-                    {isLoadingStats ? "..." : stats?.documents || 0}
-                  </p>
+                  <p className="text-xl font-semibold text-slate-900">{isLoadingStats ? "..." : stats?.documents || 0}</p>
                 </div>
               </div>
             </div>
@@ -272,9 +225,7 @@ export default function ProfilePage() {
                 </div>
                 <div>
                   <p className="text-sm text-slate-600">Rating</p>
-                  <p className="text-xl font-semibold text-slate-900">
-                    {isLoadingStats ? "..." : (stats?.rating || 0).toFixed(1)}
-                  </p>
+                  <p className="text-xl font-semibold text-slate-900">{isLoadingStats ? "..." : (stats?.rating || 0).toFixed(1)}</p>
                 </div>
               </div>
             </div>
@@ -288,23 +239,13 @@ export default function ProfilePage() {
               <div className="text-center mb-6">
                 <div className="relative w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden">
                   {userData?.profilePicture ? (
-                    <Image
-                      src={userData.profilePicture}
-                      alt="Profile"
-                      fill
-                      className="w-full h-full rounded-full object-cover border-4 border-slate-200 shadow-lg"
-                    />
+                    <Image src={userData.profilePicture} alt="Profile" fill className="w-full h-full rounded-full object-cover border-4 border-slate-200 shadow-lg" />
                   ) : (
                     <div className="w-full h-full rounded-full bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center border-4 border-slate-200">
                       <UserIcon className="h-16 w-16 text-slate-400" />
                     </div>
                   )}
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full p-0 shadow-lg"
-                    onClick={() => document.getElementById('photo-upload')?.click()}
-                  >
+                  <Button size="sm" variant="secondary" className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full p-0 shadow-lg" onClick={() => document.getElementById("photo-upload")?.click()}>
                     <Camera className="w-4 h-4" />
                   </Button>
                   <input
@@ -325,20 +266,15 @@ export default function ProfilePage() {
                 <p className="text-slate-600 text-sm mb-2">{userData?.email}</p>
 
                 <div className="flex items-center justify-center gap-2 mb-4">
-                  <Badge
-                    variant="secondary"
-                    className={getStatusColor(userData?.accountStatus || 'active')}
-                  >
-                    {userData?.accountStatus || 'Active'}
+                  <Badge variant="secondary" className={getStatusColor(userData?.accountStatus || "active")}>
+                    {userData?.accountStatus || "Active"}
                   </Badge>
                   <Badge variant="outline" className="text-xs">
-                    {userData?.role || 'Client'}
+                    {userData?.role || "Client"}
                   </Badge>
                 </div>
 
-                <div className="text-xs text-slate-500">
-                  Member since {getMemberSince()}
-                </div>
+                <div className="text-xs text-slate-500">Member since {getMemberSince()}</div>
               </div>
 
               <Separator className="my-4" />
@@ -346,22 +282,19 @@ export default function ProfilePage() {
               <div className="space-y-3">
                 <div className="flex items-center gap-3 text-sm">
                   <Phone className="w-4 h-4 text-slate-400" />
-                  <span className="text-slate-600">
-                    {userData?.phone || 'Not provided'}
-                  </span>
+                  <span className="text-slate-600">{userData?.phone || "Not provided"}</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm">
                   <MapPin className="w-4 h-4 text-slate-400" />
                   <span className="text-slate-600">
                     {userData?.location?.city && userData?.location?.province
                       ? `${userData.location.city}, ${userData.location.province}`
-                      : userData?.location?.city || userData?.location?.province || 'Location not set'
-                    }
+                      : userData?.location?.city || userData?.location?.province || "Location not set"}
                   </span>
                 </div>
                 <div className="flex items-center gap-3 text-sm">
                   <Globe className="w-4 h-4 text-slate-400" />
-                  <span className="text-slate-600">{userData?.preferredLanguage || 'English'}</span>
+                  <span className="text-slate-600">{userData?.preferredLanguage || "English"}</span>
                 </div>
               </div>
 
@@ -403,15 +336,7 @@ export default function ProfilePage() {
                   Personal Information
                 </CardTitle>
               </CardHeader>
-              <CardContent>
-                {userData && (
-                  <PersonalInfo
-                    user={userData}
-                    onUpdate={handleUpdateUser}
-                    isEditing={isEditing}
-                  />
-                )}
-              </CardContent>
+              <CardContent>{userData && <PersonalInfo user={userData} onUpdate={handleUpdateUser} isEditing={isEditing} />}</CardContent>
             </Card>
 
             {/* Account Overview */}
@@ -429,13 +354,13 @@ export default function ProfilePage() {
                     <div className="space-y-3">
                       <div className="flex justify-between py-2 border-b border-slate-100">
                         <span className="text-slate-600">Account Status</span>
-                        <Badge variant="secondary" className={getStatusColor(userData?.accountStatus || 'active')}>
-                          {userData?.accountStatus || 'Active'}
+                        <Badge variant="secondary" className={getStatusColor(userData?.accountStatus || "active")}>
+                          {userData?.accountStatus || "Active"}
                         </Badge>
                       </div>
                       <div className="flex justify-between py-2 border-b border-slate-100">
                         <span className="text-slate-600">User Role</span>
-                        <span className="font-medium">{userData?.role || 'Client'}</span>
+                        <span className="font-medium">{userData?.role || "Client"}</span>
                       </div>
                       <div className="flex justify-between py-2 border-b border-slate-100">
                         <span className="text-slate-600">Member Since</span>
@@ -443,9 +368,7 @@ export default function ProfilePage() {
                       </div>
                       <div className="flex justify-between py-2 border-b border-slate-100">
                         <span className="text-slate-600">Last Updated</span>
-                        <span className="font-medium">
-                          {userData?.updatedAt ? new Date(userData.updatedAt).toLocaleDateString() : 'Never'}
-                        </span>
+                        <span className="font-medium">{userData?.updatedAt ? new Date(userData.updatedAt).toLocaleDateString() : "Never"}</span>
                       </div>
                     </div>
                   </div>
@@ -455,21 +378,15 @@ export default function ProfilePage() {
                     <div className="space-y-3">
                       <div className="flex justify-between py-2 border-b border-slate-100">
                         <span className="text-slate-600">Email</span>
-                        <Badge variant={userData?.emailVerified ? "default" : "secondary"}>
-                          {userData?.emailVerified ? "Verified" : "Not Verified"}
-                        </Badge>
+                        <Badge variant={userData?.emailVerified ? "default" : "secondary"}>{userData?.emailVerified ? "Verified" : "Not Verified"}</Badge>
                       </div>
                       <div className="flex justify-between py-2 border-b border-slate-100">
                         <span className="text-slate-600">Phone</span>
-                        <Badge variant={userData?.phoneVerified ? "default" : "secondary"}>
-                          {userData?.phoneVerified ? "Verified" : "Not Verified"}
-                        </Badge>
+                        <Badge variant={userData?.phoneVerified ? "default" : "secondary"}>{userData?.phoneVerified ? "Verified" : "Not Verified"}</Badge>
                       </div>
                       <div className="flex justify-between py-2 border-b border-slate-100">
                         <span className="text-slate-600">Identity</span>
-                        <Badge variant={userData?.identityVerified ? "default" : "secondary"}>
-                          {userData?.identityVerified ? "Verified" : "Not Verified"}
-                        </Badge>
+                        <Badge variant={userData?.identityVerified ? "default" : "secondary"}>{userData?.identityVerified ? "Verified" : "Not Verified"}</Badge>
                       </div>
                     </div>
                   </div>

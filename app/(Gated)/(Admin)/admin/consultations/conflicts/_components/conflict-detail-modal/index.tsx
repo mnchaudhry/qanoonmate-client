@@ -1,69 +1,58 @@
-import { X, Save, AlertTriangle, Calendar, User, Phone, Search } from 'lucide-react'
-import { format } from 'date-fns'
-import { ConflictDetailModalProps } from '../types'
-import { useState } from 'react'
+import { format } from "date-fns";
+import { AlertTriangle, Calendar, Phone, Save, Search, User, X } from "lucide-react";
+import { useState } from "react";
+import type { ConflictDetailModalProps } from "../conflict.types";
 
-const ConflictDetailModal = ({
-  isOpen,
-  onClose,
-  conflict,
-  onCancelBooking,
-  onReschedule,
-  onContactParties,
-  onSaveNote
-}: ConflictDetailModalProps) => {
-  const [internalNote, setInternalNote] = useState('')
+const ConflictDetailModal = ({ isOpen, onClose, conflict, onCancelBooking, onReschedule, onContactParties, onSaveNote }: ConflictDetailModalProps) => {
+  const [internalNote, setInternalNote] = useState("");
 
-  if (!isOpen || !conflict) return null
+  if (!isOpen || !conflict) return null;
 
   const formatConflictDateTime = (dateString: string) => {
-    const date = new Date(dateString)
-    return {
-      date: format(date, 'dd MMMM, yyyy'),
-      time: format(date, 'h:mm aa') + ' - ' + format(new Date(date.getTime() + 30 * 60000), 'h:mm aa')
-    }
-  }
+    const date = new Date(dateString);
+    return { date: format(date, "dd MMMM, yyyy"), time: `${format(date, "h:mm aa")} - ${format(new Date(date.getTime() + 30 * 60000), "h:mm aa")}` };
+  };
 
   const getConflictTypeDisplay = (type: string) => {
     switch (type) {
-      case 'double_booking':
-        return 'Double Booking'
-      case 'lawyer_unavailable':
-        return 'Lawyer Not Available'
-      case 'overlapping_slot':
-        return 'Overlapping User Slot'
+      case "double_booking":
+        return "Double Booking";
+      case "lawyer_unavailable":
+        return "Lawyer Not Available";
+      case "overlapping_slot":
+        return "Overlapping User Slot";
       default:
-        return type
+        return type;
     }
-  }
+  };
 
   const getConflictDescription = (type: string) => {
     switch (type) {
-      case 'double_booking':
-        return "Lawyer's existing appointment: 2:00 PM - 2:30 PM with another user"
-      case 'lawyer_unavailable':
-        return "Lawyer marked this slot as unavailable or busy"
-      case 'overlapping_slot':
-        return "User already has another consultation booked at this time"
+      case "double_booking":
+        return "Lawyer's existing appointment: 2:00 PM - 2:30 PM with another user";
+      case "lawyer_unavailable":
+        return "Lawyer marked this slot as unavailable or busy";
+      case "overlapping_slot":
+        return "User already has another consultation booked at this time";
       default:
-        return conflict.description
+        return conflict.description;
     }
-  }
+  };
 
-  const { date, time } = formatConflictDateTime(conflict.conflictDateTime)
+  const { date, time } = formatConflictDateTime(conflict.conflictDateTime);
 
   const handleSaveNote = () => {
     if (internalNote.trim()) {
-      onSaveNote(conflict.id, internalNote.trim())
-      setInternalNote('')
+      onSaveNote(conflict.id, internalNote.trim());
+      setInternalNote("");
     }
-  }
+  };
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">
       <div className="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-        <div className="fixed inset-0 bg-background/80 backdrop-blur-sm transition-opacity" onClick={onClose} />
-        
+        <button className="border-none fixed inset-0 bg-background/80 backdrop-blur-sm transition-opacity" tabIndex={0} onClick={onClose} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") onClose(); }}  type="button"/>
+
         <div className="inline-block align-bottom bg-card rounded-lg border !border-border text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-3xl sm:w-full">
           {/* Header */}
           <div className="bg-card px-6 py-4 border-b !border-border">
@@ -72,10 +61,7 @@ const ConflictDetailModal = ({
                 <Search className="h-6 w-6 mr-3 text-primary" />
                 Conflict Detail Panel
               </h3>
-              <button
-                onClick={onClose}
-                className="text-muted-foreground hover:text-foreground p-2 rounded-full hover:bg-accent transition-colors"
-              >
+              <button onClick={onClose} className="text-muted-foreground hover:text-foreground p-2 rounded-full hover:bg-accent transition-colors" type="button">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -157,19 +143,19 @@ const ConflictDetailModal = ({
                   <button
                     onClick={() => onCancelBooking(conflict.id)}
                     className="px-4 py-2 text-sm bg-destructive text-destructive-foreground rounded-md hover:bg-destructive/90 focus:outline-none focus:ring-2 focus:ring-ring transition-colors"
-                  >
+                   type="button">
                     Cancel this booking
                   </button>
                   <button
                     onClick={() => onReschedule(conflict.id)}
                     className="px-4 py-2 text-sm bg-secondary text-secondary-foreground rounded-md hover:bg-secondary/90 focus:outline-none focus:ring-2 focus:ring-ring transition-colors"
-                  >
+                   type="button">
                     Reschedule
                   </button>
                   <button
                     onClick={() => onContactParties(conflict.id)}
                     className="px-4 py-2 text-sm bg-accent text-accent-foreground rounded-md hover:bg-accent/90 focus:outline-none focus:ring-2 focus:ring-ring transition-colors"
-                  >
+                   type="button">
                     Contact both parties
                   </button>
                 </div>
@@ -177,7 +163,7 @@ const ConflictDetailModal = ({
 
               {/* Internal Notes */}
               <div className="space-y-3">
-                <label className="block text-sm font-semibold text-foreground">Internal Notes:</label>
+                <label className="block text-sm font-semibold text-foreground" htmlFor="conflictdetailmo-1">Internal Notes:</label>
                 <div className="flex space-x-3">
                   <textarea
                     value={internalNote}
@@ -185,12 +171,12 @@ const ConflictDetailModal = ({
                     rows={3}
                     className="flex-1 border !border-border rounded-md px-3 py-2 bg-background text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-ring resize-none"
                     placeholder="Add internal notes about this conflict..."
-                  />
+                   id="conflictdetailmo-1"/>
                   <button
                     onClick={handleSaveNote}
                     disabled={!internalNote.trim()}
                     className="px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
-                  >
+                   type="button">
                     <Save className="h-4 w-4 mr-1" />
                     Save Note
                   </button>
@@ -201,7 +187,7 @@ const ConflictDetailModal = ({
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default ConflictDetailModal
+export default ConflictDetailModal;

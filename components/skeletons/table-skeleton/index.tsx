@@ -1,33 +1,27 @@
-import React from 'react'
-import { Skeleton } from '@/components/ui/skeleton'
+import { Skeleton } from "@/components/ui/skeleton";
+import { listKey } from "@/utils/list-key";
+
 
 interface TableSkeletonProps {
-  columns?: number
-  rows?: number
-  showHeader?: boolean
-  showPagination?: boolean
-  withAvatar?: boolean
-  withActions?: boolean
+  columns?: number;
+  rows?: number;
+  showHeader?: boolean;
+  showPagination?: boolean;
+  withAvatar?: boolean;
+  withActions?: boolean;
 }
 
-const TableSkeleton = ({
-  columns = 5,
-  rows = 10,
-  showHeader = true,
-  showPagination = true,
-  withAvatar = false,
-  withActions = true
-}: TableSkeletonProps) => {
-  const headerCols = Array.from({ length: columns })
-  const rowArray = Array.from({ length: rows })
+const TableSkeleton = ({ columns = 5, rows = 10, showHeader = true, showPagination = true, withAvatar = false, withActions = true }: TableSkeletonProps) => {
+  const headerCols = Array.from({ length: columns });
+  const rowArray = Array.from({ length: rows });
 
   return (
     <div className="bg-card border border-border rounded-lg overflow-hidden">
       {showHeader && (
         <div className="border-b border-border p-4">
           <div className={`grid grid-cols-${columns} gap-4`}>
-            {headerCols.map((_, i) => (
-              <div key={i} className="h-4">
+            {headerCols.map((item) => (
+              <div key={listKey(item)} className="h-4">
                 <Skeleton className="h-4 w-24" />
               </div>
             ))}
@@ -36,11 +30,11 @@ const TableSkeleton = ({
       )}
 
       <div className="divide-y divide-border">
-        {rowArray.map((_, rowIndex) => (
-          <div key={rowIndex} className="p-4">
+        {rowArray.map((item) => (
+          <div key={listKey(item)} className="p-4">
             <div className={`grid grid-cols-${columns} gap-4 items-center`}>
               {headerCols.map((__, colIndex) => (
-                <div key={colIndex} className="flex items-center gap-3">
+                <div key={listKey(__)} className="flex items-center gap-3">
                   {withAvatar && colIndex === 0 ? (
                     <>
                       <Skeleton className="h-8 w-8 rounded-full" />
@@ -75,9 +69,7 @@ const TableSkeleton = ({
         </div>
       )}
     </div>
-  )
-}
+  );
+};
 
-export default TableSkeleton
-
-
+export default TableSkeleton;

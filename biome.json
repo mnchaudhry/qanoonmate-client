@@ -100,15 +100,15 @@
     },
     {
       "path": "./biome-plugins/logic-in-hooks.grit",
-      "includes": ["components/**/*.tsx", "wrappers/**/*.tsx"]
+      "includes": ["components/**/*.tsx", "wrappers/**/*.tsx", "!components/ui/**"]
     },
     {
       "path": "./biome-plugins/types-in-types-files.grit",
-      "includes": ["app/**", "components/**", "hooks/**", "lib/**", "wrappers/**", "store/**", "utils/**", "context/**", "constants/**"]
+      "includes": ["app/**", "components/**", "hooks/**", "lib/**", "wrappers/**", "store/**", "utils/**", "context/**", "constants/**", "!**/*.types.ts", "!**/*.d.ts", "!components/ui/**"]
     },
     {
       "path": "./biome-plugins/constants-in-constants-files.grit",
-      "includes": ["components/**/*.tsx", "wrappers/**/*.tsx"]
+      "includes": ["components/**/*.tsx", "wrappers/**/*.tsx", "!components/ui/**"]
     }
   ]
 }

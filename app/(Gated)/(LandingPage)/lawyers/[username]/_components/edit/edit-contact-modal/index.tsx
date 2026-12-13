@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { EditModal } from "../edit-modal";
+import { useEffect, useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { EditModal } from "../edit-modal";
 import { useEditModal } from "../edit-modal-context";
 
 interface EditContactModalProps {
@@ -13,37 +13,16 @@ interface EditContactModalProps {
   onClose: () => void;
 }
 
-
 export function EditContactModal({ isOpen, onClose }: EditContactModalProps) {
-
-  /////////////////////////////////////////////////////// VARIABLES /////////////////////////////////////////////////////////
   const { lawyer } = useEditModal();
   const { updateSection } = useEditModal();
-  const consultationTypes = [
-    "Initial Consultation",
-    "Follow-up Consultation",
-    "Document Review",
-    "Legal Opinion",
-    "Court Appearance",
-    "Negotiation Session"
-  ];
+  const consultationTypes = ["Initial Consultation", "Follow-up Consultation", "Document Review", "Legal Opinion", "Court Appearance", "Negotiation Session"];
 
+  const durations = ["30 minutes", "1 hour", "1.5 hours", "2 hours", "Half day", "Full day"];
 
-  const durations = [
-    "30 minutes",
-    "1 hour",
-    "1.5 hours",
-    "2 hours",
-    "Half day",
-    "Full day"
-  ];
-
-  /////////////////////////////////////////////////////// STATES /////////////////////////////////////////////////////////
   const [formData, setFormData] = useState({ responseTime: "", hourlyRate: 0 });
-  const [newFee, setNewFee] = useState({ type: "", price: "", duration: "", });
+  const [newFee, setNewFee] = useState({ type: "", price: "", duration: "" });
 
-
-  /////////////////////////////////////////////////////// EFFECTS /////////////////////////////////////////////////////////
   useEffect(() => {
     if (lawyer) {
       setFormData({
@@ -53,35 +32,24 @@ export function EditContactModal({ isOpen, onClose }: EditContactModalProps) {
     }
   }, [lawyer]);
 
-  /////////////////////////////////////////////////////// FUNCTIONS /////////////////////////////////////////////////////////
   const handleResponseTimeChange = (value: string) => {
-    setFormData(prev => ({ ...prev, responseTime: value }));
+    setFormData((prev) => ({ ...prev, responseTime: value }));
   };
-
 
   const handleSave = async () => {
     if (!lawyer) return;
 
     try {
       // Use the consultation settings update
-      await updateSection('consultation', { hourlyRate: formData.hourlyRate, responseTime: formData.responseTime });
-
-      console.log("Successfully saved contact data:", formData);
+      await updateSection("consultation", { hourlyRate: formData.hourlyRate, responseTime: formData.responseTime });
     } catch (error) {
       console.error("Failed to save contact data:", error);
       throw error;
     }
   };
 
-  /////////////////////////////////////////////////////// RENDER /////////////////////////////////////////////////////////
   return (
-    <EditModal
-      isOpen={isOpen}
-      onClose={onClose}
-      title="Edit Contact & Consultation Settings"
-      onSave={handleSave}
-      maxWidth="4xl"
-    >
+    <EditModal isOpen={isOpen} onClose={onClose} title="Edit Contact & Consultation Settings" onSave={handleSave} maxWidth="4xl">
       <div className="space-y-6">
         {/* Response Time */}
         <Card>
@@ -116,7 +84,7 @@ export function EditContactModal({ isOpen, onClose }: EditContactModalProps) {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
               <div className="space-y-2">
                 <Label htmlFor="fee-type">Service Type</Label>
-                <Select value={newFee.type} onValueChange={(value) => setNewFee(prev => ({ ...prev, type: value }))}>
+                <Select value={newFee.type} onValueChange={(value) => setNewFee((prev) => ({ ...prev, type: value }))}>
                   <SelectTrigger>
                     <SelectValue placeholder="Select type" />
                   </SelectTrigger>
@@ -132,18 +100,12 @@ export function EditContactModal({ isOpen, onClose }: EditContactModalProps) {
 
               <div className="space-y-2">
                 <Label htmlFor="fee-price">Price (PKR)</Label>
-                <Input
-                  id="fee-price"
-                  type="number"
-                  value={newFee.price}
-                  onChange={(e) => setNewFee(prev => ({ ...prev, price: e.target.value }))}
-                  placeholder="5000"
-                />
+                <Input id="fee-price" type="number" value={newFee.price} onChange={(e) => setNewFee((prev) => ({ ...prev, price: e.target.value }))} placeholder="5000" />
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="fee-duration">Duration</Label>
-                <Select value={newFee.duration} onValueChange={(value) => setNewFee(prev => ({ ...prev, duration: value }))}>
+                <Select value={newFee.duration} onValueChange={(value) => setNewFee((prev) => ({ ...prev, duration: value }))}>
                   <SelectTrigger>
                     <SelectValue placeholder="Select duration" />
                   </SelectTrigger>
@@ -156,17 +118,11 @@ export function EditContactModal({ isOpen, onClose }: EditContactModalProps) {
                   </SelectContent>
                 </Select>
               </div>
-
             </div>
 
             <div className="space-y-2">
               <Label>Current Fees</Label>
-              <Input
-                value={formData.hourlyRate}
-                onChange={(e) => setFormData(prev => ({ ...prev, hourlyRate: Number(e.target.value) }))}
-                type="number"
-                placeholder="Hourly Rate in PKR"
-              />
+              <Input value={formData.hourlyRate} onChange={(e) => setFormData((prev) => ({ ...prev, hourlyRate: Number(e.target.value) }))} type="number" placeholder="Hourly Rate in PKR" />
             </div>
           </CardContent>
         </Card>

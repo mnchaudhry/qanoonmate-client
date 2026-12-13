@@ -1,7 +1,6 @@
-import { DateFormat, ExportStatus, FontSize, IdentityVerificationStatus, PaymentMethod, Timezone, UserTheme } from "@/lib/enums";
-import { APIResponse } from "./api";
+import type { DateFormat, ExportStatus, FontSize, IdentityVerificationStatus, PaymentMethod, Timezone, UserTheme } from "@/lib/enums";
+import type { APIResponse } from "./api.types";
 
-///////////////////////////////////////////////////// SCHEMA INTERFACES /////////////////////////////////////////////////
 export interface ILawyerSettings {
   _id: string;
   user: string;
@@ -15,10 +14,7 @@ export interface ILawyerSettings {
   updatedAt: string;
 }
 export interface IConsultationSettings {
-  availabilityRanges: {
-    day: string;
-    slots: { start: string; end: string; }[];
-  }[];
+  availabilityRanges: { day: string; slots: { start: string; end: string }[] }[];
 
   bufferMinutes: number;
 
@@ -106,74 +102,72 @@ export interface IDangerZone {
 }
 
 
-///////////////////////////////////////////////////// API TYPES /////////////////////////////////////////////////
-
 // createDefaultSettings
-export type CreateDefaultSettingsRequest = { lawyerId: string; }
+export type CreateDefaultSettingsRequest = { lawyerId: string };
 export type CreateDefaultSettingsResponse = APIResponse<ILawyerSettings | null>;
 
 // getSettings
-export type GetSettingsRequest = { lawyerId: string; }
+export type GetSettingsRequest = { lawyerId: string };
 export type GetSettingsResponse = APIResponse<ILawyerSettings | null>;
 
 // updateSettings
 export type UpdateSettingsRequest = {
-  lawyerId: string; updateData: {
+  lawyerId: string;
+  updateData: {
     preferences?: Partial<IPreferences>;
     consultation?: Partial<IConsultationSettings>;
     security?: Partial<ISecurity>;
     billing?: Partial<IBilling>;
     identityVerification?: Partial<IIdentityVerification>;
     dangerZone?: Partial<IDangerZone>;
-  }
-}
+  };
+};
 export type UpdateSettingsResponse = APIResponse<ILawyerSettings | null>;
 
 // getConsultationSettings
-export type GetConsultationSettingsRequest = { lawyerId: string; }
+export type GetConsultationSettingsRequest = { lawyerId: string };
 export type GetConsultationSettingsResponse = APIResponse<ILawyerSettings | null>;
 
-// updateConsultationSettings
-// Note: lawyerId is extracted from auth token in backend, not sent in request body
+// updateConsultationSettings Note: lawyerId is extracted from auth token in backend, not sent in request body
 export type UpdateConsultationSettingsRequest = Partial<IConsultationSettings>;
 export type UpdateConsultationSettingsResponse = APIResponse<ILawyerSettings>;
 
 // getIdentityVerification
-export type GetIdentityVerificationRequest = { lawyerId: string; }
+export type GetIdentityVerificationRequest = { lawyerId: string };
 export type GetIdentityVerificationResponse = APIResponse<ILawyerSettings | null>;
 
 // submitIdentityVerification
-export type SubmitIdentityVerificationRequest = { lawyerId: string; updateData: Record<string, any>; }
+export type SubmitIdentityVerificationRequest = { lawyerId: string; updateData: Record<string, any> };
 export type SubmitIdentityVerificationResponse = APIResponse<ILawyerSettings | null>;
 
 // getPreferences
-export type GetPreferencesRequest = { lawyerId?: string; }
+export type GetPreferencesRequest = { lawyerId?: string };
 export type GetPreferencesResponse = APIResponse<ILawyerSettings | null>;
 
 // updatePreferences
-export type UpdatePreferencesRequest = { lawyerId?: string; updateData: Partial<IPreferences>; }
+export type UpdatePreferencesRequest = { lawyerId?: string; updateData: Partial<IPreferences> };
 export type UpdatePreferencesResponse = APIResponse<ILawyerSettings>;
 
 // getSecurityPreferences
-export type GetSecurityPreferencesRequest = { lawyerId: string; }
+export type GetSecurityPreferencesRequest = { lawyerId: string };
 export type GetSecurityPreferencesResponse = APIResponse<ILawyerSettings | null>;
 
 // updateSecurityPreferences
-export type UpdateSecurityPreferencesRequest = { lawyerId: string; updateData: Partial<ISecurity>; }
+export type UpdateSecurityPreferencesRequest = { lawyerId: string; updateData: Partial<ISecurity> };
 export type UpdateSecurityPreferencesResponse = APIResponse<ILawyerSettings>;
 
 // deleteAccount
-export type DeleteAccountRequest = { lawyerId: string; }
+export type DeleteAccountRequest = { lawyerId: string };
 export type DeleteAccountResponse = APIResponse<ILawyerSettings | null>;
 
 // getBilling
-export type GetBillingRequest = { lawyerId: string; }
+export type GetBillingRequest = { lawyerId: string };
 export type GetBillingResponse = APIResponse<ILawyerSettings | null>;
 
 // updateBilling
-export type UpdateBillingRequest = { lawyerId: string; updateData: Partial<IBilling>; }
+export type UpdateBillingRequest = { lawyerId: string; updateData: Partial<IBilling> };
 export type UpdateBillingResponse = APIResponse<ILawyerSettings>;
 
 // deleteSettings
-export type DeleteSettingsRequest = { lawyerId: string; }
+export type DeleteSettingsRequest = { lawyerId: string };
 export type DeleteSettingsResponse = APIResponse<ILawyerSettings | null>;

@@ -1,13 +1,14 @@
 "use client";
 
-import React, { ReactNode } from "react";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { BadgeCheck, Calendar, Clock, DollarSign, Globe, MapPin, Star } from "lucide-react";
+import Link from "next/link";
+import type React from "react";
+import type { ReactNode } from "react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { MapPin, Star, Clock, Globe, DollarSign, Calendar, BadgeCheck } from "lucide-react";
-import Link from "next/link";
-import { ILawyer } from "@/store/types/lawyer.types";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import type { ILawyer } from "@/store/types/lawyer.types";
 
 interface LawyerGridProps {
   lawyers: ILawyer[];
@@ -20,9 +21,6 @@ interface LawyerGridProps {
 }
 
 export const LawyerGrid: React.FC<LawyerGridProps> = ({ lawyers, onSpecializationClick }) => {
-
-
-  /////////////////////////////////////////////////////// FUNCTIONS /////////////////////////////////////////////////////////
   const renderStars = (rating: number) => {
     const stars: ReactNode[] = [];
     const fullStars = Math.floor(rating);
@@ -45,27 +43,20 @@ export const LawyerGrid: React.FC<LawyerGridProps> = ({ lawyers, onSpecializatio
   };
 
   const getAvailabilityStatus = (lawyer: ILawyer) => {
-    const settings = typeof lawyer.settings === 'object' ? lawyer.settings : null;
+    const settings = typeof lawyer.settings === "object" ? lawyer.settings : null;
     if (!settings?.consultation.availabilityRanges) return "Not Available";
 
-    // const today = new Date().toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
-    // const todayAvailability = settings.consultation.availabilityRanges
-
-
-    // Check if available on any other day
+    // const today = new Date().toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase(); const todayAvailability = settings.consultation.availabilityRanges Check if available on any other day
     const hasAvailability = settings.consultation.availabilityRanges;
     return hasAvailability ? "Available" : "Not Available";
   };
 
-  /////////////////////////////////////////////////////// RENDER /////////////////////////////////////////////////////////
   if (!lawyers || lawyers.length === 0) {
     return (
       <div className="text-center py-12">
         <div className="text-muted-foreground text-6xl mb-4">⚖️</div>
         <h3 className="text-xl font-semibold mb-2">No lawyers found</h3>
-        <p className="text-muted-foreground">
-          Try adjusting your search criteria or filters to find more results.
-        </p>
+        <p className="text-muted-foreground">Try adjusting your search criteria or filters to find more results.</p>
       </div>
     );
   }
@@ -79,7 +70,8 @@ export const LawyerGrid: React.FC<LawyerGridProps> = ({ lawyers, onSpecializatio
               <Avatar className="h-12 w-12">
                 <AvatarImage src={lawyer.profilePicture} alt={`${lawyer.firstname} ${lawyer.lastname}`} />
                 <AvatarFallback>
-                  {lawyer.firstname.charAt(0)}{lawyer.lastname.charAt(0)}
+                  {lawyer.firstname.charAt(0)}
+                  {lawyer.lastname.charAt(0)}
                 </AvatarFallback>
               </Avatar>
               <div className="flex-1 min-w-0">
@@ -96,7 +88,9 @@ export const LawyerGrid: React.FC<LawyerGridProps> = ({ lawyers, onSpecializatio
                 </div>
                 <div className="flex items-center space-x-1 text-sm text-muted-foreground">
                   <MapPin className="h-3 w-3" />
-                  <span className="truncate">{lawyer.location?.city}, {lawyer.location?.province}</span>
+                  <span className="truncate">
+                    {lawyer.location?.city}, {lawyer.location?.province}
+                  </span>
                 </div>
               </div>
             </div>
@@ -105,12 +99,8 @@ export const LawyerGrid: React.FC<LawyerGridProps> = ({ lawyers, onSpecializatio
           <CardContent className="flex-1 space-y-4">
             {/* Rating */}
             <div className="flex items-center space-x-2">
-              <div className="flex">
-                {renderStars(lawyer.avgRating || 0)}
-              </div>
-              <span className="text-sm text-muted-foreground">
-                ({lawyer.avgRating?.toFixed(1) || 'N/A'})
-              </span>
+              <div className="flex">{renderStars(lawyer.avgRating || 0)}</div>
+              <span className="text-sm text-muted-foreground">({lawyer.avgRating?.toFixed(1) || "N/A"})</span>
             </div>
 
             {/* Specializations */}
@@ -119,10 +109,10 @@ export const LawyerGrid: React.FC<LawyerGridProps> = ({ lawyers, onSpecializatio
                 <Badge
                   key={spec}
                   variant="secondary"
-                  className={`text-xs ${onSpecializationClick ? 'cursor-pointer hover:underline hover:bg-secondary/80 transition-colors' : ''}`}
+                  className={`text-xs ${onSpecializationClick ? "cursor-pointer hover:underline hover:bg-secondary/80 transition-colors" : ""}`}
                   onClick={onSpecializationClick ? () => onSpecializationClick(spec) : undefined}
                 >
-                  {spec.replace(/_/g, ' ')}
+                  {spec.replace(/_/g, " ")}
                 </Badge>
               ))}
               {lawyer.specializations && lawyer.specializations.length > 2 && (
@@ -133,9 +123,7 @@ export const LawyerGrid: React.FC<LawyerGridProps> = ({ lawyers, onSpecializatio
             </div>
 
             {/* Bio */}
-            <p className="text-sm text-muted-foreground line-clamp-2">
-              {lawyer.bio || "No bio available"}
-            </p>
+            <p className="text-sm text-muted-foreground line-clamp-2">{lawyer.bio || "No bio available"}</p>
 
             {/* Details */}
             <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
@@ -153,26 +141,17 @@ export const LawyerGrid: React.FC<LawyerGridProps> = ({ lawyers, onSpecializatio
               </div>
               <div className="flex items-center space-x-1">
                 <Calendar className="h-3 w-3" />
-                <span className={`${getAvailabilityStatus(lawyer) === "Available"
-                  ? "text-green-600"
-                  : "text-muted-foreground"
-                  }`}>
-                  {getAvailabilityStatus(lawyer)}
-                </span>
+                <span className={`${getAvailabilityStatus(lawyer) === "Available" ? "text-green-600" : "text-muted-foreground"}`}>{getAvailabilityStatus(lawyer)}</span>
               </div>
             </div>
 
             {/* Actions */}
             <div className="flex space-x-2 pt-2">
               <Button asChild size="sm" className="flex-1">
-                <Link href={`/lawyers/${lawyer.username}`}>
-                  View Profile
-                </Link>
+                <Link href={`/lawyers/${lawyer.username}`}>View Profile</Link>
               </Button>
               <Button asChild variant="outline" size="sm" className="flex-1">
-                <Link href={`/lawyers/${lawyer.username}/book`}>
-                  Book Consultation
-                </Link>
+                <Link href={`/lawyers/${lawyer.username}/book`}>Book Consultation</Link>
               </Button>
             </div>
           </CardContent>

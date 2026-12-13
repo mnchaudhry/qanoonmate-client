@@ -1,4 +1,4 @@
-import { Calendar } from 'lucide-react'
+import { Calendar } from "lucide-react";
 
 const ConsultationsHeader = () => {
   return (
@@ -9,13 +9,11 @@ const ConsultationsHeader = () => {
             <Calendar className="h-8 w-8 mr-3 text-primary" />
             All Consultations
           </h1>
-          <p className="text-muted-foreground mt-1">
-            Monitor and manage all platform consultations
-          </p>
+          <p className="text-muted-foreground mt-1">Monitor and manage all platform consultations</p>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default ConsultationsHeader
+export default ConsultationsHeader;

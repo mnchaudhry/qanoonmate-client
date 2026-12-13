@@ -1,98 +1,82 @@
-import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import * as api from '@/store/api';
-import { LegalGuide } from '@/store/types/api';
+import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import * as api from "@/store/api";
+import type { LegalGuide } from "@/store/types/api.types";
+import type { GuideState } from "./guide-slice.types";
 
-interface GuideState {
-  guides: LegalGuide[];
-  guide: LegalGuide | null;
-  loading: boolean;
-  error: string | null;
-  totalCount: number;
-  currentPage: number;
-  totalPages: number;
-}
 
-const initialState: GuideState = {
-  guides: [],
-  guide: null,
-  loading: false,
-  error: null,
-  totalCount: 0,
-  currentPage: 1,
-  totalPages: 1,
-};
+
+
+const initialState: GuideState = { guides: [], guide: null, loading: false, error: null, totalCount: 0, currentPage: 1, totalPages: 1 };
 
 // Public thunks
-export const getGuides = createAsyncThunk('guide/getGuides', async (params: any, { rejectWithValue }) => {
+export const getGuides = createAsyncThunk("guide/getGuides", async (params: any, { rejectWithValue }) => {
   try {
     const { data } = await api.getGuides(params);
     return data;
   } catch (err: any) {
-    return rejectWithValue(err.response?.data?.message || 'Failed to fetch guides');
+    return rejectWithValue(err.response?.data?.message || "Failed to fetch guides");
   }
 });
 
-export const getGuideById = createAsyncThunk('guide/getGuideById', async (id: string, { rejectWithValue }) => {
+export const getGuideById = createAsyncThunk("guide/getGuideById", async (id: string, { rejectWithValue }) => {
   try {
     const { data } = await api.getGuideById(id);
     return data.data as LegalGuide;
   } catch (err: any) {
-    return rejectWithValue(err.response?.data?.message || 'Failed to fetch guide');
+    return rejectWithValue(err.response?.data?.message || "Failed to fetch guide");
   }
 });
 
 // Admin thunks
-export const getAdminGuides = createAsyncThunk('guide/getAdminGuides', async (params: any, { rejectWithValue }) => {
+export const getAdminGuides = createAsyncThunk("guide/getAdminGuides", async (params: any, { rejectWithValue }) => {
   try {
     const { data } = await api.getAdminGuides(params);
     return data;
   } catch (err: any) {
-    return rejectWithValue(err.response?.data?.message || 'Failed to xfetch admin guides');
+    return rejectWithValue(err.response?.data?.message || "Failed to xfetch admin guides");
   }
 });
 
-export const createAdminGuide = createAsyncThunk('guide/createAdminGuide', async (formData: any, { rejectWithValue }) => {
+export const createAdminGuide = createAsyncThunk("guide/createAdminGuide", async (formData: any, { rejectWithValue }) => {
   try {
     const { data } = await api.createGuide(formData);
     return data.data;
   } catch (err: any) {
-    return rejectWithValue(err.response?.data?.message || 'Failed to create guide');
+    return rejectWithValue(err.response?.data?.message || "Failed to create guide");
   }
 });
 
-export const updateAdminGuide = createAsyncThunk('guide/updateAdminGuide', async ({ id, formData }: { id: string; formData: any }, { rejectWithValue }) => {
+export const updateAdminGuide = createAsyncThunk("guide/updateAdminGuide", async ({ id, formData }: { id: string; formData: any }, { rejectWithValue }) => {
   try {
     const { data } = await api.updateGuide(id, formData);
     return data.data as LegalGuide;
   } catch (err: any) {
-    return rejectWithValue(err.response?.data?.message || 'Failed to update guide');
+    return rejectWithValue(err.response?.data?.message || "Failed to update guide");
   }
 });
 
-export const verifyAdminGuide = createAsyncThunk('guide/verifyAdminGuide', async ({ id, notes }: { id: string; notes?: string }, { rejectWithValue }) => {
+export const verifyAdminGuide = createAsyncThunk("guide/verifyAdminGuide", async ({ id, notes }: { id: string; notes?: string }, { rejectWithValue }) => {
   try {
     const { data } = await api.verifyGuide(id, notes);
     return data.data as LegalGuide;
   } catch (err: any) {
-    return rejectWithValue(err.response?.data?.message || 'Failed to verify guide');
+    return rejectWithValue(err.response?.data?.message || "Failed to verify guide");
   }
 });
 
-export const deleteAdminGuide = createAsyncThunk('guide/deleteAdminGuide', async (id: string, { rejectWithValue }) => {
+export const deleteAdminGuide = createAsyncThunk("guide/deleteAdminGuide", async (id: string, { rejectWithValue }) => {
   try {
     await api.deleteGuide(id);
     return id;
   } catch (err: any) {
-    return rejectWithValue(err.response?.data?.message || 'Failed to delete guide');
+    return rejectWithValue(err.response?.data?.message || "Failed to delete guide");
   }
 });
 
 const guideSlice = createSlice({
-  name: 'guide',
+  name: "guide",
   initialState,
-  reducers: {
-    resetGuideState: () => initialState,
-  },
+  reducers: { resetGuideState: () => initialState },
   extraReducers: (builder) => {
     builder
       // Public fetch
@@ -160,7 +144,7 @@ const guideSlice = createSlice({
       .addCase(updateAdminGuide.fulfilled, (state, action: PayloadAction<LegalGuide>) => {
         state.loading = false;
         if (!action.payload?._id) return;
-        state.guides = state.guides.map(g => g._id === action.payload._id ? action.payload : g);
+        state.guides = state.guides.map((g) => (g._id === action.payload._id ? action.payload : g));
         if (state.guide && state.guide._id === action.payload._id) state.guide = action.payload;
       })
       .addCase(updateAdminGuide.rejected, (state, action) => {
@@ -175,7 +159,7 @@ const guideSlice = createSlice({
       .addCase(verifyAdminGuide.fulfilled, (state, action: PayloadAction<LegalGuide>) => {
         state.loading = false;
         if (!action.payload) return;
-        state.guides = state.guides.map(g => g._id === action.payload._id ? action.payload : g);
+        state.guides = state.guides.map((g) => (g._id === action.payload._id ? action.payload : g));
         if (state.guide && state.guide._id === action.payload._id) state.guide = action.payload;
       })
       .addCase(verifyAdminGuide.rejected, (state, action) => {
@@ -199,4 +183,4 @@ const guideSlice = createSlice({
 });
 
 export const { resetGuideState } = guideSlice.actions;
-export default guideSlice.reducer; 
+export default guideSlice.reducer;

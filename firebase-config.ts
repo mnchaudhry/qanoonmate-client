@@ -1,6 +1,6 @@
 // analytics.ts
-import { initializeApp, getApps } from "firebase/app";
-import { getAnalytics, logEvent, isSupported, Analytics } from "firebase/analytics";
+import { type Analytics, getAnalytics, isSupported, logEvent } from "firebase/analytics";
+import { getApps, initializeApp } from "firebase/app";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBJVgc6T62-SCPzb4MhI-vLF9b4Nuhgy6o",
@@ -9,7 +9,7 @@ const firebaseConfig = {
   storageBucket: "qanoonmate-project.firebasestorage.app",
   messagingSenderId: "380906697875",
   appId: "1:380906697875:web:834d02f5cdc7dd5b570966",
-  measurementId: "G-FFX5P5E4Z7"
+  measurementId: "G-FFX5P5E4Z7",
 };
 
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApps()[0];

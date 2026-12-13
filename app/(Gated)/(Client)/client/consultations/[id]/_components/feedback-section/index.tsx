@@ -2,15 +2,13 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ConsultationStatus } from "@/lib/enums";
-import { IConsultation } from "@/store/types/consultation.types";
+import type { IConsultation } from "@/store/types/consultation.types";
 
 interface FeedbackSectionProps {
   consultation: IConsultation;
 }
 
 export default function FeedbackSection({ consultation }: FeedbackSectionProps) {
-
-  //////////////////////////////////////////////////// VARIABLES ////////////////////////////////////////////////////
 
   // Only show if the consultation is completed
   if (consultation.status !== ConsultationStatus.COMPLETED) {
@@ -27,8 +25,6 @@ export default function FeedbackSection({ consultation }: FeedbackSectionProps) 
       </CardHeader>
       <CardContent className="p-4">
         <p className="text-sm text-gray-500">Submitted on</p>
-
-
       </CardContent>
     </Card>
   );

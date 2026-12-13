@@ -1,17 +1,16 @@
-"use client"
+"use client";
 
-import DashboardHeader from './_components/dashboard-header'
-import OverviewStats from './_components/overview-stats'
-import ConsultationRequests from './_components/consultation-requests'
-import CalendarSchedule from './_components/calendar-schedule'
-import PendingActions from './_components/pending-actions'
-import ActivityLog from './_components/activity-log'
-import ClientFeedback from './_components/client-feedback'
-import QuickActions from './_components/quick-actions'
-import ProfileProgress from './_components/profile-progress'
+import ActivityLog from "./_components/activity-log";
+import CalendarSchedule from "./_components/calendar-schedule";
+import ClientFeedback from "./_components/client-feedback";
+import ConsultationRequests from "./_components/consultation-requests";
+import DashboardHeader from "./_components/dashboard-header";
+import OverviewStats from "./_components/overview-stats";
+import PendingActions from "./_components/pending-actions";
+import ProfileProgress from "./_components/profile-progress";
+import QuickActions from "./_components/quick-actions";
 
 export default function LawyerDashboard() {
-
   return (
     <div className="space-y-6 pb-4">
       {/* Header */}
@@ -48,5 +47,5 @@ export default function LawyerDashboard() {
       {/* Quick Actions */}
       <QuickActions />
     </div>
-  )
+  );
 }

@@ -1,14 +1,11 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Bell } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { Notification } from "./reminders-section.types";
 
-interface Notification {
-  id: string;
-  type: string;
-  message: string;
-  time?: string;
-}
+
+
 
 interface RemindersSectionProps {
   notifications: Notification[];
@@ -21,7 +18,7 @@ export default function RemindersSection({ notifications = [] }: RemindersSectio
     notifications = [
       { id: "1", type: "sms", message: "SMS Reminder scheduled 2 hours before meeting" },
       { id: "2", type: "email", message: "Email Confirmation sent on booking" },
-      { id: "3", type: "whatsapp", message: "WhatsApp link delivery 30 minutes before session" }
+      { id: "3", type: "whatsapp", message: "WhatsApp link delivery 30 minutes before session" },
     ];
   }
 
@@ -52,9 +49,7 @@ export default function RemindersSection({ notifications = [] }: RemindersSectio
             <li key={notification.id} className="flex items-start">
               <span className="mr-2">{getNotificationIcon(notification.type)}</span>
               <span className="text-gray-700">{notification.message}</span>
-              {notification.time && (
-                <span className="text-xs text-gray-500 ml-auto">{notification.time}</span>
-              )}
+              {notification.time && <span className="text-xs text-gray-500 ml-auto">{notification.time}</span>}
             </li>
           ))}
         </ul>

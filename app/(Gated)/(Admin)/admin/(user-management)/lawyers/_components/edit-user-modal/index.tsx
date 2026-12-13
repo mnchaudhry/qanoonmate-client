@@ -1,60 +1,62 @@
-'use client'
+"use client";
 
-import { useEffect, useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { RootState, AppDispatch } from '@/store/store'
-import { updateUser } from '@/store/reducers/user-slice'
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Label } from '@/components/ui/label'
-import { Input } from '@/components/ui/input'
-import { Button } from '@/components/ui/button'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { AccountStatus, ReleaseChannel, UserRole } from '@/lib/enums'
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { AccountStatus, ReleaseChannel, UserRole } from "@/lib/enums";
+import { updateUser } from "@/store/reducers/user-slice";
+import type { AppDispatch, RootState } from "@/store/store";
 
 interface EditUserModalProps {
-  open: boolean
-  onOpenChange: (v: boolean) => void
+  open: boolean;
+  onOpenChange: (v: boolean) => void;
 }
 
 export default function EditUserModal({ open, onOpenChange }: EditUserModalProps) {
+  const dispatch = useDispatch<AppDispatch>();
+  const currentUser = useSelector((s: RootState) => s.user.currentUser);
 
-  /////////////////////////////////////////////////////// VARIABLES /////////////////////////////////////////////////////////////////
-  const dispatch = useDispatch<AppDispatch>()
-  const currentUser = useSelector((s: RootState) => s.user.currentUser)
+  const [form, setForm] = useState({
+    firstname: "",
+    lastname: "",
+    email: "",
+    phone: "",
+    role: UserRole.CLIENT as UserRole,
+    accountStatus: AccountStatus.ACTIVE as AccountStatus,
+    releaseChannel: ReleaseChannel.PUBLIC as ReleaseChannel,
+  });
+  const [submitting, setSubmitting] = useState(false);
 
-  /////////////////////////////////////////////////////// STATES /////////////////////////////////////////////////////////////////
-  const [form, setForm] = useState({ firstname: '', lastname: '', email: '', phone: '', role: UserRole.CLIENT as UserRole, accountStatus: AccountStatus.ACTIVE as AccountStatus, releaseChannel: ReleaseChannel.PUBLIC as ReleaseChannel })
-  const [submitting, setSubmitting] = useState(false)
-
-  /////////////////////////////////////////////////////// EFFECTS /////////////////////////////////////////////////////////////////
   useEffect(() => {
     if (open && currentUser) {
       setForm({
-        firstname: currentUser.firstname || '',
-        lastname: currentUser.lastname || '',
-        email: currentUser.email || '',
-        phone: currentUser.phone || '',
+        firstname: currentUser.firstname || "",
+        lastname: currentUser.lastname || "",
+        email: currentUser.email || "",
+        phone: currentUser.phone || "",
         role: currentUser.role || UserRole.CLIENT,
         accountStatus: currentUser.accountStatus || AccountStatus.ACTIVE,
         releaseChannel: (currentUser as any).releaseChannel || ReleaseChannel.PUBLIC,
-      })
+      });
     }
-  }, [open, currentUser])
+  }, [open, currentUser]);
 
-  /////////////////////////////////////////////////////// FUNCTIONS /////////////////////////////////////////////////////////////////
   const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!currentUser?._id) return
-    setSubmitting(true)
+    e.preventDefault();
+    if (!currentUser?._id) return;
+    setSubmitting(true);
     try {
-      await dispatch(updateUser({ id: currentUser._id, update: { ...form } })).unwrap()
-      onOpenChange(false)
+      await dispatch(updateUser({ id: currentUser._id, update: { ...form } })).unwrap();
+      onOpenChange(false);
     } finally {
-      setSubmitting(false)
+      setSubmitting(false);
     }
-  }
+  };
 
-  /////////////////////////////////////////////////////// RENDER /////////////////////////////////////////////////////////////////
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="bg-surface border border-border max-w-lg">
@@ -127,13 +129,15 @@ export default function EditUserModal({ open, onOpenChange }: EditUserModalProps
             </Select>
           </div>
           <div className="flex justify-end gap-2 pt-2">
-            <Button type="button" variant="outline" className="border-border" onClick={() => onOpenChange(false)} disabled={submitting}>Cancel</Button>
-            <Button type="submit" className="bg-primary" disabled={submitting}>Save</Button>
+            <Button type="button" variant="outline" className="border-border" onClick={() => onOpenChange(false)} disabled={submitting}>
+              Cancel
+            </Button>
+            <Button type="submit" className="bg-primary" disabled={submitting}>
+              Save
+            </Button>
           </div>
         </form>
       </DialogContent>
     </Dialog>
-  )
+  );
 }
-
-

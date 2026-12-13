@@ -1,4 +1,5 @@
 ---
+
 description: Clear public-page design. Keep current color tokens.
 alwaysApply: true
 ---

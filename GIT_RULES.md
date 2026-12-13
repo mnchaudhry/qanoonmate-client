@@ -84,11 +84,11 @@ fix/auth-localhost-origin
 hotfix/webhook-signature-check
 ```
 
-| Prefix | Branch from | Pull request into |
-| --- | --- | --- |
-| `feat/` | `dev` | `dev` |
-| `fix/` | `dev` | `dev` |
-| `hotfix/` | `main` | `main` and `dev` |
+| Prefix    | Branch from | Pull request into |
+| --------- | ----------- | ----------------- |
+| `feat/`   | `dev`       | `dev`             |
+| `fix/`    | `dev`       | `dev`             |
+| `hotfix/` | `main`      | `main` and `dev`  |
 
 ## Commit messages
 
@@ -104,11 +104,11 @@ Update auth flow to trust localhost in development
 Fix billing webhook signature verification
 ```
 
-| Branch prefix | Subject starts with |
-| --- | --- |
-| `feat/` | A verb such as Add, Update, Remove. Do not write `feat:` |
-| `fix/` | Fix |
-| `hotfix/` | Hotfix |
+| Branch prefix | Subject starts with                                      |
+| ------------- | -------------------------------------------------------- |
+| `feat/`       | A verb such as Add, Update, Remove. Do not write `feat:` |
+| `fix/`        | Fix                                                      |
+| `hotfix/`     | Hotfix                                                   |
 
 ## Pull requests
 

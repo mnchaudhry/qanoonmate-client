@@ -1,9 +1,9 @@
 "use client";
 
-import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Wallet } from 'lucide-react';
+import { Wallet } from "lucide-react";
+import type React from "react";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface BalanceCardProps {
   balance: number;
@@ -22,12 +22,8 @@ export const BalanceCard: React.FC<BalanceCardProps> = ({ balance, formatAmount 
       <CardContent>
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-4xl font-bold text-primary mb-1">
-              {formatAmount(balance)} QC
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Qanoon Credits available
-            </p>
+            <div className="text-4xl font-bold text-primary mb-1">{formatAmount(balance)} QC</div>
+            <p className="text-sm text-muted-foreground">Qanoon Credits available</p>
           </div>
           <Badge variant={balance > 10 ? "default" : "secondary"} className="text-sm">
             {balance > 10 ? "Active" : "Low Balance"}

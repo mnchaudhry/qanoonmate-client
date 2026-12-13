@@ -1,63 +1,62 @@
-"use client"
+"use client";
 
-import React, { useEffect, useState, useMemo, useCallback } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { RootState, AppDispatch } from '@/store/store';
-import { getGuides } from '@/store/reducers/guide-slice';
-import { useDebounce } from '@/hooks/use-debounce';
-import LandingPageHeader from '../../_components/landing-page-header';
-import GuideSidebar from './_components/guide-sidebar';
-import GuidesList from './_components/guides-list';
-import ViewToggle from '@/components/view-toggle';
-import { Pagination } from '@/components/ui/pagination';
-import { Skeleton } from '@/components/ui/skeleton';
-import EmptyState from '@/components/ui/empty-state';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Filter } from 'lucide-react'
-import { useAnalytics } from '@/hooks/use-analytics'
+import { Filter } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import EmptyState from "@/components/ui/empty-state";
+import { Input } from "@/components/ui/input";
+import { Pagination } from "@/components/ui/pagination";
+import { Skeleton } from "@/components/ui/skeleton";
+import ViewToggle from "@/components/view-toggle";
+import { useAnalytics } from "@/hooks/use-analytics";
+import { useDebounce } from "@/hooks/use-debounce";
+import { getGuides } from "@/store/reducers/guide-slice";
+import type { AppDispatch, RootState } from "@/store/store";
+import LandingPageHeader from "../../_components/landing-page-header";
+import GuideSidebar from "./_components/guide-sidebar";
+import GuidesList from "./_components/guides-list";
 
 const PAGE_SIZE = 42;
 
 const LegalGuides = () => {
-
-  //////////////////////////////////////////////////////// VARIABLES //////////////////////////////////////////////////////////
   const dispatch = useDispatch<AppDispatch>();
   const router = useRouter();
   const searchParams = useSearchParams();
   const { guides, loading, currentPage: page, totalPages, totalCount: total } = useSelector((state: RootState) => state.guide);
   const { trackKBSearch } = useAnalytics();
 
-  const urlSearch = searchParams.get('search') || '';
-  const urlCategory = searchParams.get('category') || 'all';
-  const urlSort = searchParams.get('sort') || 'latest';
-  const urlPage = parseInt(searchParams.get('page') || '1');
-  const urlView = searchParams.get('view') || 'list';
+  const urlSearch = searchParams.get("search") || "";
+  const urlCategory = searchParams.get("category") || "all";
+  const urlSort = searchParams.get("sort") || "latest";
+  const urlPage = parseInt(searchParams.get("page") || "1", 10);
+  const urlView = searchParams.get("view") || "list";
 
-  //////////////////////////////////////////////////////// STATES /////////////////////////////////////////////////////////////
   const [search, setSearch] = useState(urlSearch);
   const [category, setCategory] = useState(urlCategory);
   const [sort, setSort] = useState(urlSort);
   const [currentPage, setCurrentPage] = useState(urlPage);
-  const [view, setView] = useState<'list' | 'grid'>(urlView as 'list' | 'grid');
+  const [view, setView] = useState<"list" | "grid">(urlView as "list" | "grid");
 
   const debouncedSearch = useDebounce(search, 500);
-  const hasActiveFilters = Boolean(debouncedSearch) || category !== 'all' || sort !== 'latest';
+  const hasActiveFilters = Boolean(debouncedSearch) || category !== "all" || sort !== "latest";
   const isSearching = useMemo(() => search !== debouncedSearch, [search, debouncedSearch]);
 
-  //////////////////////////////////////////////////////// USE EFFECTS //////////////////////////////////////////////////////////
-  const updateURL = useCallback((newSearch: string, newCategory: string, newSort: string, newPage: number, newView: 'list' | 'grid') => {
-    const params = new URLSearchParams();
-    if (newSearch) params.set('search', newSearch);
-    if (newCategory !== 'all') params.set('category', newCategory);
-    if (newSort !== 'latest') params.set('sort', newSort);
-    if (newPage > 1) params.set('page', newPage.toString());
-    if (newView !== 'list') params.set('view', newView);
-    const newURL = params.toString() ? `?${params.toString()}` : '';
-    router.push(`/knowledgebase/guides${newURL}`);
-  }, [router]);
+  const updateURL = useCallback(
+    (newSearch: string, newCategory: string, newSort: string, newPage: number, newView: "list" | "grid") => {
+      const params = new URLSearchParams();
+      if (newSearch) params.set("search", newSearch);
+      if (newCategory !== "all") params.set("category", newCategory);
+      if (newSort !== "latest") params.set("sort", newSort);
+      if (newPage > 1) params.set("page", newPage.toString());
+      if (newView !== "list") params.set("view", newView);
+      const newURL = params.toString() ? `?${params.toString()}` : "";
+      router.push(`/knowledgebase/guides${newURL}`);
+    },
+    [router],
+  );
   // Update URL when debounced values change
   useEffect(() => {
     updateURL(debouncedSearch, category, sort, currentPage, view);
@@ -65,21 +64,19 @@ const LegalGuides = () => {
 
   // Fetch data when filters change
   useEffect(() => {
-    dispatch(getGuides({
-      search: debouncedSearch || undefined,
-      category: category !== 'all' ? category : undefined,
-      jurisdiction: undefined,  // add later if required
-      sort,
-      page: currentPage,
-      limit: PAGE_SIZE,
-    }));
+    dispatch(
+      getGuides({
+        search: debouncedSearch || undefined,
+        category: category !== "all" ? category : undefined,
+        jurisdiction: undefined, // add later if required
+        sort,
+        page: currentPage,
+        limit: PAGE_SIZE,
+      }),
+    );
 
-    if (debouncedSearch || category !== 'all') {
-      trackKBSearch({
-        section: 'guides',
-        query: debouncedSearch,
-        filters: { category, sort }
-      });
+    if (debouncedSearch || category !== "all") {
+      trackKBSearch({ section: "guides", query: debouncedSearch, filters: { category, sort } });
     }
   }, [debouncedSearch, category, sort, currentPage, dispatch, trackKBSearch]);
 
@@ -89,10 +86,9 @@ const LegalGuides = () => {
     setCategory(urlCategory);
     setSort(urlSort);
     setCurrentPage(urlPage);
-    setView(urlView as 'list' | 'grid');
+    setView(urlView as "list" | "grid");
   }, [urlSearch, urlCategory, urlSort, urlPage, urlView]);
 
-  //////////////////////////////////////////////////////// FUNCTIONS /////////////////////////////////////////////////////////////
   const handleSearch = (value: string) => {
     setSearch(value);
     setCurrentPage(1);
@@ -109,9 +105,9 @@ const LegalGuides = () => {
     setCurrentPage(newPage);
   };
   const handleClearFilters = () => {
-    setSearch('');
-    setCategory('all');
-    setSort('latest');
+    setSearch("");
+    setCategory("all");
+    setSort("latest");
     setCurrentPage(1);
   };
 
@@ -123,29 +119,19 @@ const LegalGuides = () => {
     setSearch(tag);
     setCurrentPage(1);
   };
-  const handleViewChange = (newView: 'list' | 'grid') => {
+  const handleViewChange = (newView: "list" | "grid") => {
     setView(newView);
   };
 
-  //////////////////////////////////////////////////////// RENDER /////////////////////////////////////////////////////////////
   return (
     <section className="relative bg-background antialiased min-h-screen !pt-0 pb-20">
-      <LandingPageHeader
-        title="Legal Guides"
-        description="Explore our comprehensive legal guides to navigate the complexities of the legal system and understand your rights."
-      />
+      <LandingPageHeader title="Legal Guides" description="Explore our comprehensive legal guides to navigate the complexities of the legal system and understand your rights." />
       <div className="container mx-auto px-6 py-8">
         {/* Mobile Filters: search + dropdown */}
         <div className="md:hidden mb-6">
           <div className="flex items-center gap-2">
             <div className="flex-1">
-              <Input
-                type="text"
-                placeholder="Search Guides..."
-                value={search}
-                onChange={(e) => handleSearch(e.target.value)}
-                className="h-10"
-              />
+              <Input type="text" placeholder="Search Guides..." value={search} onChange={(e) => handleSearch(e.target.value)} className="h-10" />
             </div>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -191,15 +177,12 @@ const LegalGuides = () => {
             {guides.length > 0 && (
               <div className="flex justify-between items-center mb-6">
                 <div className="text-sm text-muted-foreground">
-                  {process.env.NODE_ENV == 'development' &&
+                  {process.env.NODE_ENV === "development" && (
                     <>
                       Showing {guides.length} of {total} guides
-                      {isSearching && (
-                        <span className="ml-2 text-xs text-muted-foreground">
-                          • Updating...
-                        </span>
-                      )}
-                    </>}
+                      {isSearching && <span className="ml-2 text-xs text-muted-foreground">• Updating...</span>}
+                    </>
+                  )}
                 </div>
                 <div className="hidden md:flex">
                   <ViewToggle view={view} onViewChange={handleViewChange} />
@@ -210,8 +193,8 @@ const LegalGuides = () => {
             {/* Loading */}
             {loading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {Array.from({ length: 15 }).map((_, i) => (
-                  <Skeleton key={i} className="h-32 w-full rounded-xl" />
+                {Array.from({ length: 15 }, (_, item) => item).map((item) => (
+                  <Skeleton key={item} className="h-32 w-full rounded-xl" />
                 ))}
               </div>
             ) : guides.length === 0 ? (
@@ -220,7 +203,7 @@ const LegalGuides = () => {
                   searchQuery={debouncedSearch || undefined}
                   hasFilters={hasActiveFilters}
                   onClearFilters={handleClearFilters}
-                  category={category !== 'all' ? category : undefined}
+                  category={category !== "all" ? category : undefined}
                   type="guides"
                 />
               </div>
@@ -234,15 +217,11 @@ const LegalGuides = () => {
                   onClearFilters={handleClearFilters}
                   onCategoryClick={handleCategoryClick}
                   onTagClick={handleTagClick}
-                  view={(typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches) ? 'grid' : view}
+                  view={typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? "grid" : view}
                 />
                 {!loading && totalPages > 1 && (
                   <div className="mt-8">
-                    <Pagination
-                      currentPage={page}
-                      onPageChange={handlePageChange}
-                      totalPages={totalPages}
-                    />
+                    <Pagination currentPage={page} onPageChange={handlePageChange} totalPages={totalPages} />
                   </div>
                 )}
               </>

@@ -1,18 +1,18 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { Bell, Settings2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch, RootState } from "@/store/store";
-import { getLawyerSettings, updatePreferences } from "@/store/reducers/lawyer-settings-slice";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Settings2, Bell } from "lucide-react";
-import { LawyerProfile, ProfileCompletionData } from "@/lib/types/profile.types";
+import { Switch } from "@/components/ui/switch";
+import { DateFormat, FontSize, Timezone, UserTheme } from "@/lib/enums";
+import type { LawyerProfile, ProfileCompletionData } from "@/lib/types/profile.types";
+import { getLawyerSettings, updatePreferences } from "@/store/reducers/lawyer-settings-slice";
+import type { AppDispatch, RootState } from "@/store/store";
 import { SubsectionHeader } from "../subsection-header";
-import { Timezone, DateFormat, UserTheme, FontSize } from "@/lib/enums";
 
 interface PreferencesSectionProps {
   profile: LawyerProfile;
@@ -20,16 +20,13 @@ interface PreferencesSectionProps {
   onUpdate: (updatedProfile: Partial<LawyerProfile>) => void;
 }
 
-export function PreferencesSection({ }: PreferencesSectionProps) {
-
-  /////////////////////////////////////////////////////// VARIABLES //////////////////////////////////////////////////////////////
+export function PreferencesSection(_props: PreferencesSectionProps) {
   const dispatch = useDispatch<AppDispatch>();
   const { selectedSettings } = useSelector((state: RootState) => state.lawyerSettings);
   const isInitialized = useRef(false);
 
-  /////////////////////////////////////////////////////// STATES //////////////////////////////////////////////////////////////
   const [form, setForm] = useState({
-    notification: { email: true, sms: false, push: true, newsletter: false, },
+    notification: { email: true, sms: false, push: true, newsletter: false },
     timezone: Timezone.UTC,
     dateFormat: DateFormat.DD_MM_YYYY,
     theme: UserTheme.LIGHT,
@@ -38,7 +35,6 @@ export function PreferencesSection({ }: PreferencesSectionProps) {
   });
   const [loading, setLoading] = useState(false);
 
-  /////////////////////////////////////////////////////// EFFECTS //////////////////////////////////////////////////////////////
   useEffect(() => {
     if (!selectedSettings) {
       dispatch(getLawyerSettings());
@@ -49,12 +45,7 @@ export function PreferencesSection({ }: PreferencesSectionProps) {
     if (selectedSettings?.preferences && !isInitialized.current) {
       const prefs = selectedSettings.preferences;
       setForm({
-        notification: {
-          email: prefs.notification?.email ?? true,
-          sms: prefs.notification?.sms ?? false,
-          push: prefs.notification?.push ?? true,
-          newsletter: prefs.notification?.newsletter ?? false
-        },
+        notification: { email: prefs.notification?.email ?? true, sms: prefs.notification?.sms ?? false, push: prefs.notification?.push ?? true, newsletter: prefs.notification?.newsletter ?? false },
         timezone: prefs.timezone || Timezone.UTC,
         dateFormat: prefs.dateFormat || DateFormat.DD_MM_YYYY,
         theme: prefs.theme || UserTheme.LIGHT,
@@ -65,16 +56,12 @@ export function PreferencesSection({ }: PreferencesSectionProps) {
     }
   }, [selectedSettings]);
 
-  /////////////////////////////////////////////////////// FUNCTIONS //////////////////////////////////////////////////////////////
   const setField = (field: string, value: any) => {
-    setForm(prev => ({ ...prev, [field]: value }));
+    setForm((prev) => ({ ...prev, [field]: value }));
   };
 
   const setNotificationField = (field: keyof typeof form.notification, value: boolean) => {
-    setForm(prev => ({
-      ...prev,
-      notification: { ...prev.notification, [field]: value }
-    }));
+    setForm((prev) => ({ ...prev, notification: { ...prev.notification, [field]: value } }));
   };
 
   const handleSave = async () => {
@@ -82,13 +69,12 @@ export function PreferencesSection({ }: PreferencesSectionProps) {
     try {
       await dispatch(updatePreferences({ updateData: form })).unwrap();
     } catch (error) {
-      console.error('Error saving preferences:', error);
+      console.error("Error saving preferences:", error);
     } finally {
       setLoading(false);
     }
   };
 
-  /////////////////////////////////////////////////////// RENDER //////////////////////////////////////////////////////////////
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
@@ -105,10 +91,7 @@ export function PreferencesSection({ }: PreferencesSectionProps) {
         {/* Notification Preferences */}
         <Card>
           <CardHeader className="pb-4">
-            <SubsectionHeader
-              title="Notification Preferences"
-              description="Configure how you receive notifications"
-            />
+            <SubsectionHeader title="Notification Preferences" description="Configure how you receive notifications" />
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
@@ -119,10 +102,7 @@ export function PreferencesSection({ }: PreferencesSectionProps) {
                   <p className="text-xs text-muted-foreground">Receive updates via email</p>
                 </div>
               </div>
-              <Switch
-                checked={form.notification.email}
-                onCheckedChange={(checked) => setNotificationField('email', checked)}
-              />
+              <Switch checked={form.notification.email} onCheckedChange={(checked) => setNotificationField("email", checked)} />
             </div>
 
             <div className="flex items-center justify-between">
@@ -133,10 +113,7 @@ export function PreferencesSection({ }: PreferencesSectionProps) {
                   <p className="text-xs text-muted-foreground">Receive alerts via text message</p>
                 </div>
               </div>
-              <Switch
-                checked={form.notification.sms}
-                onCheckedChange={(checked) => setNotificationField('sms', checked)}
-              />
+              <Switch checked={form.notification.sms} onCheckedChange={(checked) => setNotificationField("sms", checked)} />
             </div>
 
             <div className="flex items-center justify-between">
@@ -147,10 +124,7 @@ export function PreferencesSection({ }: PreferencesSectionProps) {
                   <p className="text-xs text-muted-foreground">Get browser and mobile push notifications</p>
                 </div>
               </div>
-              <Switch
-                checked={form.notification.push}
-                onCheckedChange={(checked) => setNotificationField('push', checked)}
-              />
+              <Switch checked={form.notification.push} onCheckedChange={(checked) => setNotificationField("push", checked)} />
             </div>
 
             <div className="flex items-center justify-between">
@@ -161,10 +135,7 @@ export function PreferencesSection({ }: PreferencesSectionProps) {
                   <p className="text-xs text-muted-foreground">Subscribe to newsletter and updates</p>
                 </div>
               </div>
-              <Switch
-                checked={form.notification.newsletter}
-                onCheckedChange={(checked) => setNotificationField('newsletter', checked)}
-              />
+              <Switch checked={form.notification.newsletter} onCheckedChange={(checked) => setNotificationField("newsletter", checked)} />
             </div>
           </CardContent>
         </Card>
@@ -172,15 +143,12 @@ export function PreferencesSection({ }: PreferencesSectionProps) {
         {/* Regional & Display Settings */}
         <Card>
           <CardHeader className="pb-4">
-            <SubsectionHeader
-              title="Regional Settings"
-              description="Configure timezone and date format preferences"
-            />
+            <SubsectionHeader title="Regional Settings" description="Configure timezone and date format preferences" />
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label>Timezone</Label>
-              <Select value={form.timezone} onValueChange={(value) => setField('timezone', value as Timezone)}>
+              <Select value={form.timezone} onValueChange={(value) => setField("timezone", value as Timezone)}>
                 <SelectTrigger>
                   <SelectValue placeholder="Select timezone" />
                 </SelectTrigger>
@@ -197,7 +165,7 @@ export function PreferencesSection({ }: PreferencesSectionProps) {
 
             <div className="space-y-2">
               <Label>Date Format</Label>
-              <Select value={form.dateFormat} onValueChange={(value) => setField('dateFormat', value as DateFormat)}>
+              <Select value={form.dateFormat} onValueChange={(value) => setField("dateFormat", value as DateFormat)}>
                 <SelectTrigger>
                   <SelectValue placeholder="Select date format" />
                 </SelectTrigger>
@@ -217,15 +185,12 @@ export function PreferencesSection({ }: PreferencesSectionProps) {
         {/* Appearance Settings */}
         <Card>
           <CardHeader className="pb-4">
-            <SubsectionHeader
-              title="Appearance"
-              description="Customize the look and feel of your interface"
-            />
+            <SubsectionHeader title="Appearance" description="Customize the look and feel of your interface" />
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label>Theme</Label>
-              <Select value={form.theme} onValueChange={(value) => setField('theme', value as UserTheme)}>
+              <Select value={form.theme} onValueChange={(value) => setField("theme", value as UserTheme)}>
                 <SelectTrigger>
                   <SelectValue placeholder="Select theme" />
                 </SelectTrigger>
@@ -242,7 +207,7 @@ export function PreferencesSection({ }: PreferencesSectionProps) {
 
             <div className="space-y-2">
               <Label>Font Size</Label>
-              <Select value={form.fontSize} onValueChange={(value) => setField('fontSize', value as FontSize)}>
+              <Select value={form.fontSize} onValueChange={(value) => setField("fontSize", value as FontSize)}>
                 <SelectTrigger>
                   <SelectValue placeholder="Select font size" />
                 </SelectTrigger>
@@ -262,23 +227,15 @@ export function PreferencesSection({ }: PreferencesSectionProps) {
                 <Label className="text-sm font-medium">High Contrast</Label>
                 <p className="text-xs text-muted-foreground">Increase contrast for better visibility</p>
               </div>
-              <Switch
-                checked={form.highContrast}
-                onCheckedChange={(checked) => setField('highContrast', checked)}
-              />
+              <Switch checked={form.highContrast} onCheckedChange={(checked) => setField("highContrast", checked)} />
             </div>
           </CardContent>
         </Card>
 
         {/* Save Button */}
         <div className="flex justify-end pt-2">
-          <Button
-            onClick={handleSave}
-            disabled={loading}
-            size="lg"
-            className="bg-primary hover:bg-primary/90"
-          >
-            {loading ? 'Saving...' : 'Save Preferences'}
+          <Button onClick={handleSave} disabled={loading} size="lg" className="bg-primary hover:bg-primary/90">
+            {loading ? "Saving..." : "Save Preferences"}
           </Button>
         </div>
       </div>

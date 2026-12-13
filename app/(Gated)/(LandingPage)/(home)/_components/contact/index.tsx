@@ -1,43 +1,34 @@
 "use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Checkbox } from '@/components/ui/checkbox';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp, FaClock, FaExternalLinkAlt } from 'react-icons/fa';
-import SectionHeading from '../section-heading';
-import { useAnalytics } from '@/hooks/use-analytics';
+import Link from "next/link";
+import { useState } from "react";
+import { FaClock, FaEnvelope, FaExternalLinkAlt, FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { useAnalytics } from "@/hooks/use-analytics";
+import SectionHeading from "../section-heading";
 
 const Contact: React.FC = () => {
-  const [reason, setReason] = useState('general');
-  const [message, setMessage] = useState('');
+  const [reason, setReason] = useState("general");
+  const [message, setMessage] = useState("");
   const { trackContactFormSubmit, trackCTA } = useAnalytics();
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    trackContactFormSubmit({
-      inquiryType: reason,
-      subject: message.slice(0, 50),
-    });
+    trackContactFormSubmit({ inquiryType: reason, subject: message.slice(0, 50) });
   };
   return (
     <section id="Contact" className="bg-surface relative overflow-hidden py-24">
-
       <div aria-hidden className="pointer-events-none absolute -top-40 -left-20 h-80 w-80 rounded-full bg-primary/20 blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute -bottom-40 -right-20 h-80 w-80 rounded-full bg-primary/10 blur-3xl" />
 
       <div className="container px-4 mx-auto max-w-7xl md:px-6 flex flex-col gap-12">
-
-        <SectionHeading
-          title="Get in Touch"
-          topTitle="We're here to assist you anytime."
-          description=""
-        />
+        <SectionHeading title="Get in Touch" topTitle="We're here to assist you anytime." description="" />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Left: Sleek Contact Form */}
@@ -45,21 +36,29 @@ const Contact: React.FC = () => {
             <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label htmlFor="name" className="text-sm font-semibold text-neutral-foreground">Name</Label>
+                  <Label htmlFor="name" className="text-sm font-semibold text-neutral-foreground">
+                    Name
+                  </Label>
                   <Input id="name" placeholder="Your full name" className="w-full !border-border" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-sm font-semibold text-neutral-foreground">Email address</Label>
+                  <Label htmlFor="email" className="text-sm font-semibold text-neutral-foreground">
+                    Email address
+                  </Label>
                   <Input id="email" type="email" placeholder="yourname@example.com" className="w-full !border-border" />
                 </div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label htmlFor="phone" className="text-sm font-semibold text-neutral-foreground">Phone number</Label>
+                  <Label htmlFor="phone" className="text-sm font-semibold text-neutral-foreground">
+                    Phone number
+                  </Label>
                   <Input id="phone" placeholder="(123) 456-7890" className="w-full !border-border" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="reason" className="text-sm font-semibold text-neutral-foreground">Reason</Label>
+                  <Label htmlFor="reason" className="text-sm font-semibold text-neutral-foreground">
+                    Reason
+                  </Label>
                   <Select value={reason} onValueChange={setReason}>
                     <SelectTrigger id="reason" className="w-full">
                       <SelectValue placeholder="Select a reason" />
@@ -78,24 +77,23 @@ const Contact: React.FC = () => {
                 <RadioGroup defaultValue="email" className="grid grid-cols-2 gap-4">
                   <div className="flex items-center space-x-2 rounded-md border !border-border p-3">
                     <RadioGroupItem value="email" id="pref-email" />
-                    <Label htmlFor="pref-email" className="text-sm text-muted-foreground">Email</Label>
+                    <Label htmlFor="pref-email" className="text-sm text-muted-foreground">
+                      Email
+                    </Label>
                   </div>
                   <div className="flex items-center space-x-2 rounded-md border !border-border p-3">
                     <RadioGroupItem value="phone" id="pref-phone" />
-                    <Label htmlFor="pref-phone" className="text-sm text-muted-foreground">Phone</Label>
+                    <Label htmlFor="pref-phone" className="text-sm text-muted-foreground">
+                      Phone
+                    </Label>
                   </div>
                 </RadioGroup>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="message" className="text-sm font-semibold text-neutral-foreground">Message</Label>
-                <Textarea
-                  id="message"
-                  placeholder="How can we help you?"
-                  rows={6}
-                  className="w-full !border-border"
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                />
+                <Label htmlFor="message" className="text-sm font-semibold text-neutral-foreground">
+                  Message
+                </Label>
+                <Textarea id="message" placeholder="How can we help you?" rows={6} className="w-full !border-border" value={message} onChange={(e) => setMessage(e.target.value)} />
               </div>
               <div className="flex items-start gap-3">
                 <Checkbox id="consent" />
@@ -104,7 +102,9 @@ const Contact: React.FC = () => {
                 </Label>
               </div>
               <div className="flex flex-col gap-2">
-                <Button type="submit" className="w-full py-2.5">SUBMIT</Button>
+                <Button type="submit" className="w-full py-2.5">
+                  SUBMIT
+                </Button>
                 <p className="text-xs text-muted-foreground text-center">We typically reply within 24 hours.</p>
               </div>
             </form>
@@ -119,7 +119,7 @@ const Contact: React.FC = () => {
                 <Link
                   href="mailto:contact@qanoonmate.com"
                   className="flex items-center gap-3 text-muted-foreground hover:underline"
-                  onClick={() => trackCTA({ section: 'contact_page', ctaName: 'email_direct', destination: 'mailto:contact@qanoonmate.com' })}
+                  onClick={() => trackCTA({ section: "contact_page", ctaName: "email_direct", destination: "mailto:contact@qanoonmate.com" })}
                 >
                   <span className="h-9 w-9 grid place-items-center rounded-full bg-primary/10 text-primary">
                     <FaEnvelope />
@@ -129,7 +129,7 @@ const Contact: React.FC = () => {
                 <Link
                   href="tel:+923001234567"
                   className="flex items-center gap-3 text-muted-foreground hover:underline"
-                  onClick={() => trackCTA({ section: 'contact_page', ctaName: 'phone_direct', destination: 'tel:+923001234567' })}
+                  onClick={() => trackCTA({ section: "contact_page", ctaName: "phone_direct", destination: "tel:+923001234567" })}
                 >
                   <span className="h-9 w-9 grid place-items-center rounded-full bg-primary/10 text-primary">
                     <FaPhoneAlt />
@@ -140,7 +140,7 @@ const Contact: React.FC = () => {
                   href="https://wa.me/923001234567"
                   target="_blank"
                   className="flex items-center gap-3 text-muted-foreground hover:underline"
-                  onClick={() => trackCTA({ section: 'contact_page', ctaName: 'whatsapp_direct', destination: 'https://wa.me/923001234567' })}
+                  onClick={() => trackCTA({ section: "contact_page", ctaName: "whatsapp_direct", destination: "https://wa.me/923001234567" })}
                 >
                   <span className="h-9 w-9 grid place-items-center rounded-full bg-primary/10 text-primary">
                     <FaWhatsapp />
@@ -165,9 +165,12 @@ const Contact: React.FC = () => {
                     <FaClock />
                   </span>
                   <div className="grid grid-cols-[auto,1fr] gap-x-4 gap-y-1 text-sm">
-                    <span>Mon–Fri</span><span>9:00am – 10:00pm</span>
-                    <span>Saturday</span><span>9:00am – 6:00pm</span>
-                    <span>Sunday</span><span>9:00am – 12:00pm</span>
+                    <span>Mon–Fri</span>
+                    <span>9:00am – 10:00pm</span>
+                    <span>Saturday</span>
+                    <span>9:00am – 6:00pm</span>
+                    <span>Sunday</span>
+                    <span>9:00am – 12:00pm</span>
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground">Average response time: under 24 hours.</p>
@@ -201,8 +204,6 @@ const Contact: React.FC = () => {
               </div>
             </div>
           </div>
-
-
         </div>
       </div>
     </section>

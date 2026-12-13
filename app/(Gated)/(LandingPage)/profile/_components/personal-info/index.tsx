@@ -1,14 +1,14 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { IUser } from "@/store/types/user.types";
+import { Calendar, Globe, Lock, Mail, MapPin, Phone, Save, UserCircle, X } from "lucide-react";
+import { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
-import { UserCircle, MapPin, Globe, Phone, Mail, Calendar, Save, X, Lock } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Textarea } from "@/components/ui/textarea";
+import type { IUser } from "@/store/types/user.types";
 
 interface PersonalInfoProps {
   user: IUser | null;
@@ -25,10 +25,7 @@ export default function PersonalInfo({ user, onUpdate, isEditing }: PersonalInfo
     bio: "",
     dob: "",
     preferredLanguage: "English",
-    location: {
-      city: "",
-      province: ""
-    },
+    location: { city: "", province: "" },
     languages: [] as string[],
   });
   const [isLoading, setIsLoading] = useState(false);
@@ -50,10 +47,7 @@ export default function PersonalInfo({ user, onUpdate, isEditing }: PersonalInfo
         bio: user.bio || "",
         dob: String(user.dob) || "",
         preferredLanguage: user.preferredLanguage || "English",
-        location: {
-          city: user.location?.city || "",
-          province: user.location?.province || ""
-        },
+        location: { city: user.location?.city || "", province: user.location?.province || "" },
         languages: user.languages || [],
       });
     }
@@ -65,22 +59,16 @@ export default function PersonalInfo({ user, onUpdate, isEditing }: PersonalInfo
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    if (name === 'city' || name === 'province') {
-      setFormData(prev => ({
-        ...prev,
-        location: {
-          ...prev.location,
-          [name]: value
-        }
-      }));
+    if (name === "city" || name === "province") {
+      setFormData((prev) => ({ ...prev, location: { ...prev.location, [name]: value } }));
     } else {
-      setFormData(prev => ({ ...prev, [name]: value }));
+      setFormData((prev) => ({ ...prev, [name]: value }));
     }
   };
 
   const handleLanguageChange = (value: string) => {
     if (value === "English" || value === "Urdu" || value === "Both") {
-      setFormData(prev => ({ ...prev, preferredLanguage: value }));
+      setFormData((prev) => ({ ...prev, preferredLanguage: value }));
     }
   };
 
@@ -124,10 +112,7 @@ export default function PersonalInfo({ user, onUpdate, isEditing }: PersonalInfo
         bio: user.bio || "",
         dob: String(user.dob) || "",
         preferredLanguage: user.preferredLanguage || "English",
-        location: {
-          city: user.location?.city || "",
-          province: user.location?.province || ""
-        },
+        location: { city: user.location?.city || "", province: user.location?.province || "" },
         languages: user.languages || [],
       });
     }
@@ -168,47 +153,19 @@ export default function PersonalInfo({ user, onUpdate, isEditing }: PersonalInfo
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
             <Label htmlFor="firstname">First Name *</Label>
-            <Input
-              id="firstname"
-              name="firstname"
-              value={formData.firstname}
-              onChange={handleChange}
-              placeholder="Enter your first name"
-              required
-              disabled={!localEditing}
-              className="bg-white"
-            />
+            <Input id="firstname" name="firstname" value={formData.firstname} onChange={handleChange} placeholder="Enter your first name" required disabled={!localEditing} className="bg-white" />
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="lastname">Last Name *</Label>
-            <Input
-              id="lastname"
-              name="lastname"
-              value={formData.lastname}
-              onChange={handleChange}
-              placeholder="Enter your last name"
-              required
-              disabled={!localEditing}
-              className="bg-white"
-            />
+            <Input id="lastname" name="lastname" value={formData.lastname} onChange={handleChange} placeholder="Enter your last name" required disabled={!localEditing} className="bg-white" />
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="email">Email Address *</Label>
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <Input
-                id="email"
-                name="email"
-                type="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="Enter your email"
-                required
-                disabled
-                className="bg-white pl-10"
-              />
+              <Input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="Enter your email" required disabled className="bg-white pl-10" />
             </div>
             <p className="text-xs text-slate-500">Email cannot be changed</p>
           </div>
@@ -217,15 +174,7 @@ export default function PersonalInfo({ user, onUpdate, isEditing }: PersonalInfo
             <Label htmlFor="phone">Phone Number</Label>
             <div className="relative">
               <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <Input
-                id="phone"
-                name="phone"
-                value={formData.phone}
-                onChange={handleChange}
-                placeholder="+92-XXX-XXXXXXX"
-                disabled={!localEditing}
-                className="bg-white pl-10"
-              />
+              <Input id="phone" name="phone" value={formData.phone} onChange={handleChange} placeholder="+92-XXX-XXXXXXX" disabled={!localEditing} className="bg-white pl-10" />
             </div>
           </div>
 
@@ -233,15 +182,7 @@ export default function PersonalInfo({ user, onUpdate, isEditing }: PersonalInfo
             <Label htmlFor="dob">Date of Birth</Label>
             <div className="relative">
               <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <Input
-                id="dob"
-                name="dob"
-                type="date"
-                value={formData.dob}
-                onChange={handleChange}
-                disabled={!localEditing}
-                className="bg-white pl-10"
-              />
+              <Input id="dob" name="dob" type="date" value={formData.dob} onChange={handleChange} disabled={!localEditing} className="bg-white pl-10" />
             </div>
           </div>
         </div>
@@ -256,28 +197,12 @@ export default function PersonalInfo({ user, onUpdate, isEditing }: PersonalInfo
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
             <Label htmlFor="city">City</Label>
-            <Input
-              id="city"
-              name="city"
-              value={formData.location.city}
-              onChange={handleChange}
-              placeholder="Enter your city"
-              disabled={!localEditing}
-              className="bg-white"
-            />
+            <Input id="city" name="city" value={formData.location.city} onChange={handleChange} placeholder="Enter your city" disabled={!localEditing} className="bg-white" />
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="province">Province</Label>
-            <Input
-              id="province"
-              name="province"
-              value={formData.location.province}
-              onChange={handleChange}
-              placeholder="Enter your province"
-              disabled={!localEditing}
-              className="bg-white"
-            />
+            <Input id="province" name="province" value={formData.location.province} onChange={handleChange} placeholder="Enter your province" disabled={!localEditing} className="bg-white" />
           </div>
         </div>
       </div>
@@ -291,12 +216,7 @@ export default function PersonalInfo({ user, onUpdate, isEditing }: PersonalInfo
         <div className="space-y-4">
           <div className="space-y-2">
             <Label>Preferred Language</Label>
-            <RadioGroup
-              value={formData.preferredLanguage}
-              onValueChange={handleLanguageChange}
-              disabled={!localEditing}
-              className="flex space-x-4"
-            >
+            <RadioGroup value={formData.preferredLanguage} onValueChange={handleLanguageChange} disabled={!localEditing} className="flex space-x-4">
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="English" id="english" />
                 <Label htmlFor="english">English</Label>
@@ -336,21 +256,11 @@ export default function PersonalInfo({ user, onUpdate, isEditing }: PersonalInfo
             <Save className="w-4 h-4" />
             {isLoading ? "Saving..." : "Save Changes"}
           </Button>
-          <Button
-            type="button"
-            variant="outline"
-            onClick={handleCancel}
-            className="flex items-center gap-2"
-          >
+          <Button type="button" variant="outline" onClick={handleCancel} className="flex items-center gap-2">
             <X className="w-4 h-4" />
             Cancel
           </Button>
-          <Button
-            type="button"
-            variant="outline"
-            onClick={handleChangePassword}
-            className="flex items-center gap-2"
-          >
+          <Button type="button" variant="outline" onClick={handleChangePassword} className="flex items-center gap-2">
             <Lock className="w-4 h-4" />
             Change Password
           </Button>

@@ -1,16 +1,16 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { EditModal } from "../edit-modal";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Plus, X } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useEditModal } from "../edit-modal-context";
 import { LawCategory } from "@/lib/enums";
-import { X, Plus } from "lucide-react";
+import { EditModal } from "../edit-modal";
+import { useEditModal } from "../edit-modal-context";
 
 interface EditExpertiseModalProps {
   isOpen: boolean;
@@ -19,12 +19,7 @@ interface EditExpertiseModalProps {
 
 export function EditExpertiseModal({ isOpen, onClose }: EditExpertiseModalProps) {
   const { lawyer } = useEditModal();
-  const [formData, setFormData] = useState({
-    primarySpecialization: "",
-    secondarySpecializations: [] as string[],
-    languages: [] as string[],
-    jurisdictions: [] as string[],
-  });
+  const [formData, setFormData] = useState({ primarySpecialization: "", secondarySpecializations: [] as string[], languages: [] as string[], jurisdictions: [] as string[] });
 
   const [newLanguage, setNewLanguage] = useState("");
   const [newJurisdiction, setNewJurisdiction] = useState("");
@@ -41,60 +36,39 @@ export function EditExpertiseModal({ isOpen, onClose }: EditExpertiseModalProps)
   }, [lawyer]);
 
   const handlePrimarySpecializationChange = (value: string) => {
-    setFormData(prev => ({
-      ...prev,
-      primarySpecialization: value
-    }));
+    setFormData((prev) => ({ ...prev, primarySpecialization: value }));
   };
 
   const handleSecondarySpecializationChange = (value: string) => {
     if (!formData.secondarySpecializations.includes(value)) {
-      setFormData(prev => ({
-        ...prev,
-        secondarySpecializations: [...prev.secondarySpecializations, value]
-      }));
+      setFormData((prev) => ({ ...prev, secondarySpecializations: [...prev.secondarySpecializations, value] }));
     }
   };
 
   const removeSecondarySpecialization = (specialization: string) => {
-    setFormData(prev => ({
-      ...prev,
-      secondarySpecializations: prev.secondarySpecializations.filter(s => s !== specialization)
-    }));
+    setFormData((prev) => ({ ...prev, secondarySpecializations: prev.secondarySpecializations.filter((s) => s !== specialization) }));
   };
 
   const addLanguage = () => {
     if (newLanguage.trim() && !formData.languages.includes(newLanguage.trim())) {
-      setFormData(prev => ({
-        ...prev,
-        languages: [...prev.languages, newLanguage.trim()]
-      }));
+      setFormData((prev) => ({ ...prev, languages: [...prev.languages, newLanguage.trim()] }));
       setNewLanguage("");
     }
   };
 
   const removeLanguage = (language: string) => {
-    setFormData(prev => ({
-      ...prev,
-      languages: prev.languages.filter(l => l !== language)
-    }));
+    setFormData((prev) => ({ ...prev, languages: prev.languages.filter((l) => l !== language) }));
   };
 
   const addJurisdiction = () => {
     if (newJurisdiction.trim() && !formData.jurisdictions.includes(newJurisdiction.trim())) {
-      setFormData(prev => ({
-        ...prev,
-        jurisdictions: [...prev.jurisdictions, newJurisdiction.trim()]
-      }));
+      setFormData((prev) => ({ ...prev, jurisdictions: [...prev.jurisdictions, newJurisdiction.trim()] }));
       setNewJurisdiction("");
     }
   };
 
   const removeJurisdiction = (jurisdiction: string) => {
-    setFormData(prev => ({
-      ...prev,
-      jurisdictions: prev.jurisdictions.filter(j => j !== jurisdiction)
-    }));
+    setFormData((prev) => ({ ...prev, jurisdictions: prev.jurisdictions.filter((j) => j !== jurisdiction) }));
   };
 
   const { updateProfile } = useEditModal();
@@ -106,11 +80,8 @@ export function EditExpertiseModal({ isOpen, onClose }: EditExpertiseModalProps)
       await updateProfile({
         primarySpecialization: formData.primarySpecialization,
         specializations: formData.secondarySpecializations,
-        // Note: languages and jurisdictions might need to be handled differently
-        // as they have different structures in the Lawyer type
+        // Note: languages and jurisdictions might need to be handled differently as they have different structures in the Lawyer type
       });
-
-      console.log("Successfully saved expertise data:", formData);
     } catch (error) {
       console.error("Failed to save expertise data:", error);
       throw error;
@@ -118,13 +89,7 @@ export function EditExpertiseModal({ isOpen, onClose }: EditExpertiseModalProps)
   };
 
   return (
-    <EditModal
-      isOpen={isOpen}
-      onClose={onClose}
-      title="Edit Legal Expertise"
-      onSave={handleSave}
-      maxWidth="4xl"
-    >
+    <EditModal isOpen={isOpen} onClose={onClose} title="Edit Legal Expertise" onSave={handleSave} maxWidth="4xl">
       <div className="space-y-6">
         {/* Primary Specialization */}
         <Card>
@@ -141,7 +106,7 @@ export function EditExpertiseModal({ isOpen, onClose }: EditExpertiseModalProps)
                 <SelectContent>
                   {Object.values(LawCategory).map((category) => (
                     <SelectItem key={category} value={category}>
-                      {category.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                      {category.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -164,10 +129,10 @@ export function EditExpertiseModal({ isOpen, onClose }: EditExpertiseModalProps)
                 </SelectTrigger>
                 <SelectContent>
                   {Object.values(LawCategory)
-                    .filter(category => category !== formData.primarySpecialization)
+                    .filter((category) => category !== formData.primarySpecialization)
                     .map((category) => (
                       <SelectItem key={category} value={category}>
-                        {category.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                        {category.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())}
                       </SelectItem>
                     ))}
                 </SelectContent>
@@ -178,13 +143,8 @@ export function EditExpertiseModal({ isOpen, onClose }: EditExpertiseModalProps)
               <div className="flex flex-wrap gap-2">
                 {formData.secondarySpecializations.map((specialization) => (
                   <Badge key={specialization} variant="secondary" className="flex items-center gap-1">
-                    {specialization.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="h-4 w-4 p-0 hover:bg-destructive hover:text-destructive-foreground"
-                      onClick={() => removeSecondarySpecialization(specialization)}
-                    >
+                    {specialization.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())}
+                    <Button variant="ghost" size="sm" className="h-4 w-4 p-0 hover:bg-destructive hover:text-destructive-foreground" onClick={() => removeSecondarySpecialization(specialization)}>
                       <X className="h-3 w-3" />
                     </Button>
                   </Badge>
@@ -201,12 +161,7 @@ export function EditExpertiseModal({ isOpen, onClose }: EditExpertiseModalProps)
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex gap-2">
-              <Input
-                value={newLanguage}
-                onChange={(e) => setNewLanguage(e.target.value)}
-                placeholder="Add a language"
-                onKeyPress={(e) => e.key === 'Enter' && addLanguage()}
-              />
+              <Input value={newLanguage} onChange={(e) => setNewLanguage(e.target.value)} placeholder="Add a language" onKeyPress={(e) => e.key === "Enter" && addLanguage()} />
               <Button onClick={addLanguage} size="sm">
                 <Plus className="h-4 w-4" />
               </Button>
@@ -217,12 +172,7 @@ export function EditExpertiseModal({ isOpen, onClose }: EditExpertiseModalProps)
                 {formData.languages.map((language) => (
                   <Badge key={language} variant="outline" className="flex items-center gap-1">
                     {language}
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="h-4 w-4 p-0 hover:bg-destructive hover:text-destructive-foreground"
-                      onClick={() => removeLanguage(language)}
-                    >
+                    <Button variant="ghost" size="sm" className="h-4 w-4 p-0 hover:bg-destructive hover:text-destructive-foreground" onClick={() => removeLanguage(language)}>
                       <X className="h-3 w-3" />
                     </Button>
                   </Badge>
@@ -243,7 +193,7 @@ export function EditExpertiseModal({ isOpen, onClose }: EditExpertiseModalProps)
                 value={newJurisdiction}
                 onChange={(e) => setNewJurisdiction(e.target.value)}
                 placeholder="Add a jurisdiction (e.g., High Court, District Court)"
-                onKeyPress={(e) => e.key === 'Enter' && addJurisdiction()}
+                onKeyPress={(e) => e.key === "Enter" && addJurisdiction()}
               />
               <Button onClick={addJurisdiction} size="sm">
                 <Plus className="h-4 w-4" />
@@ -255,12 +205,7 @@ export function EditExpertiseModal({ isOpen, onClose }: EditExpertiseModalProps)
                 {formData.jurisdictions.map((jurisdiction) => (
                   <Badge key={jurisdiction} variant="outline" className="flex items-center gap-1">
                     {jurisdiction}
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="h-4 w-4 p-0 hover:bg-destructive hover:text-destructive-foreground"
-                      onClick={() => removeJurisdiction(jurisdiction)}
-                    >
+                    <Button variant="ghost" size="sm" className="h-4 w-4 p-0 hover:bg-destructive hover:text-destructive-foreground" onClick={() => removeJurisdiction(jurisdiction)}>
                       <X className="h-3 w-3" />
                     </Button>
                   </Badge>

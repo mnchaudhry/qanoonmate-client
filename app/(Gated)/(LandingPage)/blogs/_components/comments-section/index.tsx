@@ -1,5 +1,6 @@
 import Image from "next/image";
-import React, { useState } from "react";
+import type React from "react";
+import { useState } from "react";
 
 interface CommentsSectionProps {
   blogId: string;
@@ -17,14 +18,7 @@ export default function CommentsSection({ comments }: CommentsSectionProps) {
     setSubmitting(true);
     // TODO: Integrate with API
     setTimeout(() => {
-      setCommentList([
-        ...commentList,
-        {
-          user: { name: "You" },
-          content: comment,
-          createdAt: new Date().toISOString(),
-        },
-      ]);
+      setCommentList([...commentList, { user: { name: "You" }, content: comment, createdAt: new Date().toISOString() }]);
       setComment("");
       setSubmitting(false);
     }, 500);
@@ -42,11 +36,7 @@ export default function CommentsSection({ comments }: CommentsSectionProps) {
           onChange={(e) => setComment(e.target.value)}
           disabled={submitting}
         />
-        <button
-          type="submit"
-          className="bg-primary text-white px-4 py-2 rounded-lg font-semibold disabled:opacity-50"
-          disabled={submitting || !comment.trim()}
-        >
+        <button type="submit" className="bg-primary text-white px-4 py-2 rounded-lg font-semibold disabled:opacity-50" disabled={submitting || !comment.trim()}>
           {submitting ? "Posting..." : "Post"}
         </button>
       </form>
@@ -54,13 +44,7 @@ export default function CommentsSection({ comments }: CommentsSectionProps) {
         {commentList.length === 0 && <div className="text-gray-500">No comments yet.</div>}
         {commentList.map((c) => (
           <div key={c.content} className="flex items-start gap-3">
-            <Image
-              src={c.user.avatar || "/general/bot-green.png"}
-              alt={c.user.name}
-              width={36}
-              height={36}
-              className="w-9 h-9 rounded-full border object-cover mt-1"
-            />
+            <Image src={c.user.avatar || "/general/bot-green.png"} alt={c.user.name} width={36} height={36} className="w-9 h-9 rounded-full border object-cover mt-1" />
             <div>
               <div className="font-semibold text-gray-900">{c.user.name}</div>
               <div className="text-gray-700 mb-1">{c.content}</div>
@@ -71,4 +55,4 @@ export default function CommentsSection({ comments }: CommentsSectionProps) {
       </div>
     </section>
   );
-} 
+}

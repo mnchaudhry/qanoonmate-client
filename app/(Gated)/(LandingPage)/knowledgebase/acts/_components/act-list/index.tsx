@@ -1,9 +1,9 @@
-import React from 'react';
-import { Download, ExternalLink } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Act } from '@/store/types/api';
-import { onDownload, onView } from '@/lib/utils';
+import { Download, ExternalLink } from "lucide-react";
+import type React from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { onDownload, onView } from "@/lib/utils";
+import type { Act } from "@/store/types/api.types";
 
 interface ActListProps {
   acts: Act[];
@@ -24,10 +24,10 @@ const ActList: React.FC<ActListProps> = ({ acts, onCategoryClick, onTagClick }) 
                 {act.year}
                 {act.category && (
                   <>
-                    {' · '}
-                    <Badge 
+                    {" · "}
+                    <Badge
                       variant="outline"
-                      className={`text-xs ${onCategoryClick ? 'cursor-pointer hover:underline hover:bg-secondary/80 transition-colors' : ''}`}
+                      className={`text-xs ${onCategoryClick ? "cursor-pointer hover:underline hover:bg-secondary/80 transition-colors" : ""}`}
                       onClick={onCategoryClick ? () => onCategoryClick(act.category!) : undefined}
                     >
                       {act.category}
@@ -39,10 +39,10 @@ const ActList: React.FC<ActListProps> = ({ acts, onCategoryClick, onTagClick }) 
               {act.tags && act.tags.length > 0 && (
                 <div className="flex flex-wrap gap-2 mb-2">
                   {act.tags.map((tag) => (
-                    <Badge 
-                      key={tag} 
-                      variant="secondary" 
-                      className={`text-xs ${onTagClick ? 'cursor-pointer hover:underline hover:bg-secondary/80 transition-colors' : ''}`}
+                    <Badge
+                      key={tag}
+                      variant="secondary"
+                      className={`text-xs ${onTagClick ? "cursor-pointer hover:underline hover:bg-secondary/80 transition-colors" : ""}`}
                       onClick={onTagClick ? () => onTagClick(tag) : undefined}
                     >
                       {tag}
@@ -51,25 +51,24 @@ const ActList: React.FC<ActListProps> = ({ acts, onCategoryClick, onTagClick }) 
                 </div>
               )}
               <div className="flex flex-wrap gap-4 text-xs text-muted-foreground mt-2">
-                {act.jurisdiction && <span><b>Jurisdiction:</b> {act.jurisdiction}</span>}
-                {act.status && <span><b>Status:</b> {act.status}</span>}
+                {act.jurisdiction && (
+                  <span>
+                    <b>Jurisdiction:</b> {act.jurisdiction}
+                  </span>
+                )}
+                {act.status && (
+                  <span>
+                    <b>Status:</b> {act.status}
+                  </span>
+                )}
               </div>
             </div>
             <div className="flex flex-col gap-2 shrink-0">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => onView(act.pdfUrl)}
-                className="flex items-center gap-2"
-              >
+              <Button variant="outline" size="sm" onClick={() => onView(act.pdfUrl)} className="flex items-center gap-2">
                 <ExternalLink size={16} />
                 View
               </Button>
-              <Button
-                size="sm"
-                onClick={() => onDownload(act.pdfUrl)}
-                className="flex items-center gap-2"
-              >
+              <Button size="sm" onClick={() => onDownload(act.pdfUrl)} className="flex items-center gap-2">
                 <Download size={16} />
                 Download
               </Button>

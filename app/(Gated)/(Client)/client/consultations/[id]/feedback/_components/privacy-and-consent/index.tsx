@@ -1,9 +1,9 @@
 "use client";
 
+import { ShieldCheck } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import { ShieldCheck } from "lucide-react";
 
 interface PrivacyAndConsentProps {
   consentChecked: boolean;
@@ -12,12 +12,7 @@ interface PrivacyAndConsentProps {
   setPublishChecked: (checked: boolean) => void;
 }
 
-export default function PrivacyAndConsent({
-  consentChecked,
-  setConsentChecked,
-  publishChecked,
-  setPublishChecked
-}: PrivacyAndConsentProps) {
+export default function PrivacyAndConsent({ consentChecked, setConsentChecked, publishChecked, setPublishChecked }: PrivacyAndConsentProps) {
   return (
     <Card className="mb-6">
       <CardHeader className="bg-gray-50 border-b">
@@ -29,12 +24,7 @@ export default function PrivacyAndConsent({
       <CardContent className="p-4">
         <div className="space-y-4">
           <div className="flex items-start space-x-2">
-            <Checkbox
-              id="consent"
-              checked={consentChecked}
-              onCheckedChange={(checked) => setConsentChecked(checked === true)}
-              className="mt-1"
-            />
+            <Checkbox id="consent" checked={consentChecked} onCheckedChange={(checked) => setConsentChecked(checked === true)} className="mt-1" />
             <div>
               <Label htmlFor="consent" className="text-sm font-medium">
                 I confirm that this feedback is based on my actual experience with the lawyer
@@ -46,12 +36,7 @@ export default function PrivacyAndConsent({
           </div>
 
           <div className="flex items-start space-x-2">
-            <Checkbox
-              id="publish"
-              checked={publishChecked}
-              onCheckedChange={(checked) => setPublishChecked(checked === true)}
-              className="mt-1"
-            />
+            <Checkbox id="publish" checked={publishChecked} onCheckedChange={(checked) => setPublishChecked(checked === true)} className="mt-1" />
             <div>
               <Label htmlFor="publish" className="text-sm font-medium">
                 I agree to have my feedback published on the lawyer&apos;s profile

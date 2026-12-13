@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState } from "react";
 
 export const useMobileNav = () => {
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);

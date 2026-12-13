@@ -1,39 +1,15 @@
 "use client";
 
-import { createContext, useContext, useState, ReactNode } from "react";
-import { ILawyer } from "@/store/types/lawyer.types";
+import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { RootState, AppDispatch } from "@/store/store";
-import { updateMeLawyer } from "@/store/reducers/lawyer-slice";
 import { updateConsultationSettings } from "@/store/reducers/lawyer-settings-slice";
-import { useEffect } from "react";
+import { updateMeLawyer } from "@/store/reducers/lawyer-slice";
+import type { AppDispatch, RootState } from "@/store/store";
+import type { ILawyer } from "@/store/types/lawyer.types";
+import type { EditModalContextType } from "./edit-modal-context.types";
 
-interface EditModalContextType {
-  isOverviewModalOpen: boolean;
-  isExpertiseModalOpen: boolean;
-  isCredentialsModalOpen: boolean;
-  isPortfolioModalOpen: boolean;
-  isTestimonialsModalOpen: boolean;
-  isContactModalOpen: boolean;
-  isAvailabilityModalOpen: boolean;
 
-  openOverviewModal: () => void;
-  openExpertiseModal: () => void;
-  openCredentialsModal: () => void;
-  openPortfolioModal: () => void;
-  openTestimonialsModal: () => void;
-  openContactModal: () => void;
-  openAvailabilityModal: () => void;
 
-  closeAllModals: () => void;
-
-  lawyer: ILawyer | null;
-  setLawyer: (lawyer: ILawyer | null) => void;
-
-  // API functions
-  updateProfile: (updates: any) => Promise<void>;
-  updateSection: (section: string, data: any) => Promise<void>;
-}
 
 const EditModalContext = createContext<EditModalContextType | undefined>(undefined);
 
@@ -85,7 +61,7 @@ export function EditModalProvider({ children, lawyer }: { children: ReactNode; l
       await dispatch(updateMeLawyer(updates)).unwrap();
 
       // Update local state with the changes
-      setCurrentLawyer(prev => prev ? { ...prev, ...updates } : null);
+      setCurrentLawyer((prev) => (prev ? { ...prev, ...updates } : null));
     } catch (error) {
       console.error("Failed to update profile:", error);
       throw error;
@@ -96,15 +72,9 @@ export function EditModalProvider({ children, lawyer }: { children: ReactNode; l
     if (!currentLawyer || !user) throw new Error("No lawyer profile or user available");
 
     try {
-      console.log(`=== UPDATE SECTION: ${section} ===`);
-      console.log("Data type:", typeof data);
-      console.log("Is Array:", Array.isArray(data));
-      console.log("Data:", JSON.stringify(data, null, 2));
-      console.log("==============================");
-      
       // Route to appropriate Redux action based on section
       switch (section) {
-        case 'consultation':
+        case "consultation":
           await dispatch(updateConsultationSettings(data)).unwrap();
           break;
         default:
@@ -113,7 +83,7 @@ export function EditModalProvider({ children, lawyer }: { children: ReactNode; l
       }
 
       // Update local state with the changes
-      setCurrentLawyer(prev => prev ? { ...prev, [section]: data } : null);
+      setCurrentLawyer((prev) => (prev ? { ...prev, [section]: data } : null));
     } catch (error) {
       console.error(`Failed to update ${section}:`, error);
       throw error;

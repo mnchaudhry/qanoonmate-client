@@ -1,21 +1,15 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Clock, CreditCard, Info } from "lucide-react";
 import { useSelector } from "react-redux";
-import { RootState } from "@/store/store";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { enumToLabel, formattedPrice } from "@/lib/utils";
+import type { RootState } from "@/store/store";
 
 export default function BookingSummary() {
-
-  ///////////////////////////////////////////////////////// VARIABLES ///////////////////////////////////////////////////////////////
   const { selectedLawyer: lawyer } = useSelector((state: RootState) => state.lawyer);
 
-  ///////////////////////////////////////////////////////// COMPUTED VALUES ///////////////////////////////////////////////////////////////
 
-
-
-  ///////////////////////////////////////////////////////// RENDER ///////////////////////////////////////////////////////////////
   return (
     <Card className="shadow-md">
       <CardHeader className="bg-primary/5">
@@ -25,10 +19,10 @@ export default function BookingSummary() {
         {/* Lawyer Info */}
         <div className="mb-6">
           <h3 className="font-semibold mb-2">Lawyer</h3>
-          <p>{lawyer?.firstname} {lawyer?.lastname}</p>
-          <p className="text-sm text-gray-500 mt-1">
-            {lawyer?.specializations?.map(s => enumToLabel(s))?.join(", ") || "Legal Professional"}
+          <p>
+            {lawyer?.firstname} {lawyer?.lastname}
           </p>
+          <p className="text-sm text-gray-500 mt-1">{lawyer?.specializations?.map((s) => enumToLabel(s))?.join(", ") || "Legal Professional"}</p>
         </div>
 
         {/* Fee Info */}
@@ -38,9 +32,7 @@ export default function BookingSummary() {
             <h3 className="font-semibold">Consultation Fee</h3>
           </div>
           <p className="font-medium text-lg">{formattedPrice(lawyer?.hourlyRate || 0)}</p>
-          <p className="text-sm text-gray-500 mt-1">
-            Due at the time of booking
-          </p>
+          <p className="text-sm text-gray-500 mt-1">Due at the time of booking</p>
         </div>
 
         {/* Duration Info */}
@@ -50,9 +42,7 @@ export default function BookingSummary() {
             <h3 className="font-semibold">Consultation Duration</h3>
           </div>
           <p>60 Minutes</p>
-          <p className="text-sm text-gray-500 mt-1">
-            Standard consultation length
-          </p>
+          <p className="text-sm text-gray-500 mt-1">Standard consultation length</p>
         </div>
 
         {/* Policy Info */}
@@ -61,9 +51,7 @@ export default function BookingSummary() {
             <Info className="h-5 w-5 text-yellow-600 flex-shrink-0 mt-0.5" />
             <div>
               <p className="font-medium text-yellow-800 mb-1">Cancellation Policy</p>
-              <p className="text-yellow-700">
-                Cancellations made less than 24 hours before the appointment may be subject to a cancellation fee of 50% of the consultation fee.
-              </p>
+              <p className="text-yellow-700">Cancellations made less than 24 hours before the appointment may be subject to a cancellation fee of 50% of the consultation fee.</p>
             </div>
           </div>
         </div>

@@ -1,13 +1,15 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { User, MapPin, Clock, Shield, Edit } from "lucide-react";
-import { LawyerProfile } from "@/lib/types/profile.types";
+import { Clock, Edit, MapPin, Shield, User } from "lucide-react";
 import { useSelector } from "react-redux";
-import { RootState } from "@/store/store";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { LawyerProfile } from "@/lib/types/profile.types";
+import type { RootState } from "@/store/store";
 import { useEditModal } from "../edit/edit-modal-context";
 import { EditOverviewModal } from "../edit/edit-overview-modal";
+import { listKey } from "@/utils/list-key";
+
 
 interface LawyerOverviewProps {
   lawyer: LawyerProfile;
@@ -26,32 +28,19 @@ export function LawyerOverview({ lawyer }: LawyerOverviewProps) {
             <User className="w-4 h-4 text-muted-foreground" />
             About {lawyer.personalInfo.firstname}
           </div>
-          {isOwnProfile && (
-            <Edit 
-              className="w-4 h-4 text-muted-foreground cursor-pointer hover:text-primary" 
-              onClick={openOverviewModal}
-            />
-          )}
+          {isOwnProfile && <Edit className="w-4 h-4 text-muted-foreground cursor-pointer hover:text-primary" onClick={openOverviewModal} />}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Professional Title */}
         <div>
-          <h3 className="text-lg font-semibold text-foreground mb-2">
-            {lawyer.professionalOverview.title}
-          </h3>
-          {lawyer.professionalOverview.tagline && (
-            <p className="text-muted-foreground italic text-sm mb-3">
-              {`"${lawyer.professionalOverview.tagline}"`}
-            </p>
-          )}
+          <h3 className="text-lg font-semibold text-foreground mb-2">{lawyer.professionalOverview.title}</h3>
+          {lawyer.professionalOverview.tagline && <p className="text-muted-foreground italic text-sm mb-3">{`"${lawyer.professionalOverview.tagline}"`}</p>}
         </div>
 
         {/* Bio */}
         <div className="prose max-w-none">
-          <p className="text-muted-foreground leading-relaxed text-sm">
-            {lawyer.professionalOverview.bio}
-          </p>
+          <p className="text-muted-foreground leading-relaxed text-sm">{lawyer.professionalOverview.bio}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -59,11 +48,11 @@ export function LawyerOverview({ lawyer }: LawyerOverviewProps) {
             <h4 className="font-medium text-foreground text-sm">Practice Areas</h4>
             <div className="flex flex-wrap gap-2">
               <Badge variant="default" className="bg-primary text-primary-foreground text-xs">
-                {lawyer.legalExpertise.primarySpecialization.replace('_', ' ')}
+                {lawyer.legalExpertise.primarySpecialization.replace("_", " ")}
               </Badge>
-              {lawyer.legalExpertise.secondarySpecializations.map((specialization, index) => (
-                <Badge key={index} variant="outline" className="text-xs border-border">
-                  {specialization.replace('_', ' ')}
+              {lawyer.legalExpertise.secondarySpecializations.map((specialization) => (
+                <Badge key={listKey(specialization)} variant="outline" className="text-xs border-border">
+                  {specialization.replace("_", " ")}
                 </Badge>
               ))}
             </div>
@@ -72,8 +61,8 @@ export function LawyerOverview({ lawyer }: LawyerOverviewProps) {
           <div className="space-y-3">
             <h4 className="font-medium text-foreground text-sm">Languages</h4>
             <div className="flex flex-wrap gap-2">
-              {lawyer.legalExpertise.languages.map((language, index) => (
-                <Badge key={index} variant="secondary" className="text-xs bg-secondary text-secondary-foreground">
+              {lawyer.legalExpertise.languages.map((language) => (
+                <Badge key={listKey(language)} variant="secondary" className="text-xs bg-secondary text-secondary-foreground">
                   {language}
                 </Badge>
               ))}
@@ -111,20 +100,15 @@ export function LawyerOverview({ lawyer }: LawyerOverviewProps) {
               </div>
               <div>
                 <p className="text-xs font-medium text-foreground">Verification</p>
-                <p className="text-xs text-muted-foreground">
-                  {lawyer.verification.identityVerified ? 'Verified' : 'Pending'}
-                </p>
+                <p className="text-xs text-muted-foreground">{lawyer.verification.identityVerified ? "Verified" : "Pending"}</p>
               </div>
             </div>
           </div>
         </div>
       </CardContent>
-      
+
       {/* Edit Modal */}
-      <EditOverviewModal 
-        isOpen={isOverviewModalOpen} 
-        onClose={closeAllModals} 
-      />
+      <EditOverviewModal isOpen={isOverviewModalOpen} onClose={closeAllModals} />
     </Card>
   );
 }

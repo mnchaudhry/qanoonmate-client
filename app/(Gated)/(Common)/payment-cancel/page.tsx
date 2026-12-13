@@ -1,43 +1,40 @@
 "use client";
 
-import React, { useEffect } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { XCircle, RefreshCcw, Home, HelpCircle } from 'lucide-react';
-import SiteNavbar from '../../(LandingPage)/_components/site-navbar';
-import { useAnalytics } from '@/hooks/use-analytics';
+import { HelpCircle, Home, RefreshCcw, XCircle } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useAnalytics } from "@/hooks/use-analytics";
+import SiteNavbar from "../../(LandingPage)/_components/site-navbar";
 
 const PaymentCancelPage = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const orderId = searchParams.get('order_id');
-  const tracker = searchParams.get('tracker');
+  const orderId = searchParams.get("order_id");
+  const tracker = searchParams.get("tracker");
   const { trackPaymentCancelled, trackCTA } = useAnalytics();
 
-  //////////////////////////////////////////////// EFFECTS /////////////////////////////////////////////////
   useEffect(() => {
     trackPaymentCancelled({ orderId: orderId || undefined });
   }, [orderId, trackPaymentCancelled]);
 
-  //////////////////////////////////////////////// FUNCTIONS /////////////////////////////////////////////////
   const handleRetryPayment = () => {
-    trackCTA({ section: 'payment_cancelled', ctaName: 'retry_payment', destination: '/pricing' });
-    router.push('/pricing');
+    trackCTA({ section: "payment_cancelled", ctaName: "retry_payment", destination: "/pricing" });
+    router.push("/pricing");
   };
 
   const handleGoToDashboard = () => {
-    trackCTA({ section: 'payment_cancelled', ctaName: 'go_to_dashboard', destination: '/client/dashboard' });
-    router.push('/client/dashboard');
+    trackCTA({ section: "payment_cancelled", ctaName: "go_to_dashboard", destination: "/client/dashboard" });
+    router.push("/client/dashboard");
   };
 
   const handleContactSupport = () => {
-    trackCTA({ section: 'payment_cancelled', ctaName: 'contact_support', destination: '/support' });
-    router.push('/support');
+    trackCTA({ section: "payment_cancelled", ctaName: "contact_support", destination: "/support" });
+    router.push("/support");
   };
 
-  //////////////////////////////////////////////// RENDER /////////////////////////////////////////////////
   return (
     <div className="min-h-screen bg-surface flex flex-col">
       <SiteNavbar />
@@ -49,9 +46,7 @@ const PaymentCancelPage = () => {
             </div>
             <div>
               <CardTitle className="text-2xl text-destructive">Payment Cancelled</CardTitle>
-              <CardDescription className="text-base mt-2">
-                Your payment transaction was not completed
-              </CardDescription>
+              <CardDescription className="text-base mt-2">Your payment transaction was not completed</CardDescription>
             </div>
           </CardHeader>
 
@@ -94,8 +89,7 @@ const PaymentCancelPage = () => {
                 <div className="space-y-2">
                   <h4 className="font-semibold text-sm">No charges were made</h4>
                   <p className="text-sm text-muted-foreground">
-                    Don&apos;t worry! Your payment method was not charged. You can try again
-                    whenever you&apos;re ready or contact support if you encountered any issues.
+                    Don&apos;t worry! Your payment method was not charged. You can try again whenever you&apos;re ready or contact support if you encountered any issues.
                   </p>
                 </div>
               </div>
@@ -103,19 +97,11 @@ const PaymentCancelPage = () => {
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-3">
-              <Button
-                onClick={handleRetryPayment}
-                className="flex-1 gap-2"
-                variant="default"
-              >
+              <Button onClick={handleRetryPayment} className="flex-1 gap-2" variant="default">
                 <RefreshCcw className="w-4 h-4" />
                 Try Again
               </Button>
-              <Button
-                onClick={handleGoToDashboard}
-                className="flex-1 gap-2"
-                variant="outline"
-              >
+              <Button onClick={handleGoToDashboard} className="flex-1 gap-2" variant="outline">
                 <Home className="w-4 h-4" />
                 Go to Dashboard
               </Button>
@@ -124,11 +110,8 @@ const PaymentCancelPage = () => {
             {/* Support Link */}
             <div className="text-center pt-4 border-t">
               <p className="text-sm text-muted-foreground">
-                Encountered an issue?{' '}
-                <button
-                  onClick={handleContactSupport}
-                  className="text-primary hover:underline font-medium"
-                >
+                Encountered an issue?{" "}
+                <button onClick={handleContactSupport} className="text-primary hover:underline font-medium" type="button">
                   Contact Support
                 </button>
               </p>

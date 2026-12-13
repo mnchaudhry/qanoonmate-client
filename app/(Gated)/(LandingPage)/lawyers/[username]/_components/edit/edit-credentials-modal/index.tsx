@@ -1,63 +1,47 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { EditModal } from "../edit-modal";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Award, Calendar, GraduationCap, Plus, X } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
-import { useEditModal } from "../edit-modal-context";
-import { X, Plus, Calendar, Award, GraduationCap } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import { BarCouncils } from "@/lib/enums";
+import { EditModal } from "../edit-modal";
+import { useEditModal } from "../edit-modal-context";
+import type { Education, WorkHistory } from "./edit-credentials-modal.types";
+import { listKey } from "@/utils/list-key";
+
+
 
 interface EditCredentialsModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-interface Education {
-  degree: string;
-  institution: string;
-  field?: string;
-  year: number;
-  honors?: string;
-}
 
-interface WorkHistory {
-  position: string;
-  organization: string;
-  startDate: Date;
-  endDate?: Date;
-  description: string;
-}
+
+
 
 export function EditCredentialsModal({ isOpen, onClose }: EditCredentialsModalProps) {
-
-  /////////////////////////////////////////////////// VARIABLES ///////////////////////////////////////////////////
   const { lawyer } = useEditModal();
-  /////////////////////////////////////////////////// STATES ///////////////////////////////////////////////////
-  const [formData, setFormData] = useState({ barCouncil: "", licenseNumber: "", barAssociation: "", barCouncilEnrollmentDate: "", preLicensedExperience: 0, education: [] as Education[], workHistory: [] as WorkHistory[], });
-
-  const [newEducation, setNewEducation] = useState({
-    degree: "",
-    institution: "",
-    field: "",
-    year: new Date().getFullYear(),
-    honors: "",
+  const [formData, setFormData] = useState({
+    barCouncil: "",
+    licenseNumber: "",
+    barAssociation: "",
+    barCouncilEnrollmentDate: "",
+    preLicensedExperience: 0,
+    education: [] as Education[],
+    workHistory: [] as WorkHistory[],
   });
 
-  const [newWork, setNewWork] = useState({
-    position: "",
-    organization: "",
-    startDate: new Date(),
-    endDate: new Date(),
-    description: "",
-  });
+  const [newEducation, setNewEducation] = useState({ degree: "", institution: "", field: "", year: new Date().getFullYear(), honors: "" });
 
-  /////////////////////////////////////////////////// EFFECTS ///////////////////////////////////////////////////
+  const [newWork, setNewWork] = useState({ position: "", organization: "", startDate: new Date(), endDate: new Date(), description: "" });
+
   useEffect(() => {
     if (lawyer) {
       setFormData({
@@ -66,59 +50,44 @@ export function EditCredentialsModal({ isOpen, onClose }: EditCredentialsModalPr
         barAssociation: lawyer.barAssociation || "",
         barCouncilEnrollmentDate: lawyer.barCouncilEnrollmentDate?.toString() || "",
         preLicensedExperience: lawyer.preLicensedYearsOfExperience || 0,
-        education: lawyer.education?.map(edu => {
-          // Parse education string back to object format
-          const match = edu?.match(/(.+?) from (.+?) \((\d+)\)/);
-          if (match) {
-            return { degree: match[1], institution: match[2], year: parseInt(match[3]), field: "", honors: "" };
-          }
-          return { degree: edu, institution: "", year: new Date().getFullYear(), field: "", honors: "" };
-        }) || [],
+        education:
+          lawyer.education?.map((edu) => {
+            // Parse education string back to object format
+            const match = edu?.match(/(.+?) from (.+?) \((\d+)\)/);
+            if (match) {
+              return { degree: match[1], institution: match[2], year: parseInt(match[3], 10), field: "", honors: "" };
+            }
+            return { degree: edu, institution: "", year: new Date().getFullYear(), field: "", honors: "" };
+          }) || [],
         workHistory: [], // This field doesn't exist in Lawyer type yet
       });
     }
   }, [lawyer]);
 
-  /////////////////////////////////////////////////// FUNCTIONS ///////////////////////////////////////////////////
   const handleInputChange = (field: string, value: string | number) => {
-    setFormData(prev => ({
-      ...prev,
-      [field]: value
-    }));
+    setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
   const addEducation = () => {
     if (newEducation.degree && newEducation.institution && newEducation.year) {
-      setFormData(prev => ({
-        ...prev,
-        education: [...prev.education, { ...newEducation }]
-      }));
+      setFormData((prev) => ({ ...prev, education: [...prev.education, { ...newEducation }] }));
       setNewEducation({ degree: "", institution: "", field: "", year: new Date().getFullYear(), honors: "" });
     }
   };
 
   const removeEducation = (index: number) => {
-    setFormData(prev => ({
-      ...prev,
-      education: prev.education.filter((_, i) => i !== index)
-    }));
+    setFormData((prev) => ({ ...prev, education: prev.education.filter((_, i) => i !== index) }));
   };
 
   const addWorkHistory = () => {
     if (newWork.position && newWork.organization && newWork.startDate) {
-      setFormData(prev => ({
-        ...prev,
-        workHistory: [...prev.workHistory, { ...newWork }]
-      }));
+      setFormData((prev) => ({ ...prev, workHistory: [...prev.workHistory, { ...newWork }] }));
       setNewWork({ position: "", organization: "", startDate: new Date(), endDate: new Date(), description: "" });
     }
   };
 
   const removeWorkHistory = (index: number) => {
-    setFormData(prev => ({
-      ...prev,
-      workHistory: prev.workHistory.filter((_, i) => i !== index)
-    }));
+    setFormData((prev) => ({ ...prev, workHistory: prev.workHistory.filter((_, i) => i !== index) }));
   };
 
   const { updateProfile } = useEditModal();
@@ -133,26 +102,17 @@ export function EditCredentialsModal({ isOpen, onClose }: EditCredentialsModalPr
         barAssociation: formData.barAssociation,
         barCouncilEnrollmentDate: formData.barCouncilEnrollmentDate,
         preLicensedYearsOfExperience: formData.preLicensedExperience,
-        education: formData.education.map(edu => `${edu.degree} from ${edu.institution} (${edu.year})`),
+        education: formData.education.map((edu) => `${edu.degree} from ${edu.institution} (${edu.year})`),
         // Note: workHistory might need to be stored in a different field or added to the Lawyer type
       });
-
-      console.log("Successfully saved credentials data:", formData);
     } catch (error) {
       console.error("Failed to save credentials data:", error);
       throw error;
     }
   };
 
-  /////////////////////////////////////////////////// RENDER ///////////////////////////////////////////////////
   return (
-    <EditModal
-      isOpen={isOpen}
-      onClose={onClose}
-      title="Edit Credentials & Education"
-      onSave={handleSave}
-      maxWidth="5xl"
-    >
+    <EditModal isOpen={isOpen} onClose={onClose} title="Edit Credentials & Education" onSave={handleSave} maxWidth="5xl">
       <div className="space-y-6">
         {/* Bar Council Information */}
         <Card>
@@ -171,31 +131,21 @@ export function EditCredentialsModal({ isOpen, onClose }: EditCredentialsModalPr
                     <SelectValue placeholder="e.g., Punjab Bar Council" />
                   </SelectTrigger>
                   <SelectContent>
-                    {
-                      Object.values(BarCouncils).map((b, i) => (
-                        <SelectItem key={i} value={b} onChange={() => handleInputChange("barCouncil", b)}>{b}</SelectItem>
-                      ))
-                    }
+                    {Object.values(BarCouncils).map((b) => (
+                      <SelectItem key={listKey(b)} value={b} onChange={() => handleInputChange("barCouncil", b)}>
+                        {b}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="license-number">License Number</Label>
-                <Input
-                  id="license-number"
-                  value={formData.licenseNumber}
-                  onChange={(e) => handleInputChange("licenseNumber", e.target.value)}
-                  placeholder="e.g., PBC-12345"
-                />
+                <Input id="license-number" value={formData.licenseNumber} onChange={(e) => handleInputChange("licenseNumber", e.target.value)} placeholder="e.g., PBC-12345" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="bar-association">Bar Association</Label>
-                <Input
-                  id="bar-association"
-                  value={formData.barAssociation}
-                  onChange={(e) => handleInputChange("barAssociation", e.target.value)}
-                  placeholder="e.g., Lahore Bar Association"
-                />
+                <Input id="bar-association" value={formData.barAssociation} onChange={(e) => handleInputChange("barAssociation", e.target.value)} placeholder="e.g., Lahore Bar Association" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="enrollment-date">Enrollment Date</Label>
@@ -214,7 +164,7 @@ export function EditCredentialsModal({ isOpen, onClose }: EditCredentialsModalPr
                 id="pre-licensed-experience"
                 type="number"
                 value={formData.preLicensedExperience}
-                onChange={(e) => handleInputChange("preLicensedExperience", parseInt(e.target.value) || 0)}
+                onChange={(e) => handleInputChange("preLicensedExperience", parseInt(e.target.value, 10) || 0)}
                 placeholder="0"
               />
             </div>
@@ -233,19 +183,14 @@ export function EditCredentialsModal({ isOpen, onClose }: EditCredentialsModalPr
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               <div className="space-y-2">
                 <Label htmlFor="edu-degree">Degree</Label>
-                <Input
-                  id="edu-degree"
-                  value={newEducation.degree}
-                  onChange={(e) => setNewEducation(prev => ({ ...prev, degree: e.target.value }))}
-                  placeholder="e.g., LLB, LLM"
-                />
+                <Input id="edu-degree" value={newEducation.degree} onChange={(e) => setNewEducation((prev) => ({ ...prev, degree: e.target.value }))} placeholder="e.g., LLB, LLM" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="edu-institution">Institution</Label>
                 <Input
                   id="edu-institution"
                   value={newEducation.institution}
-                  onChange={(e) => setNewEducation(prev => ({ ...prev, institution: e.target.value }))}
+                  onChange={(e) => setNewEducation((prev) => ({ ...prev, institution: e.target.value }))}
                   placeholder="e.g., University of Punjab"
                 />
               </div>
@@ -255,27 +200,17 @@ export function EditCredentialsModal({ isOpen, onClose }: EditCredentialsModalPr
                   id="edu-year"
                   type="number"
                   value={newEducation.year}
-                  onChange={(e) => setNewEducation(prev => ({ ...prev, year: parseInt(e.target.value) || new Date().getFullYear() }))}
+                  onChange={(e) => setNewEducation((prev) => ({ ...prev, year: parseInt(e.target.value, 10) || new Date().getFullYear() }))}
                   placeholder="e.g., 2015"
                 />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="edu-field">Field of Study</Label>
-                <Input
-                  id="edu-field"
-                  value={newEducation.field}
-                  onChange={(e) => setNewEducation(prev => ({ ...prev, field: e.target.value }))}
-                  placeholder="e.g., Corporate Law"
-                />
+                <Input id="edu-field" value={newEducation.field} onChange={(e) => setNewEducation((prev) => ({ ...prev, field: e.target.value }))} placeholder="e.g., Corporate Law" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="edu-honors">Honors/Awards</Label>
-                <Input
-                  id="edu-honors"
-                  value={newEducation.honors}
-                  onChange={(e) => setNewEducation(prev => ({ ...prev, honors: e.target.value }))}
-                  placeholder="e.g., Magna Cum Laude"
-                />
+                <Input id="edu-honors" value={newEducation.honors} onChange={(e) => setNewEducation((prev) => ({ ...prev, honors: e.target.value }))} placeholder="e.g., Magna Cum Laude" />
               </div>
               <div className="space-y-2">
                 <Label>&nbsp;</Label>
@@ -291,19 +226,20 @@ export function EditCredentialsModal({ isOpen, onClose }: EditCredentialsModalPr
                 <Label>Education History</Label>
                 <div className="space-y-2">
                   {formData.education.map((edu, index) => (
-                    <div key={index} className="flex items-center justify-between p-3 bg-muted rounded-lg">
+                    <div key={listKey(edu)} className="flex items-center justify-between p-3 bg-muted rounded-lg">
                       <div className="flex-1">
                         <div className="font-medium text-sm">{edu.degree}</div>
-                        <div className="text-xs text-muted-foreground">{edu.institution} • {edu.year}</div>
+                        <div className="text-xs text-muted-foreground">
+                          {edu.institution} • {edu.year}
+                        </div>
                         {edu.field && <div className="text-xs text-muted-foreground">{edu.field}</div>}
-                        {edu.honors && <Badge variant="secondary" className="text-xs mt-1">{edu.honors}</Badge>}
+                        {edu.honors && (
+                          <Badge variant="secondary" className="text-xs mt-1">
+                            {edu.honors}
+                          </Badge>
+                        )}
                       </div>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="h-6 w-6 p-0 hover:bg-destructive hover:text-destructive-foreground"
-                        onClick={() => removeEducation(index)}
-                      >
+                      <Button variant="ghost" size="sm" className="h-6 w-6 p-0 hover:bg-destructive hover:text-destructive-foreground" onClick={() => removeEducation(index)}>
                         <X className="h-3 w-3" />
                       </Button>
                     </div>
@@ -326,29 +262,19 @@ export function EditCredentialsModal({ isOpen, onClose }: EditCredentialsModalPr
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div className="space-y-2">
                 <Label htmlFor="work-position">Position</Label>
-                <Input
-                  id="work-position"
-                  value={newWork.position}
-                  onChange={(e) => setNewWork(prev => ({ ...prev, position: e.target.value }))}
-                  placeholder="e.g., Associate Lawyer"
-                />
+                <Input id="work-position" value={newWork.position} onChange={(e) => setNewWork((prev) => ({ ...prev, position: e.target.value }))} placeholder="e.g., Associate Lawyer" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="work-organization">Organization</Label>
-                <Input
-                  id="work-organization"
-                  value={newWork.organization}
-                  onChange={(e) => setNewWork(prev => ({ ...prev, organization: e.target.value }))}
-                  placeholder="e.g., ABC Law Firm"
-                />
+                <Input id="work-organization" value={newWork.organization} onChange={(e) => setNewWork((prev) => ({ ...prev, organization: e.target.value }))} placeholder="e.g., ABC Law Firm" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="work-start">Start Date</Label>
                 <Input
                   id="work-start"
                   type="date"
-                  value={newWork.startDate.toISOString().split('T')[0]}
-                  onChange={(e) => setNewWork(prev => ({ ...prev, startDate: new Date(e.target.value) }))}
+                  value={newWork.startDate.toISOString().split("T")[0]}
+                  onChange={(e) => setNewWork((prev) => ({ ...prev, startDate: new Date(e.target.value) }))}
                   max={new Date().toISOString().split("T")[0]}
                 />
               </div>
@@ -357,8 +283,8 @@ export function EditCredentialsModal({ isOpen, onClose }: EditCredentialsModalPr
                 <Input
                   id="work-end"
                   type="date"
-                  value={newWork.endDate.toISOString().split('T')[0]}
-                  onChange={(e) => setNewWork(prev => ({ ...prev, endDate: new Date(e.target.value) }))}
+                  value={newWork.endDate.toISOString().split("T")[0]}
+                  onChange={(e) => setNewWork((prev) => ({ ...prev, endDate: new Date(e.target.value) }))}
                   max={new Date().toISOString().split("T")[0]}
                 />
               </div>
@@ -368,7 +294,7 @@ export function EditCredentialsModal({ isOpen, onClose }: EditCredentialsModalPr
               <Textarea
                 id="work-description"
                 value={newWork.description}
-                onChange={(e) => setNewWork(prev => ({ ...prev, description: e.target.value }))}
+                onChange={(e) => setNewWork((prev) => ({ ...prev, description: e.target.value }))}
                 placeholder="Describe your role and responsibilities..."
                 rows={3}
               />
@@ -383,21 +309,16 @@ export function EditCredentialsModal({ isOpen, onClose }: EditCredentialsModalPr
                 <Label>Work History</Label>
                 <div className="space-y-2">
                   {formData.workHistory.map((work, index) => (
-                    <div key={index} className="flex items-start justify-between p-3 bg-muted rounded-lg">
+                    <div key={listKey(work)} className="flex items-start justify-between p-3 bg-muted rounded-lg">
                       <div className="flex-1">
                         <div className="font-medium text-sm">{work.position}</div>
                         <div className="text-xs text-muted-foreground">{work.organization}</div>
                         <div className="text-xs text-muted-foreground">
-                          {new Date(work.startDate).getFullYear()} - {work.endDate ? new Date(work.endDate).getFullYear() : 'Present'}
+                          {new Date(work.startDate).getFullYear()} - {work.endDate ? new Date(work.endDate).getFullYear() : "Present"}
                         </div>
                         <div className="text-xs text-muted-foreground mt-1">{work.description}</div>
                       </div>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="h-6 w-6 p-0 hover:bg-destructive hover:text-destructive-foreground"
-                        onClick={() => removeWorkHistory(index)}
-                      >
+                      <Button variant="ghost" size="sm" className="h-6 w-6 p-0 hover:bg-destructive hover:text-destructive-foreground" onClick={() => removeWorkHistory(index)}>
                         <X className="h-3 w-3" />
                       </Button>
                     </div>

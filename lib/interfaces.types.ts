@@ -1,4 +1,4 @@
-import { IUser } from "@/store/types/user.types";
+import type { IUser } from "@/store/types/user.types";
 
 export interface AIChatSession {
   _id: string;
@@ -14,11 +14,7 @@ export interface AIChatMessage {
   content: string;
   userMessageId: string;
   isStreaming: boolean;
-  responses: {
-    type: "original" | "regenerated" | "translated";
-    content: string;
-    createdAt: string;
-  }[];
+  responses: { type: "original" | "regenerated" | "translated"; content: string; createdAt: string }[];
   createdAt: string;
   updatedAt: string;
 }

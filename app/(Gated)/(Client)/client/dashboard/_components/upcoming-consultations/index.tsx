@@ -1,32 +1,23 @@
-"use client"
+"use client";
 
-import React, { useEffect } from 'react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { Calendar, Video, Clock, X } from 'lucide-react'
-import { format } from 'date-fns'
-import { getConsultations } from '@/store/reducers/consultation-slice'
-import { useDispatch, useSelector } from 'react-redux'
-import { AppDispatch } from '@/store/store'
-import { RootState } from '@/store/store'
+import { format } from "date-fns";
+import { Calendar, Clock, Video, X } from "lucide-react";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { getConsultations } from "@/store/reducers/consultation-slice";
+import type { AppDispatch, RootState } from "@/store/store";
 
 const UpcomingConsultations = () => {
-
-  /////////////////////////////////////////////// VARIABLES ////////////////////////////////////////////
   const dispatch = useDispatch<AppDispatch>();
-  const { consultations, loading: isLoading, error } = useSelector((state: RootState) => state.consultation)
+  const { consultations, loading: isLoading, error } = useSelector((state: RootState) => state.consultation);
 
-  /////////////////////////////////////////////// USE EFFECTS ////////////////////////////////////////////
   useEffect(() => {
-    dispatch(getConsultations({
-      filters: {
-        limit: 5,
-      }
-    }))
-  }, [dispatch])
+    dispatch(getConsultations({ filters: { limit: 5 } }));
+  }, [dispatch]);
 
-  /////////////////////////////////////////////// RETURN ///////////////////////////////////////////////
   return (
     <Card className="h-full">
       <CardHeader>
@@ -47,20 +38,13 @@ const UpcomingConsultations = () => {
           </div>
         ) : (
           consultations.map((consultation) => (
-            <div
-              key={consultation._id}
-              className="p-4 border !border-border rounded-lg hover:bg-accent/50 transition-colors"
-            >
+            <div key={consultation._id} className="p-4 border !border-border rounded-lg hover:bg-accent/50 transition-colors">
               <div className="flex justify-between items-start mb-3">
                 <div className="space-y-1">
-                  <p className="font-medium text-foreground">
-                    {format(new Date(consultation.scheduledDate), 'MMM dd, h:mm a')}
-                  </p>
+                  <p className="font-medium text-foreground">{format(new Date(consultation.scheduledDate), "MMM dd, h:mm a")}</p>
                   <p className="text-sm text-muted-foreground">
                     {/* Show lawyer or client name depending on user role */}
-                    {typeof consultation?.lawyer === 'object' && 'firstname' in consultation?.lawyer
-                      ? `${consultation?.lawyer.firstname} ${consultation?.lawyer.lastname}`
-                      : ''}
+                    {consultation.lawyer && typeof consultation.lawyer === "object" && "firstname" in consultation.lawyer ? `${consultation.lawyer.firstname} ${consultation.lawyer.lastname}` : ""}
                   </p>
                 </div>
                 <Badge variant="secondary" className="text-xs">
@@ -86,7 +70,7 @@ const UpcomingConsultations = () => {
         )}
       </CardContent>
     </Card>
-  )
-}
+  );
+};
 
-export default UpcomingConsultations
+export default UpcomingConsultations;

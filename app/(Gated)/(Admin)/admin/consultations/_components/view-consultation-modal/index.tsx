@@ -1,19 +1,20 @@
-'use client'
+"use client";
 
-import React, { useState } from 'react'
-import { Modal } from '@/components/ui/modal'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Separator } from '@/components/ui/separator'
-import { User as UserIcon, Mail, Phone, Briefcase, DollarSign, Calendar, Clock, Video, CheckCircle, Play, X, FileText } from 'lucide-react'
-import { format } from 'date-fns'
-import { Textarea } from '@/components/ui/textarea'
-import { Label } from '@/components/ui/label'
-import { Input } from '@/components/ui/input'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { ILawyer } from '@/store/types/lawyer.types'
-import { IUser } from '@/store/types/user.types'
-import { IConsultation } from '@/store/types/consultation.types'
+import { format } from "date-fns";
+import { Briefcase, Calendar, CheckCircle, Clock, DollarSign, FileText, Mail, Phone, Play, User as UserIcon, Video, X } from "lucide-react";
+import type React from "react";
+import { useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Modal } from "@/components/ui/modal";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
+import { Textarea } from "@/components/ui/textarea";
+import type { IConsultation } from "@/store/types/consultation.types";
+import type { ILawyer } from "@/store/types/lawyer.types";
+import type { IUser } from "@/store/types/user.types";
 
 interface ViewConsultationModalProps {
   open: boolean;
@@ -27,23 +28,13 @@ interface ViewConsultationModalProps {
   isActioning?: boolean;
 }
 
-const ViewConsultationModal: React.FC<ViewConsultationModalProps> = ({
-  open,
-  onClose,
-  consultation,
-  onConfirm,
-  onStart,
-  onComplete,
-  onNoShow,
-  onCancel,
-  isActioning = false
-}) => {
-  const [actionMode, setActionMode] = useState<'view' | 'start' | 'complete' | 'cancel'>('view')
-  const [meetingLink, setMeetingLink] = useState('')
-  const [phoneNumber, setPhoneNumber] = useState('')
-  const [lawyerNotes, setLawyerNotes] = useState('')
-  const [cancellationReason, setCancellationReason] = useState('')
-  const [cancellationNote, setCancellationNote] = useState('')
+const ViewConsultationModal: React.FC<ViewConsultationModalProps> = ({ open, onClose, consultation, onConfirm, onStart, onComplete, onNoShow, onCancel, isActioning = false }) => {
+  const [actionMode, setActionMode] = useState<"view" | "start" | "complete" | "cancel">("view");
+  const [meetingLink, setMeetingLink] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [lawyerNotes, setLawyerNotes] = useState("");
+  const [cancellationReason, setCancellationReason] = useState("");
+  const [cancellationNote, setCancellationNote] = useState("");
 
   if (!consultation) return null;
 
@@ -78,84 +69,65 @@ const ViewConsultationModal: React.FC<ViewConsultationModalProps> = ({
 
   const handleCancel = () => {
     if (consultation._id && onCancel && cancellationReason) {
-      const formData = {
-        reason: cancellationReason,
-        note: cancellationNote
-      };
+      const formData = { reason: cancellationReason, note: cancellationNote };
       onCancel(consultation._id, formData);
     }
   };
 
   const getStatusBadge = () => {
     switch (consultation.status?.toLowerCase()) {
-      case 'scheduled':
-        return <Badge variant="default">Scheduled</Badge>
-      case 'confirmed':
-        return <Badge className="bg-blue-600">Confirmed</Badge>
-      case 'in_progress':
-        return <Badge className="bg-yellow-600">In Progress</Badge>
-      case 'completed':
-        return <Badge className="bg-green-600">Completed</Badge>
-      case 'cancelled':
-        return <Badge variant="destructive">Cancelled</Badge>
-      case 'rescheduled':
-        return <Badge className="bg-orange-600">Rescheduled</Badge>
-      case 'no_show':
-        return <Badge className="bg-gray-600">No Show</Badge>
+      case "scheduled":
+        return <Badge variant="default">Scheduled</Badge>;
+      case "confirmed":
+        return <Badge className="bg-blue-600">Confirmed</Badge>;
+      case "in_progress":
+        return <Badge className="bg-yellow-600">In Progress</Badge>;
+      case "completed":
+        return <Badge className="bg-green-600">Completed</Badge>;
+      case "cancelled":
+        return <Badge variant="destructive">Cancelled</Badge>;
+      case "rescheduled":
+        return <Badge className="bg-orange-600">Rescheduled</Badge>;
+      case "no_show":
+        return <Badge className="bg-gray-600">No Show</Badge>;
       default:
-        return <Badge variant="secondary">Pending</Badge>
+        return <Badge variant="secondary">Pending</Badge>;
     }
-  }
+  };
 
-  const canConfirm = consultation.status?.toLowerCase() === 'scheduled'
-  const canStart = consultation.status?.toLowerCase() === 'confirmed'
-  const canComplete = consultation.status?.toLowerCase() === 'in_progress'
-  const canMarkNoShow = ['scheduled', 'confirmed'].includes(consultation.status?.toLowerCase() || '')
-  const canCancel = ['scheduled', 'confirmed'].includes(consultation.status?.toLowerCase() || '')
+  const canConfirm = consultation.status?.toLowerCase() === "scheduled";
+  const canStart = consultation.status?.toLowerCase() === "confirmed";
+  const canComplete = consultation.status?.toLowerCase() === "in_progress";
+  const canMarkNoShow = ["scheduled", "confirmed"].includes(consultation.status?.toLowerCase() || "");
+  const canCancel = ["scheduled", "confirmed"].includes(consultation.status?.toLowerCase() || "");
 
   const renderActionContent = () => {
     switch (actionMode) {
-      case 'start':
+      case "start":
         return (
           <div className="space-y-4">
             <div>
               <Label htmlFor="meetingLink">Meeting Link (if video call)</Label>
-              <Input
-                id="meetingLink"
-                placeholder="https://meet.google.com/..."
-                value={meetingLink}
-                onChange={(e) => setMeetingLink(e.target.value)}
-              />
+              <Input id="meetingLink" placeholder="https://meet.google.com/..." value={meetingLink} onChange={(e) => setMeetingLink(e.target.value)} />
             </div>
             <div>
               <Label htmlFor="phoneNumber">Phone Number (if phone call)</Label>
-              <Input
-                id="phoneNumber"
-                placeholder="+92 300 1234567"
-                value={phoneNumber}
-                onChange={(e) => setPhoneNumber(e.target.value)}
-              />
+              <Input id="phoneNumber" placeholder="+92 300 1234567" value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} />
             </div>
           </div>
-        )
+        );
 
-      case 'complete':
+      case "complete":
         return (
           <div className="space-y-4">
             <div>
               <Label htmlFor="lawyerNotes">Lawyer Notes</Label>
-              <Textarea
-                id="lawyerNotes"
-                placeholder="Add notes about the consultation..."
-                value={lawyerNotes}
-                onChange={(e) => setLawyerNotes(e.target.value)}
-                rows={4}
-              />
+              <Textarea id="lawyerNotes" placeholder="Add notes about the consultation..." value={lawyerNotes} onChange={(e) => setLawyerNotes(e.target.value)} rows={4} />
             </div>
           </div>
-        )
+        );
 
-      case 'cancel':
+      case "cancel":
         return (
           <div className="space-y-4">
             <div>
@@ -175,29 +147,18 @@ const ViewConsultationModal: React.FC<ViewConsultationModalProps> = ({
             </div>
             <div>
               <Label htmlFor="cancellationNote">Additional Notes</Label>
-              <Textarea
-                id="cancellationNote"
-                placeholder="Additional details about cancellation..."
-                value={cancellationNote}
-                onChange={(e) => setCancellationNote(e.target.value)}
-                rows={3}
-              />
+              <Textarea id="cancellationNote" placeholder="Additional details about cancellation..." value={cancellationNote} onChange={(e) => setCancellationNote(e.target.value)} rows={3} />
             </div>
           </div>
-        )
+        );
 
       default:
-        return null
+        return null;
     }
-  }
+  };
 
   return (
-    <Modal
-      open={open}
-      onClose={onClose}
-      title="Consultation Details"
-      description="View and manage consultation"
-    >
+    <Modal open={open} onClose={onClose} title="Consultation Details" description="View and manage consultation">
       <div className="max-w-4xl mx-auto p-6">
         <div className="flex justify-between items-start mb-6">
           <div>
@@ -217,7 +178,9 @@ const ViewConsultationModal: React.FC<ViewConsultationModalProps> = ({
             <div className="space-y-2">
               <div className="flex items-center gap-2">
                 <UserIcon className="h-4 w-4 text-muted-foreground" />
-                <span>{(consultation?.client as IUser)?.firstname} {(consultation?.client as IUser)?.lastname}</span>
+                <span>
+                  {(consultation?.client as IUser)?.firstname} {(consultation?.client as IUser)?.lastname}
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-muted-foreground" />
@@ -241,7 +204,9 @@ const ViewConsultationModal: React.FC<ViewConsultationModalProps> = ({
             <div className="space-y-2">
               <div className="flex items-center gap-2">
                 <UserIcon className="h-4 w-4 text-muted-foreground" />
-                <span>{(consultation?.lawyer as ILawyer)?.firstname} {(consultation?.lawyer as ILawyer)?.lastname}</span>
+                <span>
+                  {(consultation?.lawyer as ILawyer)?.firstname} {(consultation?.lawyer as ILawyer)?.lastname}
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-muted-foreground" />
@@ -256,7 +221,7 @@ const ViewConsultationModal: React.FC<ViewConsultationModalProps> = ({
               {(consultation?.lawyer as ILawyer)?.specializations && (
                 <div className="flex items-center gap-2">
                   <Briefcase className="h-4 w-4 text-muted-foreground" />
-                  <span>{(consultation?.lawyer as ILawyer)?.specializations?.join(', ')}</span>
+                  <span>{(consultation?.lawyer as ILawyer)?.specializations?.join(", ")}</span>
                 </div>
               )}
             </div>
@@ -272,20 +237,12 @@ const ViewConsultationModal: React.FC<ViewConsultationModalProps> = ({
             <div className="space-y-2">
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4 text-muted-foreground" />
-                <span>
-                  {consultation.scheduledDate
-                    ? format(new Date(consultation.scheduledDate), 'MMMM dd, yyyy')
-                    : 'TBD'
-                  }
-                </span>
+                <span>{consultation.scheduledDate ? format(new Date(consultation.scheduledDate), "MMMM dd, yyyy") : "TBD"}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="h-4 w-4 text-muted-foreground" />
                 <span>
-                  {consultation.scheduledDate
-                    ? format(new Date(consultation.scheduledDate), 'h:mm a')
-                    : 'TBD'
-                  } ({consultation.duration} minutes)
+                  {consultation.scheduledDate ? format(new Date(consultation.scheduledDate), "h:mm a") : "TBD"} ({consultation.duration} minutes)
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -310,9 +267,7 @@ const ViewConsultationModal: React.FC<ViewConsultationModalProps> = ({
               Matter Description
             </h3>
             <div className="bg-gray-50 p-4 rounded-lg">
-              <p className="text-sm">
-                {consultation.description || 'No description provided'}
-              </p>
+              <p className="text-sm">{consultation.description || "No description provided"}</p>
             </div>
           </div>
         </div>
@@ -339,14 +294,14 @@ const ViewConsultationModal: React.FC<ViewConsultationModalProps> = ({
         )}
 
         {/* Action Content */}
-        {actionMode !== 'view' && (
+        {actionMode !== "view" && (
           <>
             <Separator className="my-6" />
             <div>
               <h3 className="text-lg font-semibold mb-4">
-                {actionMode === 'start' && 'Start Consultation'}
-                {actionMode === 'complete' && 'Complete Consultation'}
-                {actionMode === 'cancel' && 'Cancel Consultation'}
+                {actionMode === "start" && "Start Consultation"}
+                {actionMode === "complete" && "Complete Consultation"}
+                {actionMode === "cancel" && "Cancel Consultation"}
               </h3>
               {renderActionContent()}
             </div>
@@ -358,56 +313,34 @@ const ViewConsultationModal: React.FC<ViewConsultationModalProps> = ({
         {/* Action Buttons */}
         <div className="flex justify-between">
           <div className="flex gap-2">
-            {actionMode === 'view' ? (
+            {actionMode === "view" ? (
               <>
                 {canConfirm && (
-                  <Button
-                    onClick={handleConfirm}
-                    disabled={isActioning}
-                    className="bg-blue-600 hover:bg-blue-700"
-                  >
+                  <Button onClick={handleConfirm} disabled={isActioning} className="bg-blue-600 hover:bg-blue-700">
                     <CheckCircle className="mr-2 h-4 w-4" />
                     Confirm
                   </Button>
                 )}
                 {canStart && (
-                  <Button
-                    onClick={() => setActionMode('start')}
-                    disabled={isActioning}
-                    className="bg-green-600 hover:bg-green-700"
-                  >
+                  <Button onClick={() => setActionMode("start")} disabled={isActioning} className="bg-green-600 hover:bg-green-700">
                     <Play className="mr-2 h-4 w-4" />
                     Start
                   </Button>
                 )}
                 {canComplete && (
-                  <Button
-                    onClick={() => setActionMode('complete')}
-                    disabled={isActioning}
-                    className="bg-purple-600 hover:bg-purple-700"
-                  >
+                  <Button onClick={() => setActionMode("complete")} disabled={isActioning} className="bg-purple-600 hover:bg-purple-700">
                     <CheckCircle className="mr-2 h-4 w-4" />
                     Complete
                   </Button>
                 )}
                 {canMarkNoShow && (
-                  <Button
-                    onClick={handleNoShow}
-                    disabled={isActioning}
-                    variant="outline"
-                    className="border-gray-300 text-gray-600 hover:bg-gray-50"
-                  >
+                  <Button onClick={handleNoShow} disabled={isActioning} variant="outline" className="border-gray-300 text-gray-600 hover:bg-gray-50">
                     <Clock className="mr-2 h-4 w-4" />
                     No Show
                   </Button>
                 )}
                 {canCancel && (
-                  <Button
-                    onClick={() => setActionMode('cancel')}
-                    disabled={isActioning}
-                    variant="outline"
-                    className="border-red-300 text-red-600 hover:bg-red-50"
-                  >
+                  <Button onClick={() => setActionMode("cancel")} disabled={isActioning} variant="outline" className="border-red-300 text-red-600 hover:bg-red-50">
                     <X className="mr-2 h-4 w-4" />
                     Cancel
                   </Button>
@@ -415,33 +348,17 @@ const ViewConsultationModal: React.FC<ViewConsultationModalProps> = ({
               </>
             ) : (
               <>
-                <Button
-                  onClick={() => setActionMode('view')}
-                  disabled={isActioning}
-                  variant="outline"
-                >
+                <Button onClick={() => setActionMode("view")} disabled={isActioning} variant="outline">
                   Back
                 </Button>
                 <Button
-                  onClick={
-                    actionMode === 'start' ? handleStart :
-                      actionMode === 'complete' ? handleComplete :
-                        actionMode === 'cancel' ? handleCancel :
-                          () => { }
-                  }
-                  disabled={
-                    isActioning ||
-                    (actionMode === 'cancel' && !cancellationReason)
-                  }
-                  className={
-                    actionMode === 'cancel'
-                      ? "bg-red-600 hover:bg-red-700"
-                      : "bg-blue-600 hover:bg-blue-700"
-                  }
+                  onClick={actionMode === "start" ? handleStart : actionMode === "complete" ? handleComplete : actionMode === "cancel" ? handleCancel : () => {}}
+                  disabled={isActioning || (actionMode === "cancel" && !cancellationReason)}
+                  className={actionMode === "cancel" ? "bg-red-600 hover:bg-red-700" : "bg-blue-600 hover:bg-blue-700"}
                 >
-                  {actionMode === 'start' && 'Start Consultation'}
-                  {actionMode === 'complete' && 'Complete Consultation'}
-                  {actionMode === 'cancel' && 'Cancel Consultation'}
+                  {actionMode === "start" && "Start Consultation"}
+                  {actionMode === "complete" && "Complete Consultation"}
+                  {actionMode === "cancel" && "Cancel Consultation"}
                 </Button>
               </>
             )}
@@ -453,7 +370,7 @@ const ViewConsultationModal: React.FC<ViewConsultationModalProps> = ({
         </div>
       </div>
     </Modal>
-  )
-}
+  );
+};
 
-export default ViewConsultationModal
+export default ViewConsultationModal;

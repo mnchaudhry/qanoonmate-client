@@ -1,33 +1,30 @@
 "use client";
 
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from '@/store/store';
-import { getMyClients } from '@/store/reducers/lawyer-slice';
-import ClientsHeader from './_components/clients-header';
-import ClientsTable, { Client } from './_components/clients-table';
-import { Pagination } from '@/components/ui/pagination';
-import { Users, UserCheck, UserX, TrendingUp } from 'lucide-react';
-import DashboardPageHeader from '@/components/dashboard-page-header';
-import { StatCard } from '@/components/stat-card';
+import { TrendingUp, UserCheck, Users, UserX } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import DashboardPageHeader from "@/components/dashboard-page-header";
+import { StatCard } from "@/components/stat-card";
+import { Pagination } from "@/components/ui/pagination";
+import { getMyClients } from "@/store/reducers/lawyer-slice";
+import type { AppDispatch, RootState } from "@/store/store";
+import ClientsHeader from "./_components/clients-header";
+import ClientsTable, { type Client } from "./_components/clients-table";
 
 const PAGE_SIZE = 9;
-const FILTERS = ['All', 'Active', 'Inactive'];
+const FILTERS = ["All", "Active", "Inactive"];
 
 const MyClients = () => {
-  //////////////////////////////////////////////// VARIABLES //////////////////////////////////////////////////////
   const dispatch = useDispatch<AppDispatch>();
   const { clients } = useSelector((state: RootState) => state.lawyer);
 
-  //////////////////////////////////////////////// STATES //////////////////////////////////////////////////////
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
   const [filter, setFilter] = useState(FILTERS[0]);
   const [page, setPage] = useState(1);
-  const [view, setView] = useState<'grid' | 'list'>('grid');
+  const [view, setView] = useState<"grid" | "list">("grid");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  //////////////////////////////////////////////// USE EFFECTS //////////////////////////////////////////////////////
   useEffect(() => {
     setIsLoading(true);
     setError(null);
@@ -37,29 +34,21 @@ const MyClients = () => {
         setError(null);
       })
       .catch((err: any) => {
-        setError(err?.message || 'Failed to load clients');
+        setError(err?.message || "Failed to load clients");
       })
       .finally(() => setIsLoading(false));
   }, [dispatch]);
 
-  //////////////////////////////////////////////// MEMOES //////////////////////////////////////////////////////
   const filteredClients = useMemo(() => {
     let filtered = clients;
 
     // Apply status filter
-    if (filter !== 'All') {
-      // TODO: Filter based on actual status when available
-      filtered = filtered;
-    }
+    void filter;
 
     // Apply search filter
     if (search.trim()) {
       const q = search.trim().toLowerCase();
-      filtered = filtered.filter(c =>
-        `${c.firstname} ${c.lastname}`.toLowerCase().includes(q) ||
-        c.email.toLowerCase().includes(q) ||
-        c.phone.toLowerCase().includes(q)
-      );
+      filtered = filtered.filter((c) => `${c.firstname} ${c.lastname}`.toLowerCase().includes(q) || c.email.toLowerCase().includes(q) || c.phone.toLowerCase().includes(q));
     }
 
     return filtered;
@@ -70,7 +59,7 @@ const MyClients = () => {
       total: clients.length,
       active: clients.length, // TODO: Calculate based on actual status
       inactive: 0, // TODO: Calculate based on actual status
-      thisMonth: Math.floor(clients.length * 0.3) // TODO: Calculate based on actual date
+      thisMonth: Math.floor(clients.length * 0.3), // TODO: Calculate based on actual date
     };
   }, [clients]);
 
@@ -81,7 +70,6 @@ const MyClients = () => {
     return filteredClients.slice(start, start + PAGE_SIZE);
   }, [filteredClients, page]);
 
-  //////////////////////////////////////////////// FUNCTIONS //////////////////////////////////////////////////////
   const handleSearch = useCallback((q: string) => {
     setSearch(q);
     setPage(1);
@@ -92,22 +80,12 @@ const MyClients = () => {
     setPage(1);
   }, []);
 
-  const handleAction = (action: string, client: Client) => {
-    if (action === 'viewProfile') {
-      // TODO: Navigate to client profile
-      console.log('View profile:', client);
-    } else if (action === 'viewCase') {
-      // TODO: Navigate to case file
-      console.log('View case:', client);
-    } else if (action === 'message') {
-      // TODO: Open chat with client
-      console.log('Message client:', client);
-    } else if (action === 'remove') {
-      // TODO: Implement remove client functionality
-      console.log('Remove client:', client);
-    } else if (action === 'viewDocuments') {
-      // TODO: Navigate to client documents
-      console.log('View documents:', client);
+  const handleAction = (action: string, _client: Client) => {
+    if (action === "viewProfile") {
+    } else if (action === "viewCase") {
+    } else if (action === "message") {
+    } else if (action === "remove") {
+    } else if (action === "viewDocuments") {
     }
   };
 
@@ -117,69 +95,35 @@ const MyClients = () => {
     dispatch(getMyClients())
       .unwrap()
       .then(() => setError(null))
-      .catch((err: any) => setError(err?.message || 'Failed to load clients'))
+      .catch((err: any) => setError(err?.message || "Failed to load clients"))
       .finally(() => setIsLoading(false));
   }, [dispatch]);
 
   const handleClearFilters = useCallback(() => {
-    setSearch('');
-    setFilter('All');
+    setSearch("");
+    setFilter("All");
     setPage(1);
   }, []);
 
-  const hasActiveFilters = filter !== 'All' || search.trim() !== '';
+  const hasActiveFilters = filter !== "All" || search.trim() !== "";
 
-  //////////////////////////////////////////////// RENDER //////////////////////////////////////////////////////
   return (
     <div className="space-y-6 pb-8">
       {/* Header */}
-      <DashboardPageHeader
-        title="My Clients"
-        description="Manage your client relationships, view case details, and communicate effectively with your clients."
-      />
+      <DashboardPageHeader title="My Clients" description="Manage your client relationships, view case details, and communicate effectively with your clients." />
 
       {/* Stats Cards */}
       {!isLoading && !error && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <StatCard
-            title="Total Clients"
-            value={stats.total}
-            icon={Users}
-            iconBg="bg-primary/10"
-            iconColor="text-primary"
-          />
-          <StatCard
-            title="Active Clients"
-            value={stats.active}
-            icon={UserCheck}
-            iconBg="bg-green-500/10"
-            iconColor="text-green-600 dark:text-green-500"
-          />
-          <StatCard
-            title="Inactive Clients"
-            value={stats.inactive}
-            icon={UserX}
-            iconBg="bg-gray-500/10"
-            iconColor="text-gray-600 dark:text-gray-500"
-          />
-          <StatCard
-            title="New This Month"
-            value={stats.thisMonth}
-            icon={TrendingUp}
-            iconBg="bg-blue-500/10"
-            iconColor="text-blue-600 dark:text-blue-500"
-          />
+          <StatCard title="Total Clients" value={stats.total} icon={Users} iconBg="bg-primary/10" iconColor="text-primary" />
+          <StatCard title="Active Clients" value={stats.active} icon={UserCheck} iconBg="bg-green-500/10" iconColor="text-green-600 dark:text-green-500" />
+          <StatCard title="Inactive Clients" value={stats.inactive} icon={UserX} iconBg="bg-gray-500/10" iconColor="text-gray-600 dark:text-gray-500" />
+          <StatCard title="New This Month" value={stats.thisMonth} icon={TrendingUp} iconBg="bg-blue-500/10" iconColor="text-blue-600 dark:text-blue-500" />
         </div>
       )}
 
       {/* Filters */}
-      <ClientsHeader
-        onSearch={handleSearch}
-        onFilter={handleFilter}
-        filter={filter}
-        view={view}
-        onViewChange={setView}
-      />
+      <ClientsHeader onSearch={handleSearch} onFilter={handleFilter} filter={filter} view={view} onViewChange={setView} />
 
       {/* Clients Table/Grid */}
       <ClientsTable
@@ -196,11 +140,7 @@ const MyClients = () => {
       {/* Pagination */}
       {!isLoading && !error && paginatedClients.length > 0 && totalPages > 1 && (
         <div className="flex justify-center">
-          <Pagination
-            currentPage={page}
-            totalPages={totalPages}
-            onPageChange={setPage}
-          />
+          <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
         </div>
       )}
     </div>

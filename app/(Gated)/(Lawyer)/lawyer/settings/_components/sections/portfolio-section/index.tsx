@@ -1,16 +1,18 @@
 "use client";
 
+import { Award, FileText, Plus, Save, Star, Trash2 } from "lucide-react";
 import { useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
-import { Award, Plus, Trash2, Save, FileText, Star } from "lucide-react";
+import type { LawyerProfile, ProfileCompletionData } from "@/lib/types/profile.types";
 import { SectionHeader } from "../section-header";
 import { SubsectionHeader } from "../subsection-header";
-import { LawyerProfile, ProfileCompletionData } from "@/lib/types/profile.types";
+import type { NotableCase, Publication, AwardItem } from "./portfolio-section.types";
+
 
 interface PortfolioSectionProps {
   profile: LawyerProfile;
@@ -18,61 +20,30 @@ interface PortfolioSectionProps {
   onUpdate: (updatedProfile: Partial<LawyerProfile>) => void;
 }
 
-interface NotableCase {
-  id: string;
-  title: string;
-  description: string;
-  outcome: string;
-  year: number;
-  category: string;
-}
 
-interface Publication {
-  id: string;
-  title: string;
-  journal: string;
-  year: number;
-  url?: string;
-}
 
-interface AwardItem {
-  id: string;
-  title: string;
-  organization: string;
-  year: number;
-  description: string;
-}
 
-export function PortfolioSection({ }: PortfolioSectionProps) {
+
+
+
+export function PortfolioSection(_props: PortfolioSectionProps) {
   const [notableCases, setNotableCases] = useState<NotableCase[]>([
     {
-      id: '1',
-      title: 'Landmark Property Dispute Resolution',
-      description: 'Successfully resolved a complex property dispute involving multiple parties and inheritance claims.',
-      outcome: 'Favorable settlement for client',
+      id: "1",
+      title: "Landmark Property Dispute Resolution",
+      description: "Successfully resolved a complex property dispute involving multiple parties and inheritance claims.",
+      outcome: "Favorable settlement for client",
       year: 2023,
-      category: 'Property Law'
-    }
+      category: "Property Law",
+    },
   ]);
 
   const [publications, setPublications] = useState<Publication[]>([
-    {
-      id: '1',
-      title: 'Modern Approaches to Contract Law in Pakistan',
-      journal: 'Pakistan Law Review',
-      year: 2023,
-      url: 'https://example.com'
-    }
+    { id: "1", title: "Modern Approaches to Contract Law in Pakistan", journal: "Pakistan Law Review", year: 2023, url: "https://example.com" },
   ]);
 
   const [awards, setAwards] = useState<AwardItem[]>([
-    {
-      id: '1',
-      title: 'Excellence in Legal Practice',
-      organization: 'Pakistan Bar Council',
-      year: 2023,
-      description: 'Recognized for outstanding contribution to legal practice'
-    }
+    { id: "1", title: "Excellence in Legal Practice", organization: "Pakistan Bar Council", year: 2023, description: "Recognized for outstanding contribution to legal practice" },
   ]);
 
   const [newCase, setNewCase] = useState<Partial<NotableCase>>({});
@@ -83,11 +54,9 @@ export function PortfolioSection({ }: PortfolioSectionProps) {
   const handleSave = async () => {
     setLoading(true);
     try {
-      // TODO: Implement portfolio update
-      console.log('Portfolio updated:', { notableCases, publications, awards });
-
+      console.warn("pending");
     } catch (error) {
-      console.error('Error saving portfolio:', error);
+      console.error("Error saving portfolio:", error);
     } finally {
       setLoading(false);
     }
@@ -95,57 +64,38 @@ export function PortfolioSection({ }: PortfolioSectionProps) {
 
   const addNotableCase = () => {
     if (newCase.title && newCase.description && newCase.outcome && newCase.year && newCase.category) {
-      const caseItem: NotableCase = {
-        id: Date.now().toString(),
-        title: newCase.title,
-        description: newCase.description,
-        outcome: newCase.outcome,
-        year: newCase.year,
-        category: newCase.category
-      };
-      setNotableCases(prev => [...prev, caseItem]);
+      const caseItem: NotableCase = { id: Date.now().toString(), title: newCase.title, description: newCase.description, outcome: newCase.outcome, year: newCase.year, category: newCase.category };
+      setNotableCases((prev) => [...prev, caseItem]);
       setNewCase({});
     }
   };
 
   const addPublication = () => {
     if (newPublication.title && newPublication.journal && newPublication.year) {
-      const publication: Publication = {
-        id: Date.now().toString(),
-        title: newPublication.title,
-        journal: newPublication.journal,
-        year: newPublication.year,
-        url: newPublication.url
-      };
-      setPublications(prev => [...prev, publication]);
+      const publication: Publication = { id: Date.now().toString(), title: newPublication.title, journal: newPublication.journal, year: newPublication.year, url: newPublication.url };
+      setPublications((prev) => [...prev, publication]);
       setNewPublication({});
     }
   };
 
   const addAward = () => {
     if (newAward.title && newAward.organization && newAward.year && newAward.description) {
-      const award: AwardItem = {
-        id: Date.now().toString(),
-        title: newAward.title,
-        organization: newAward.organization,
-        year: newAward.year,
-        description: newAward.description
-      };
-      setAwards(prev => [...prev, award]);
+      const award: AwardItem = { id: Date.now().toString(), title: newAward.title, organization: newAward.organization, year: newAward.year, description: newAward.description };
+      setAwards((prev) => [...prev, award]);
       setNewAward({});
     }
   };
 
   const removeNotableCase = (id: string) => {
-    setNotableCases(prev => prev.filter(caseItem => caseItem.id !== id));
+    setNotableCases((prev) => prev.filter((caseItem) => caseItem.id !== id));
   };
 
   const removePublication = (id: string) => {
-    setPublications(prev => prev.filter(pub => pub.id !== id));
+    setPublications((prev) => prev.filter((pub) => pub.id !== id));
   };
 
   const removeAward = (id: string) => {
-    setAwards(prev => prev.filter(award => award.id !== id));
+    setAwards((prev) => prev.filter((award) => award.id !== id));
   };
 
   return (
@@ -155,11 +105,7 @@ export function PortfolioSection({ }: PortfolioSectionProps) {
           title="Portfolio & Achievements"
           description="Showcase your notable cases, publications, awards, and client testimonials"
           icon={<Award className="w-4 h-4 text-primary" />}
-          action={{
-            label: "Save Changes",
-            onClick: handleSave,
-            variant: "default"
-          }}
+          action={{ label: "Save Changes", onClick: handleSave, variant: "default" }}
         />
         <CardContent className="space-y-4">
           {/* Notable Cases */}
@@ -177,17 +123,14 @@ export function PortfolioSection({ }: PortfolioSectionProps) {
                         <div>
                           <h4 className="font-medium text-foreground">{caseItem.title}</h4>
                           <div className="flex items-center gap-2 mt-1">
-                            <Badge variant="outline" className="text-xs">{caseItem.category}</Badge>
+                            <Badge variant="outline" className="text-xs">
+                              {caseItem.category}
+                            </Badge>
                             <span className="text-sm text-muted-foreground">{caseItem.year}</span>
                           </div>
                         </div>
                       </div>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => removeNotableCase(caseItem.id)}
-                        className="text-destructive hover:text-destructive"
-                      >
+                      <Button variant="ghost" size="sm" onClick={() => removeNotableCase(caseItem.id)} className="text-destructive hover:text-destructive">
                         <Trash2 className="w-4 h-4" />
                       </Button>
                     </div>
@@ -205,47 +148,25 @@ export function PortfolioSection({ }: PortfolioSectionProps) {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <Label>Case Title</Label>
-                        <Input
-                          value={newCase.title || ''}
-                          onChange={(e) => setNewCase(prev => ({ ...prev, title: e.target.value }))}
-                          placeholder="Enter case title"
-                        />
+                        <Input value={newCase.title || ""} onChange={(e) => setNewCase((prev) => ({ ...prev, title: e.target.value }))} placeholder="Enter case title" />
                       </div>
                       <div className="space-y-2">
                         <Label>Category</Label>
-                        <Input
-                          value={newCase.category || ''}
-                          onChange={(e) => setNewCase(prev => ({ ...prev, category: e.target.value }))}
-                          placeholder="e.g., Property Law"
-                        />
+                        <Input value={newCase.category || ""} onChange={(e) => setNewCase((prev) => ({ ...prev, category: e.target.value }))} placeholder="e.g., Property Law" />
                       </div>
                     </div>
                     <div className="space-y-2">
                       <Label>Description</Label>
-                      <Textarea
-                        value={newCase.description || ''}
-                        onChange={(e) => setNewCase(prev => ({ ...prev, description: e.target.value }))}
-                        placeholder="Describe the case details"
-                        rows={3}
-                      />
+                      <Textarea value={newCase.description || ""} onChange={(e) => setNewCase((prev) => ({ ...prev, description: e.target.value }))} placeholder="Describe the case details" rows={3} />
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <Label>Outcome</Label>
-                        <Input
-                          value={newCase.outcome || ''}
-                          onChange={(e) => setNewCase(prev => ({ ...prev, outcome: e.target.value }))}
-                          placeholder="e.g., Favorable settlement"
-                        />
+                        <Input value={newCase.outcome || ""} onChange={(e) => setNewCase((prev) => ({ ...prev, outcome: e.target.value }))} placeholder="e.g., Favorable settlement" />
                       </div>
                       <div className="space-y-2">
                         <Label>Year</Label>
-                        <Input
-                          type="number"
-                          value={newCase.year || ''}
-                          onChange={(e) => setNewCase(prev => ({ ...prev, year: parseInt(e.target.value) }))}
-                          placeholder="2023"
-                        />
+                        <Input type="number" value={newCase.year || ""} onChange={(e) => setNewCase((prev) => ({ ...prev, year: parseInt(e.target.value, 10) }))} placeholder="2023" />
                       </div>
                     </div>
                     <Button onClick={addNotableCase} size="sm" className="bg-primary hover:bg-primary/90">
@@ -279,22 +200,12 @@ export function PortfolioSection({ }: PortfolioSectionProps) {
                           </div>
                         </div>
                       </div>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => removePublication(publication.id)}
-                        className="text-destructive hover:text-destructive"
-                      >
+                      <Button variant="ghost" size="sm" onClick={() => removePublication(publication.id)} className="text-destructive hover:text-destructive">
                         <Trash2 className="w-4 h-4" />
                       </Button>
                     </div>
                     {publication.url && (
-                      <a
-                        href={publication.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm text-primary hover:underline"
-                      >
+                      <a href={publication.url} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline">
                         View Publication →
                       </a>
                     )}
@@ -306,38 +217,21 @@ export function PortfolioSection({ }: PortfolioSectionProps) {
                   <div className="space-y-4">
                     <div className="space-y-2">
                       <Label>Publication Title</Label>
-                      <Input
-                        value={newPublication.title || ''}
-                        onChange={(e) => setNewPublication(prev => ({ ...prev, title: e.target.value }))}
-                        placeholder="Enter publication title"
-                      />
+                      <Input value={newPublication.title || ""} onChange={(e) => setNewPublication((prev) => ({ ...prev, title: e.target.value }))} placeholder="Enter publication title" />
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <Label>Journal/Publisher</Label>
-                        <Input
-                          value={newPublication.journal || ''}
-                          onChange={(e) => setNewPublication(prev => ({ ...prev, journal: e.target.value }))}
-                          placeholder="Enter journal name"
-                        />
+                        <Input value={newPublication.journal || ""} onChange={(e) => setNewPublication((prev) => ({ ...prev, journal: e.target.value }))} placeholder="Enter journal name" />
                       </div>
                       <div className="space-y-2">
                         <Label>Year</Label>
-                        <Input
-                          type="number"
-                          value={newPublication.year || ''}
-                          onChange={(e) => setNewPublication(prev => ({ ...prev, year: parseInt(e.target.value) }))}
-                          placeholder="2023"
-                        />
+                        <Input type="number" value={newPublication.year || ""} onChange={(e) => setNewPublication((prev) => ({ ...prev, year: parseInt(e.target.value, 10) }))} placeholder="2023" />
                       </div>
                     </div>
                     <div className="space-y-2">
                       <Label>URL (Optional)</Label>
-                      <Input
-                        value={newPublication.url || ''}
-                        onChange={(e) => setNewPublication(prev => ({ ...prev, url: e.target.value }))}
-                        placeholder="https://example.com"
-                      />
+                      <Input value={newPublication.url || ""} onChange={(e) => setNewPublication((prev) => ({ ...prev, url: e.target.value }))} placeholder="https://example.com" />
                     </div>
                     <Button onClick={addPublication} size="sm" className="bg-primary hover:bg-primary/90">
                       <Plus className="w-4 h-4 mr-2" />
@@ -370,12 +264,7 @@ export function PortfolioSection({ }: PortfolioSectionProps) {
                           </div>
                         </div>
                       </div>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => removeAward(award.id)}
-                        className="text-destructive hover:text-destructive"
-                      >
+                      <Button variant="ghost" size="sm" onClick={() => removeAward(award.id)} className="text-destructive hover:text-destructive">
                         <Trash2 className="w-4 h-4" />
                       </Button>
                     </div>
@@ -389,38 +278,20 @@ export function PortfolioSection({ }: PortfolioSectionProps) {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <Label>Award Title</Label>
-                        <Input
-                          value={newAward.title || ''}
-                          onChange={(e) => setNewAward(prev => ({ ...prev, title: e.target.value }))}
-                          placeholder="Enter award title"
-                        />
+                        <Input value={newAward.title || ""} onChange={(e) => setNewAward((prev) => ({ ...prev, title: e.target.value }))} placeholder="Enter award title" />
                       </div>
                       <div className="space-y-2">
                         <Label>Organization</Label>
-                        <Input
-                          value={newAward.organization || ''}
-                          onChange={(e) => setNewAward(prev => ({ ...prev, organization: e.target.value }))}
-                          placeholder="Enter organization name"
-                        />
+                        <Input value={newAward.organization || ""} onChange={(e) => setNewAward((prev) => ({ ...prev, organization: e.target.value }))} placeholder="Enter organization name" />
                       </div>
                     </div>
                     <div className="space-y-2">
                       <Label>Description</Label>
-                      <Textarea
-                        value={newAward.description || ''}
-                        onChange={(e) => setNewAward(prev => ({ ...prev, description: e.target.value }))}
-                        placeholder="Describe the award"
-                        rows={3}
-                      />
+                      <Textarea value={newAward.description || ""} onChange={(e) => setNewAward((prev) => ({ ...prev, description: e.target.value }))} placeholder="Describe the award" rows={3} />
                     </div>
                     <div className="space-y-2">
                       <Label>Year</Label>
-                      <Input
-                        type="number"
-                        value={newAward.year || ''}
-                        onChange={(e) => setNewAward(prev => ({ ...prev, year: parseInt(e.target.value) }))}
-                        placeholder="2023"
-                      />
+                      <Input type="number" value={newAward.year || ""} onChange={(e) => setNewAward((prev) => ({ ...prev, year: parseInt(e.target.value, 10) }))} placeholder="2023" />
                     </div>
                     <Button onClick={addAward} size="sm" className="bg-primary hover:bg-primary/90">
                       <Plus className="w-4 h-4 mr-2" />
@@ -445,12 +316,7 @@ export function PortfolioSection({ }: PortfolioSectionProps) {
 
           {/* Save Button */}
           <div className="flex justify-end">
-            <Button
-              onClick={handleSave}
-              disabled={loading}
-              size="sm"
-              className="bg-primary hover:bg-primary/90"
-            >
+            <Button onClick={handleSave} disabled={loading} size="sm" className="bg-primary hover:bg-primary/90">
               {loading ? (
                 <>
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />

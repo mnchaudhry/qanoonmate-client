@@ -1,4 +1,5 @@
 ---
+
 description: Constants, types, and hooks live in colocated files.
 alwaysApply: true
 ---

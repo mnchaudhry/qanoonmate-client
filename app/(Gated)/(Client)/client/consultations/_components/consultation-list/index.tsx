@@ -1,12 +1,12 @@
 "use client";
 
 import { useSelector } from "react-redux";
-import ConsultationCardList from "../list-card";
+import type { RootState } from "@/store/store";
 import ConsultationCardGrid from "../grid-card";
-import { RootState } from "@/store/store";
+import ConsultationCardList from "../list-card";
 
 interface ConsultationListProps {
-  view: 'list' | 'grid';
+  view: "list" | "grid";
 }
 
 export default function ConsultationList({ view }: ConsultationListProps) {
@@ -29,14 +29,12 @@ export default function ConsultationList({ view }: ConsultationListProps) {
       <div className="py-12 text-center border rounded-lg bg-background">
         <div className="mb-4 text-4xl">📅</div>
         <h3 className="text-xl font-medium mb-2">No consultations found</h3>
-        <p className="text-muted-foreground max-w-md mx-auto mb-4">
-          You haven&apos;t booked any consultations yet. Browse our lawyers to find the right legal expert for your needs.
-        </p>
+        <p className="text-muted-foreground max-w-md mx-auto mb-4">You haven&apos;t booked any consultations yet. Browse our lawyers to find the right legal expert for your needs.</p>
       </div>
     );
   }
 
-  if (view === 'grid') {
+  if (view === "grid") {
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
         {consultations.map((consultation) => (

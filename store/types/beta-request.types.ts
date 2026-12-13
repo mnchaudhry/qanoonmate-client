@@ -1,5 +1,5 @@
-import { APIResponse } from './api';
-import { UserRole } from '@/lib/enums';
+import type { UserRole } from "@/lib/enums";
+import type { APIResponse } from "./api.types";
 
 export interface BetaRequestInput {
   name: string;
@@ -9,5 +9,3 @@ export interface BetaRequestInput {
 }
 
 export type CreateBetaRequestResponse = APIResponse<{ id: string } | any>;
-
-

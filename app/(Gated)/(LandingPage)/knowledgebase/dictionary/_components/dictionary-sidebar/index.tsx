@@ -1,10 +1,10 @@
-import React from 'react';
-import { Search, X, Loader2 } from 'lucide-react';
-import { LawCategory } from '@/lib/enums';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
+import { Loader2, Search, X } from "lucide-react";
+import type React from "react";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { LawCategory } from "@/lib/enums";
 
 interface Props {
   search: string;
@@ -22,9 +22,7 @@ interface Props {
   isSearching?: boolean;
 }
 
-const DictionarySidebar: React.FC<Props> = ({
-  search, onSearch, category, onCategory, urdu, onUrdu, letter, onLetter, sort, onSort, hasActiveFilters, onClearFilters, isSearching = false
-}) => {
+const DictionarySidebar: React.FC<Props> = ({ search, onSearch, category, onCategory, urdu, onUrdu, letter, onLetter, sort, onSort, hasActiveFilters, onClearFilters, isSearching = false }) => {
   const letters = Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i));
 
   return (
@@ -33,12 +31,7 @@ const DictionarySidebar: React.FC<Props> = ({
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold">Filters</h2>
         {hasActiveFilters && (
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={onClearFilters}
-            className="text-xs text-muted-foreground hover:text-foreground"
-          >
+          <Button variant="ghost" size="sm" onClick={onClearFilters} className="text-xs text-muted-foreground hover:text-foreground">
             <X className="h-3 w-3 mr-1" />
             Clear
           </Button>
@@ -47,20 +40,8 @@ const DictionarySidebar: React.FC<Props> = ({
 
       {/* Search */}
       <div className="relative">
-        <Input
-          type="text"
-          placeholder="Search legal terms..."
-          className="pr-10"
-          value={search}
-          onChange={e => onSearch(e.target.value)}
-        />
-        <span className="absolute right-3 top-2.5 text-muted-foreground">
-          {isSearching ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Search size={16} />
-          )}
-        </span>
+        <Input type="text" placeholder="Search legal terms..." className="pr-10" value={search} onChange={(e) => onSearch(e.target.value)} />
+        <span className="absolute right-3 top-2.5 text-muted-foreground">{isSearching ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search size={16} />}</span>
       </div>
 
       {/* Letter Filter */}
@@ -70,9 +51,9 @@ const DictionarySidebar: React.FC<Props> = ({
           {letters.map((l) => (
             <button
               key={l}
-              onClick={() => onLetter(letter === l ? '' : l)}
+              onClick={() => onLetter(letter === l ? "" : l)}
               className={`px-3 py-1 text-xs rounded-full border 
-                ${letter === l ? 'border-foreground text-foreground' : 'border-muted text-muted-foreground'}
+                ${letter === l ? "border-foreground text-foreground" : "border-muted text-muted-foreground"}
                 hover:border-foreground hover:text-foreground transition`}
               type="button"
             >
@@ -87,18 +68,18 @@ const DictionarySidebar: React.FC<Props> = ({
         <h3 className="text-sm font-semibold uppercase text-muted-foreground mb-2">Category</h3>
         <div className="flex flex-wrap gap-2">
           <button
-            className={`px-3 py-1 text-xs rounded-full border ${category === '' ? 'border-foreground text-foreground' : 'border-muted text-muted-foreground'} hover:border-foreground hover:text-foreground transition`}
-            onClick={() => onCategory('')}
-          >
+            className={`px-3 py-1 text-xs rounded-full border ${category === "" ? "border-foreground text-foreground" : "border-muted text-muted-foreground"} hover:border-foreground hover:text-foreground transition`}
+            onClick={() => onCategory("")}
+           type="button">
             All
           </button>
           {Object.values(LawCategory).map((cat) => (
             <button
               key={cat}
-              className={`px-3 py-1 text-xs rounded-full border ${category === cat ? 'border-foreground text-foreground' : 'border-muted text-muted-foreground'} hover:border-foreground hover:text-foreground transition`}
-              onClick={() => onCategory(category === cat ? '' : cat)}
-            >
-              {cat.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+              className={`px-3 py-1 text-xs rounded-full border ${category === cat ? "border-foreground text-foreground" : "border-muted text-muted-foreground"} hover:border-foreground hover:text-foreground transition`}
+              onClick={() => onCategory(category === cat ? "" : cat)}
+             type="button">
+              {cat.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())}
             </button>
           ))}
         </div>
@@ -106,15 +87,8 @@ const DictionarySidebar: React.FC<Props> = ({
 
       {/* Urdu Filter */}
       <div className="flex items-center space-x-2">
-        <Checkbox
-          id="urdu"
-          checked={urdu}
-          onCheckedChange={(checked) => onUrdu(checked as boolean)}
-        />
-        <label
-          htmlFor="urdu"
-          className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-        >
+        <Checkbox id="urdu" checked={urdu} onCheckedChange={(checked) => onUrdu(checked as boolean)} />
+        <label htmlFor="urdu" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
           Urdu Only
         </label>
       </div>
@@ -136,4 +110,4 @@ const DictionarySidebar: React.FC<Props> = ({
   );
 };
 
-export default DictionarySidebar; 
+export default DictionarySidebar;

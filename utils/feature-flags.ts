@@ -1,17 +1,11 @@
 import { ReleaseChannel } from "@/lib/enums";
+import type { FeatureGate } from "./feature-flags.types";
+export type { FeatureGate } from "./feature-flags.types";
 
-export type FeatureGate = {
-  minChannel?: ReleaseChannel;
-  allow?: ReleaseChannel[];
-  deny?: ReleaseChannel[];
-};
 
-const channelRank: Record<ReleaseChannel, number> = {
-  [ReleaseChannel.INTERNAL]: 4,
-  [ReleaseChannel.ALPHA]: 3,
-  [ReleaseChannel.BETA]: 2,
-  [ReleaseChannel.PUBLIC]: 1,
-};
+
+
+const channelRank: Record<ReleaseChannel, number> = { [ReleaseChannel.INTERNAL]: 4, [ReleaseChannel.ALPHA]: 3, [ReleaseChannel.BETA]: 2, [ReleaseChannel.PUBLIC]: 1 };
 
 export function isFeatureEnabled(userChannel: ReleaseChannel | undefined, gate: FeatureGate): boolean {
   const channel = userChannel || ReleaseChannel.PUBLIC;
@@ -20,5 +14,3 @@ export function isFeatureEnabled(userChannel: ReleaseChannel | undefined, gate: 
   if (gate.minChannel) return channelRank[channel] >= channelRank[gate.minChannel];
   return true;
 }
-
-

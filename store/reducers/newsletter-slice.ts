@@ -1,16 +1,11 @@
-import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
-import * as api from '../api';
-import toast from 'react-hot-toast';
-import type { NewsletterSubscriber, SubscribeNewsletterRequest, GetNewsletterSubscribersRequest, GetNewsletterSubscribersResponse, UpdateNewsletterSubscriberRequest, PaginationMeta } from '@/store/types/api';
+import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import toast from "react-hot-toast";
+import type { GetNewsletterSubscribersRequest, GetNewsletterSubscribersResponse, NewsletterSubscriber, SubscribeNewsletterRequest, UpdateNewsletterSubscriberRequest } from "@/store/types/api.types";
+import * as api from "../api";
+import type { NewsletterState } from "./newsletter-slice.types";
 
-interface NewsletterState {
-  list: NewsletterSubscriber[];
-  selected: NewsletterSubscriber | null;
-  isLoading: boolean;
-  error: string | null;
-  meta: PaginationMeta;
-  params: GetNewsletterSubscribersRequest;
-}
+
+
 
 const initialState: NewsletterState = {
   list: [],
@@ -18,55 +13,55 @@ const initialState: NewsletterState = {
   isLoading: false,
   error: null,
   meta: { currentPage: 1, limit: 10, totalCount: 0, totalPages: 1 },
-  params: { page: 1, limit: 10, status: undefined, search: undefined, sortBy: 'createdAt', sortOrder: 'desc' },
+  params: { page: 1, limit: 10, status: undefined, search: undefined, sortBy: "createdAt", sortOrder: "desc" },
 };
 
-export const subscribeNewsletter = createAsyncThunk('newsletter/subscribe', async (payload: SubscribeNewsletterRequest) => {
+export const subscribeNewsletter = createAsyncThunk("newsletter/subscribe", async (payload: SubscribeNewsletterRequest) => {
   try {
     const { data } = await api.subscribeNewsletter(payload);
     if (data?.message) toast.success(data.message);
     return data?.data as NewsletterSubscriber;
   } catch (err: any) {
-    toast.error(err?.response?.data?.message || 'Failed to subscribe');
+    toast.error(err?.response?.data?.message || "Failed to subscribe");
     throw err;
   }
 });
 
-export const fetchNewsletterSubscribers = createAsyncThunk('newsletter/list', async (params: GetNewsletterSubscribersRequest | undefined, { }) => {
+export const fetchNewsletterSubscribers = createAsyncThunk("newsletter/list", async (params: GetNewsletterSubscribersRequest | undefined, _unused) => {
   try {
     const req = params as any;
     const { data } = await api.getNewsletterSubscribers(req);
     return data;
   } catch (err: any) {
-    toast.error(err?.response?.data?.message || 'Failed to load subscribers');
+    toast.error(err?.response?.data?.message || "Failed to load subscribers");
     throw err;
   }
 });
 
-export const updateNewsletterSubscriber = createAsyncThunk('newsletter/update', async ({ id, update }: { id: string; update: UpdateNewsletterSubscriberRequest }) => {
+export const updateNewsletterSubscriber = createAsyncThunk("newsletter/update", async ({ id, update }: { id: string; update: UpdateNewsletterSubscriberRequest }) => {
   try {
     const { data } = await api.updateNewsletterSubscriber(id, update);
     if (data?.message) toast.success(data.message);
     return data?.data as NewsletterSubscriber;
   } catch (err: any) {
-    toast.error(err?.response?.data?.message || 'Failed to update subscriber');
+    toast.error(err?.response?.data?.message || "Failed to update subscriber");
     throw err;
   }
 });
 
-export const deleteNewsletterSubscriber = createAsyncThunk('newsletter/delete', async (id: string) => {
+export const deleteNewsletterSubscriber = createAsyncThunk("newsletter/delete", async (id: string) => {
   try {
     const { data } = await api.deleteNewsletterSubscriber(id);
     if (data?.message) toast.success(data.message);
     return id;
   } catch (err: any) {
-    toast.error(err?.response?.data?.message || 'Failed to delete');
+    toast.error(err?.response?.data?.message || "Failed to delete");
     throw err;
   }
 });
 
 const newsletterSlice = createSlice({
-  name: 'newsletter',
+  name: "newsletter",
   initialState,
   reducers: {
     setNewsletterParams: (state, action: PayloadAction<Partial<GetNewsletterSubscribersRequest>>) => {
@@ -79,18 +74,24 @@ const newsletterSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(fetchNewsletterSubscribers.pending, (state) => { state.isLoading = true; state.error = null; })
+      .addCase(fetchNewsletterSubscribers.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
       .addCase(fetchNewsletterSubscribers.fulfilled, (state, action) => {
         state.isLoading = false;
         const payload = action.payload as GetNewsletterSubscribersResponse;
         state.list = (payload?.data || []).filter((x) => x._id);
         state.meta = payload?.meta || initialState.meta;
       })
-      .addCase(fetchNewsletterSubscribers.rejected, (state, action) => { state.isLoading = false; state.error = action.error.message || null; })
+      .addCase(fetchNewsletterSubscribers.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.error.message || null;
+      })
 
       .addCase(updateNewsletterSubscriber.fulfilled, (state, action) => {
         const updated = action.payload;
-        state.list = state.list.map((e) => e._id === updated._id ? updated : e);
+        state.list = state.list.map((e) => (e._id === updated._id ? updated : e));
         if (state.selected?._id === updated._id) state.selected = updated;
       })
 
@@ -98,11 +99,9 @@ const newsletterSlice = createSlice({
         const id = action.payload;
         state.list = state.list.filter((e) => e._id !== id);
         if (state.selected?._id === id) state.selected = null;
-      })
-  }
+      });
+  },
 });
 
 export default newsletterSlice.reducer;
 export const { setNewsletterParams, setNewsletterPage, resetNewsletterState } = newsletterSlice.actions;
-
-

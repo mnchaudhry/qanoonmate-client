@@ -1,13 +1,8 @@
-import React, { useState } from "react";
 import { Heart, MessageCircle, Share2 } from "lucide-react";
+import { useState } from "react";
 
 interface EngagementBarProps {
-  blog: {
-    _id: string;
-    likes?: number;
-    likedByUser?: boolean;
-    comments?: any[];
-  };
+  blog: { _id: string; likes?: number; likedByUser?: boolean; comments?: any[] };
 }
 
 export default function EngagementBar({ blog }: EngagementBarProps) {
@@ -22,10 +17,7 @@ export default function EngagementBar({ blog }: EngagementBarProps) {
 
   const handleShare = () => {
     if (navigator.share) {
-      navigator.share({
-        title: document.title,
-        url: window.location.href,
-      });
+      navigator.share({ title: document.title, url: window.location.href });
     } else {
       navigator.clipboard.writeText(window.location.href);
       alert("Link copied to clipboard!");
@@ -38,7 +30,7 @@ export default function EngagementBar({ blog }: EngagementBarProps) {
         className={`flex items-center gap-2 text-lg font-medium transition-colors ${liked ? "text-primary" : "text-gray-500 hover:text-primary"}`}
         onClick={handleLike}
         aria-label="Like this blog"
-      >
+       type="button">
         <Heart fill={liked ? "#22c55e" : "none"} className="w-5 h-5" />
         {likes}
       </button>
@@ -46,14 +38,10 @@ export default function EngagementBar({ blog }: EngagementBarProps) {
         <MessageCircle className="w-5 h-5" />
         {blog.comments?.length || 0}
       </div>
-      <button
-        className="flex items-center gap-2 text-gray-500 hover:text-primary transition-colors"
-        onClick={handleShare}
-        aria-label="Share this blog"
-      >
+      <button className="flex items-center gap-2 text-gray-500 hover:text-primary transition-colors" onClick={handleShare} aria-label="Share this blog" type="button">
         <Share2 className="w-5 h-5" />
         Share
       </button>
     </div>
   );
-} 
+}

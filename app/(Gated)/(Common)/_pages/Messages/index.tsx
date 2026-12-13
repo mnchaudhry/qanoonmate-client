@@ -1,21 +1,21 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { RootState, AppDispatch } from "@/store/store";
-import { getMessages, getUserChatRooms, sendFileMessage, setCurrentRoom } from "@/store/reducers/chat-slice";
-import { useSocketContext } from "@/context/use-socket-context";
 import { useRouter, useSearchParams } from "next/navigation";
-import { cn } from "@/lib/utils";
-import MessagesHeader from "./_components/messages-header";
-import ConversationList from "./_components/conversation-list";
-import ChatWindow from "./_components/chat-window";
-import EmptyState from "./_components/empty-state";
-import { socketEvents } from "@/store/socket/events";
+import type React from "react";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { useDispatch, useSelector } from "react-redux";
+import { useSocketContext } from "@/context/use-socket-context";
+import { cn } from "@/lib/utils";
+import { getMessages, getUserChatRooms, sendFileMessage, setCurrentRoom } from "@/store/reducers/chat-slice";
+import { socketEvents } from "@/store/socket/events";
+import type { AppDispatch, RootState } from "@/store/store";
+import ChatWindow from "./_components/chat-window";
+import ConversationList from "./_components/conversation-list";
+import EmptyState from "./_components/empty-state";
+import MessagesHeader from "./_components/messages-header";
 
 const MessagesPage = () => {
-  //////////////////////////////////////////////// VARIABLES //////////////////////////////////////////////
   const dispatch = useDispatch<AppDispatch>();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -23,7 +23,6 @@ const MessagesPage = () => {
   const { user } = useSelector((state: RootState) => state.auth);
   const { defaultSocket } = useSocketContext();
 
-  //////////////////////////////////////////////// STATES /////////////////////////////////////////////////
   const [searchQuery, setSearchQuery] = useState("");
   const [leftSidebarWidth, setLeftSidebarWidth] = useState(320); // 320px = w-80
   const [isResizingLeft, setIsResizingLeft] = useState(false);
@@ -32,22 +31,21 @@ const MessagesPage = () => {
   const MIN_LEFT_WIDTH = 280;
   const MAX_LEFT_WIDTH = 480;
 
-  //////////////////////////////////////////////// USE EFFECTS ////////////////////////////////////////////
   useEffect(() => {
     dispatch(getUserChatRooms());
   }, [dispatch]);
 
   // Restore selected chat from URL query parameter
   useEffect(() => {
-    const roomId = searchParams.get('roomId');
-    const consultationId = searchParams.get('consultationId');
+    const roomId = searchParams.get("roomId");
+    const consultationId = searchParams.get("consultationId");
 
     if (rooms.length > 0) {
       // First priority: find by roomId
       if (roomId) {
         // Only set if it's different from current room
         if (!currentRoom || currentRoom._id !== roomId) {
-          const room = rooms.find(r => r._id === roomId);
+          const room = rooms.find((r) => r._id === roomId);
           if (room) {
             dispatch(setCurrentRoom(room));
           }
@@ -57,9 +55,9 @@ const MessagesPage = () => {
 
       // Second priority: find by consultationId
       if (consultationId) {
-        const room = rooms.find(r => {
+        const room = rooms.find((r) => {
           const consultation = r.consultation;
-          return typeof consultation === 'object' ? consultation._id === consultationId : consultation === consultationId;
+          return typeof consultation === "object" ? consultation._id === consultationId : consultation === consultationId;
         });
         if (room) {
           // Only set if it's different from current room
@@ -84,7 +82,7 @@ const MessagesPage = () => {
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rooms, dispatch]);
+  }, [rooms, dispatch, messages]);
 
   // Join all rooms for real-time updates
   useEffect(() => {
@@ -100,9 +98,7 @@ const MessagesPage = () => {
     return () => {
       if (rooms.length > 0 && defaultSocket.socket) {
         rooms.forEach((room) => {
-          socketEvents.chat.leaveRoom(defaultSocket.socket, {
-            roomId: room._id,
-          });
+          socketEvents.chat.leaveRoom(defaultSocket.socket, { roomId: room._id });
         });
       }
     };
@@ -128,25 +124,20 @@ const MessagesPage = () => {
     };
 
     if (isResizingLeft) {
-      document.addEventListener('mousemove', handleMouseMove);
-      document.addEventListener('mouseup', handleMouseUp);
+      document.addEventListener("mousemove", handleMouseMove);
+      document.addEventListener("mouseup", handleMouseUp);
     }
 
     return () => {
-      document.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseup', handleMouseUp);
+      document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseup", handleMouseUp);
     };
   }, [isResizingLeft]);
 
-  //////////////////////////////////////////////// FUNCTIONS //////////////////////////////////////////////
   const handleSendMessage = (content: string) => {
     if (!currentRoom || !user?._id) return;
 
-    socketEvents.chat.sendMessage(defaultSocket.socket, {
-      roomId: currentRoom._id,
-      content,
-      type: "TEXT",
-    });
+    socketEvents.chat.sendMessage(defaultSocket.socket, { roomId: currentRoom._id, content, type: "TEXT" });
   };
 
   const handleSendFile = async (file: File) => {
@@ -182,51 +173,34 @@ const MessagesPage = () => {
 
     try {
       // Dispatch the Redux action to upload file
-      await dispatch(
-        sendFileMessage({
-          roomId: currentRoom._id,
-          file,
-        })
-      ).unwrap();
+      await dispatch(sendFileMessage({ roomId: currentRoom._id, file })).unwrap();
 
       // Emit socket event for real-time update
-      socketEvents.chat.sendMessage(defaultSocket.socket, {
-        roomId: currentRoom._id,
-        content: `Sent a file: ${file.name}`,
-        type: "FILE",
-      });
+      socketEvents.chat.sendMessage(defaultSocket.socket, { roomId: currentRoom._id, content: `Sent a file: ${file.name}`, type: "FILE" });
     } catch (error: any) {
       console.error("File upload error:", error);
       toast.error(error?.message || "Failed to upload file");
     }
   };
 
-  //////////////////////////////////////////////// RENDER /////////////////////////////////////////////////
   return (
     <div className={cn("flex h-[calc(100vh-90px)] gap-4 bg-background", isResizingLeft && "select-none cursor-ew-resize")}>
       {/* Sidebar */}
-      <aside
-        style={{ width: `${leftSidebarWidth}px` }}
-        className="flex flex-col bg-accent/30 border border-accent backdrop-blur-sm rounded-2xl overflow-hidden relative"
-      >
+      <aside style={{ width: `${leftSidebarWidth}px` }} className="flex flex-col bg-accent/30 border border-accent backdrop-blur-sm rounded-2xl overflow-hidden relative">
         <MessagesHeader searchQuery={searchQuery} onSearchChange={setSearchQuery} />
         <div className="flex-1 min-h-0 overflow-y-auto">
           <ConversationList searchQuery={searchQuery} onRoomSelect={(roomId) => router.push(`?roomId=${roomId}`, { scroll: false })} />
         </div>
 
         {/* Resize Handle */}
-        <div onMouseDown={handleMouseDownLeft} className="absolute top-0 right-0 w-1.5 h-full cursor-ew-resize hover:bg-primary/30 active:bg-primary/50 transition-colors group">
+        <section aria-label="Resize conversation list" onMouseDown={handleMouseDownLeft} className="absolute top-0 right-0 w-1.5 h-full cursor-ew-resize hover:bg-primary/30 active:bg-primary/50 transition-colors group">
           <div className="absolute right-0.5 top-1/2 -translate-y-1/2 w-0.5 h-16 bg-border group-hover:bg-primary group-active:bg-primary transition-all rounded-full" />
-        </div>
-
+        </section>
       </aside>
       {/* Main Chat Area */}
       <main className="flex-1 flex flex-col min-h-0">
         {currentRoom ? (
-          <ChatWindow
-            onSendMessage={handleSendMessage}
-            onSendFile={handleSendFile}
-          />
+          <ChatWindow onSendMessage={handleSendMessage} onSendFile={handleSendFile} />
         ) : (
           <div className="flex-1 rounded-2xl overflow-hidden">
             <EmptyState />

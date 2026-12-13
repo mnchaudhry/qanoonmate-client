@@ -1,10 +1,8 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { useSelector } from 'react-redux';
-import { RootState } from '@/store/store';
-import { useAuthGuard } from '@/hooks/use-auth-guard';
-import SignInModal from '../sign-in-modal';
+import type React from "react";
+import SignInModal from "../sign-in-modal";
+import { useAuthGuardView } from "./use-auth-guard";
 
 interface AuthGuardProps {
   children: React.ReactNode;
@@ -14,15 +12,9 @@ interface AuthGuardProps {
   showBenefits?: boolean;
 }
 
-export const AuthGuard: React.FC<AuthGuardProps> = ({
-  children,
-  fallback = null,
-  requireAuth = true,
-  customMessage,
-  showBenefits = true
-}) => {
-  const { isAuthenticated, user } = useSelector((state: RootState) => state.auth);
-  const { showSignInModal, modalConfig, handleSignInSuccess, handleSignInCancel } = useAuthGuard();
+export const AuthGuard: React.FC<AuthGuardProps> = ({ children, fallback = null, requireAuth = true, customMessage, showBenefits = true }) => {
+  const { isAuthenticated, user, showSignInModal, modalConfig, handleSignInSuccess, handleSignInCancel } = useAuthGuardView();
+
 
   // If authentication is not required, render children directly
   if (!requireAuth) {

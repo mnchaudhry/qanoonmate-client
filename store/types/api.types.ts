@@ -1,10 +1,5 @@
-import {
-  UserRole,
-  NotificationDeliveryChannel,
-  NotificationType,
-  NotificationContextType,
-} from "@/lib/enums";
-import { IConsultation } from "./consultation.types";
+import type { NotificationContextType, NotificationDeliveryChannel, NotificationType, UserRole } from "@/lib/enums";
+import type { IConsultation } from "./consultation.types";
 
 export interface APIResponse<T = any> {
   data?: T;
@@ -29,11 +24,7 @@ export interface NewsletterSubscriber {
   updatedAt: string;
 }
 
-export type SubscribeNewsletterRequest = {
-  email: string;
-  name?: string;
-  source?: string;
-};
+export type SubscribeNewsletterRequest = { email: string; name?: string; source?: string };
 export type SubscribeNewsletterResponse = APIResponse<NewsletterSubscriber>;
 export type UnsubscribeNewsletterRequest = { email: string };
 export type UnsubscribeNewsletterResponse = APIResponse<NewsletterSubscriber>;
@@ -48,15 +39,10 @@ export type GetNewsletterSubscribersRequest = {
   sortBy?: string;
   sortOrder?: "asc" | "desc";
 };
-export type GetNewsletterSubscribersResponse = APIResponse<
-  NewsletterSubscriber[]
->;
+export type GetNewsletterSubscribersResponse = APIResponse<NewsletterSubscriber[]>;
 export type GetNewsletterSubscriberResponse = APIResponse<NewsletterSubscriber>;
-export type UpdateNewsletterSubscriberRequest = Partial<
-  Pick<NewsletterSubscriber, "name" | "status">
->;
-export type UpdateNewsletterSubscriberResponse =
-  APIResponse<NewsletterSubscriber>;
+export type UpdateNewsletterSubscriberRequest = Partial<Pick<NewsletterSubscriber, "name" | "status">>;
+export type UpdateNewsletterSubscriberResponse = APIResponse<NewsletterSubscriber>;
 export type DeleteNewsletterSubscriberResponse = APIResponse<null>;
 
 // ================= WAITLIST =================
@@ -74,23 +60,13 @@ export interface WaitlistEntry {
   updatedAt: string;
 }
 
-export type CreateWaitlistRequest = {
-  email: string;
-  name?: string;
-  referredBy?: string;
-  signupSource?: string;
-  notes?: string;
-};
+export type CreateWaitlistRequest = { email: string; name?: string; referredBy?: string; signupSource?: string; notes?: string };
 export type CreateWaitlistResponse = APIResponse<WaitlistEntry>;
 export type GetWaitlistResponse = APIResponse<WaitlistEntry[]>;
-export type UpdateWaitlistRequest = Partial<
-  Pick<WaitlistEntry, "name" | "status" | "notes">
->;
+export type UpdateWaitlistRequest = Partial<Pick<WaitlistEntry, "name" | "status" | "notes">>;
 export type UpdateWaitlistResponse = APIResponse<WaitlistEntry>;
 
-// ================= ACTS =================
-
-// GET /get-acts
+// ================= ACTS ================= GET /get-acts
 export interface GetActsRequest {
   page?: number;
   limit?: number;
@@ -125,10 +101,7 @@ export interface UploadActRequest {
   lastAmended?: string;
   version: string;
 }
-export type UploadActResponse = APIResponse<{
-  uploaded: Array<{ fileName: string; url: string; fileId: string }>;
-  failed: Array<{ fileName: string; reason: string }>;
-}>;
+export type UploadActResponse = APIResponse<{ uploaded: Array<{ fileName: string; url: string; fileId: string }>; failed: Array<{ fileName: string; reason: string }> }>;
 
 // PUT /update-act/:id
 export interface UpdateActRequest {
@@ -181,16 +154,11 @@ export interface PaginationMeta {
   totalPages: number;
 }
 
-// ================= DRAFTS =================
-
-// POST /upload (drafts)
+// ================= DRAFTS ================= POST /upload (drafts)
 export interface UploadDraftRequest {
   files: File[];
 }
-export type UploadDraftResponse = APIResponse<{
-  uploaded: Array<{ fileName: string; url: string; fileId: string }>;
-  failed: Array<{ fileName: string; reason: string }>;
-}>;
+export type UploadDraftResponse = APIResponse<{ uploaded: Array<{ fileName: string; url: string; fileId: string }>; failed: Array<{ fileName: string; reason: string }> }>;
 
 // GET /get-drafts
 export interface GetDraftsRequest {
@@ -245,9 +213,7 @@ export interface Draft {
   updatedAt?: string;
 }
 
-// ================= DICTIONARY =================
-
-// Admin: GET / (list terms)
+// ================= DICTIONARY ================= Admin: GET / (list terms)
 export interface ListTermsRequest {
   page?: number;
   limit?: number;
@@ -337,7 +303,6 @@ export interface DictionaryTerm {
 }
 
 // ================= ADMIN =================
-
 export interface Admin {
   _id: string;
   firstname: string;
@@ -362,12 +327,9 @@ export interface CreateUserRequest {
 export type CreateUserResponse = APIResponse<Admin>;
 
 // ================= AI =================
-
 export interface AIChatSession {
   _id: string;
-  user:
-    | string
-    | { _id: string; firstname: string; lastname: string; email: string };
+  user: string | { _id: string; firstname: string; lastname: string; email: string };
   title: string;
   createdAt?: string;
   updatedAt?: string;
@@ -403,10 +365,7 @@ export interface GetChatSessionRequest {
 // GET /ai/sessions/:sessionId
 export type GetChatMetadataBySession = APIResponse<ChatMetadata>;
 
-export type GetChatSessionResponse = APIResponse<{
-  session: AIChatSession;
-  messages: AIMessage[];
-}>;
+export type GetChatSessionResponse = APIResponse<{ session: AIChatSession; messages: AIMessage[] }>;
 
 // GET /ai/my-sessions
 export type GetMyChatSessionsResponse = APIResponse<AIChatSession[]>;
@@ -455,19 +414,9 @@ export interface Message {
   timestamp: string;
   readBy: ChatParticipant[];
   // File attachment fields
-  fileAttachment?: {
-    url: string;
-    name: string;
-    fileType: string;
-    fileSize: number;
-    fileId?: string;
-  };
+  fileAttachment?: { url: string; name: string; fileType: string; fileSize: number; fileId?: string };
   // Extracted links
-  links?: Array<{
-    url: string;
-    title?: string;
-    extractedAt?: string;
-  }>;
+  links?: Array<{ url: string; title?: string; extractedAt?: string }>;
 }
 
 // POST /api/chat/initiate
@@ -503,14 +452,12 @@ export interface GetUnreadMessageCountRequest {
 }
 export type GetUnreadMessageCountResponse = APIResponse<{ count: number }>;
 
-// DELETE /api/chat/:roomId/messages/:messageId
 export interface DeleteMessageRequest {
   roomId: string;
   messageId: string;
 }
 export type DeleteMessageResponse = APIResponse<{ success: boolean }>;
 
-// POST /api/chat/:roomId/messages/file
 export interface SendFileMessageRequest {
   roomId: string;
   file: File;
@@ -525,13 +472,7 @@ export interface RoomFile {
   sender: ChatParticipant;
   timestamp: string;
   caption: string;
-  file: {
-    url: string;
-    name: string;
-    fileType: string;
-    fileSize: number;
-    fileId?: string;
-  };
+  file: { url: string; name: string; fileType: string; fileSize: number; fileId?: string };
 }
 export type GetRoomFilesResponse = APIResponse<RoomFile[]>;
 
@@ -547,7 +488,6 @@ export interface RoomLink {
 export type GetRoomLinksResponse = APIResponse<RoomLink[]>;
 
 // ================= CASELAW =================
-
 export interface CaseLaw {
   _id?: string;
   title: string;
@@ -584,10 +524,7 @@ export interface UploadCaseLawRequest {
   status?: string;
   dateOfJudgement?: string;
 }
-export type UploadCaseLawResponse = APIResponse<{
-  uploaded: Array<{ fileName: string; url: string; fileId: string }>;
-  failed: Array<{ fileName: string; reason: string }>;
-}>;
+export type UploadCaseLawResponse = APIResponse<{ uploaded: Array<{ fileName: string; url: string; fileId: string }>; failed: Array<{ fileName: string; reason: string }> }>;
 
 // GET /caselaw
 export interface GetCaseLawsRequest {
@@ -625,17 +562,13 @@ export interface DeleteCaseLawRequest {
 export type DeleteCaseLawResponse = APIResponse<CaseLaw>;
 
 // ================= FAQ =================
-
 export interface FaqEntry {
   _id?: string;
   question: string;
   answer: string;
   category?: string;
   tags?: string[];
-  urduTranslation?: {
-    question?: string;
-    answer?: string;
-  };
+  urduTranslation?: { question?: string; answer?: string };
   relatedLaws?: string[];
   verifiedBy?: string | null;
   isApproved?: boolean;
@@ -649,10 +582,7 @@ export interface CreateFaqRequest {
   answer: string;
   category?: string;
   tags?: string[];
-  urduTranslation?: {
-    question?: string;
-    answer?: string;
-  };
+  urduTranslation?: { question?: string; answer?: string };
   relatedLaws?: string[];
 }
 export type CreateFaqResponse = APIResponse<FaqEntry>;
@@ -705,7 +635,6 @@ export interface GetAllFaqsAdminRequest {
 export type GetAllFaqsAdminResponse = APIResponse<FaqEntry[]>;
 
 // ================= GUIDES =================
-
 export interface GuideStep {
   stepTitle: string;
   description: string;
@@ -730,23 +659,13 @@ export interface LegalGuide {
   jurisdiction: string;
   category: string;
   urduTranslation?: GuideTranslation;
-  status?:
-    | "draft"
-    | "pending_review"
-    | "approved"
-    | "needs_revision"
-    | "archived";
+  status?: "draft" | "pending_review" | "approved" | "needs_revision" | "archived";
   isApproved?: boolean;
   verifiedBy?: string | null;
   version?: string;
   lastReviewed?: string;
   reviewNotes?: string;
-  reviewHistory?: Array<{
-    reviewedBy: string;
-    decision: "approved" | "rejected";
-    notes?: string;
-    date: string;
-  }>;
+  reviewHistory?: Array<{ reviewedBy: string; decision: "approved" | "rejected"; notes?: string; date: string }>;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -769,10 +688,7 @@ export interface GetGuideByIdRequest {
 export type GetGuideByIdResponse = APIResponse<LegalGuide>;
 
 // POST /guides
-export type CreateGuideRequest = Omit<
-  LegalGuide,
-  "_id" | "createdAt" | "updatedAt"
->;
+export type CreateGuideRequest = Omit<LegalGuide, "_id" | "createdAt" | "updatedAt">;
 export type CreateGuideResponse = APIResponse<LegalGuide>;
 
 // PUT /guides/:id
@@ -806,30 +722,19 @@ export interface GetAllGuidesAdminRequest {
 }
 export type GetAllGuidesAdminResponse = APIResponse<LegalGuide[]>;
 
-// ================= MODEL =================
-
-// These types are inferred from model.handlers.ts and model.controller.ts
-
+// ================= MODEL ================= These types are inferred from model.handlers.ts and model.controller.ts
 export interface StartChatRequest {
   userId: string;
 }
-export type StartChatResponse = APIResponse<{
-  sessionId: string;
-  messages: AIMessage[];
-}>;
+export type StartChatResponse = APIResponse<{ sessionId: string; messages: AIMessage[] }>;
 
 export type UpdateTitleRequest = { sessionId: string; title: string };
 export type UpdateTitleResponse = APIResponse<AIChatSession>;
 
-export type ChatMessageRequest = {
-  sessionId: string;
-  message: string;
-  newMessage: string;
-};
+export type ChatMessageRequest = { sessionId: string; message: string; newMessage: string };
 export type ChatMessageResponse = APIResponse<AIMessage>;
 
 // ================= SUMMARIZER =================
-
 export interface SummaryMetadata {
   fileName?: string;
   fileSize?: number;
@@ -916,7 +821,6 @@ export interface DeleteSummaryRequest {
 export type DeleteSummaryResponse = APIResponse<Summary>;
 
 // ================= NOTIFICATION =================
-
 export interface Notification {
   _id: string;
   recipient: string; // userId
@@ -1003,7 +907,6 @@ export interface GetUnreadCountResponse {
 }
 
 // ================= DOCUMENTS =================
-
 export enum DocumentVisibility {
   PRIVATE = "private",
   SHARED = "shared",

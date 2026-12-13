@@ -1,67 +1,31 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
-import { io, Socket } from "socket.io-client";
+import type React from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch, RootState } from "@/store/store";
+import { io } from "socket.io-client";
 import { listenOnSocketEvents, socketEvents } from "@/store/socket/events";
+import type { AppDispatch, RootState } from "@/store/store";
 import { getOrCreateAnonymousUserId } from "@/utils/anonymous-user";
+import type { SocketConnection, SocketContextType } from "./socket-context.types";
 
-interface SocketConnection {
-  socket: Socket | null;
-  isConnected: boolean;
-  connectError: string | null;
-  isAuthenticated: boolean;
-  userId?: string;
-}
 
-interface SocketContextType {
-  // Default namespace connection
-  defaultSocket: SocketConnection;
-  // Namespace-specific connections
-  getSocket: (namespace?: string) => SocketConnection;
-  // Connect to a specific namespace
-  connectToNamespace: (namespace: string) => SocketConnection;
-  // Disconnect from a namespace
-  disconnectFromNamespace: (namespace: string) => void;
-  // Get all active connections
-  getAllConnections: () => Record<string, SocketConnection>;
-  // Authenticate socket with user ID
-  authenticateSocket: (userId: string, namespace?: string) => void;
-  connectAgain: () => Promise<boolean>;
-  // Reconnect to default socket
-  reconnect: () => Promise<boolean>;
-}
+
+
+
 
 const SocketContext = createContext<SocketContextType | null>(null);
 
-export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({
-  children,
-}) => {
-  /////////////////////////////////////////////// STATES /////////////////////////////////////////////////////
-  const [connections, setConnections] = useState<
-    Record<string, SocketConnection>
-  >({
-    "/": {
-      socket: null,
-      isConnected: false,
-      connectError: null,
-      isAuthenticated: false,
-    },
-  });
+export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [connections, setConnections] = useState<Record<string, SocketConnection>>({ "/": { socket: null, isConnected: false, connectError: null, isAuthenticated: false } });
 
-  /////////////////////////////////////////////// VARIABLES /////////////////////////////////////////////////////
   // Define the socket server URL
-  const socketUrl =
-    process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:4000";
+  const socketUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:4000";
   const { user } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch<AppDispatch>();
 
-  /////////////////////////////////////////////// FUNCTIONS /////////////////////////////////////////////////////
   // Create socket connection for a specific namespace
-  const createSocketConnection = (
-    namespace: string = "/"
-  ): SocketConnection => {
+  const createSocketConnection = useCallback( (namespace: string = "/"): SocketConnection => {
     const fullUrl = namespace === "/" ? socketUrl : `${socketUrl}${namespace}`;
 
     const socketInstance = io(fullUrl, {
@@ -74,18 +38,10 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({
       timeout: 60000,
     });
 
-    const connection: SocketConnection = {
-      socket: socketInstance,
-      isConnected: false,
-      connectError: null,
-      isAuthenticated: false,
-      userId: undefined,
-    };
+    const connection: SocketConnection = { socket: socketInstance, isConnected: false, connectError: null, isAuthenticated: false, userId: undefined };
 
     // Set up event listeners
     socketInstance.on("connect", () => {
-      console.log(`Socket connected to ${namespace}`);
-
       setConnections((prev) => ({
         ...prev,
         [namespace]: {
@@ -99,61 +55,36 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({
       // Auto-authenticate with user ID or anonymous ID
       const userId = user?._id || getOrCreateAnonymousUserId();
       if (userId) {
-        console.log(`Auto-authenticating socket for user: ${userId}`);
         socketInstance.emit("auth:authenticate", { userId });
       }
     });
 
     socketInstance.on("connect_error", (err) => {
-      setConnections((prev) => ({
-        ...prev,
-        [namespace]: { ...prev[namespace], connectError: err.message },
-      }));
+      setConnections((prev) => ({ ...prev, [namespace]: { ...prev[namespace], connectError: err.message } }));
     });
 
-    socketInstance.on("disconnect", (reason) => {
-      setConnections((prev) => ({
-        ...prev,
-        [namespace]: {
-          ...prev[namespace],
-          isConnected: false,
-          isAuthenticated: false,
-        },
-      }));
+    socketInstance.on("disconnect", (_reason) => {
+      setConnections((prev) => ({ ...prev, [namespace]: { ...prev[namespace], isConnected: false, isAuthenticated: false } }));
     });
 
-    socketInstance.on("error", (err) => {
+    socketInstance.on("error", (_err) => {
       return;
     });
 
     // Authentication events
     socketInstance.on("auth:success", (data: any) => {
-      setConnections((prev) => ({
-        ...prev,
-        [namespace]: {
-          ...prev[namespace],
-          isAuthenticated: true,
-          userId: data.userId,
-        },
-      }));
+      setConnections((prev) => ({ ...prev, [namespace]: { ...prev[namespace], isAuthenticated: true, userId: data.userId } }));
     });
 
-    socketInstance.on("auth:error", (data: any) => {
-      setConnections((prev) => ({
-        ...prev,
-        [namespace]: {
-          ...prev[namespace],
-          isAuthenticated: false,
-          userId: undefined,
-        },
-      }));
+    socketInstance.on("auth:error", (_data: any) => {
+      setConnections((prev) => ({ ...prev, [namespace]: { ...prev[namespace], isAuthenticated: false, userId: undefined } }));
     });
 
     return connection;
-  };
+  }, [socketUrl, user]);
 
   // Connect to a specific namespace
-  const connectToNamespace = (namespace: string): SocketConnection => {
+  const connectToNamespace = useCallback( (namespace: string): SocketConnection => {
     if (connections[namespace]?.socket) {
       return connections[namespace];
     }
@@ -162,10 +93,10 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({
     setConnections((prev) => ({ ...prev, [namespace]: connection }));
 
     return connection;
-  };
+  }, [connections, createSocketConnection]);
 
   // Disconnect from a namespace
-  const disconnectFromNamespace = (namespace: string) => {
+  const disconnectFromNamespace = useCallback( (namespace: string) => {
     const connection = connections[namespace];
     if (connection?.socket) {
       connection.socket.disconnect();
@@ -175,16 +106,16 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({
         return newConnections;
       });
     }
-  };
+  }, [connections]);
 
   // Get socket for a specific namespace
-  const getSocket = (namespace: string = "/"): SocketConnection => {
+  const getSocket = useCallback( (namespace: string = "/"): SocketConnection => {
     if (!connections[namespace]) {
       // Auto-connect if not already connected
       return connectToNamespace(namespace);
     }
     return connections[namespace];
-  };
+  }, [connections, connectToNamespace]);
 
   // Get all active connections
   const getAllConnections = (): Record<string, SocketConnection> => {
@@ -192,13 +123,13 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   // Authenticate socket with user ID
-  const authenticateSocket = (userId: string, namespace: string = "/") => {
+  const authenticateSocket = useCallback( (userId: string, namespace: string = "/") => {
     if (!userId) return;
     const connection = getSocket(namespace);
     if (connection.socket) {
       socketEvents.auth.authenticate(connection.socket, { userId });
     }
-  };
+  }, [getSocket]);
 
   const connectAgain = async (): Promise<boolean> => {
     try {
@@ -212,17 +143,14 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({
       setConnections((prev) => ({ ...prev, "/": newConnection }));
 
       await new Promise((resolve, reject) => {
-        const timeout = setTimeout(
-          () => reject(new Error("Connection timeout")),
-          5000
-        );
+        const timeout = setTimeout(() => reject(new Error("Connection timeout")), 5000);
 
-        newConnection.socket!.on("connect", () => {
+        newConnection.socket?.on("connect", () => {
           clearTimeout(timeout);
           resolve(true);
         });
 
-        newConnection.socket!.on("connect_error", (err) => {
+        newConnection.socket?.on("connect_error", (err) => {
           clearTimeout(timeout);
           reject(err);
         });
@@ -235,7 +163,7 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({
       }
 
       return true;
-    } catch (error) {
+    } catch (_error) {
       return false;
     }
   };
@@ -256,17 +184,14 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({
 
       // Wait for connection to establish
       await new Promise((resolve, reject) => {
-        const timeout = setTimeout(
-          () => reject(new Error("Connection timeout")),
-          10000
-        );
+        const timeout = setTimeout(() => reject(new Error("Connection timeout")), 10000);
 
-        newConnection.socket!.on("connect", () => {
+        newConnection.socket?.on("connect", () => {
           clearTimeout(timeout);
           resolve(true);
         });
 
-        newConnection.socket!.on("connect_error", (err) => {
+        newConnection.socket?.on("connect_error", (err) => {
           clearTimeout(timeout);
           reject(err);
         });
@@ -279,12 +204,11 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({
       }
 
       return true;
-    } catch (error) {
+    } catch (_error) {
       return false;
     }
   };
 
-  /////////////////////////////////////////////// USE EFFECTS /////////////////////////////////////////////////////
   useEffect(() => {
     // Initialize default namespace connection
     connectToNamespace("/");
@@ -295,17 +219,16 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({
         disconnectFromNamespace(namespace);
       });
     };
-  }, [user]);
+  }, [
+    disconnectFromNamespace,
+    connections, // Initialize default namespace connection
+    connectToNamespace,
+  ]);
 
   // Authenticate socket on mount
   useEffect(() => {
     const defaultSocket = connections["/"];
-    if (
-      user &&
-      defaultSocket?.socket &&
-      defaultSocket?.isConnected &&
-      !defaultSocket?.isAuthenticated
-    ) {
+    if (user && defaultSocket?.socket && defaultSocket?.isConnected && !defaultSocket?.isAuthenticated) {
       authenticateSocket(user._id!, "/");
     }
   }, [user, connections, authenticateSocket]);
@@ -313,26 +236,16 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({
   // Register socket events when socket is available and connected
   useEffect(() => {
     const defaultSocket = connections["/"];
-    if (
-      defaultSocket?.socket &&
-      defaultSocket?.isConnected &&
-      defaultSocket?.isAuthenticated
-    ) {
+    if (defaultSocket?.socket && defaultSocket?.isConnected && defaultSocket?.isAuthenticated) {
       const cleanup = listenOnSocketEvents(defaultSocket.socket, dispatch);
       return cleanup;
     }
   }, [connections, dispatch]);
 
-  /////////////////////////////////////////////// RENDER /////////////////////////////////////////////////////
   return (
     <SocketContext.Provider
       value={{
-        defaultSocket: connections["/"] || {
-          socket: null,
-          isConnected: false,
-          connectError: null,
-          isAuthenticated: false,
-        },
+        defaultSocket: connections["/"] || { socket: null, isConnected: false, connectError: null, isAuthenticated: false },
         getSocket,
         connectToNamespace,
         disconnectFromNamespace,
@@ -375,9 +288,5 @@ export const useSocketAuth = () => {
     authenticateSocket(userId, namespace);
   };
 
-  return {
-    authenticate,
-    isConnected: defaultSocket?.isConnected,
-    hasError: !!defaultSocket?.connectError,
-  };
+  return { authenticate, isConnected: defaultSocket?.isConnected, hasError: !!defaultSocket?.connectError };
 };

@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Star } from "lucide-react";
 import Link from "next/link";
-import { ILawyer } from "@/store/types/lawyer.types";
-import { IConsultation } from "@/store/types/consultation.types";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { IConsultation } from "@/store/types/consultation.types";
+import type { ILawyer } from "@/store/types/lawyer.types";
 
 interface LawyerInformationProps {
   consultation: IConsultation;
@@ -44,11 +44,13 @@ export default function LawyerInformation({ consultation }: LawyerInformationPro
           <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <p className="text-gray-600 font-medium mb-1">Name:</p>
-              <p>{lawyer.firstname} {lawyer.lastname}</p>
+              <p>
+                {lawyer.firstname} {lawyer.lastname}
+              </p>
             </div>
             <div>
               <p className="text-gray-600 font-medium mb-1">Specialization:</p>
-              <p>{lawyer.specializations?.join(', ') || "Not specified"}</p>
+              <p>{lawyer.specializations?.join(", ") || "Not specified"}</p>
             </div>
           </div>
 
@@ -59,9 +61,9 @@ export default function LawyerInformation({ consultation }: LawyerInformationPro
             </div>
             <div>
               <p className="text-gray-600 font-medium mb-1">Location:</p>
-              <p>{lawyer?.location?.city || "Not specified"}
-                {(lawyer?.location?.province) &&
-                  `, ${lawyer?.location?.province}`}
+              <p>
+                {lawyer?.location?.city || "Not specified"}
+                {lawyer?.location?.province && `, ${lawyer?.location?.province}`}
               </p>
             </div>
           </div>
@@ -69,9 +71,9 @@ export default function LawyerInformation({ consultation }: LawyerInformationPro
           <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <p className="text-gray-600 font-medium mb-1">Language:</p>
-              <p>{lawyer.preferredLanguage || "Not specified"}
-                {lawyer.languages && lawyer.languages.length > 0 &&
-                  `, ${lawyer.languages.join(', ')}`}
+              <p>
+                {lawyer.preferredLanguage || "Not specified"}
+                {lawyer.languages && lawyer.languages.length > 0 && `, ${lawyer.languages.join(", ")}`}
               </p>
             </div>
             <div>
@@ -89,13 +91,7 @@ export default function LawyerInformation({ consultation }: LawyerInformationPro
             <div className="flex items-center">
               <div className="flex">
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <Star
-                    key={star}
-                    className={`h-4 w-4 ${star <= Math.round(avgRating)
-                      ? "text-yellow-400 fill-yellow-400"
-                      : "text-gray-300"
-                      }`}
-                  />
+                  <Star key={star} className={`h-4 w-4 ${star <= Math.round(avgRating) ? "text-yellow-400 fill-yellow-400" : "text-gray-300"}`} />
                 ))}
               </div>
               <span className="ml-2">

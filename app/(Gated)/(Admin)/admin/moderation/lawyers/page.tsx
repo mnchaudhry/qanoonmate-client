@@ -1,13 +1,9 @@
-import { PageHeader } from '@/app/(Gated)/(Admin)/_components/page-header';
-import React from 'react';
+import { PageHeader } from "@/app/(Gated)/(Admin)/_components/page-header";
 
 const UnverifiedLawyersModerationPage = () => (
-  <div className='space-y-6'>
-    <PageHeader
-      title="Unverified Lawyers Moderation"
-      description="View and manage unverified lawyers."
-    />
+  <div className="space-y-6">
+    <PageHeader title="Unverified Lawyers Moderation" description="View and manage unverified lawyers." />
   </div>
 );
 
-export default UnverifiedLawyersModerationPage; 
+export default UnverifiedLawyersModerationPage;

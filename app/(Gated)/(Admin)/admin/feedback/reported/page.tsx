@@ -1,15 +1,11 @@
-import { PageHeader } from '@/app/(Gated)/(Admin)/_components/page-header';
-import React from 'react';
+import { PageHeader } from "@/app/(Gated)/(Admin)/_components/page-header";
 
 const ReportedFeedbackPage = () => {
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Reported Feedback"
-        description="View and manage reported feedback."
-      />
+      <PageHeader title="Reported Feedback" description="View and manage reported feedback." />
     </div>
-  )
-}
+  );
+};
 
-export default ReportedFeedbackPage; 
+export default ReportedFeedbackPage;

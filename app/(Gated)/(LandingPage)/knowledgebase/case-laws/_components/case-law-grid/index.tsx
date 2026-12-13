@@ -1,9 +1,9 @@
-import React from 'react';
-import { Download, ExternalLink } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardFooter } from '@/components/ui/card';
-import { CaseLaw } from '@/store/types/api';
+import { Download, ExternalLink } from "lucide-react";
+import type React from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import type { CaseLaw } from "@/store/types/api.types";
 
 interface CaseLawGridProps {
   caseLaws: CaseLaw[];
@@ -21,23 +21,25 @@ const CaseLawGrid: React.FC<CaseLawGridProps> = ({ caseLaws, onCourtClick, onCat
               <div>
                 <h3 className="text-base md:text-lg font-semibold mb-2 line-clamp-2">{caseLaw.title}</h3>
                 <div className="flex items-center gap-2 mb-3">
-                <Badge variant="outline" className="text-xs">{caseLaw.year}</Badge>
-                {caseLaw.court && (
-                    <Badge 
-                      variant="outline" 
-                      className={`text-xs ${onCourtClick ? 'cursor-pointer hover:underline hover:bg-secondary/80 transition-colors' : ''}`}
+                  <Badge variant="outline" className="text-xs">
+                    {caseLaw.year}
+                  </Badge>
+                  {caseLaw.court && (
+                    <Badge
+                      variant="outline"
+                      className={`text-xs ${onCourtClick ? "cursor-pointer hover:underline hover:bg-secondary/80 transition-colors" : ""}`}
                       onClick={onCourtClick ? () => onCourtClick(caseLaw.court!) : undefined}
                     >
                       {caseLaw.court}
                     </Badge>
                   )}
                   {caseLaw.lawCategory && (
-                    <Badge 
-                      variant="outline" 
-                      className={`text-xs ${onCategoryClick ? 'cursor-pointer hover:underline hover:bg-secondary/80 transition-colors' : ''}`}
+                    <Badge
+                      variant="outline"
+                      className={`text-xs ${onCategoryClick ? "cursor-pointer hover:underline hover:bg-secondary/80 transition-colors" : ""}`}
                       onClick={onCategoryClick ? () => onCategoryClick(caseLaw.lawCategory!) : undefined}
                     >
-                      {caseLaw.lawCategory.replace(/_/g, ' ')}
+                      {caseLaw.lawCategory.replace(/_/g, " ")}
                     </Badge>
                   )}
                 </div>
@@ -47,16 +49,24 @@ const CaseLawGrid: React.FC<CaseLawGridProps> = ({ caseLaws, onCourtClick, onCat
 
               <div className="space-y-1 text-xs text-muted-foreground">
                 {caseLaw.citation && (
-                  <div><span className="font-medium">Citation:</span> {caseLaw.citation}</div>
+                  <div>
+                    <span className="font-medium">Citation:</span> {caseLaw.citation}
+                  </div>
                 )}
                 {caseLaw.jurisdiction && (
-                  <div><span className="font-medium">Jurisdiction:</span> {caseLaw.jurisdiction}</div>
+                  <div>
+                    <span className="font-medium">Jurisdiction:</span> {caseLaw.jurisdiction}
+                  </div>
                 )}
                 {caseLaw.judges && caseLaw.judges.length > 0 && (
-                  <div><span className="font-medium">Judges:</span> {caseLaw.judges.slice(0, 2).join(', ')}</div>
+                  <div>
+                    <span className="font-medium">Judges:</span> {caseLaw.judges.slice(0, 2).join(", ")}
+                  </div>
                 )}
                 {caseLaw.dateOfJudgement && (
-                  <div><span className="font-medium">Date:</span> {new Date(caseLaw.dateOfJudgement).toLocaleDateString()}</div>
+                  <div>
+                    <span className="font-medium">Date:</span> {new Date(caseLaw.dateOfJudgement).toLocaleDateString()}
+                  </div>
                 )}
               </div>
             </div>
@@ -64,22 +74,11 @@ const CaseLawGrid: React.FC<CaseLawGridProps> = ({ caseLaws, onCourtClick, onCat
 
           <CardFooter className="p-6 pt-0">
             <div className="flex gap-2 w-full">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => caseLaw.pdfUrl && window.open(caseLaw.pdfUrl, '_blank')}
-                className="flex-1 flex items-center gap-2"
-                disabled={!caseLaw.pdfUrl}
-              >
+              <Button variant="outline" size="sm" onClick={() => caseLaw.pdfUrl && window.open(caseLaw.pdfUrl, "_blank")} className="flex-1 flex items-center gap-2" disabled={!caseLaw.pdfUrl}>
                 <ExternalLink size={16} />
                 View
               </Button>
-              <Button
-                size="sm"
-                onClick={() => caseLaw.pdfUrl && window.open(caseLaw.pdfUrl, '_blank')}
-                className="flex-1 flex items-center gap-2"
-                disabled={!caseLaw.pdfUrl}
-              >
+              <Button size="sm" onClick={() => caseLaw.pdfUrl && window.open(caseLaw.pdfUrl, "_blank")} className="flex-1 flex items-center gap-2" disabled={!caseLaw.pdfUrl}>
                 <Download size={16} />
                 Download
               </Button>
@@ -91,4 +90,4 @@ const CaseLawGrid: React.FC<CaseLawGridProps> = ({ caseLaws, onCourtClick, onCat
   );
 };
 
-export default CaseLawGrid; 
+export default CaseLawGrid;

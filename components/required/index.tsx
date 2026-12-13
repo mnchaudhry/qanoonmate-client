@@ -1,8 +1,5 @@
-import React from 'react'
-
 const Required = () => {
-    return (
-        <span className="text-red-500">*</span>)
-}
+  return <span className="text-red-500">*</span>;
+};
 
-export default Required
+export default Required;

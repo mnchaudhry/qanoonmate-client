@@ -1,5 +1,4 @@
-import React from 'react';
-import { FileText, Upload } from 'lucide-react';
+import { FileText, Upload } from "lucide-react";
 
 const EmptyState = ({ onUpload }: { onUpload?: () => void }) => {
   return (
@@ -10,10 +9,7 @@ const EmptyState = ({ onUpload }: { onUpload?: () => void }) => {
         You haven&apos;t uploaded any legal documents yet. Upload contracts, agreements, notices, or any important files securely here. Only you and your assigned lawyer will have access.
       </p>
       {onUpload && (
-        <button
-          onClick={onUpload}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-white hover:bg-primary/90 transition-colors text-sm font-medium shadow"
-        >
+        <button onClick={onUpload} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-white hover:bg-primary/90 transition-colors text-sm font-medium shadow" type="button">
           <Upload className="h-4 w-4" /> Upload Document
         </button>
       )}

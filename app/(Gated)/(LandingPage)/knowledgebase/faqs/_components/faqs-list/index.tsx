@@ -1,9 +1,11 @@
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
-import { Skeleton } from '@/components/ui/skeleton'
-import EmptyState from '@/components/ui/empty-state'
-import { Badge } from '@/components/ui/badge'
-import { Card, CardContent } from '@/components/ui/card'
-import { FaqEntry } from '@/store/types/api'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import EmptyState from "@/components/ui/empty-state";
+import { Skeleton } from "@/components/ui/skeleton";
+import type { FaqEntry } from "@/store/types/api.types";
+import { listKey } from "@/utils/list-key";
+
 
 interface FAQsListProps {
   faqs: FaqEntry[];
@@ -13,29 +15,17 @@ interface FAQsListProps {
   onClearFilters?: () => void;
   onCategoryClick?: (category: string) => void;
   onTagClick?: (tag: string) => void;
-  view?: 'list' | 'grid';
+  view?: "list" | "grid";
 }
 
-const FAQsList: React.FC<FAQsListProps> = ({
-  faqs,
-  loading,
-  searchQuery = '',
-  hasFilters = false,
-  onClearFilters = () => { },
-  onCategoryClick = () => { },
-  onTagClick = () => { },
-  view = 'list'
-}) => {
+const FAQsList: React.FC<FAQsListProps> = ({ faqs, loading, searchQuery = "", hasFilters = false, onClearFilters = () => {}, onCategoryClick = () => {}, onTagClick = () => {}, view = "list" }) => {
+  const isGridView = view === "grid";
 
-  //////////////////////////////////////////////////////// VARIABLES //////////////////////////////////////////////////////////
-  const isGridView = view === 'grid';
-
-  //////////////////////////////////////////////////////// RENDER /////////////////////////////////////////////////////////////
   if (loading) {
     return (
       <div className={isGridView ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" : "space-y-4"}>
-        {Array.from({ length: isGridView ? 6 : 5 }).map((_, index) => (
-          <div key={index} className="space-y-2">
+        {Array.from({ length: isGridView ? 6 : 5 }, (_, item) => item).map((item) => (
+          <div key={item} className="space-y-2">
             <Skeleton className="h-6 w-3/4" />
             <Skeleton className="h-4 w-full" />
             <Skeleton className="h-4 w-2/3" />
@@ -46,21 +36,14 @@ const FAQsList: React.FC<FAQsListProps> = ({
   }
 
   if (!faqs || faqs.length === 0) {
-    return (
-      <EmptyState
-        type="faqs"
-        searchQuery={searchQuery}
-        hasFilters={hasFilters}
-        onClearFilters={onClearFilters}
-      />
-    );
+    return <EmptyState type="faqs" searchQuery={searchQuery} hasFilters={hasFilters} onClearFilters={onClearFilters} />;
   }
 
   if (isGridView) {
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {faqs.map((item, index) => (
-          <Card key={item._id || index} className="h-full flex flex-col">
+          <Card key={listKey(item)} className="h-full flex flex-col">
             <CardContent className="flex-1 p-6">
               <div className="space-y-4">
                 <div>
@@ -69,10 +52,10 @@ const FAQsList: React.FC<FAQsListProps> = ({
                     {item.category && (
                       <Badge
                         variant="outline"
-                        className={`text-xs ${true ? 'cursor-pointer hover:underline hover:bg-secondary/80 transition-colors' : ''}`}
+                        className="text-xs cursor-pointer hover:underline hover:bg-secondary/80 transition-colors"
                         onClick={onCategoryClick ? () => onCategoryClick(item.category!) : undefined}
                       >
-                        {item.category.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                        {item.category.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())}
                       </Badge>
                     )}
                   </div>
@@ -82,11 +65,11 @@ const FAQsList: React.FC<FAQsListProps> = ({
 
                 {item.tags && item.tags.length > 0 && (
                   <div className="flex flex-wrap gap-1">
-                    {item.tags.slice(0, 2).map((tag, index) => (
+                    {item.tags.slice(0, 2).map((tag) => (
                       <Badge
-                        key={index}
+                        key={listKey(tag)}
                         variant="secondary"
-                        className={`text-xs ${true ? 'cursor-pointer hover:underline hover:bg-secondary/80 transition-colors' : ''}`}
+                        className="text-xs cursor-pointer hover:underline hover:bg-secondary/80 transition-colors"
                         onClick={onTagClick ? () => onTagClick(tag) : undefined}
                       >
                         {tag}
@@ -110,7 +93,7 @@ const FAQsList: React.FC<FAQsListProps> = ({
   return (
     <div className="space-y-2">
       {faqs.map((item, index) => (
-        <Accordion key={item._id || index} type="single" collapsible>
+        <Accordion key={listKey(item)} type="single" collapsible>
           <AccordionItem value={`item-${item._id || index}`}>
             <AccordionTrigger className="text-left text-lg text-foreground hover:no-underline">
               <span className="text-left">{item.question}</span>
@@ -125,18 +108,18 @@ const FAQsList: React.FC<FAQsListProps> = ({
                       onCategoryClick(item.category!);
                     }}
                     className="px-2 py-1 bg-secondary rounded-full hover:bg-secondary/80 transition-colors cursor-pointer"
-                  >
-                    {item.category.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                   type="button">
+                    {item.category.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())}
                   </button>
                 )}
                 {item.tags && item.tags.length > 0 && (
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
-                      onTagClick(item.tags![0]);
+                      onTagClick(item.tags?.[0]);
                     }}
                     className="px-2 py-1 bg-secondary rounded-full hover:bg-secondary/80 transition-colors cursor-pointer"
-                  >
+                   type="button">
                     {item.tags[0]}
                     {item.tags.length > 1 && ` +${item.tags.length - 1}`}
                   </button>
@@ -147,7 +130,7 @@ const FAQsList: React.FC<FAQsListProps> = ({
         </Accordion>
       ))}
     </div>
-  )
-}
+  );
+};
 
-export default FAQsList
+export default FAQsList;

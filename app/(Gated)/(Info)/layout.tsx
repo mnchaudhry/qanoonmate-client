@@ -1,9 +1,7 @@
-import React, { ReactNode } from 'react'
+import type { ReactNode } from "react";
 
 const InfoLayout = ({ children }: { children: ReactNode }) => {
-    return (
-        <div>{children}</div>
-    )
-}
+  return <div>{children}</div>;
+};
 
-export default InfoLayout
+export default InfoLayout;

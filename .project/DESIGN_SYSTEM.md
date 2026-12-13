@@ -6,22 +6,22 @@ The public site is due for a visual overhaul. This file is the look that overhau
 
 Defined in `app/globals.css`. Read them there before using a color. Do not add a second `:root` block. Do not replace these values with another brand palette.
 
-| Token | Current value | Role |
-| --- | --- | --- |
-| `--background` | `hsl(0 0% 100%)` | Page background. Pure white |
-| `--foreground` | `hsl(222.2 84% 4.9%)` | Default text |
-| `--card` | `hsl(0 0% 100%)` | Card fill |
-| `--primary` | `hsl(144 73% 37%)` | Brand green. Accent and primary action |
-| `--primary-dark` | `hsl(127 16% 13%)` | Dark green ink |
-| `--primary-foreground` | `hsl(210 40% 98%)` | Text on primary |
-| `--secondary` | `hsl(210 40% 96%)` | Quiet fill |
-| `--muted` | `hsl(215 20% 90%)` | Muted fill |
-| `--muted-foreground` | `hsl(215.4 16.3% 46.9%)` | Secondary text |
-| `--accent` | `hsl(150 15% 80%)` | Soft green tint |
-| `--surface` | `hsl(150 15% 94%)` | Raised surface |
-| `--border` | `hsl(220 10% 85%)` | Hairline |
-| `--destructive` | `hsl(0 84.2% 60.2%)` | Destructive action |
-| `--radius` | `0.5rem` | Shared corner radius |
+| Token                  | Current value            | Role                                   |
+| ---------------------- | ------------------------ | -------------------------------------- |
+| `--background`         | `hsl(0 0% 100%)`         | Page background. Pure white            |
+| `--foreground`         | `hsl(222.2 84% 4.9%)`    | Default text                           |
+| `--card`               | `hsl(0 0% 100%)`         | Card fill                              |
+| `--primary`            | `hsl(144 73% 37%)`       | Brand green. Accent and primary action |
+| `--primary-dark`       | `hsl(127 16% 13%)`       | Dark green ink                         |
+| `--primary-foreground` | `hsl(210 40% 98%)`       | Text on primary                        |
+| `--secondary`          | `hsl(210 40% 96%)`       | Quiet fill                             |
+| `--muted`              | `hsl(215 20% 90%)`       | Muted fill                             |
+| `--muted-foreground`   | `hsl(215.4 16.3% 46.9%)` | Secondary text                         |
+| `--accent`             | `hsl(150 15% 80%)`       | Soft green tint                        |
+| `--surface`            | `hsl(150 15% 94%)`       | Raised surface                         |
+| `--border`             | `hsl(220 10% 85%)`       | Hairline                               |
+| `--destructive`        | `hsl(0 84.2% 60.2%)`     | Destructive action                     |
+| `--radius`             | `0.5rem`                 | Shared corner radius                   |
 
 Fonts already loaded in `app/layout.tsx`: Inter for interface and body, Poppins for headings that already use it. Do not add a third family for the public site.
 
@@ -40,11 +40,11 @@ Public pages are a clear design.
 
 Use the Tailwind spacing scale. Do not invent one-off pixel spacing.
 
-| Step | Use |
-| --- | --- |
-| 4, 8 | Inside controls and tight stacks |
-| 12, 16 | Related text and form fields |
-| 24, 32 | Between blocks inside a section |
+| Step   | Use                                    |
+| ------ | -------------------------------------- |
+| 4, 8   | Inside controls and tight stacks       |
+| 12, 16 | Related text and form fields           |
+| 24, 32 | Between blocks inside a section        |
 | 48, 64 | Between sections (`py-16`, `md:py-24`) |
 
 Section content sits in one centered column (`max-w-6xl` unless a section is full-bleed on purpose). Article headings keep modest space above them: about 32px above an H2 and 16px above an H3, on top of the previous block's own margin.
@@ -53,14 +53,14 @@ Section content sits in one centered column (`max-w-6xl` unless a section is ful
 
 Pick a role. Do not invent a size for one heading.
 
-| Role | Use |
-| --- | --- |
-| Page title | The only H1. Largest size, medium or semibold, slight negative tracking |
-| Section title | H2, clearly smaller than the H1 |
-| Card title | H3, semibold |
-| Lead | One sentence under the H1. Not under every section |
-| Body | Regular weight, comfortable line height |
-| Meta | Smaller than body, `--muted-foreground` |
+| Role          | Use                                                                     |
+| ------------- | ----------------------------------------------------------------------- |
+| Page title    | The only H1. Largest size, medium or semibold, slight negative tracking |
+| Section title | H2, clearly smaller than the H1                                         |
+| Card title    | H3, semibold                                                            |
+| Lead          | One sentence under the H1. Not under every section                      |
+| Body          | Regular weight, comfortable line height                                 |
+| Meta          | Smaller than body, `--muted-foreground`                                 |
 
 Body tracking stays near zero. Tighten tracking only on large headings.
 

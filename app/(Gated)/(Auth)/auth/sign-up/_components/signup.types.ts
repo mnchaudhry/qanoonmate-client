@@ -25,7 +25,7 @@ export interface ExperienceEntry {
   endDate: string;
   isCurrentlyWorking: boolean;
   description: string;
-  type: 'legal' | 'non-legal';
+  type: "legal" | "non-legal";
 }
 
 export interface CertificationEntry {
@@ -72,25 +72,12 @@ export interface LawyerFormData {
   // These will be added later in profile completion
   primarySpecialization?: string;
   specializations?: string[];
-  jurisdictions?: Array<{
-    geography: {
-      province: string;
-      district?: string;
-      tehsil?: string;
-    };
-    courts: string[];
-  }>;
+  jurisdictions?: Array<{ geography: { province: string; district?: string; tehsil?: string }; courts: string[] }>;
   preLicensedYearsOfExperience?: number;
   education?: EducationEntry[];
   experience?: ExperienceEntry[];
   certifications?: CertificationEntry[];
-  documents?: {
-    cnicFront: DocumentUpload[];
-    cnicBack: DocumentUpload[];
-    barCardFront: DocumentUpload[];
-    barCardBack: DocumentUpload[];
-    selfie: DocumentUpload[];
-  };
+  documents?: { cnicFront: DocumentUpload[]; cnicBack: DocumentUpload[]; barCardFront: DocumentUpload[]; barCardBack: DocumentUpload[]; selfie: DocumentUpload[] };
 }
 
 export interface SignupFormProps {

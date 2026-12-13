@@ -1,238 +1,212 @@
-'use client'
+"use client";
 
-import React, { useEffect, useState } from 'react'
-import ViewConsultationModal from './_components/view-consultation-modal'
-import { useDispatch, useSelector } from 'react-redux'
-import { RootState, AppDispatch } from '@/store/store'
-import { getConsultations, confirmConsultation, startConsultation, completeConsultation, markAsNoShow, cancelConsultation } from '@/store/reducers/consultation-slice'
-import AlertModal from '@/components/alert-modal'
-import ConsultationsFilterActionBar from "./_components/consultations-filter-action-bar"
-import ConsultationsTable from "./_components/consultations-table"
-import ConsultationsSummaryStats from "./_components/consultations-summary-stats"
-import { PageHeader } from '../../_components/page-header'
-import AdminSkeleton from '@/components/skeletons/admin-page-skeleton'
-import { IConsultation } from '@/store/types/consultation.types'
-import { ConsultationStatus } from '@/lib/enums'
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import AlertModal from "@/components/alert-modal";
+import AdminSkeleton from "@/components/skeletons/admin-page-skeleton";
+import { ConsultationStatus } from "@/lib/enums";
+import { cancelConsultation, completeConsultation, confirmConsultation, getConsultations, markAsNoShow, startConsultation } from "@/store/reducers/consultation-slice";
+import type { AppDispatch, RootState } from "@/store/store";
+import type { IConsultation } from "@/store/types/consultation.types";
+import { PageHeader } from "../../_components/page-header";
+import ConsultationsFilterActionBar from "./_components/consultations-filter-action-bar";
+import ConsultationsSummaryStats from "./_components/consultations-summary-stats";
+import ConsultationsTable from "./_components/consultations-table";
+import ViewConsultationModal from "./_components/view-consultation-modal";
 
 const PAGE_SIZE = 10;
 
 const ConsultationsPage = () => {
-  //////////////////////////////////////////////// VARIABLES ////////////////////////////////////////////////////////
-  const dispatch = useDispatch<AppDispatch>()
-  const { consultations = [], loading: isLoading, totalPages, totalCount } = useSelector((state: RootState) => state.consultation)
+  const dispatch = useDispatch<AppDispatch>();
+  const { consultations = [], loading: isLoading, totalPages, totalCount } = useSelector((state: RootState) => state.consultation);
 
-  //////////////////////////////////////////////// STATES ////////////////////////////////////////////////////////
-  const [search, setSearch] = useState('')
-  const [viewModalOpen, setViewModalOpen] = useState(false)
-  const [selectedConsultation, setSelectedConsultation] = useState<IConsultation | null>(null)
-  const [actionLoading, setActionLoading] = useState(false)
-  const [page, setPage] = useState(1)
-  const [filterStatus, setFilterStatus] = useState('all')
-  const [startDate, setStartDate] = useState('')
-  const [endDate, setEndDate] = useState('')
-  const [showStatusDropdown, setShowStatusDropdown] = useState(false)
-  const [showBulkActionsDropdown, setShowBulkActionsDropdown] = useState(false)
-  const [selectedConsultations, setSelectedConsultations] = useState<string[]>([])
-  const [alertModal, setAlertModal] = useState<{ open: boolean; title: string; description: string; onConfirm: () => void; }>({ open: false, title: '', description: '', onConfirm: () => { } })
+  const [search, setSearch] = useState("");
+  const [viewModalOpen, setViewModalOpen] = useState(false);
+  const [selectedConsultation, setSelectedConsultation] = useState<IConsultation | null>(null);
+  const [actionLoading, setActionLoading] = useState(false);
+  const [page, setPage] = useState(1);
+  const [filterStatus, setFilterStatus] = useState("all");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const [showStatusDropdown, setShowStatusDropdown] = useState(false);
+  const [showBulkActionsDropdown, setShowBulkActionsDropdown] = useState(false);
+  const [selectedConsultations, setSelectedConsultations] = useState<string[]>([]);
+  const [alertModal, setAlertModal] = useState<{ open: boolean; title: string; description: string; onConfirm: () => void }>({ open: false, title: "", description: "", onConfirm: () => {} });
 
-  //////////////////////////////////////////////// USE EFFECTS ////////////////////////////////////////////////////
   useEffect(() => {
-    dispatch(getConsultations({
-      filters: {
-        limit: PAGE_SIZE,
-      },
-      currentPage: page
-    }))
-  }, [dispatch, page, search, filterStatus])
+    dispatch(getConsultations({ filters: { limit: PAGE_SIZE }, currentPage: page }));
+  }, [dispatch, page]);
 
   // Reset page to 1 on search/filter change
-  useEffect(() => { setPage(1) }, [search, filterStatus])
+  useEffect(() => {
+    setPage(1);
+  }, []);
 
-  //////////////////////////////////////////////// FUNCTIONS ////////////////////////////////////////////////////
   const handleView = (consultation: IConsultation) => {
-    setSelectedConsultation(consultation)
-    setViewModalOpen(true)
-  }
+    setSelectedConsultation(consultation);
+    setViewModalOpen(true);
+  };
 
   const handleCloseViewModal = () => {
-    setViewModalOpen(false)
-    setSelectedConsultation(null)
-  }
+    setViewModalOpen(false);
+    setSelectedConsultation(null);
+  };
 
   const refreshConsultations = () => {
-    dispatch(getConsultations({
-      filters: {
-        limit: PAGE_SIZE,
-      },
-      currentPage: page
-    }))
-  }
+    dispatch(getConsultations({ filters: { limit: PAGE_SIZE }, currentPage: page }));
+  };
 
   const handleConfirm = async (id: string) => {
-    setActionLoading(true)
+    setActionLoading(true);
     try {
-      await dispatch(confirmConsultation({ id, updates: { status: ConsultationStatus.SCHEDULED }, })).unwrap()
-      refreshConsultations()
+      await dispatch(confirmConsultation({ id, updates: { status: ConsultationStatus.SCHEDULED } })).unwrap();
+      refreshConsultations();
       if (selectedConsultation && selectedConsultation._id === id) {
-        setViewModalOpen(false)
-        setSelectedConsultation(null)
+        setViewModalOpen(false);
+        setSelectedConsultation(null);
       }
     } catch (error) {
-      console.error('Error confirming consultation:', error)
+      console.error("Error confirming consultation:", error);
     } finally {
-      setActionLoading(false)
+      setActionLoading(false);
     }
-  }
+  };
 
   const handleStart = async (id: string, formData: any) => {
-    setActionLoading(true)
+    setActionLoading(true);
     try {
-      await dispatch(startConsultation({ id, updates: formData, })).unwrap()
-      refreshConsultations()
+      await dispatch(startConsultation({ id, updates: formData })).unwrap();
+      refreshConsultations();
       if (selectedConsultation && selectedConsultation._id === id) {
-        setViewModalOpen(false)
-        setSelectedConsultation(null)
+        setViewModalOpen(false);
+        setSelectedConsultation(null);
       }
     } catch (error) {
-      console.error('Error starting consultation:', error)
+      console.error("Error starting consultation:", error);
     } finally {
-      setActionLoading(false)
+      setActionLoading(false);
     }
-  }
+  };
 
   const handleComplete = async (id: string, formData: any) => {
-    setActionLoading(true)
+    setActionLoading(true);
     try {
-      await dispatch(completeConsultation({ id, updates: formData, })).unwrap()
-      refreshConsultations()
+      await dispatch(completeConsultation({ id, updates: formData })).unwrap();
+      refreshConsultations();
       if (selectedConsultation && selectedConsultation._id === id) {
-        setViewModalOpen(false)
-        setSelectedConsultation(null)
+        setViewModalOpen(false);
+        setSelectedConsultation(null);
       }
     } catch (error) {
-      console.error('Error completing consultation:', error)
+      console.error("Error completing consultation:", error);
     } finally {
-      setActionLoading(false)
+      setActionLoading(false);
     }
-  }
+  };
 
   const handleNoShow = async (id: string) => {
     setAlertModal({
       open: true,
-      title: 'Mark as No-Show',
-      description: 'Are you sure you want to mark this consultation as no-show? This action cannot be undone.',
+      title: "Mark as No-Show",
+      description: "Are you sure you want to mark this consultation as no-show? This action cannot be undone.",
       onConfirm: async () => {
-        setActionLoading(true)
+        setActionLoading(true);
         try {
-          await dispatch(markAsNoShow({ id, updates: { status: ConsultationStatus.NO_SHOW }, })).unwrap()
-          refreshConsultations()
+          await dispatch(markAsNoShow({ id, updates: { status: ConsultationStatus.NO_SHOW } })).unwrap();
+          refreshConsultations();
           if (selectedConsultation && selectedConsultation._id === id) {
-            setViewModalOpen(false)
-            setSelectedConsultation(null)
+            setViewModalOpen(false);
+            setSelectedConsultation(null);
           }
         } catch (error) {
-          console.error('Error marking as no-show:', error)
+          console.error("Error marking as no-show:", error);
         } finally {
-          setActionLoading(false)
-          setAlertModal({ ...alertModal, open: false })
+          setActionLoading(false);
+          setAlertModal({ ...alertModal, open: false });
         }
-      }
-    })
-  }
+      },
+    });
+  };
 
   const handleCancel = async (id: string, formData: any) => {
-    setActionLoading(true)
+    setActionLoading(true);
     try {
-      await dispatch(cancelConsultation({ id, request: { reason: formData.reason }, })).unwrap()
-      refreshConsultations()
+      await dispatch(cancelConsultation({ id, request: { reason: formData.reason } })).unwrap();
+      refreshConsultations();
       if (selectedConsultation && selectedConsultation._id === id) {
-        setViewModalOpen(false)
-        setSelectedConsultation(null)
+        setViewModalOpen(false);
+        setSelectedConsultation(null);
       }
     } catch (error) {
-      console.error('Error cancelling consultation:', error)
+      console.error("Error cancelling consultation:", error);
     } finally {
-      setActionLoading(false)
+      setActionLoading(false);
     }
-  }
+  };
 
   const generatePageNumbers = () => {
-    const pages: (number | string)[] = []
-    const maxVisible = 5
+    const pages: (number | string)[] = [];
+    const maxVisible = 5;
 
     if (totalPages <= maxVisible) {
       for (let i = 1; i <= totalPages; i++) {
-        pages.push(i)
+        pages.push(i);
       }
     } else {
       if (page <= 3) {
         for (let i = 1; i <= 4; i++) {
-          pages.push(i)
+          pages.push(i);
         }
-        pages.push('...')
-        pages.push(totalPages)
+        pages.push("...");
+        pages.push(totalPages);
       } else if (page >= totalPages - 2) {
-        pages.push(1)
-        pages.push('...')
+        pages.push(1);
+        pages.push("...");
         for (let i = totalPages - 3; i <= totalPages; i++) {
-          pages.push(i)
+          pages.push(i);
         }
       } else {
-        pages.push(1)
-        pages.push('...')
+        pages.push(1);
+        pages.push("...");
         for (let i = page - 1; i <= page + 1; i++) {
-          pages.push(i)
+          pages.push(i);
         }
-        pages.push('...')
-        pages.push(totalPages)
+        pages.push("...");
+        pages.push(totalPages);
       }
     }
 
-    return pages
-  }
+    return pages;
+  };
 
-  const handleExportCSV = () => {
-    console.log('Export CSV')
-  }
+  const handleExportCSV = () => {};
 
-  const handleCalendarView = () => {
-    console.log('Calendar View')
-  }
+  const handleCalendarView = () => {};
 
-  const handleBulkAction = (action: string) => {
-    console.log('Bulk Action:', action, selectedConsultations)
-  }
+  const handleBulkAction = (_action: string) => {};
 
   const handleSelectConsultation = (consultationId: string) => {
-    setSelectedConsultations(prev =>
-      prev.includes(consultationId)
-        ? prev.filter(id => id !== consultationId)
-        : [...prev, consultationId]
-    )
-  }
+    setSelectedConsultations((prev) => (prev.includes(consultationId) ? prev.filter((id) => id !== consultationId) : [...prev, consultationId]));
+  };
 
   const handleSelectAll = () => {
     if (selectedConsultations.length === consultations.length) {
-      setSelectedConsultations([])
+      setSelectedConsultations([]);
     } else {
-      setSelectedConsultations(consultations.map(c => c._id!))
+      setSelectedConsultations(consultations.map((c) => c._id!));
     }
-  }
+  };
 
   // Calculate statistics
-  const completedCount = consultations.filter(c => c.status?.toLowerCase() === 'completed').length
-  const cancelledCount = consultations.filter(c => c.status?.toLowerCase() === 'cancelled').length
-  const disputedCount = consultations.filter(c => c.status?.toLowerCase() === 'disputed').length
-  const missedCount = consultations.filter(c => ['no_show', 'missed'].includes(c.status?.toLowerCase() || '')).length
-  const totalRevenue = consultations.reduce((sum, c) => sum + (c.fee || 0), 0)
+  const completedCount = consultations.filter((c) => c.status?.toLowerCase() === "completed").length;
+  const cancelledCount = consultations.filter((c) => c.status?.toLowerCase() === "cancelled").length;
+  const disputedCount = consultations.filter((c) => c.status?.toLowerCase() === "disputed").length;
+  const missedCount = consultations.filter((c) => ["no_show", "missed"].includes(c.status?.toLowerCase() || "")).length;
+  const totalRevenue = consultations.reduce((sum, c) => sum + (c.fee || 0), 0);
 
-  //////////////////////////////////////////////// RENDER ////////////////////////////////////////////////////
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Consultations Management"
-        description="Manage and monitor all consultation sessions, schedules, and client interactions."
-      />
+      <PageHeader title="Consultations Management" description="Manage and monitor all consultation sessions, schedules, and client interactions." />
 
       <ConsultationsFilterActionBar
         search={search}
@@ -253,9 +227,7 @@ const ConsultationsPage = () => {
         refreshConsultations={refreshConsultations}
       />
 
-      {isLoading && (
-        <AdminSkeleton showStats={true} statsCount={6} />
-      )}
+      {isLoading && <AdminSkeleton showStats={true} statsCount={6} />}
 
       {!isLoading && consultations.length > 0 ? (
         <ConsultationsTable
@@ -309,7 +281,7 @@ const ConsultationsPage = () => {
         description={alertModal.description}
       />
     </div>
-  )
-}
+  );
+};
 
-export default ConsultationsPage
+export default ConsultationsPage;

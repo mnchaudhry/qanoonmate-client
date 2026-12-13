@@ -1,9 +1,9 @@
-import { ReactNode } from "react"
+import type { ReactNode } from "react";
 
 interface PageHeaderProps {
-  title: string
-  description?: string
-  actions?: ReactNode
+  title: string;
+  description?: string;
+  actions?: ReactNode;
 }
 
 export const PageHeader = ({ title, description, actions }: PageHeaderProps) => {
@@ -16,10 +16,8 @@ export const PageHeader = ({ title, description, actions }: PageHeaderProps) => 
             {description && <p className="text-muted-foreground mt-1">{description}</p>}
           </div>
         </div>
-        <div className="flex items-center gap-3">
-          {actions}
-        </div>
+        <div className="flex items-center gap-3">{actions}</div>
       </div>
     </div>
-  )
-}
+  );
+};

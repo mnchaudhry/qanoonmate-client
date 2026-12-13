@@ -1,7 +1,6 @@
-import React from "react";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
 import { AlertCircle, ChevronLeft } from "lucide-react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
@@ -11,16 +10,11 @@ export default function NotFound() {
           <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
             <AlertCircle className="h-10 w-10 text-amber-600" />
           </div>
-          
-          <h2 className="text-2xl font-bold text-slate-900 mb-3">
-            Page Not Found
-          </h2>
-          
-          <p className="text-slate-600 mb-8 leading-relaxed">
-            We couldn&apos;t find the page you&apos;re looking for. It may have been removed, 
-            renamed, or didn&apos;t exist in the first place.
-          </p>
-          
+
+          <h2 className="text-2xl font-bold text-slate-900 mb-3">Page Not Found</h2>
+
+          <p className="text-slate-600 mb-8 leading-relaxed">We couldn&apos;t find the page you&apos;re looking for. It may have been removed, renamed, or didn&apos;t exist in the first place.</p>
+
           <div className="space-y-4">
             <Button asChild className="w-full" size="lg">
               <Link href="/">
@@ -29,13 +23,11 @@ export default function NotFound() {
               </Link>
             </Button>
           </div>
-          
+
           <div className="mt-8 pt-6 border-t border-slate-200">
             <p className="text-xs text-slate-500 mb-2">Need help finding something?</p>
             <Button variant="link" asChild className="text-xs p-0 h-auto">
-              <Link href="/contact">
-                Contact Support
-              </Link>
+              <Link href="/contact">Contact Support</Link>
             </Button>
           </div>
         </div>

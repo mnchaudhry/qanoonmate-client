@@ -1,18 +1,18 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { MessageCircle, Phone, Calendar, Clock, CheckCircle, Edit } from "lucide-react";
-import { LawyerProfile } from "@/lib/types/profile.types";
+import { Calendar, CheckCircle, Clock, Edit, MessageCircle, Phone } from "lucide-react";
+import { useParams, useRouter } from "next/navigation";
 import { useSelector } from "react-redux";
-import { RootState } from "@/store/store";
-import { useEditModal } from "../edit/edit-modal-context";
-import { EditContactModal } from "../edit/edit-contact-modal";
-import { enumToLabel } from "@/lib/utils";
-import { useRouter, useParams } from "next/navigation";
-import { ILawyer } from "@/store/types/lawyer.types";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAnalytics } from "@/hooks/use-analytics";
+import type { LawyerProfile } from "@/lib/types/profile.types";
+import { enumToLabel } from "@/lib/utils";
+import type { RootState } from "@/store/store";
+import type { ILawyer } from "@/store/types/lawyer.types";
+import { EditContactModal } from "../edit/edit-contact-modal";
+import { useEditModal } from "../edit/edit-modal-context";
 
 interface ContactCardProps {
   lawyer: LawyerProfile;
@@ -28,10 +28,8 @@ export function ContactCard({ lawyer }: ContactCardProps) {
   const { isContactModalOpen, openContactModal, closeAllModals } = useEditModal();
   const { trackLawyerConsultationBook, trackCTA } = useAnalytics();
 
-  //////////////////////////////////////////////// VARIABLES ///////////////////////////////////////////
   const lowestPrice = lawyer.services.hourlyRate;
 
-  //////////////////////////////////////////////// FUNCTIONS ///////////////////////////////////////////
   const handleSendMessage = () => {
     if (isOwnProfile) return;
 
@@ -39,8 +37,8 @@ export function ContactCard({ lawyer }: ContactCardProps) {
     const lawyerId = selectedLawyer?._id || (lawyer as any)._id;
     if (lawyerId) {
       trackCTA({
-        section: 'lawyer_profile_contact',
-        ctaName: 'send_message',
+        section: "lawyer_profile_contact",
+        ctaName: "send_message",
         destination: `/messages?lawyerId=${lawyerId}`,
         extra: { lawyer_name: lawyer.personalInfo.fullName, lawyer_id: lawyerId },
       });
@@ -51,17 +49,12 @@ export function ContactCard({ lawyer }: ContactCardProps) {
   const handleBookConsultation = () => {
     if (isOwnProfile) return;
 
-    trackLawyerConsultationBook({
-      lawyerId: selectedLawyer?._id || (lawyer as any)._id,
-      lawyerName: lawyer.personalInfo.fullName,
-      fee: lowestPrice,
-    });
+    trackLawyerConsultationBook({ lawyerId: selectedLawyer?._id || (lawyer as any)._id, lawyerName: lawyer.personalInfo.fullName, fee: lowestPrice });
 
     // Navigate to booking page
     router.push(`/lawyers/${username}/book`);
   };
 
-  //////////////////////////////////////////////// RENDER ///////////////////////////////////////////
   return (
     <Card className="border-gray-100 shadow-sm">
       <CardHeader className="pb-4">
@@ -70,34 +63,18 @@ export function ContactCard({ lawyer }: ContactCardProps) {
             <MessageCircle className="w-4 h-4 text-gray-600" />
             Get in Touch
           </div>
-          {isOwnProfile && (
-            <Edit
-              className="w-4 h-4 text-muted-foreground cursor-pointer hover:text-primary"
-              onClick={openContactModal}
-            />
-          )}
+          {isOwnProfile && <Edit className="w-4 h-4 text-muted-foreground cursor-pointer hover:text-primary" onClick={openContactModal} />}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-5">
         {/* Quick Actions */}
         <div className="space-y-3">
-          <Button
-            size="sm"
-            className="w-full bg-primary hover:bg-primary/90 text-white"
-            onClick={handleSendMessage}
-            disabled={isOwnProfile}
-          >
+          <Button size="sm" className="w-full bg-primary hover:bg-primary/90 text-white" onClick={handleSendMessage} disabled={isOwnProfile}>
             <MessageCircle className="w-3.5 h-3.5 mr-2" />
             Send Message
           </Button>
 
-          <Button
-            size="sm"
-            variant="outline"
-            className="w-full"
-            onClick={handleBookConsultation}
-            disabled={isOwnProfile}
-          >
+          <Button size="sm" variant="outline" className="w-full" onClick={handleBookConsultation} disabled={isOwnProfile}>
             <Calendar className="w-3.5 h-3.5 mr-2" />
             Book Consultation
           </Button>
@@ -140,9 +117,7 @@ export function ContactCard({ lawyer }: ContactCardProps) {
             </div>
             <div>
               <p className="text-xs font-medium text-gray-900">Verification</p>
-              <p className="text-xs text-gray-500">
-                {lawyer.verification.identityVerified ? 'Identity Verified' : 'Pending Verification'}
-              </p>
+              <p className="text-xs text-gray-500">{lawyer.verification.identityVerified ? "Identity Verified" : "Pending Verification"}</p>
             </div>
           </div>
         </div>
@@ -173,10 +148,7 @@ export function ContactCard({ lawyer }: ContactCardProps) {
       </CardContent>
 
       {/* Edit Modal */}
-      <EditContactModal
-        isOpen={isContactModalOpen}
-        onClose={closeAllModals}
-      />
+      <EditContactModal isOpen={isContactModalOpen} onClose={closeAllModals} />
     </Card>
   );
 }

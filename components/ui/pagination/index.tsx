@@ -1,7 +1,8 @@
-import React from 'react';
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { listKey } from "@/utils/list-key";
+
 
 interface PaginationProps {
   currentPage: number;
@@ -31,7 +32,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
       if (currentPage <= 2) {
         endPage = Math.min(totalPages - 1, 4);
       }
-      
+
       // Adjust if we're at the end
       if (currentPage >= totalPages - 1) {
         startPage = Math.max(2, totalPages - 3);
@@ -39,7 +40,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
 
       // Add ellipsis if needed
       if (startPage > 2) {
-        pageNumbers.push('...');
+        pageNumbers.push("...");
       }
 
       // Add middle pages
@@ -49,7 +50,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
 
       // Add ellipsis if needed
       if (endPage < totalPages - 1) {
-        pageNumbers.push('...');
+        pageNumbers.push("...");
       }
 
       // Always include last page if we have more than 1 page
@@ -66,47 +67,32 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
 
   return (
     <div className="flex items-center justify-center gap-2 mt-8">
-      <Button
-        variant="outline"
-        size="sm"
-        onClick={() => onPageChange(currentPage - 1)}
-        disabled={currentPage === 1}
-        className="flex items-center gap-1"
-      >
+      <Button variant="outline" size="sm" onClick={() => onPageChange(currentPage - 1)} disabled={currentPage === 1} className="flex items-center gap-1">
         <ChevronLeft size={16} />
         Prev
       </Button>
 
       <div className="flex items-center gap-1">
-        {getPageRange().map((page, index) => (
-          typeof page === 'number' ? (
+        {getPageRange().map((page, index) =>
+          typeof page === "number" ? (
             <Button
-              key={index}
+              key={listKey(page)}
               variant={currentPage === page ? "default" : "outline"}
               size="sm"
               onClick={() => onPageChange(page)}
-              className={cn(
-                "min-w-8 h-8",
-                currentPage === page && "pointer-events-none"
-              )}
+              className={cn("min-w-8 h-8", currentPage === page && "pointer-events-none")}
             >
               {page}
             </Button>
           ) : (
-            <span key={index} className="px-2">
+            <span key={listKey(page)} className="px-2">
               {page}
             </span>
-          )
-        ))}
+          ),
+        )}
       </div>
 
-      <Button
-        variant="outline"
-        size="sm"
-        onClick={() => onPageChange(currentPage + 1)}
-        disabled={currentPage === totalPages}
-        className="flex items-center gap-1"
-      >
+      <Button variant="outline" size="sm" onClick={() => onPageChange(currentPage + 1)} disabled={currentPage === totalPages} className="flex items-center gap-1">
         Next
         <ChevronRight size={16} />
       </Button>

@@ -1,17 +1,19 @@
-'use client';
+"use client";
 
-import React, { useEffect } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { useAppDispatch, useAppSelector } from '@/store/store';
-import { getQCServiceRates } from '@/store/reducers/credit-slice';
+import type React from "react";
+import { useEffect } from "react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { getQCServiceRates } from "@/store/reducers/credit-slice";
+import { useAppDispatch, useAppSelector } from "@/store/store";
+import { listKey } from "@/utils/list-key";
+
 
 const ServicePricing: React.FC = () => {
-
   const dispatch = useAppDispatch();
-  const { serviceRates } = useAppSelector(state => state.credits);
+  const { serviceRates } = useAppSelector((state) => state.credits);
 
   useEffect(() => {
-    dispatch(getQCServiceRates())
+    dispatch(getQCServiceRates());
   }, [dispatch]);
 
   return (
@@ -20,26 +22,19 @@ const ServicePricing: React.FC = () => {
         <div className="text-center mb-12">
           <div className="text-primary font-medium mb-2">SERVICE PRICING</div>
           <h2 className="text-3xl font-bold mb-4">Pay only for what you use</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Our credit-based system ensures you only pay for the services you actually use.
-            No monthly subscriptions, no hidden fees.
-          </p>
+          <p className="text-muted-foreground max-w-2xl mx-auto">Our credit-based system ensures you only pay for the services you actually use. No monthly subscriptions, no hidden fees.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {serviceRates.map((service, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow duration-300">
+          {serviceRates.map((service) => (
+            <Card key={listKey(service)} className="hover:shadow-lg transition-shadow duration-300">
               <CardHeader className="text-center">
                 <div className="text-4xl mb-2">{service.unit}</div>
                 <CardTitle className="text-lg">{service.serviceName}</CardTitle>
-                <CardDescription className="text-primary font-semibold text-xl">
-                  {service.qcCost}
-                </CardDescription>
+                <CardDescription className="text-primary font-semibold text-xl">{service.qcCost}</CardDescription>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground text-center text-sm">
-                  {service.description}
-                </p>
+                <p className="text-muted-foreground text-center text-sm">{service.description}</p>
               </CardContent>
             </Card>
           ))}
@@ -49,9 +44,7 @@ const ServicePricing: React.FC = () => {
           <div className="bg-primary/10 rounded-lg p-6 max-w-2xl mx-auto">
             <h3 className="text-xl font-semibold mb-2">How it works</h3>
             <p className="text-muted-foreground">
-              Purchase Qanoon Credits (QC) and use them as needed. Credits never expire,
-              and you can buy more anytime. Start with our Starter Package or buy credits
-              individually as you need them.
+              Purchase Qanoon Credits (QC) and use them as needed. Credits never expire, and you can buy more anytime. Start with our Starter Package or buy credits individually as you need them.
             </p>
           </div>
         </div>

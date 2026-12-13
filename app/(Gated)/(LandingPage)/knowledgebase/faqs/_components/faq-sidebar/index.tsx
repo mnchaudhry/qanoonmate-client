@@ -1,9 +1,9 @@
-import React from 'react';
-import { Search, X, Loader2 } from 'lucide-react';
-import { LawCategory } from '@/lib/enums';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
+import { Loader2, Search, X } from "lucide-react";
+import type React from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { LawCategory } from "@/lib/enums";
 
 interface FAQSidebarProps {
   search: string;
@@ -18,20 +18,13 @@ interface FAQSidebarProps {
 }
 
 const FAQSidebar: React.FC<FAQSidebarProps> = ({ search, onSearch, category, onCategory, sort, onSort, hasActiveFilters, onClearFilters, isSearching = false }) => {
-
-
   return (
     <aside className="sticky top-24 max-h-[calc(100vh-6rem)] overflow-y-auto space-y-6 p-4 bg-card rounded-xl border shadow-sm">
       {/* Header with Clear Filters */}
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold">Filters</h2>
         {hasActiveFilters && (
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={onClearFilters}
-            className="text-xs text-muted-foreground hover:text-foreground"
-          >
+          <Button variant="ghost" size="sm" onClick={onClearFilters} className="text-xs text-muted-foreground hover:text-foreground">
             <X className="h-3 w-3 mr-1" />
             Clear
           </Button>
@@ -40,20 +33,8 @@ const FAQSidebar: React.FC<FAQSidebarProps> = ({ search, onSearch, category, onC
 
       {/* Search */}
       <div className="relative">
-        <Input
-          type="text"
-          placeholder="Search FAQs..."
-          className="pr-10"
-          value={search}
-          onChange={e => onSearch(e.target.value)}
-        />
-        <span className="absolute right-3 top-2.5 text-muted-foreground">
-          {isSearching ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Search size={16} />
-          )}
-        </span>
+        <Input type="text" placeholder="Search FAQs..." className="pr-10" value={search} onChange={(e) => onSearch(e.target.value)} />
+        <span className="absolute right-3 top-2.5 text-muted-foreground">{isSearching ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search size={16} />}</span>
       </div>
 
       {/* Category Filter */}
@@ -63,10 +44,10 @@ const FAQSidebar: React.FC<FAQSidebarProps> = ({ search, onSearch, category, onC
           {Object.values(LawCategory).map((cat) => (
             <button
               key={cat}
-              className={`px-3 py-1 text-xs rounded-full border ${category === cat ? 'border-foreground text-foreground' : 'border-muted text-muted-foreground'} hover:border-foreground hover:text-foreground transition`}
-              onClick={() => onCategory(category === cat ? '' : cat)}
-            >
-              {cat.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+              className={`px-3 py-1 text-xs rounded-full border ${category === cat ? "border-foreground text-foreground" : "border-muted text-muted-foreground"} hover:border-foreground hover:text-foreground transition`}
+              onClick={() => onCategory(category === cat ? "" : cat)}
+             type="button">
+              {cat.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())}
             </button>
           ))}
         </div>

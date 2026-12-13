@@ -1,31 +1,25 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { AlertCircle, AlertTriangle, CheckCircle, Eye, EyeOff, Key, Loader2, Lock, Mail, Save, Shield, Smartphone, UserCheck } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { toast } from "react-hot-toast";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Badge } from "@/components/ui/badge";
-import { Shield, Lock, Eye, EyeOff, Smartphone, Mail, UserCheck, Save, Loader2, AlertCircle, CheckCircle, Key, AlertTriangle } from "lucide-react";
-import { IUser as UserType } from "@/store/types/user.types";
-import { toast } from "react-hot-toast";
+import type { IUser as UserType } from "@/store/types/user.types";
+import type { SecurityStatus } from "./security-settings.types";
+
 
 interface SecuritySettingsProps {
   user: UserType | null;
 }
 
-interface SecurityStatus {
-  twoFactorEnabled: boolean;
-  lastPasswordChange?: string;
-  lastLogin?: string;
-  failedLoginAttempts: number;
-  accountLocked: boolean;
-}
+
 
 export default function SecuritySettings({ user }: SecuritySettingsProps) {
-
-  //////////////////////////////////////////////////// VARIABLES ////////////////////////////////////////////////////
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -38,37 +32,34 @@ export default function SecuritySettings({ user }: SecuritySettingsProps) {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  //////////////////////////////////////////////////// USE EFFECTS ////////////////////////////////////////////////////
-  useEffect(() => {
-    if (user) {
-      fetchSecurityStatus();
-    }
-  }, [user]);
-
-  //////////////////////////////////////////////////// FUNCTIONS ////////////////////////////////////////////////////
-  const fetchSecurityStatus = async () => {
+  const fetchSecurityStatus = useCallback(async () => {
     try {
       setIsLoading(true);
       setError(null);
 
-      // For now, we'll use mock data since the backend endpoint isn't fully implemented
-      // In a real app, you'd fetch this from /api/profile/me/security
+      // For now, we'll use mock data since the backend endpoint isn't fully implemented In a real app, you'd fetch this from /api/profile/me/security
       const mockStatus: SecurityStatus = {
         twoFactorEnabled: false,
         lastPasswordChange: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(), // 30 days ago
         lastLogin: new Date().toISOString(),
         failedLoginAttempts: 0,
-        accountLocked: false
+        accountLocked: false,
       };
 
       setSecurityStatus(mockStatus);
     } catch (error) {
-      console.error('Failed to fetch security status:', error);
-      setError('Failed to load security information');
+      console.error("Failed to fetch security status:", error);
+      setError("Failed to load security information");
     } finally {
       setIsLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    if (user) {
+      fetchSecurityStatus();
+    }
+  }, [user, fetchSecurityStatus]);
 
   const handlePasswordChange = async () => {
     if (newPassword !== confirmPassword) {
@@ -84,14 +75,11 @@ export default function SecuritySettings({ user }: SecuritySettingsProps) {
     try {
       setIsChangingPassword(true);
 
-      const response = await fetch('/api/profile/me/password', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          currentPassword,
-          newPassword
-        }),
-        credentials: 'include'
+      const response = await fetch("/api/profile/me/password", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentPassword, newPassword }),
+        credentials: "include",
       });
 
       if (response.ok) {
@@ -100,16 +88,13 @@ export default function SecuritySettings({ user }: SecuritySettingsProps) {
         setNewPassword("");
         setConfirmPassword("");
         // Update last password change
-        setSecurityStatus(prev => prev ? {
-          ...prev,
-          lastPasswordChange: new Date().toISOString()
-        } : null);
+        setSecurityStatus((prev) => (prev ? { ...prev, lastPasswordChange: new Date().toISOString() } : null));
       } else {
         const errorData = await response.json();
-        throw new Error(errorData.message || 'Failed to change password');
+        throw new Error(errorData.message || "Failed to change password");
       }
     } catch (error: any) {
-      console.error('Failed to change password:', error);
+      console.error("Failed to change password:", error);
       toast.error(error.message || "Failed to change password");
     } finally {
       setIsChangingPassword(false);
@@ -120,25 +105,17 @@ export default function SecuritySettings({ user }: SecuritySettingsProps) {
     try {
       setIsUpdating2FA(true);
 
-      const response = await fetch('/api/profile/me/2fa', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ enabled }),
-        credentials: 'include'
-      });
+      const response = await fetch("/api/profile/me/2fa", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ enabled }), credentials: "include" });
 
       if (response.ok) {
         const data = await response.json();
-        setSecurityStatus(prev => prev ? {
-          ...prev,
-          twoFactorEnabled: data.data.twoFactorEnabled
-        } : null);
-        toast.success(`Two-factor authentication ${enabled ? 'enabled' : 'disabled'} successfully!`);
+        setSecurityStatus((prev) => (prev ? { ...prev, twoFactorEnabled: data.data.twoFactorEnabled } : null));
+        toast.success(`Two-factor authentication ${enabled ? "enabled" : "disabled"} successfully!`);
       } else {
-        throw new Error('Failed to update 2FA settings');
+        throw new Error("Failed to update 2FA settings");
       }
     } catch (error) {
-      console.error('Failed to update 2FA:', error);
+      console.error("Failed to update 2FA:", error);
       toast.error("Failed to update two-factor authentication");
     } finally {
       setIsUpdating2FA(false);
@@ -174,7 +151,6 @@ export default function SecuritySettings({ user }: SecuritySettingsProps) {
     return `${Math.floor(diffInDays / 365)} years ago`;
   };
 
-  //////////////////////////////////////////////////// RENDER ////////////////////////////////////////////////////
   if (isLoading) {
     return (
       <div className="space-y-6">
@@ -337,18 +313,8 @@ export default function SecuritySettings({ user }: SecuritySettingsProps) {
                   placeholder="Enter current password"
                   className="pr-10"
                 />
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
-                  onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                >
-                  {showCurrentPassword ? (
-                    <EyeOff className="h-4 w-4" />
-                  ) : (
-                    <Eye className="h-4 w-4" />
-                  )}
+                <Button type="button" variant="ghost" size="sm" className="absolute right-0 top-0 h-full px-3 hover:bg-transparent" onClick={() => setShowCurrentPassword(!showCurrentPassword)}>
+                  {showCurrentPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </Button>
               </div>
             </div>
@@ -364,18 +330,8 @@ export default function SecuritySettings({ user }: SecuritySettingsProps) {
                   placeholder="Enter new password"
                   className="pr-10"
                 />
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
-                  onClick={() => setShowNewPassword(!showNewPassword)}
-                >
-                  {showNewPassword ? (
-                    <EyeOff className="h-4 w-4" />
-                  ) : (
-                    <Eye className="h-4 w-4" />
-                  )}
+                <Button type="button" variant="ghost" size="sm" className="absolute right-0 top-0 h-full px-3 hover:bg-transparent" onClick={() => setShowNewPassword(!showNewPassword)}>
+                  {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </Button>
               </div>
             </div>
@@ -392,28 +348,14 @@ export default function SecuritySettings({ user }: SecuritySettingsProps) {
                 placeholder="Confirm new password"
                 className="pr-10"
               />
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              >
-                {showConfirmPassword ? (
-                  <EyeOff className="h-4 w-4" />
-                ) : (
-                  <Eye className="h-4 w-4" />
-                )}
+              <Button type="button" variant="ghost" size="sm" className="absolute right-0 top-0 h-full px-3 hover:bg-transparent" onClick={() => setShowConfirmPassword(!showConfirmPassword)}>
+                {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </Button>
             </div>
           </div>
 
           <div className="flex items-center gap-3 pt-2">
-            <Button
-              onClick={handlePasswordChange}
-              disabled={isChangingPassword || !currentPassword || !newPassword || !confirmPassword}
-              className="flex items-center gap-2"
-            >
+            <Button onClick={handlePasswordChange} disabled={isChangingPassword || !currentPassword || !newPassword || !confirmPassword} className="flex items-center gap-2">
               {isChangingPassword ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -427,11 +369,7 @@ export default function SecuritySettings({ user }: SecuritySettingsProps) {
               )}
             </Button>
 
-            {securityStatus.lastPasswordChange && (
-              <p className="text-sm text-slate-500">
-                Last changed: {getLastPasswordChangeText(securityStatus.lastPasswordChange)}
-              </p>
-            )}
+            {securityStatus.lastPasswordChange && <p className="text-sm text-slate-500">Last changed: {getLastPasswordChangeText(securityStatus.lastPasswordChange)}</p>}
           </div>
         </CardContent>
       </Card>
@@ -453,18 +391,9 @@ export default function SecuritySettings({ user }: SecuritySettingsProps) {
           <div className="flex items-center justify-between p-4 rounded-lg border border-slate-200">
             <div className="space-y-1">
               <p className="text-sm font-medium">Enable 2FA</p>
-              <p className="text-xs text-slate-500">
-                {securityStatus.twoFactorEnabled
-                  ? "Two-factor authentication is currently enabled"
-                  : "Use an authenticator app for additional security"
-                }
-              </p>
+              <p className="text-xs text-slate-500">{securityStatus.twoFactorEnabled ? "Two-factor authentication is currently enabled" : "Use an authenticator app for additional security"}</p>
             </div>
-            <Switch
-              checked={securityStatus.twoFactorEnabled}
-              onCheckedChange={handle2FAToggle}
-              disabled={isUpdating2FA}
-            />
+            <Switch checked={securityStatus.twoFactorEnabled} onCheckedChange={handle2FAToggle} disabled={isUpdating2FA} />
           </div>
 
           {securityStatus.twoFactorEnabled && (
@@ -498,16 +427,12 @@ export default function SecuritySettings({ user }: SecuritySettingsProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-3 rounded-lg border border-slate-200">
               <p className="text-sm font-medium text-slate-900">Last Login</p>
-              <p className="text-sm text-slate-600">
-                {securityStatus.lastLogin ? new Date(securityStatus.lastLogin).toLocaleString() : 'Unknown'}
-              </p>
+              <p className="text-sm text-slate-600">{securityStatus.lastLogin ? new Date(securityStatus.lastLogin).toLocaleString() : "Unknown"}</p>
             </div>
 
             <div className="p-3 rounded-lg border border-slate-200">
               <p className="text-sm font-medium text-slate-900">Failed Login Attempts</p>
-              <p className="text-sm text-slate-600">
-                {securityStatus.failedLoginAttempts} recent attempts
-              </p>
+              <p className="text-sm text-slate-600">{securityStatus.failedLoginAttempts} recent attempts</p>
             </div>
           </div>
 

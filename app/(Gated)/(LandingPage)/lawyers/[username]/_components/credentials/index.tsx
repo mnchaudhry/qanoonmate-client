@@ -1,13 +1,15 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { GraduationCap, Award, Calendar, Edit } from "lucide-react";
-import { LawyerProfile } from "@/lib/types/profile.types";
+import { Award, Calendar, Edit, GraduationCap } from "lucide-react";
 import { useSelector } from "react-redux";
-import { RootState } from "@/store/store";
-import { useEditModal } from "../edit/edit-modal-context";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { LawyerProfile } from "@/lib/types/profile.types";
+import type { RootState } from "@/store/store";
 import { EditCredentialsModal } from "../edit/edit-credentials-modal";
+import { useEditModal } from "../edit/edit-modal-context";
+import { listKey } from "@/utils/list-key";
+
 
 interface CredentialsProps {
   lawyer: LawyerProfile;
@@ -26,12 +28,7 @@ export function Credentials({ lawyer }: CredentialsProps) {
             <GraduationCap className="w-4 h-4 text-gray-600" />
             Credentials & Education
           </div>
-          {isOwnProfile && (
-            <Edit
-              className="w-4 h-4 text-muted-foreground cursor-pointer hover:text-primary"
-              onClick={openCredentialsModal}
-            />
-          )}
+          {isOwnProfile && <Edit className="w-4 h-4 text-muted-foreground cursor-pointer hover:text-primary" onClick={openCredentialsModal} />}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
@@ -69,15 +66,13 @@ export function Credentials({ lawyer }: CredentialsProps) {
           <div>
             <h4 className="font-medium text-gray-900 mb-3 text-sm">Education</h4>
             <div className="space-y-3">
-              {lawyer.credentials.education.map((edu, index) => (
-                <div key={index} className="p-3 bg-gray-50 rounded-lg border border-gray-100">
+              {lawyer.credentials.education.map((edu) => (
+                <div key={listKey(edu)} className="p-3 bg-gray-50 rounded-lg border border-gray-100">
                   <div className="flex items-start justify-between">
                     <div>
                       <h5 className="font-medium text-gray-900 text-sm">{edu.degree}</h5>
                       <p className="text-xs text-gray-600">{edu.institution}</p>
-                      {edu.field && (
-                        <p className="text-xs text-gray-500">{edu.field}</p>
-                      )}
+                      {edu.field && <p className="text-xs text-gray-500">{edu.field}</p>}
                     </div>
                     <Badge variant="outline" className="text-xs">
                       {edu.year}
@@ -105,18 +100,14 @@ export function Credentials({ lawyer }: CredentialsProps) {
                 <Calendar className="w-3.5 h-3.5 text-blue-600" />
                 <span className="text-xs font-medium text-gray-900">Licensed Experience</span>
               </div>
-              <p className="text-xs text-gray-600">
-                {lawyer.professionalOverview.yearsOfExperience} years
-              </p>
+              <p className="text-xs text-gray-600">{lawyer.professionalOverview.yearsOfExperience} years</p>
             </div>
             <div className="p-3 bg-gray-50 rounded-lg border border-gray-100">
               <div className="flex items-center gap-2 mb-1">
                 <Award className="w-3.5 h-3.5 text-green-600" />
                 <span className="text-xs font-medium text-gray-900">Pre-Licensed Experience</span>
               </div>
-              <p className="text-xs text-gray-600">
-                {lawyer.credentials.preLicensedExperience} years
-              </p>
+              <p className="text-xs text-gray-600">{lawyer.credentials.preLicensedExperience} years</p>
             </div>
           </div>
         </div>
@@ -126,12 +117,12 @@ export function Credentials({ lawyer }: CredentialsProps) {
           <div>
             <h4 className="font-medium text-gray-900 mb-3 text-sm">Recent Experience</h4>
             <div className="space-y-2">
-              {lawyer.credentials.workHistory.slice(0, 2).map((work, index) => (
-                <div key={index} className="p-3 bg-gray-50 rounded-lg border border-gray-100">
+              {lawyer.credentials.workHistory.slice(0, 2).map((work) => (
+                <div key={listKey(work)} className="p-3 bg-gray-50 rounded-lg border border-gray-100">
                   <div className="flex items-start justify-between mb-1">
                     <h5 className="font-medium text-gray-900 text-sm">{work.position}</h5>
                     <span className="text-xs text-gray-500">
-                      {new Date(work.startDate).getFullYear()} - {work.endDate ? new Date(work.endDate).getFullYear() : 'Present'}
+                      {new Date(work.startDate).getFullYear()} - {work.endDate ? new Date(work.endDate).getFullYear() : "Present"}
                     </span>
                   </div>
                   <p className="text-xs text-gray-600 mb-1">{work.organization}</p>
@@ -144,10 +135,7 @@ export function Credentials({ lawyer }: CredentialsProps) {
       </CardContent>
 
       {/* Edit Modal */}
-      <EditCredentialsModal
-        isOpen={isCredentialsModalOpen}
-        onClose={closeAllModals}
-      />
+      <EditCredentialsModal isOpen={isCredentialsModalOpen} onClose={closeAllModals} />
     </Card>
   );
 }

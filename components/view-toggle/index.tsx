@@ -1,33 +1,23 @@
-import React from 'react';
-import { List, Grid3X3 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Grid3X3, List } from "lucide-react";
+import type React from "react";
+import { Button } from "@/components/ui/button";
 
 interface ViewToggleProps {
-  view: 'list' | 'grid';
-  onViewChange: (view: 'list' | 'grid') => void;
+  view: "list" | "grid";
+  onViewChange: (view: "list" | "grid") => void;
 }
 
 const ViewToggle: React.FC<ViewToggleProps> = ({ view, onViewChange }) => {
   return (
     <div className="flex items-center gap-1 p-1 bg-muted rounded-lg">
-      <Button
-        variant={view === 'list' ? 'default' : 'ghost'}
-        size="sm"
-        onClick={() => onViewChange('list')}
-        className="h-8 w-8 p-0"
-      >
+      <Button variant={view === "list" ? "default" : "ghost"} size="sm" onClick={() => onViewChange("list")} className="h-8 w-8 p-0">
         <List size={16} />
       </Button>
-      <Button
-        variant={view === 'grid' ? 'default' : 'ghost'}
-        size="sm"
-        onClick={() => onViewChange('grid')}
-        className="h-8 w-8 p-0"
-      >
+      <Button variant={view === "grid" ? "default" : "ghost"} size="sm" onClick={() => onViewChange("grid")} className="h-8 w-8 p-0">
         <Grid3X3 size={16} />
       </Button>
     </div>
   );
 };
 
-export default ViewToggle; 
+export default ViewToggle;

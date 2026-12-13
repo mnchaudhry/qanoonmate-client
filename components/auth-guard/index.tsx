@@ -1,78 +1,33 @@
-import React, { useEffect } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
-import { UserRole } from '@/lib/enums';
-import { useSelector } from 'react-redux';
-import { RootState } from '@/store/store';
+import { useAuthGuard } from "./use-auth-guard";
+import type React from "react";
+import { UserRole } from "@/lib/enums";
 
 interface AuthGuardProps {
-    children: React.ReactNode;
-    requiredRole?: UserRole;
-    redirectTo?: string;
-    fallback?: React.ReactNode;
+  children: React.ReactNode;
+  requiredRole?: UserRole;
+  redirectTo?: string;
+  fallback?: React.ReactNode;
 }
 
-export const AuthGuard: React.FC<AuthGuardProps> = ({ children, requiredRole, redirectTo = '/auth/login', fallback = <div>Loading...</div> }) => {
+export const AuthGuard: React.FC<AuthGuardProps> = ({ children, requiredRole, redirectTo = "/auth/login", fallback = <div>Loading...</div> }) => {
+  const { isAuthenticated, user, isLoading, router, pathname } = useAuthGuard({ requiredRole, redirectTo });
 
-    //////////////////////////////////////////////////// VARIABLES ////////////////////////////////////////////////////
-    const { isAuthenticated, user, isLoading } = useSelector((state: RootState) => state.auth);
-    const router = useRouter();
-    const pathname = usePathname();
 
-    //////////////////////////////////////////////////// USE EFFECTS ////////////////////////////////////////////////////
-    useEffect(() => {
-        if (isLoading) return;
+  if (isLoading || !isAuthenticated) {
+    return <>{fallback}</>;
+  }
 
-        // Not authenticated or no user, always redirect to login
-        if (!isAuthenticated || !user) {
-            router.push(redirectTo);
-            return;
-        }
+  if (requiredRole && user?.role !== requiredRole) {
+    return <>{fallback}</>;
+  }
 
-        // Role mismatch: only redirect if not already on correct role's section
-        if (requiredRole && user.role !== requiredRole) {
-            const path = pathname || '';
-            if (user.role === UserRole.LAWYER && !path.startsWith('/lawyer')) {
-                router.push('/lawyer/dashboard');
-                return;
-            }
-            if (user.role === UserRole.CLIENT && !path.startsWith('/client')) {
-                router.push('/client/dashboard');
-                return;
-            }
-            if (user.role === UserRole.ADMIN && !path.startsWith('/admin')) {
-                router.push('/admin/dashboard');
-                return;
-            }
-            if (![UserRole.LAWYER, UserRole.CLIENT, UserRole.ADMIN].includes(user.role!)) {
-                router.push('/');
-                return;
-            }
-        }
-    }, [isAuthenticated, user, requiredRole, redirectTo, router, isLoading, pathname]);
-
-    //////////////////////////////////////////////////// RENDER ////////////////////////////////////////////////////
-    if (isLoading || !isAuthenticated) {
-        return <>{fallback}</>;
-    }
-
-    if (requiredRole && user?.role !== requiredRole) {
-        return <>{fallback}</>;
-    }
-
-    return <>{children}</>;
+  return <>{children}</>;
 };
 
-///////////////////////////////////////////////////// GUARDS ////////////////////////////////////////////////////
-export const ClietGuard: React.FC<Omit<AuthGuardProps, 'requiredRole'>> = (props) => (
-    <AuthGuard {...props} requiredRole={UserRole.CLIENT} />
-);
+export const ClietGuard: React.FC<Omit<AuthGuardProps, "requiredRole">> = (props) => <AuthGuard {...props} requiredRole={UserRole.CLIENT} />;
 
-export const LawyerGuard: React.FC<Omit<AuthGuardProps, 'requiredRole'>> = (props) => (
-    <AuthGuard {...props} requiredRole={UserRole.LAWYER} />
-);
+export const LawyerGuard: React.FC<Omit<AuthGuardProps, "requiredRole">> = (props) => <AuthGuard {...props} requiredRole={UserRole.LAWYER} />;
 
-export const AdminGuard: React.FC<Omit<AuthGuardProps, 'requiredRole'>> = (props) => (
-    <AuthGuard {...props} requiredRole={UserRole.ADMIN} />
-);
+export const AdminGuard: React.FC<Omit<AuthGuardProps, "requiredRole">> = (props) => <AuthGuard {...props} requiredRole={UserRole.ADMIN} />;
 
-export default AuthGuard; 
+export default AuthGuard;

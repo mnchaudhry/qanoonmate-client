@@ -1,15 +1,12 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Download, FileText, Image as ImageIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { Attachment } from "./attachments-section.types";
 
-interface Attachment {
-  id: string;
-  name: string;
-  type: string;
-  url: string;
-}
+
+
 
 interface AttachmentsSectionProps {
   attachments: Attachment[];
@@ -22,9 +19,9 @@ export default function AttachmentsSection({ attachments = [] }: AttachmentsSect
 
   // Function to get the appropriate icon for each file type
   const getFileIcon = (type: string) => {
-    if (type.includes('pdf')) {
+    if (type.includes("pdf")) {
       return <FileText className="h-4 w-4 mr-2 text-red-500" />;
-    } else if (type.includes('image')) {
+    } else if (type.includes("image")) {
       return <ImageIcon className="h-4 w-4 mr-2 text-blue-500" />;
     } else {
       return <FileText className="h-4 w-4 mr-2 text-gray-500" />;
@@ -47,12 +44,7 @@ export default function AttachmentsSection({ attachments = [] }: AttachmentsSect
                 {getFileIcon(attachment.type)}
                 <span>{attachment.name}</span>
               </div>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-blue-600"
-                onClick={() => window.open(attachment.url, '_blank')}
-              >
+              <Button variant="ghost" size="sm" className="text-blue-600" onClick={() => window.open(attachment.url, "_blank")}>
                 <Download className="h-4 w-4 mr-1" />
                 Download
               </Button>
@@ -67,17 +59,7 @@ export default function AttachmentsSection({ attachments = [] }: AttachmentsSect
 // For testing purposes, we'll provide default props
 AttachmentsSection.defaultProps = {
   attachments: [
-    {
-      id: '1',
-      name: 'property_inheritance.pdf',
-      type: 'application/pdf',
-      url: '#',
-    },
-    {
-      id: '2',
-      name: 'CNIC_copy.jpg',
-      type: 'image/jpeg',
-      url: '#',
-    },
+    { id: "1", name: "property_inheritance.pdf", type: "application/pdf", url: "#" },
+    { id: "2", name: "CNIC_copy.jpg", type: "image/jpeg", url: "#" },
   ],
 };

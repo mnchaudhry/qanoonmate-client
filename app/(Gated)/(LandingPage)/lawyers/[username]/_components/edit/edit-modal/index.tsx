@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
 import { Loader2 } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 interface EditModalProps {
   isOpen: boolean;
@@ -39,33 +39,18 @@ export function EditModal({ isOpen, onClose, title, children, onSave, isLoading 
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent
-        className={`max-w-${maxWidth} max-h-[90vh] overflow-y-auto`}
-        onKeyDown={handleKeyDown}
-      >
+      <DialogContent className={`max-w-${maxWidth} max-h-[90vh] overflow-y-auto`} onKeyDown={handleKeyDown}>
         <DialogHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
-          <DialogTitle className="text-lg font-semibold text-foreground">
-            {title}
-          </DialogTitle>
+          <DialogTitle className="text-lg font-semibold text-foreground">{title}</DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-6">
-          {children}
-        </div>
+        <div className="space-y-6">{children}</div>
 
         <DialogFooter className="flex flex-row justify-end gap-3 pt-6 border-t border-border">
-          <Button
-            variant="outline"
-            onClick={onClose}
-            disabled={isSaving || isLoading}
-          >
+          <Button variant="outline" onClick={onClose} disabled={isSaving || isLoading}>
             Cancel
           </Button>
-          <Button
-            onClick={handleSave}
-            disabled={isSaving || isLoading}
-            className="bg-primary hover:bg-primary/90 text-primary-foreground"
-          >
+          <Button onClick={handleSave} disabled={isSaving || isLoading} className="bg-primary hover:bg-primary/90 text-primary-foreground">
             {isSaving ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />

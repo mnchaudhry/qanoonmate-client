@@ -1,49 +1,24 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { AlertCircle, Bell, Clock, Loader2, Mail, Save, Settings, Smartphone } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { toast } from "react-hot-toast";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Bell, Mail, Smartphone, Clock, Settings, Save, Loader2, AlertCircle } from "lucide-react";
-import { IUser as UserType } from "@/store/types/user.types";
-import { toast } from "react-hot-toast";
+import { Switch } from "@/components/ui/switch";
+import type { IUser as UserType } from "@/store/types/user.types";
+import type { NotificationSettings } from "./notification-preferences.types";
+
 
 interface NotificationPreferencesProps {
   user: UserType | null;
 }
 
-interface NotificationSettings {
-  email: {
-    consultations: boolean;
-    messages: boolean;
-    updates: boolean;
-    marketing: boolean;
-  };
-  push: {
-    consultations: boolean;
-    messages: boolean;
-    updates: boolean;
-    reminders: boolean;
-  };
-  sms: {
-    consultations: boolean;
-    reminders: boolean;
-    updates: boolean;
-  };
-  frequency: 'immediate' | 'daily' | 'weekly';
-  quietHours: {
-    enabled: boolean;
-    start: string;
-    end: string;
-  };
-}
+
 
 export default function NotificationPreferences({ user }: NotificationPreferencesProps) {
-
-
-  //////////////////////////////////////////////////// VARIABLES //////////////////////////////////////////////////////////
   const [settings, setSettings] = useState<NotificationSettings | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -51,22 +26,12 @@ export default function NotificationPreferences({ user }: NotificationPreference
   const [hasChanges, setHasChanges] = useState(false);
   const [originalSettings, setOriginalSettings] = useState<NotificationSettings | null>(null);
 
-  //////////////////////////////////////////////////// EFFECTS //////////////////////////////////////////////////////////
-  useEffect(() => {
-    if (user) {
-      fetchNotificationSettings();
-    }
-  }, [user]);
-
-  //////////////////////////////////////////////////// FUNCTIONS //////////////////////////////////////////////////////////
-  const fetchNotificationSettings = async () => {
+  const fetchNotificationSettings = useCallback(async () => {
     try {
       setIsLoading(true);
       setError(null);
 
-      const response = await fetch('/api/profile/me/notifications', {
-        credentials: 'include'
-      });
+      const response = await fetch("/api/profile/me/notifications", { credentials: "include" });
 
       if (response.ok) {
         const data = await response.json();
@@ -74,51 +39,41 @@ export default function NotificationPreferences({ user }: NotificationPreference
         setSettings(fetchedSettings);
         setOriginalSettings(fetchedSettings);
       } else {
-        throw new Error('Failed to fetch notification settings');
+        throw new Error("Failed to fetch notification settings");
       }
     } catch (error) {
-      console.error('Failed to fetch notification settings:', error);
-      setError('Failed to load notification preferences');
+      console.error("Failed to fetch notification settings:", error);
+      setError("Failed to load notification preferences");
       // Set default settings if API fails
       const defaultSettings: NotificationSettings = {
-        email: {
-          consultations: true,
-          messages: true,
-          updates: true,
-          marketing: false
-        },
-        push: {
-          consultations: true,
-          messages: true,
-          updates: true,
-          reminders: true
-        },
-        sms: {
-          consultations: false,
-          reminders: false,
-          updates: false
-        },
-        frequency: 'immediate',
-        quietHours: {
-          enabled: false,
-          start: '22:00',
-          end: '08:00'
-        }
+        email: { consultations: true, messages: true, updates: true, marketing: false },
+        push: { consultations: true, messages: true, updates: true, reminders: true },
+        sms: { consultations: false, reminders: false, updates: false },
+        frequency: "immediate",
+        quietHours: { enabled: false, start: "22:00", end: "08:00" },
       };
       setSettings(defaultSettings);
       setOriginalSettings(defaultSettings);
     } finally {
       setIsLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    if (user) {
+      fetchNotificationSettings();
+    }
+  }, [user, fetchNotificationSettings]);
+
+
 
   const handleToggle = (category: keyof NotificationSettings, key: string, value: boolean) => {
     if (!settings) return;
 
-    setSettings(prev => {
+    setSettings((prev) => {
       if (!prev) return prev;
       const newSettings = { ...prev };
-      if (category === 'email' || category === 'push' || category === 'sms') {
+      if (category === "email" || category === "push" || category === "sms") {
         (newSettings[category] as any)[key] = value;
       }
       return newSettings;
@@ -126,27 +81,21 @@ export default function NotificationPreferences({ user }: NotificationPreference
     setHasChanges(true);
   };
 
-  const handleFrequencyChange = (frequency: 'immediate' | 'daily' | 'weekly') => {
+  const handleFrequencyChange = (frequency: "immediate" | "daily" | "weekly") => {
     if (!settings) return;
-    setSettings(prev => prev ? { ...prev, frequency } : prev);
+    setSettings((prev) => (prev ? { ...prev, frequency } : prev));
     setHasChanges(true);
   };
 
   const handleQuietHoursToggle = (enabled: boolean) => {
     if (!settings) return;
-    setSettings(prev => prev ? {
-      ...prev,
-      quietHours: { ...prev.quietHours, enabled }
-    } : prev);
+    setSettings((prev) => (prev ? { ...prev, quietHours: { ...prev.quietHours, enabled } } : prev));
     setHasChanges(true);
   };
 
-  const handleTimeChange = (type: 'start' | 'end', value: string) => {
+  const handleTimeChange = (type: "start" | "end", value: string) => {
     if (!settings) return;
-    setSettings(prev => prev ? {
-      ...prev,
-      quietHours: { ...prev.quietHours, [type]: value }
-    } : prev);
+    setSettings((prev) => (prev ? { ...prev, quietHours: { ...prev.quietHours, [type]: value } } : prev));
     setHasChanges(true);
   };
 
@@ -156,23 +105,23 @@ export default function NotificationPreferences({ user }: NotificationPreference
     try {
       setIsSaving(true);
 
-      const response = await fetch('/api/profile/me/notifications', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+      const response = await fetch("/api/profile/me/notifications", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ preferences: settings }),
-        credentials: 'include'
+        credentials: "include",
       });
 
       if (response.ok) {
-        toast.success('Notification preferences updated successfully!');
+        toast.success("Notification preferences updated successfully!");
         setOriginalSettings(settings);
         setHasChanges(false);
       } else {
-        throw new Error('Failed to update notification preferences');
+        throw new Error("Failed to update notification preferences");
       }
     } catch (error) {
-      console.error('Failed to update notification preferences:', error);
-      toast.error('Failed to update notification preferences');
+      console.error("Failed to update notification preferences:", error);
+      toast.error("Failed to update notification preferences");
     } finally {
       setIsSaving(false);
     }
@@ -185,7 +134,6 @@ export default function NotificationPreferences({ user }: NotificationPreference
     }
   };
 
-  //////////////////////////////////////////////////// RENDER //////////////////////////////////////////////////////////
   if (isLoading) {
     return (
       <div className="space-y-6">
@@ -303,50 +251,42 @@ export default function NotificationPreferences({ user }: NotificationPreference
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200">
               <div>
-                <Label htmlFor="email-consultations" className="text-sm font-medium">Consultations</Label>
+                <Label htmlFor="email-consultations" className="text-sm font-medium">
+                  Consultations
+                </Label>
                 <p className="text-xs text-slate-500">Booking confirmations and updates</p>
               </div>
-              <Switch
-                id="email-consultations"
-                checked={settings.email.consultations}
-                onCheckedChange={(checked) => handleToggle('email', 'consultations', checked)}
-              />
+              <Switch id="email-consultations" checked={settings.email.consultations} onCheckedChange={(checked) => handleToggle("email", "consultations", checked)} />
             </div>
 
             <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200">
               <div>
-                <Label htmlFor="email-messages" className="text-sm font-medium">Messages</Label>
+                <Label htmlFor="email-messages" className="text-sm font-medium">
+                  Messages
+                </Label>
                 <p className="text-xs text-slate-500">Direct messages from lawyers</p>
               </div>
-              <Switch
-                id="email-messages"
-                checked={settings.email.messages}
-                onCheckedChange={(checked) => handleToggle('email', 'messages', checked)}
-              />
+              <Switch id="email-messages" checked={settings.email.messages} onCheckedChange={(checked) => handleToggle("email", "messages", checked)} />
             </div>
 
             <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200">
               <div>
-                <Label htmlFor="email-updates" className="text-sm font-medium">Platform Updates</Label>
+                <Label htmlFor="email-updates" className="text-sm font-medium">
+                  Platform Updates
+                </Label>
                 <p className="text-xs text-slate-500">New features and announcements</p>
               </div>
-              <Switch
-                id="email-updates"
-                checked={settings.email.updates}
-                onCheckedChange={(checked) => handleToggle('email', 'updates', checked)}
-              />
+              <Switch id="email-updates" checked={settings.email.updates} onCheckedChange={(checked) => handleToggle("email", "updates", checked)} />
             </div>
 
             <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200">
               <div>
-                <Label htmlFor="email-marketing" className="text-sm font-medium">Marketing</Label>
+                <Label htmlFor="email-marketing" className="text-sm font-medium">
+                  Marketing
+                </Label>
                 <p className="text-xs text-slate-500">Promotional content and offers</p>
               </div>
-              <Switch
-                id="email-marketing"
-                checked={settings.email.marketing}
-                onCheckedChange={(checked) => handleToggle('email', 'marketing', checked)}
-              />
+              <Switch id="email-marketing" checked={settings.email.marketing} onCheckedChange={(checked) => handleToggle("email", "marketing", checked)} />
             </div>
           </div>
         </CardContent>
@@ -369,50 +309,42 @@ export default function NotificationPreferences({ user }: NotificationPreference
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200">
               <div>
-                <Label htmlFor="push-consultations" className="text-sm font-medium">Consultations</Label>
+                <Label htmlFor="push-consultations" className="text-sm font-medium">
+                  Consultations
+                </Label>
                 <p className="text-xs text-slate-500">Booking confirmations and updates</p>
               </div>
-              <Switch
-                id="push-consultations"
-                checked={settings.push.consultations}
-                onCheckedChange={(checked) => handleToggle('push', 'consultations', checked)}
-              />
+              <Switch id="push-consultations" checked={settings.push.consultations} onCheckedChange={(checked) => handleToggle("push", "consultations", checked)} />
             </div>
 
             <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200">
               <div>
-                <Label htmlFor="push-messages" className="text-sm font-medium">Messages</Label>
+                <Label htmlFor="push-messages" className="text-sm font-medium">
+                  Messages
+                </Label>
                 <p className="text-xs text-slate-500">Direct messages from lawyers</p>
               </div>
-              <Switch
-                id="push-messages"
-                checked={settings.push.messages}
-                onCheckedChange={(checked) => handleToggle('push', 'messages', checked)}
-              />
+              <Switch id="push-messages" checked={settings.push.messages} onCheckedChange={(checked) => handleToggle("push", "messages", checked)} />
             </div>
 
             <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200">
               <div>
-                <Label htmlFor="push-updates" className="text-sm font-medium">Platform Updates</Label>
+                <Label htmlFor="push-updates" className="text-sm font-medium">
+                  Platform Updates
+                </Label>
                 <p className="text-xs text-slate-500">New features and announcements</p>
               </div>
-              <Switch
-                id="push-updates"
-                checked={settings.push.updates}
-                onCheckedChange={(checked) => handleToggle('push', 'updates', checked)}
-              />
+              <Switch id="push-updates" checked={settings.push.updates} onCheckedChange={(checked) => handleToggle("push", "updates", checked)} />
             </div>
 
             <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200">
               <div>
-                <Label htmlFor="push-reminders" className="text-sm font-medium">Reminders</Label>
+                <Label htmlFor="push-reminders" className="text-sm font-medium">
+                  Reminders
+                </Label>
                 <p className="text-xs text-slate-500">Appointment and task reminders</p>
               </div>
-              <Switch
-                id="push-reminders"
-                checked={settings.push.reminders}
-                onCheckedChange={(checked) => handleToggle('push', 'reminders', checked)}
-              />
+              <Switch id="push-reminders" checked={settings.push.reminders} onCheckedChange={(checked) => handleToggle("push", "reminders", checked)} />
             </div>
           </div>
         </CardContent>
@@ -435,38 +367,32 @@ export default function NotificationPreferences({ user }: NotificationPreference
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200">
               <div>
-                <Label htmlFor="sms-consultations" className="text-sm font-medium">Consultations</Label>
+                <Label htmlFor="sms-consultations" className="text-sm font-medium">
+                  Consultations
+                </Label>
                 <p className="text-xs text-slate-500">Critical booking updates</p>
               </div>
-              <Switch
-                id="sms-consultations"
-                checked={settings.sms.consultations}
-                onCheckedChange={(checked) => handleToggle('sms', 'consultations', checked)}
-              />
+              <Switch id="sms-consultations" checked={settings.sms.consultations} onCheckedChange={(checked) => handleToggle("sms", "consultations", checked)} />
             </div>
 
             <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200">
               <div>
-                <Label htmlFor="sms-reminders" className="text-sm font-medium">Reminders</Label>
+                <Label htmlFor="sms-reminders" className="text-sm font-medium">
+                  Reminders
+                </Label>
                 <p className="text-xs text-slate-500">Important appointment reminders</p>
               </div>
-              <Switch
-                id="sms-reminders"
-                checked={settings.sms.reminders}
-                onCheckedChange={(checked) => handleToggle('sms', 'reminders', checked)}
-              />
+              <Switch id="sms-reminders" checked={settings.sms.reminders} onCheckedChange={(checked) => handleToggle("sms", "reminders", checked)} />
             </div>
 
             <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200">
               <div>
-                <Label htmlFor="sms-updates" className="text-sm font-medium">Updates</Label>
+                <Label htmlFor="sms-updates" className="text-sm font-medium">
+                  Updates
+                </Label>
                 <p className="text-xs text-slate-500">Critical platform updates</p>
               </div>
-              <Switch
-                id="sms-updates"
-                checked={settings.sms.updates}
-                onCheckedChange={(checked) => handleToggle('sms', 'updates', checked)}
-              />
+              <Switch id="sms-updates" checked={settings.sms.updates} onCheckedChange={(checked) => handleToggle("sms", "updates", checked)} />
             </div>
           </div>
         </CardContent>
@@ -499,9 +425,9 @@ export default function NotificationPreferences({ user }: NotificationPreference
               </SelectContent>
             </Select>
             <p className="text-xs text-slate-500 mt-2">
-              {settings.frequency === 'immediate' && 'Receive notifications as they happen'}
-              {settings.frequency === 'daily' && 'Get a daily summary of all notifications'}
-              {settings.frequency === 'weekly' && 'Get a weekly summary of all notifications'}
+              {settings.frequency === "immediate" && "Receive notifications as they happen"}
+              {settings.frequency === "daily" && "Get a daily summary of all notifications"}
+              {settings.frequency === "weekly" && "Get a weekly summary of all notifications"}
             </p>
           </CardContent>
         </Card>
@@ -521,33 +447,35 @@ export default function NotificationPreferences({ user }: NotificationPreference
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
-              <Label htmlFor="quiet-hours-toggle" className="text-sm font-medium">Enable Quiet Hours</Label>
-              <Switch
-                id="quiet-hours-toggle"
-                checked={settings.quietHours.enabled}
-                onCheckedChange={handleQuietHoursToggle}
-              />
+              <Label htmlFor="quiet-hours-toggle" className="text-sm font-medium">
+                Enable Quiet Hours
+              </Label>
+              <Switch id="quiet-hours-toggle" checked={settings.quietHours.enabled} onCheckedChange={handleQuietHoursToggle} />
             </div>
 
             {settings.quietHours.enabled && (
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="quiet-start" className="text-sm">Start Time</Label>
+                  <Label htmlFor="quiet-start" className="text-sm">
+                    Start Time
+                  </Label>
                   <input
                     id="quiet-start"
                     type="time"
                     value={settings.quietHours.start}
-                    onChange={(e) => handleTimeChange('start', e.target.value)}
+                    onChange={(e) => handleTimeChange("start", e.target.value)}
                     className="w-full px-3 py-2 border border-slate-200 rounded-md text-sm"
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="quiet-end" className="text-sm">End Time</Label>
+                  <Label htmlFor="quiet-end" className="text-sm">
+                    End Time
+                  </Label>
                   <input
                     id="quiet-end"
                     type="time"
                     value={settings.quietHours.end}
-                    onChange={(e) => handleTimeChange('end', e.target.value)}
+                    onChange={(e) => handleTimeChange("end", e.target.value)}
                     className="w-full px-3 py-2 border border-slate-200 rounded-md text-sm"
                   />
                 </div>

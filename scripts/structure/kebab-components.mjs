@@ -73,7 +73,6 @@ for (const [from, to] of map) {
 }
 
 const moves = [...map.entries()].filter(([from, to]) => from !== to);
-console.log(`${moves.length} files move`);
 
 const exts = [".tsx", ".ts", ".jsx", ".js"];
 const resolveFile = (abs) => {
@@ -115,17 +114,13 @@ const rewrite = (source, fromFile) => {
     if (!target) return spec;
     return specifier(fromNew, target, spec);
   };
-  let next = source.replace(
-    /((?:import|export)\s+(?:type\s+)?[\s\S]*?\sfrom\s+)(['"])([^'"]+)\2/g,
-    (full, lead, quote, spec) => `${lead}${quote}${replaceSpec(spec)}${quote}`,
-  );
-  next = next.replace(/import\s*\(\s*(['"])([^'"]+)\1\s*\)/g, (full, quote, spec) => `import(${quote}${replaceSpec(spec)}${quote})`);
+  let next = source.replace(/((?:import|export)\s+(?:type\s+)?[\s\S]*?\sfrom\s+)(['"])([^'"]+)\2/g, (_full, lead, quote, spec) => `${lead}${quote}${replaceSpec(spec)}${quote}`);
+  next = next.replace(/import\s*\(\s*(['"])([^'"]+)\1\s*\)/g, (_full, quote, spec) => `import(${quote}${replaceSpec(spec)}${quote})`);
   return next;
 };
 
 if (!apply) {
-  for (const [from, to] of moves.slice(0, 30)) {
-    console.log(`${path.relative(root, from)} -> ${path.relative(root, to)}`);
+  for (const [_from, _to] of moves.slice(0, 30)) {
   }
   process.exit(0);
 }
@@ -154,4 +149,3 @@ const sweep = (dir) => {
 };
 for (const name of roots) sweep(path.join(root, name));
 for (const dir of emptyDirs) fs.rmdirSync(dir);
-console.log("applied");

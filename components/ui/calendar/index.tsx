@@ -1,12 +1,10 @@
-import React, { useState, useEffect, useMemo } from "react";
+import type React from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
+import { WEEK_DAYS, MONTHS } from "./calendar.constants";
+import { listKey } from "@/utils/list-key";
 
-// Weekday and month names for display
-const WEEK_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December"
-];
+
 
 interface CalendarProps {
   mode?: "single";
@@ -17,15 +15,7 @@ interface CalendarProps {
   initialFocus?: boolean;
 }
 
-export const Calendar: React.FC<CalendarProps> = ({
-  mode = "single",
-  selected,
-  onSelect,
-  disabled,
-  className,
-  initialFocus,
-}) => {
-  ///////////////////////////////////////////////////////// VARIABLES ///////////////////////////////////////////////////////////////
+export const Calendar: React.FC<CalendarProps> = ({ mode = "single", selected, onSelect, disabled, className, initialFocus }) => {
   const today = useMemo(() => {
     const d = new Date();
     d.setHours(0, 0, 0, 0);
@@ -35,19 +25,16 @@ export const Calendar: React.FC<CalendarProps> = ({
   // Start with selected month or today
   const initialMonth = selected ? new Date(selected) : today;
 
-  ///////////////////////////////////////////////////////// STATES ///////////////////////////////////////////////////////////////
   const [currentMonth, setCurrentMonth] = useState<Date>(initialMonth);
 
-  ///////////////////////////////////////////////////////// HOOKS ///////////////////////////////////////////////////////////////
   useEffect(() => {
     if (selected) {
       setCurrentMonth(new Date(selected));
     }
   }, [selected]);
 
-  ///////////////////////////////////////////////////////// FUNCTIONS ///////////////////////////////////////////////////////////////
   // Get all days to display in the calendar grid for the current month
-  function getCalendarDays(month: Date): Date[] {
+  const getCalendarDays = useCallback((month: Date): Date[] => {
     const year = month.getFullYear();
     const monthIdx = month.getMonth();
     const firstDayOfMonth = new Date(year, monthIdx, 1);
@@ -73,15 +60,11 @@ export const Calendar: React.FC<CalendarProps> = ({
     }
 
     return days;
-  }
+  }, []);
 
   function isSameDay(a?: Date, b?: Date) {
     if (!a || !b) return false;
-    return (
-      a.getFullYear() === b.getFullYear() &&
-      a.getMonth() === b.getMonth() &&
-      a.getDate() === b.getDate()
-    );
+    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
   }
 
   function handleDayClick(day: Date, isDisabled: boolean) {
@@ -98,29 +81,18 @@ export const Calendar: React.FC<CalendarProps> = ({
     setCurrentMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1));
   }
 
-  ///////////////////////////////////////////////////////// RENDER ///////////////////////////////////////////////////////////////
-  const days = useMemo(() => getCalendarDays(currentMonth), [currentMonth]);
+  const days = useMemo(() => getCalendarDays(currentMonth), [currentMonth, getCalendarDays]);
   const monthLabel = `${MONTHS[currentMonth.getMonth()]} ${currentMonth.getFullYear()}`;
 
   return (
     <div className={cn("bg-white p-4 rounded-lg shadow-md w-80", className)} tabIndex={initialFocus ? 0 : -1}>
       {/* Header */}
       <div className="flex items-center justify-between mb-2">
-        <button
-          type="button"
-          onClick={goToPrevMonth}
-          className="p-1 rounded hover:bg-primary-100 focus:outline-none"
-          aria-label="Previous Month"
-        >
+        <button type="button" onClick={goToPrevMonth} className="p-1 rounded hover:bg-primary-100 focus:outline-none" aria-label="Previous Month">
           &#8592;
         </button>
         <span className="font-semibold text-base">{monthLabel}</span>
-        <button
-          type="button"
-          onClick={goToNextMonth}
-          className="p-1 rounded hover:bg-primary-100 focus:outline-none"
-          aria-label="Next Month"
-        >
+        <button type="button" onClick={goToNextMonth} className="p-1 rounded hover:bg-primary-100 focus:outline-none" aria-label="Next Month">
           &#8594;
         </button>
       </div>
@@ -134,15 +106,14 @@ export const Calendar: React.FC<CalendarProps> = ({
       </div>
       {/* Days */}
       <div className="grid grid-cols-7 gap-1">
-        {days.map((day, idx) => {
+        {days.map((day) => {
           const isCurrentMonth = day.getMonth() === currentMonth.getMonth();
           const isSelected = isSameDay(day, selected);
           const isToday = isSameDay(day, today);
-          const isDisabled =
-            (disabled && disabled(day)) || !isCurrentMonth;
+          const isDisabled = disabled?.(day) || !isCurrentMonth;
           return (
             <button
-              key={idx}
+              key={listKey(day)}
               type="button"
               onClick={() => handleDayClick(day, isDisabled)}
               disabled={isDisabled}
@@ -151,7 +122,7 @@ export const Calendar: React.FC<CalendarProps> = ({
                 isCurrentMonth ? "" : "text-muted-foreground opacity-50 cursor-default",
                 isSelected ? "bg-primary text-white font-bold" : "",
                 isToday && !isSelected ? "border border-primary" : "",
-                isDisabled ? "bg-gray-100 cursor-not-allowed" : "hover:bg-primary-50"
+                isDisabled ? "bg-gray-100 cursor-not-allowed" : "hover:bg-primary-50",
               )}
               aria-label={day.toDateString()}
               tabIndex={isDisabled ? -1 : 0}

@@ -1,12 +1,14 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Clock, Calendar, CheckCircle, XCircle, Edit } from "lucide-react";
-import { LawyerProfile } from "@/lib/types/profile.types";
+import { Calendar, CheckCircle, Clock, Edit, XCircle } from "lucide-react";
 import { useSelector } from "react-redux";
-import { RootState } from "@/store/store";
-import { useEditModal } from "../edit/edit-modal-context";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { LawyerProfile } from "@/lib/types/profile.types";
+import type { RootState } from "@/store/store";
 import { EditAvailabilityModal } from "../edit/edit-availability-modal";
+import { useEditModal } from "../edit/edit-modal-context";
+import { listKey } from "@/utils/list-key";
+
 
 interface AvailabilityCardProps {
   lawyer: LawyerProfile;
@@ -17,15 +19,13 @@ export function AvailabilityCard({ lawyer }: AvailabilityCardProps) {
   const isOwnProfile = user?.email === lawyer.personalInfo.email;
   const { isAvailabilityModalOpen, openAvailabilityModal, closeAllModals } = useEditModal();
 
-  //////////////////////////////////////////////// VARIABLES //////////////////////////////////////////////////
   const workingDays = lawyer.services.availability.workingDays;
   const timezone = lawyer.services.availability.timezone;
 
-  //////////////////////////////////////////////// FUNCTIONS //////////////////////////////////////////////////
   const getDayStatus = (day: string) => {
     const dayKey = day.toLowerCase() as keyof typeof workingDays;
     const slots = workingDays[dayKey];
-    return slots && slots.length > 0 ? 'available' : 'unavailable';
+    return slots && slots.length > 0 ? "available" : "unavailable";
   };
 
   const formatTimeSlot = (slot: any) => {
@@ -36,7 +36,6 @@ export function AvailabilityCard({ lawyer }: AvailabilityCardProps) {
     return Object.entries(workingDays).filter(([, slots]) => slots && slots.length > 0);
   };
 
-  //////////////////////////////////////////////// RENDER //////////////////////////////////////////////////
   return (
     <Card className="border-gray-100 shadow-sm">
       <CardHeader className="pb-4">
@@ -45,12 +44,7 @@ export function AvailabilityCard({ lawyer }: AvailabilityCardProps) {
             <Clock className="w-4 h-4 text-gray-600" />
             Availability
           </div>
-          {isOwnProfile && (
-            <Edit
-              className="w-4 h-4 text-muted-foreground cursor-pointer hover:text-primary"
-              onClick={openAvailabilityModal}
-            />
-          )}
+          {isOwnProfile && <Edit className="w-4 h-4 text-muted-foreground cursor-pointer hover:text-primary" onClick={openAvailabilityModal} />}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-5">
@@ -67,7 +61,7 @@ export function AvailabilityCard({ lawyer }: AvailabilityCardProps) {
         <div>
           <h4 className="font-medium text-gray-900 mb-3 text-sm">Working Hours</h4>
           <div className="space-y-2">
-            {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((day) => {
+            {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map((day) => {
               const status = getDayStatus(day);
               const dayKey = day.toLowerCase() as keyof typeof workingDays;
               const slots = workingDays[dayKey];
@@ -75,26 +69,18 @@ export function AvailabilityCard({ lawyer }: AvailabilityCardProps) {
               return (
                 <div key={day} className="flex items-center justify-between p-2 bg-gray-50 rounded-lg border border-gray-100">
                   <div className="flex items-center gap-2">
-                    {status === 'available' ? (
-                      <CheckCircle className="w-3.5 h-3.5 text-green-600" />
-                    ) : (
-                      <XCircle className="w-3.5 h-3.5 text-gray-400" />
-                    )}
+                    {status === "available" ? <CheckCircle className="w-3.5 h-3.5 text-green-600" /> : <XCircle className="w-3.5 h-3.5 text-gray-400" />}
                     <span className="text-xs font-medium text-gray-900">{day}</span>
                   </div>
                   <div className="text-right">
-                    {status === 'available' && slots ? (
+                    {status === "available" && slots ? (
                       <div className="space-y-1">
-                        {slots.slice(0, 2).map((slot, index) => (
-                          <div key={index} className="text-xs text-gray-600">
+                        {slots.slice(0, 2).map((slot) => (
+                          <div key={listKey(slot)} className="text-xs text-gray-600">
                             {formatTimeSlot(slot)}
                           </div>
                         ))}
-                        {slots.length > 2 && (
-                          <div className="text-xs text-gray-500">
-                            +{slots.length - 2} more
-                          </div>
-                        )}
+                        {slots.length > 2 && <div className="text-xs text-gray-500">+{slots.length - 2} more</div>}
                       </div>
                     ) : (
                       <span className="text-xs text-gray-500">Closed</span>
@@ -110,15 +96,11 @@ export function AvailabilityCard({ lawyer }: AvailabilityCardProps) {
         <div className="pt-4 border-t border-gray-100">
           <div className="grid grid-cols-2 gap-3">
             <div className="text-center p-2 bg-gray-50 rounded-lg">
-              <div className="text-sm font-semibold text-gray-900">
-                {getAvailableDays().length}
-              </div>
+              <div className="text-sm font-semibold text-gray-900">{getAvailableDays().length}</div>
               <div className="text-xs text-gray-500">Days Available</div>
             </div>
             <div className="text-center p-2 bg-gray-50 rounded-lg">
-              <div className="text-sm font-semibold text-gray-900">
-                {getAvailableDays().reduce((total, [, slots]) => total + (slots?.length || 0), 0)}
-              </div>
+              <div className="text-sm font-semibold text-gray-900">{getAvailableDays().reduce((total, [, slots]) => total + (slots?.length || 0), 0)}</div>
               <div className="text-xs text-gray-500">Time Slots</div>
             </div>
           </div>
@@ -136,15 +118,10 @@ export function AvailabilityCard({ lawyer }: AvailabilityCardProps) {
             </div>
           </div>
         </div>
-
-
       </CardContent>
 
       {/* Edit Modal */}
-      <EditAvailabilityModal
-        isOpen={isAvailabilityModalOpen}
-        onClose={closeAllModals}
-      />
+      <EditAvailabilityModal isOpen={isAvailabilityModalOpen} onClose={closeAllModals} />
     </Card>
   );
 }

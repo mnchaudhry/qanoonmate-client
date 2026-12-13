@@ -1,31 +1,25 @@
-"use client"
+"use client";
 
-import React, { useState } from 'react'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { AlertTriangle, Trash2 } from 'lucide-react'
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger, } from '@/components/ui/alert-dialog'
-import { useDispatch } from 'react-redux'
-import { AppDispatch } from '@/store/store'
-import { deleteClientSettings } from '@/store/reducers/client-settings-slice'
-import { SubsectionHeader } from '../sections/subsection-header'
+import { AlertTriangle, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { deleteClientSettings } from "@/store/reducers/client-settings-slice";
+import type { AppDispatch } from "@/store/store";
+import { SubsectionHeader } from "../sections/subsection-header";
 
 const DangerZone = () => {
+  const dispatch = useDispatch<AppDispatch>();
 
-  //////////////////////////////////////////////// VARIABLES /////////////////////////////////////////////////
-  const dispatch = useDispatch<AppDispatch>()
+  const [isDeactivating, setIsDeactivating] = useState(false);
 
-  //////////////////////////////////////////////// STATE /////////////////////////////////////////////////
-  const [isDeactivating, setIsDeactivating] = useState(false)
-
-  //////////////////////////////////////////////// FUNCTIONS /////////////////////////////////////////////////
   const handleDeleteSettings = () => {
-    setIsDeactivating(true)
-    dispatch(deleteClientSettings())
-      .finally(() => setIsDeactivating(false))
-  }
+    setIsDeactivating(true);
+    dispatch(deleteClientSettings()).finally(() => setIsDeactivating(false));
+  };
 
-  //////////////////////////////////////////////// RENDER /////////////////////////////////////////////////
   return (
     <div className="space-y-6">
       {/* Section Header */}
@@ -42,22 +36,15 @@ const DangerZone = () => {
       <div className="space-y-6">
         <Card className="border-destructive/50">
           <CardHeader className="pb-4">
-            <SubsectionHeader
-              title="Delete Settings"
-              description="Permanently delete all your settings and preferences"
-            />
+            <SubsectionHeader title="Delete Settings" description="Permanently delete all your settings and preferences" />
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="p-4 bg-destructive/5 rounded-lg border border-destructive/20">
               <div className="flex items-start gap-3">
                 <Trash2 className="h-5 w-5 text-destructive mt-0.5 flex-shrink-0" />
                 <div className="space-y-2 flex-1">
-                  <p className="text-sm font-medium text-destructive">
-                    Delete All Settings
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    This will permanently delete all your settings and preferences. This action cannot be undone.
-                  </p>
+                  <p className="text-sm font-medium text-destructive">Delete All Settings</p>
+                  <p className="text-sm text-muted-foreground">This will permanently delete all your settings and preferences. This action cannot be undone.</p>
                 </div>
               </div>
             </div>
@@ -65,12 +52,9 @@ const DangerZone = () => {
             <div className="flex justify-end">
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <Button
-                    variant="destructive"
-                    disabled={isDeactivating}
-                  >
+                  <Button variant="destructive" disabled={isDeactivating}>
                     <Trash2 className="h-4 w-4 mr-2" />
-                    {isDeactivating ? 'Deleting...' : 'Delete All Settings'}
+                    {isDeactivating ? "Deleting..." : "Delete All Settings"}
                   </Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
@@ -81,9 +65,7 @@ const DangerZone = () => {
                     </AlertDialogTitle>
                     <AlertDialogDescription className="space-y-2">
                       <p>Are you sure you want to delete all your settings?</p>
-                      <p className="text-sm text-muted-foreground">
-                        This action will:
-                      </p>
+                      <p className="text-sm text-muted-foreground">This action will:</p>
                       <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
                         <li>Delete all your preferences</li>
                         <li>Reset your security settings</li>
@@ -91,17 +73,12 @@ const DangerZone = () => {
                         <li>Clear your billing information</li>
                         <li>Reset your verification status</li>
                       </ul>
-                      <p className="text-sm font-medium text-destructive">
-                        This action cannot be undone!
-                      </p>
+                      <p className="text-sm font-medium text-destructive">This action cannot be undone!</p>
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
                     <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction
-                      onClick={handleDeleteSettings}
-                      className="bg-destructive hover:bg-destructive/90"
-                    >
+                    <AlertDialogAction onClick={handleDeleteSettings} className="bg-destructive hover:bg-destructive/90">
                       Yes, Delete All Settings
                     </AlertDialogAction>
                   </AlertDialogFooter>
@@ -112,7 +89,7 @@ const DangerZone = () => {
         </Card>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default DangerZone
+export default DangerZone;

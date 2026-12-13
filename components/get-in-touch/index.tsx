@@ -1,5 +1,5 @@
-import Link from 'next/link';
-import React from 'react';
+import Link from "next/link";
+import type React from "react";
 
 const GetInTouch: React.FC = () => {
   return (
@@ -8,10 +8,7 @@ const GetInTouch: React.FC = () => {
         <h2 className="text-4xl font-bold mb-2">Let&apos;s talk</h2>
         <p className="text-lg">We would love to hear from you!</p>
       </div>
-      <Link
-        href="./contact"
-        className="border-2 border-white text-neutral py-2 px-6 rounded-lg hover:bg-neutral hover:text-green-500 transition duration-300"
-      >
+      <Link href="./contact" className="border-2 border-white text-neutral py-2 px-6 rounded-lg hover:bg-neutral hover:text-green-500 transition duration-300">
         GET IN TOUCH
       </Link>
     </section>

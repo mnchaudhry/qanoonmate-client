@@ -1,17 +1,16 @@
-"use client"
+"use client";
 
-import { useRouter } from 'next/navigation'
-import { useEffect } from 'react'
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 const LegalKnowledgeBase = () => {
+  const router = useRouter();
 
-    const router = useRouter();
+  useEffect(() => {
+    router.push("/knowledgebase/acts");
+  }, [router]);
 
-    useEffect(() => {
-        router.push('/knowledgebase/acts')
-    }, [router])
+  return null;
+};
 
-    return null
-}
-
-export default LegalKnowledgeBase
+export default LegalKnowledgeBase;

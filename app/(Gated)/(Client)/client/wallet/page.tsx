@@ -1,111 +1,81 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { RootState, AppDispatch } from '@/store/store';
-import { getQCBalance, getQCPackages, getQCTransactionHistory, purchaseQC } from '@/store/reducers/credit-slice';
-import { Card, CardContent } from '@/components/ui/card';
-import { IQCPackage } from '@/store/types/credits.types';
-import { useAuthGuard } from '@/hooks/use-auth-guard';
-import SignInModal from '@/components/auth/sign-in-modal';
-import { toast } from 'sonner';
-import DashboardPageHeader from '@/components/dashboard-page-header';
-import { BalanceCard } from './_components/balance-card';
-import { QuickStats } from './_components/quick-stats';
-import { CreditPackageCard } from './_components/credit-package-card';
-import { TransactionItem } from './_components/transaction-item';
-import { EmptyTransactions } from './_components/empty-transactions';
-import { useAnalytics } from '@/hooks/use-analytics';
+import { useEffect, useMemo, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { toast } from "sonner";
+import SignInModal from "@/components/auth/sign-in-modal";
+import DashboardPageHeader from "@/components/dashboard-page-header";
+import { Card, CardContent } from "@/components/ui/card";
+import { useAnalytics } from "@/hooks/use-analytics";
+import { useAuthGuard } from "@/hooks/use-auth-guard";
+import { getQCBalance, getQCPackages, getQCTransactionHistory, purchaseQC } from "@/store/reducers/credit-slice";
+import type { AppDispatch, RootState } from "@/store/store";
+import type { IQCPackage } from "@/store/types/credits.types";
+import { BalanceCard } from "./_components/balance-card";
+import { CreditPackageCard } from "./_components/credit-package-card";
+import { EmptyTransactions } from "./_components/empty-transactions";
+import { QuickStats } from "./_components/quick-stats";
+import { TransactionItem } from "./_components/transaction-item";
 
 const WalletPage = () => {
-
-  //////////////////////////////////////////////// VARIABLES //////////////////////////////////////////////
   const dispatch = useDispatch<AppDispatch>();
   const { balance, packages, transactionHistory } = useSelector((state: RootState) => state.credits);
   const { requireAuth, showSignInModal, modalConfig, handleSignInSuccess, handleSignInCancel } = useAuthGuard();
   const { trackWalletTopupInitiated, trackPricingPlanClick } = useAnalytics();
 
-  //////////////////////////////////////////////// STATES //////////////////////////////////////////////
   const [loading, setLoading] = useState({ purchase: false, transactions: false });
 
-  //////////////////////////////////////////////// EFFECTS ////////////////////////////////////////////
   useEffect(() => {
     dispatch(getQCBalance());
     dispatch(getQCPackages());
     dispatch(getQCTransactionHistory({ limit: 10 }));
   }, [dispatch]);
 
-  //////////////////////////////////////////////// FUNCTIONS //////////////////////////////////////////////
   const handlePurchase = async (pkg: IQCPackage) => {
-    trackPricingPlanClick({
-      packageName: pkg.name,
-      price: pkg.price,
-      qcAmount: pkg.qcAmount,
-    });
+    trackPricingPlanClick({ packageName: pkg.name, price: pkg.price, qcAmount: pkg.qcAmount });
 
-    requireAuth(async () => {
-      try {
-        setLoading(prev => ({ ...prev, purchase: true }));
-        await dispatch(purchaseQC({ planId: pkg.id })).unwrap()
-          .then((result) => {
-            toast.success('Payment initiated successfully!');
-            trackWalletTopupInitiated({
-              planId: pkg.id,
-              packageName: pkg.name,
-              price: pkg.price,
-              qcAmount: pkg.qcAmount,
-            });
-            if (result?.data?.paymentUrl) {
-              window.location.href = result.data.paymentUrl;
-            }
-          })
-          .finally(() => setLoading(prev => ({ ...prev, purchase: false })))
-      } catch (error: any) {
-        toast.error(error || 'Failed to initiate payment');
-      }
-    }, {
-      customMessage: 'Please sign in to purchase Qanoon Credits',
-      showBenefits: true
-    });
+    requireAuth(
+      async () => {
+        try {
+          setLoading((prev) => ({ ...prev, purchase: true }));
+          await dispatch(purchaseQC({ planId: pkg.id }))
+            .unwrap()
+            .then((result) => {
+              toast.success("Payment initiated successfully!");
+              trackWalletTopupInitiated({ planId: pkg.id, packageName: pkg.name, price: pkg.price, qcAmount: pkg.qcAmount });
+              if (result?.data?.paymentUrl) {
+                window.location.href = result.data.paymentUrl;
+              }
+            })
+            .finally(() => setLoading((prev) => ({ ...prev, purchase: false })));
+        } catch (error: any) {
+          toast.error(error || "Failed to initiate payment");
+        }
+      },
+      { customMessage: "Please sign in to purchase Qanoon Credits", showBenefits: true },
+    );
   };
 
   const formatAmount = (amount: number) => {
-    return new Intl.NumberFormat('en-US', {
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 2,
-    }).format(Math.abs(amount));
+    return new Intl.NumberFormat("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(Math.abs(amount));
   };
 
   const stats = useMemo(() => {
-    const totalPurchased = transactionHistory?.transactions
-      .filter(t => t.type === 'purchase')
-      .reduce((sum, t) => sum + t.qcAmount, 0) || 0;
+    const totalPurchased = transactionHistory?.transactions.filter((t) => t.type === "purchase").reduce((sum, t) => sum + t.qcAmount, 0) || 0;
 
-    const totalUsed = Math.abs(transactionHistory?.transactions
-      .filter(t => t.type === 'deduction')
-      .reduce((sum, t) => sum + t.qcAmount, 0) || 0);
+    const totalUsed = Math.abs(transactionHistory?.transactions.filter((t) => t.type === "deduction").reduce((sum, t) => sum + t.qcAmount, 0) || 0);
 
     return { totalPurchased, totalUsed };
   }, [transactionHistory]);
 
-  //////////////////////////////////////////////// RENDER /////////////////////////////////////////////////
   return (
     <div className="space-y-6">
-      <DashboardPageHeader
-        title="Qanoon Credits Wallet"
-        description="Manage your credits and purchase more to access premium features."
-      />
+      <DashboardPageHeader title="Qanoon Credits Wallet" description="Manage your credits and purchase more to access premium features." />
 
       {/* Balance and Quick Stats */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <BalanceCard
-          balance={balance?.balance || 0}
-          formatAmount={formatAmount}
-        />
-        <QuickStats
-          totalPurchased={stats.totalPurchased}
-          totalUsed={stats.totalUsed}
-        />
+        <BalanceCard balance={balance?.balance || 0} formatAmount={formatAmount} />
+        <QuickStats totalPurchased={stats.totalPurchased} totalUsed={stats.totalUsed} />
       </div>
 
       {/* Credit Packages */}
@@ -113,12 +83,7 @@ const WalletPage = () => {
         <h2 className="text-xl font-semibold mb-4">Purchase Credits</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {packages.map((pkg) => (
-            <CreditPackageCard
-              key={pkg.id}
-              pkg={pkg}
-              onPurchase={handlePurchase}
-              loading={loading.purchase}
-            />
+            <CreditPackageCard key={pkg.id} pkg={pkg} onPurchase={handlePurchase} loading={loading.purchase} />
           ))}
         </div>
       </div>
@@ -128,8 +93,8 @@ const WalletPage = () => {
         <h2 className="text-xl font-semibold mb-4">Recent Transactions</h2>
         {loading.transactions ? (
           <div className="space-y-3">
-            {[...Array(3)].map((_, i) => (
-              <Card key={i} className="animate-pulse">
+            {Array.from({ length: 3 }, (_, item) => item).map((item) => (
+              <Card key={item} className="animate-pulse">
                 <CardContent className="p-4">
                   <div className="h-12 bg-muted rounded"></div>
                 </CardContent>
@@ -139,11 +104,7 @@ const WalletPage = () => {
         ) : transactionHistory?.transactions.length ? (
           <div className="space-y-3">
             {transactionHistory.transactions.slice(0, 5).map((transaction) => (
-              <TransactionItem
-                key={transaction.id}
-                transaction={transaction}
-                formatAmount={formatAmount}
-              />
+              <TransactionItem key={transaction.id} transaction={transaction} formatAmount={formatAmount} />
             ))}
           </div>
         ) : (

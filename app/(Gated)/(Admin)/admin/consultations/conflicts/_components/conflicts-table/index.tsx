@@ -1,5 +1,3 @@
-import React from 'react'
-
 interface Props {
   conflicts: any;
   selectedConflicts: any;
@@ -14,10 +12,8 @@ interface Props {
   PAGE_SIZE: any;
 }
 
-const ConflictsTable = ({ }: Props) => {
-  return (
-    <div>ConflictsTable</div>
-  )
-}
+const ConflictsTable = (_props: Props) => {
+  return <div>ConflictsTable</div>;
+};
 
-export default ConflictsTable
+export default ConflictsTable;

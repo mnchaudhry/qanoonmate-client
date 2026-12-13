@@ -1,5 +1,7 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
+import { listKey } from "@/utils/list-key";
+
 
 const earnings = [
   { date: "2025-07-14", client: "Ahsan Khalid", type: "Video Call", duration: "30 mins", amount: 2500, status: "Paid" },
@@ -22,18 +24,20 @@ export default function EarningsBreakdownTable() {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {earnings.map((row, i) => (
-          <TableRow key={i}>
+        {earnings.map((row) => (
+          <TableRow key={listKey(row)}>
             <TableCell>{row.date}</TableCell>
             <TableCell>{row.client}</TableCell>
             <TableCell>{row.type}</TableCell>
             <TableCell>{row.duration}</TableCell>
             <TableCell>{row.amount}</TableCell>
             <TableCell>
-              <span className={cn(
-                "px-2 py-1 rounded text-xs font-semibold border",
-                row.status === "Paid" ? "bg-green-100 text-green-800 border-green-200" : "bg-yellow-100 text-yellow-800 border-yellow-200"
-              )}>
+              <span
+                className={cn(
+                  "px-2 py-1 rounded text-xs font-semibold border",
+                  row.status === "Paid" ? "bg-green-100 text-green-800 border-green-200" : "bg-yellow-100 text-yellow-800 border-yellow-200",
+                )}
+              >
                 {row.status}
               </span>
             </TableCell>
@@ -42,4 +46,4 @@ export default function EarningsBreakdownTable() {
       </TableBody>
     </Table>
   );
-} 
+}

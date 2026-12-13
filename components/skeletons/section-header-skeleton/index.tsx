@@ -1,8 +1,7 @@
-import React from 'react'
-import { Skeleton } from '@/components/ui/skeleton'
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface SectionHeaderSkeletonProps {
-  withActions?: boolean
+  withActions?: boolean;
 }
 
 const SectionHeaderSkeleton = ({ withActions = true }: SectionHeaderSkeletonProps) => {
@@ -19,8 +18,7 @@ const SectionHeaderSkeleton = ({ withActions = true }: SectionHeaderSkeletonProp
         </div>
       )}
     </div>
-  )}
+  );
+};
 
-export default SectionHeaderSkeleton
-
-
+export default SectionHeaderSkeleton;

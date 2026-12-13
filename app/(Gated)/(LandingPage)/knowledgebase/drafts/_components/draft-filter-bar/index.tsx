@@ -1,60 +1,44 @@
-'use client'
+"use client";
 
-import { useState, useEffect } from 'react'
-import { Search, X } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Card, CardContent } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import ViewToggle from '@/components/view-toggle'
+import { Search, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import ViewToggle from "@/components/view-toggle";
 
 interface DraftFilterBarProps {
-  search: string
-  setSearch: (value: string) => void
-  category: string
-  setCategory: (value: string) => void
-  format: string
-  setFormat: (value: string) => void
-  isFree: string
-  setIsFree: (value: string) => void
-  sort: string
-  setSort: (value: string) => void
-  view: 'grid' | 'list'
-  setView: (value: 'grid' | 'list') => void
-  onResetFilters: () => void
+  search: string;
+  setSearch: (value: string) => void;
+  category: string;
+  setCategory: (value: string) => void;
+  format: string;
+  setFormat: (value: string) => void;
+  isFree: string;
+  setIsFree: (value: string) => void;
+  sort: string;
+  setSort: (value: string) => void;
+  view: "grid" | "list";
+  setView: (value: "grid" | "list") => void;
+  onResetFilters: () => void;
 }
 
-const categories = [
-  'Business', 'Personal', 'Real Estate', 'Family', 'Finance', 'Employment', 'Insurance', 'Legal'
-]
+const categories = ["Business", "Personal", "Real Estate", "Family", "Finance", "Employment", "Insurance", "Legal"];
 
-const DraftFilterBar: React.FC<DraftFilterBarProps> = ({
-  search,
-  setSearch,
-  category,
-  setCategory,
-  format,
-  setFormat,
-  isFree,
-  setIsFree,
-  sort,
-  setSort,
-  view,
-  setView,
-  onResetFilters
-}) => {
-  const [searchValue, setSearchValue] = useState(search)
+const DraftFilterBar: React.FC<DraftFilterBarProps> = ({ search, setSearch, category, setCategory, format, setFormat, isFree, setIsFree, sort, setSort, view, setView, onResetFilters }) => {
+  const [searchValue, setSearchValue] = useState(search);
 
   // Debounced search
   useEffect(() => {
     const timer = setTimeout(() => {
-      setSearch(searchValue)
-    }, 300)
-    return () => clearTimeout(timer)
-  }, [searchValue, setSearch])
+      setSearch(searchValue);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchValue, setSearch]);
 
-  const hasActiveFilters = category !== 'all' || format !== 'all' || isFree !== 'all' || search
+  const hasActiveFilters = category !== "all" || format !== "all" || isFree !== "all" || search;
 
   return (
     <Card className="mb-6">
@@ -63,13 +47,7 @@ const DraftFilterBar: React.FC<DraftFilterBarProps> = ({
           {/* Search Bar */}
           <div className="relative flex-1 max-w-md">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              type="text"
-              placeholder="Search drafts..."
-              value={searchValue}
-              onChange={(e) => setSearchValue(e.target.value)}
-              className="pl-10"
-            />
+            <Input type="text" placeholder="Search drafts..." value={searchValue} onChange={(e) => setSearchValue(e.target.value)} className="pl-10" />
           </div>
 
           {/* Filters */}
@@ -127,12 +105,7 @@ const DraftFilterBar: React.FC<DraftFilterBarProps> = ({
 
           {/* Reset Filters */}
           {hasActiveFilters && (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={onResetFilters}
-              className="flex items-center gap-2"
-            >
+            <Button variant="outline" size="sm" onClick={onResetFilters} className="flex items-center gap-2">
               <X className="h-4 w-4" />
               Reset
             </Button>
@@ -143,30 +116,30 @@ const DraftFilterBar: React.FC<DraftFilterBarProps> = ({
         {hasActiveFilters && (
           <div className="flex flex-wrap gap-2 mt-4">
             {search && (
-              <Badge variant="secondary" className="cursor-pointer" onClick={() => setSearch('')}>
+              <Badge variant="secondary" className="cursor-pointer" onClick={() => setSearch("")}>
                 Search: {search} <X className="h-3 w-3 ml-1" />
               </Badge>
             )}
-            {category !== 'all' && (
-              <Badge variant="secondary" className="cursor-pointer" onClick={() => setCategory('all')}>
+            {category !== "all" && (
+              <Badge variant="secondary" className="cursor-pointer" onClick={() => setCategory("all")}>
                 Category: {category} <X className="h-3 w-3 ml-1" />
               </Badge>
             )}
-            {format !== 'all' && (
-              <Badge variant="secondary" className="cursor-pointer" onClick={() => setFormat('all')}>
+            {format !== "all" && (
+              <Badge variant="secondary" className="cursor-pointer" onClick={() => setFormat("all")}>
                 Format: {format.toUpperCase()} <X className="h-3 w-3 ml-1" />
               </Badge>
             )}
-            {isFree !== 'all' && (
-              <Badge variant="secondary" className="cursor-pointer" onClick={() => setIsFree('all')}>
-                Access: {isFree === 'true' ? 'Free' : 'Premium'} <X className="h-3 w-3 ml-1" />
+            {isFree !== "all" && (
+              <Badge variant="secondary" className="cursor-pointer" onClick={() => setIsFree("all")}>
+                Access: {isFree === "true" ? "Free" : "Premium"} <X className="h-3 w-3 ml-1" />
               </Badge>
             )}
           </div>
         )}
       </CardContent>
     </Card>
-  )
-}
+  );
+};
 
-export default DraftFilterBar
+export default DraftFilterBar;
