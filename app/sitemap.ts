@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { blogAuthorPath, getBlogAuthors } from "./(Gated)/(LandingPage)/blogs/_content/blog-authors/blog-authors.utils";
+import { getCompares } from "./(Gated)/(LandingPage)/compare/_content/compare.utils";
+import { getUseCases } from "./(Gated)/(LandingPage)/use-cases/_content/use-cases.utils";
 import { getBlogPosts } from "./(Gated)/(LandingPage)/blogs/_content/blog-posts/blog-posts.utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -45,5 +47,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.4,
   }));
 
-  return [...staticRoutes, ...blogRoutes, ...authorRoutes];
+  const pageRoutes = [...getUseCases().map((item) => `/use-cases/${item.slug}`), ...getCompares().map((item) => `/compare/${item.slug}`)].map((path) => ({
+    url: `${baseUrl}${path}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...blogRoutes, ...authorRoutes, ...pageRoutes];
 }
