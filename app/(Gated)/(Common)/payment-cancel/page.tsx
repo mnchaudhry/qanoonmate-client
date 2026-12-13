@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { XCircle, RefreshCcw, Home, HelpCircle } from 'lucide-react';
-import LandingPageNavbar from '../../(LandingPage)/_components/LandingPageNavbar';
+import SiteNavbar from '../../(LandingPage)/_components/site-navbar';
 import { useAnalytics } from '@/hooks/useAnalytics';
 
 const PaymentCancelPage = () => {
@@ -40,7 +40,7 @@ const PaymentCancelPage = () => {
   //////////////////////////////////////////////// RENDER /////////////////////////////////////////////////
   return (
     <div className="min-h-screen bg-surface flex flex-col">
-      <LandingPageNavbar />
+      <SiteNavbar />
       <div className="flex-1 flex items-center justify-center p-4 mt-8">
         <Card className="w-full max-w-2xl">
           <CardHeader className="text-center space-y-4">

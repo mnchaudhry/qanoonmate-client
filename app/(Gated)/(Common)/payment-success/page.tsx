@@ -8,7 +8,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { CheckCircle2, Loader2, Receipt } from 'lucide-react';
 import dynamic from 'next/dynamic';
 const ReceiptComponent = dynamic(() => import('@/components/Receipt'), { ssr: false });
-import LandingPageNavbar from '../../(LandingPage)/_components/LandingPageNavbar';
+import SiteNavbar from '../../(LandingPage)/_components/site-navbar';
 import { useAnalytics } from '@/hooks/useAnalytics';
 
 const PaymentSuccessPage = () => {
@@ -129,7 +129,7 @@ const PaymentSuccessPage = () => {
 
   return (
     <div className="min-h-screen bg-surface flex flex-col">
-      <LandingPageNavbar />
+      <SiteNavbar />
       <div className="flex-1 flex items-center justify-center p-4 mt-8">
         <Card className="w-full max-w-2xl">
           <CardHeader className="text-center space-y-4">

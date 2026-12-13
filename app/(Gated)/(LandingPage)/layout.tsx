@@ -1,8 +1,8 @@
 "use client";
 
 import React, { ReactNode } from 'react'
-import LandingPageNavbar from './_components/LandingPageNavbar'
-import Footer from './_components/Footer'
+import SiteNavbar from './_components/site-navbar'
+import SiteFooter from './_components/site-footer'
 import NewsLetter from './_components/Newsletter'
 import { usePathname } from 'next/navigation'
 
@@ -13,7 +13,7 @@ const LandingPageLayout = ({ children }: { children: ReactNode }) => {
 
   return (
     <div className='flex flex-col min-h-screen w-screen overflow-x-hidden '>
-      <LandingPageNavbar />
+      <SiteNavbar />
       <div className="min-h-[50vh]">
         {children}
       </div>
@@ -21,7 +21,7 @@ const LandingPageLayout = ({ children }: { children: ReactNode }) => {
         !exludedNewsletter &&
         <NewsLetter />
       }
-      <Footer />
+      <SiteFooter />
     </div>
   )
 }
