@@ -183,7 +183,7 @@ function SplashCursor({
           program = createProgram(this.vertexShader, fragmentShader);
           this.programs[hash] = program;
         }
-        if (program === this.activeProgram) return;
+        if (program == null || program === this.activeProgram) return;
         this.uniforms = getUniforms(program);
         this.activeProgram = program;
       }
@@ -210,6 +210,7 @@ function SplashCursor({
       gl.attachShader(program, fragmentShader);
       gl.linkProgram(program);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return program;
+      return program;
     }
 
     function getUniforms(program: WebGLProgram) {
@@ -234,6 +235,7 @@ function SplashCursor({
       gl.shaderSource(shader, source);
       gl.compileShader(shader);
       if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
+      return shader;
     }
 
     function addKeywords(source: string, keywords: string[] | null) {
@@ -716,8 +718,8 @@ function SplashCursor({
     }
 
     function resizeCanvas() {
-      const width = scaleByPixelRatio(canvas?.clientWidth);
-      const height = scaleByPixelRatio(canvas?.clientHeight);
+      const width = scaleByPixelRatio(canvas?.clientWidth ?? 0);
+      const height = scaleByPixelRatio(canvas?.clientHeight ?? 0);
       if (canvas?.width !== width || canvas?.height !== height) {
         canvas!.width = width;
         canvas!.height = height;
@@ -848,7 +850,7 @@ function SplashCursor({
     function splat(x: number, y: number, dx: number, dy: number, color: RGBColor) {
       splatProgram.bind();
       gl.uniform1i(splatProgram.uniforms.uTarget, velocity.read.attach(0));
-      gl.uniform1f(splatProgram.uniforms.aspectRatio, canvas?.width / canvas?.height);
+      gl.uniform1f(splatProgram.uniforms.aspectRatio, (canvas?.width ?? 1) / (canvas?.height ?? 1));
       gl.uniform2f(splatProgram.uniforms.point, x, y);
       gl.uniform3f(splatProgram.uniforms.color, dx, dy, 0.0);
       gl.uniform1f(splatProgram.uniforms.radius, correctRadius(config.SPLAT_RADIUS / 100.0));
@@ -862,7 +864,7 @@ function SplashCursor({
     }
 
     function correctRadius(radius: number) {
-      const aspectRatio = canvas?.width / canvas?.height;
+      const aspectRatio = (canvas?.width ?? 1) / (canvas?.height ?? 1);
       if (aspectRatio > 1) radius *= aspectRatio;
       return radius;
     }
@@ -871,8 +873,8 @@ function SplashCursor({
       pointer.id = id;
       pointer.down = true;
       pointer.moved = false;
-      pointer.texcoordX = posX / canvas?.width;
-      pointer.texcoordY = 1.0 - posY / canvas?.height;
+      pointer.texcoordX = posX / (canvas?.width || 1);
+      pointer.texcoordY = 1.0 - posY / (canvas?.height || 1);
       pointer.prevTexcoordX = pointer.texcoordX;
       pointer.prevTexcoordY = pointer.texcoordY;
       pointer.deltaX = 0;
@@ -883,8 +885,8 @@ function SplashCursor({
     function updatePointerMoveData(pointer: Pointer, posX: number, posY: number, color: RGBColor) {
       pointer.prevTexcoordX = pointer.texcoordX;
       pointer.prevTexcoordY = pointer.texcoordY;
-      pointer.texcoordX = posX / canvas?.width;
-      pointer.texcoordY = 1.0 - posY / canvas?.height;
+      pointer.texcoordX = posX / (canvas?.width || 1);
+      pointer.texcoordY = 1.0 - posY / (canvas?.height || 1);
       pointer.deltaX = correctDeltaX(pointer.texcoordX - pointer.prevTexcoordX);
       pointer.deltaY = correctDeltaY(pointer.texcoordY - pointer.prevTexcoordY);
       pointer.moved = Math.abs(pointer.deltaX) > 0 || Math.abs(pointer.deltaY) > 0;
@@ -896,13 +898,13 @@ function SplashCursor({
     }
 
     function correctDeltaX(delta: number) {
-      const aspectRatio = canvas?.width / canvas?.height;
+      const aspectRatio = (canvas?.width ?? 1) / (canvas?.height ?? 1);
       if (aspectRatio < 1) delta *= aspectRatio;
       return delta;
     }
 
     function correctDeltaY(delta: number) {
-      const aspectRatio = canvas?.width / canvas?.height;
+      const aspectRatio = (canvas?.width ?? 1) / (canvas?.height ?? 1);
       if (aspectRatio > 1) delta /= aspectRatio;
       return delta;
     }

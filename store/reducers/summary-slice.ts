@@ -267,9 +267,7 @@ const summarySlice = createSlice({
         if (!state.summaries) {
           state.summaries = [];
         }
-        // @ts-expect-error
         state.summaries.unshift(action.payload!);
-        // @ts-expect-error
         state.currentSummary = action.payload!;
       })
       .addCase(createSummary.rejected, (state, action) => {

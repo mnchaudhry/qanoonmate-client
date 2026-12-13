@@ -9,7 +9,7 @@ import { onLogout } from "@/lib/utils";
 
 const ProfileButton = () => {
   const { router, dispatch, setIsBetaUser, user, isAuthenticated } = useProfileButton();
-  const showDashboardButton = process.env.NODE_ENV === "development" || user.role === UserRole.LAWYER || user?.role === UserRole.ADMIN;
+  const showDashboardButton = process.env.NODE_ENV === "development" || user?.role === UserRole.LAWYER || user?.role === UserRole.ADMIN;
 
   const handleLogout = () => {
     onLogout(dispatch, () => {

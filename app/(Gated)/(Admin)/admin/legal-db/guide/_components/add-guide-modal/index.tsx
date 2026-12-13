@@ -134,8 +134,8 @@ const AddGuideModal: React.FC<AddGuideModalProps> = ({ open, onClose, onSubmit, 
           </div>
           <div className="flex flex-col gap-2">
             <label className="text-sm font-medium" htmlFor="addguidemodal-7">Category</label>
-            <Select value={form.category} onValueChange={(value) => setForm((pre) => ({ ...pre, category: value }))} id="addguidemodal-7">
-              <SelectTrigger>
+            <Select value={form.category} onValueChange={(value) => setForm((pre) => ({ ...pre, category: value }))}>
+              <SelectTrigger id="addguidemodal-7">
                 <SelectValue placeholder="Select a category" />
               </SelectTrigger>
               <SelectContent>

@@ -102,8 +102,8 @@ const AddDictionaryTermModal: React.FC<AddDictionaryTermModalProps> = ({ open, o
             <label className="text-sm font-medium" htmlFor="adddictionaryter-4">
               Category <Required />
             </label>
-            <Select value={form.category} onValueChange={(value) => setForm((pre) => ({ ...pre, category: value }))} required id="adddictionaryter-4">
-              <SelectTrigger>
+            <Select value={form.category} onValueChange={(value) => setForm((pre) => ({ ...pre, category: value }))}>
+              <SelectTrigger id="adddictionaryter-4">
                 <SelectValue placeholder="Select a category" />
               </SelectTrigger>
               <SelectContent>

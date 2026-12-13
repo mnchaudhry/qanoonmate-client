@@ -1,4 +1,4 @@
-export const organizationStructuredData: Organization = {
+export const organizationStructuredData = {
   "@type": "Organization",
   name: "QanoonMate",
   url: "https://qanoonmate.com",
@@ -9,7 +9,7 @@ export const organizationStructuredData: Organization = {
   sameAs: ["https://facebook.com/qanoonmate", "https://twitter.com/qanoonmate", "https://linkedin.com/company/qanoonmate"],
 };
 
-export const websiteStructuredData: WebSite = {
+export const websiteStructuredData = {
   "@type": "WebSite",
   name: "QanoonMate",
   url: "https://qanoonmate.com",
@@ -17,7 +17,7 @@ export const websiteStructuredData: WebSite = {
   potentialAction: { "@type": "SearchAction", target: "https://qanoonmate.com/search?q={search_term_string}", "query-input": "required name=search_term_string" },
 };
 
-export const legalServiceStructuredData: LegalService = {
+export const legalServiceStructuredData = {
   "@type": "LegalService",
   name: "QanoonMate Legal Services",
   description: "Comprehensive legal services including AI legal assistance, lawyer consultations, document drafting, and legal research.",
