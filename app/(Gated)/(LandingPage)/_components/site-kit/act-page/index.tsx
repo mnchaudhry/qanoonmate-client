@@ -22,15 +22,15 @@ const ActPage = ({ page }: { page: ActPageContent }) => {
         <StructuredData key={data["@type"]} data={data} />
       ))}
       <ActHero {...page.hero} />
-      <ActKeySections tone="surface" {...page.keySections} />
+      <ActKeySections tone="background" {...page.keySections} />
       <ActChapters tone="background" {...page.chapters} />
-      <SiteZFold id={page.slug} tone="surface" {...page.zFold} rows={page.rows} />
+      <SiteZFold id={page.slug} tone="background" {...page.zFold} rows={page.rows} />
       <SiteHowItWorks tone="background" {...page.howItWorks} steps={page.steps} />
-      <SiteUseCases tone="surface" {...page.useCases} items={page.useCaseItems} />
+      <SiteUseCases tone="background" {...page.useCases} items={page.useCaseItems} />
       <SiteCta {...page.cta} analyticsSection={page.analyticsSection} />
-      <SitePricing tone="surface" {...page.pricing} />
+      <SitePricing tone="background" {...page.pricing} />
       <SiteFaq tone="background" {...page.faq} items={page.faqItems} />
-      <SiteBlogs tone="surface" {...page.blog} posts={page.posts} showCta={false} />
+      <SiteBlogs tone="background" {...page.blog} posts={page.posts} showCta={false} />
       <SiteExploreMore tone="background" title={page.exploreTitle} links={page.explore} />
     </>
   );
