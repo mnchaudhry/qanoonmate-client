@@ -17,16 +17,15 @@ const SiteUseCases = ({ tone = "background", eyebrow, title, description, items,
     {carousel ? (
       <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map((item) => (
-          <Link key={cardKey(item)} href={item.href} className="group flex w-[17.5rem] shrink-0 snap-start flex-col">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-secondary">
-              <Image src={item.image.src} alt={item.image.alt} fill sizes="280px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-            </div>
-            <div className="pt-4">
-              <h3 className="text-xl font-semibold tracking-tight text-foreground">{item.title}</h3>
+          <Link key={cardKey(item)} href={item.href} className="group relative flex aspect-[3/4] w-[17.5rem] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-2xl bg-secondary">
+            <Image src={item.image.src} alt={item.image.alt} fill sizes="280px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+            <div className="relative flex flex-col p-5">
+              <h3 className="text-xl font-semibold tracking-tight text-white">{item.title}</h3>
               <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-300 group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100 [@media(hover:none)]:grid-rows-[1fr] [@media(hover:none)]:opacity-100">
                 <div className="overflow-hidden">
-                  <p className="pt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-foreground transition-colors hover:text-primary">
+                  <p className="pt-2 text-sm leading-relaxed text-white/80">{item.body}</p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-white transition-colors hover:text-primary">
                     {linkLabel}
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
