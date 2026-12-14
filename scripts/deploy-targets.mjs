@@ -10,7 +10,7 @@ const ACTIVE_PROFILE_FILE = join(__dirname, ".active-deploy-profile");
  *
  * Today that copy is naumanch969/qanoonmate-client (git@personal.github.com).
  * Production is served by Vercel. The empty release commit is authored as
- * mnchaudhry, the account whose pull requests receive Vercel checks.
+ * naumanch969 with the email Vercel production accepts (mnauman.bese23seecs@seecs.edu.pk).
  *
  * Switch deploy target:
  *   npm run pipeline -- set-deploy personal
@@ -18,7 +18,7 @@ const ACTIVE_PROFILE_FILE = join(__dirname, ".active-deploy-profile");
  */
 export const PRIMARY = { key: "mnchaudhry", remote: "origin", user: "mnchaudhry", repo: "mnchaudhry/qanoonmate-client", sshUrl: "git@mnc.github.com:mnchaudhry/qanoonmate-client.git" };
 
-export const RELEASE_AUTHOR = { name: "mnchaudhry", email: "254150676+mnchaudhry@users.noreply.github.com" };
+export const RELEASE_AUTHOR = { name: "naumanch969", email: "mnauman.bese23seecs@seecs.edu.pk" };
 
 export const DEPLOY_PROFILES = {
   personal: {
