@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { assetUrl } from "@/lib/assets"
 import About from "./_components/About"
 // import ChatBotButton from "./_components/ChatBotButton"
 import HomeAnswerDemo from "./_components/home-answer-demo"
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     url: 'https://qanoonmate.com',
     images: [
       {
-        url: '/Pictures/qanoonmate-hero-og.jpg',
+        url: assetUrl("brand/og-image.jpeg"),
         width: 1200,
         height: 630,
         alt: 'QanoonMate - Legal Tech Platform for Pakistan'
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'QanoonMate - AI-Powered Legal Platform for Pakistan',
     description: 'Get instant legal advice, connect with qualified lawyers, and access Pakistan\'s largest legal database.',
-    images: ['/Pictures/qanoonmate-hero-twitter.jpg']
+    images: [assetUrl("brand/og-image.jpeg")]
   }
 }
 

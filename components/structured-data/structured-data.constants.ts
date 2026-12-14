@@ -1,8 +1,10 @@
+import { assetUrl } from "@/lib/assets";
+
 export const organizationStructuredData = {
   "@type": "Organization",
   name: "QanoonMate",
   url: "https://qanoonmate.com",
-  logo: "https://qanoonmate.com/Pictures/qanoonmate-logo.png",
+  logo: assetUrl("brand/logo.png"),
   description: "Pakistan's leading legal tech platform providing AI-driven legal solutions, lawyer consultations, and comprehensive legal database access.",
   contactPoint: { "@type": "ContactPoint", telephone: "+92-XXX-XXXXXXX", contactType: "customer service", availableLanguage: ["English", "Urdu"] },
   address: { "@type": "PostalAddress", addressCountry: "Pakistan", addressLocality: "Karachi" },

@@ -1,6 +1,7 @@
 import type { ActChapter, ActKeySection, ActPageContent } from "../../_components/site-kit/act-page/act-page.types";
 import type { SiteBlogPost, SiteExploreLink, SiteFaqItem, SiteLink, SiteStep, SiteUseCase, SiteZFoldRow } from "../../_components/site-kit/site-kit.types";
 import { SITE_HREFS } from "../../_components/site-links/site-links.constants";
+import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 const ACT = SITE_HREFS.constitution;
@@ -18,7 +19,7 @@ const HERO = {
   note: "Reading the Constitution on QanoonMate is free. If you are not sure which article covers your question, ask in plain words.",
   primary: { label: "Find an article", href: "#chapters" },
   secondary: { label: "Ask which article applies", href: ASK_HREF },
-  image: { src: "/features/legal-ai-chat/hero.webp", alt: "A woman reading a green chat reply on her phone, beside a law book with a green ribbon" },
+  image: { src: assetUrl("features/legal-ai-chat-hero.webp"), alt: "A woman reading a green chat reply on her phone, beside a law book with a green ribbon" },
   facts: [
     { label: "Passed", value: "10 April 1973" },
     { label: "Authenticated", value: "12 April 1973" },
@@ -148,7 +149,7 @@ const ROWS: SiteZFoldRow[] = [
       ],
     ],
     points: [["Passed on 10 April 1973."], ["In force from 14 August 1973."], ["Rights are Articles 8 to 28."]],
-    image: { src: "/home/library-acts.webp", alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
+    image: { src: assetUrl("home/library-acts.webp"), alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
     icon: "book",
     label: "Authenticated 12 April 1973",
   },
@@ -162,7 +163,7 @@ const ROWS: SiteZFoldRow[] = [
       ["The principles of policy, from Article 29, are a different chapter. They are not enforced in the same way as the fundamental rights."],
     ],
     points: [["Article 8: inconsistent laws are void."], ["Article 9: life and liberty."], ["Article 25: equality before the law."]],
-    image: { src: "/home/features-library.webp", alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
+    image: { src: assetUrl("home/features-library.webp"), alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
     icon: "scale",
     label: "Articles 8 to 28",
   },
@@ -176,7 +177,7 @@ const ROWS: SiteZFoldRow[] = [
       ],
     ],
     points: [["Article 184: the Supreme Court."], ["Article 199: a High Court."], ["Both sit in Part VII."]],
-    image: { src: "/home/cta-court.webp", alt: "Lawyers walking up the marble steps of a high court in the morning" },
+    image: { src: assetUrl("home/cta-court.webp"), alt: "Lawyers walking up the marble steps of a high court in the morning" },
     icon: "scroll",
     link: { label: "Read Article 199", href: article("199") },
   },
@@ -196,7 +197,7 @@ const ROWS: SiteZFoldRow[] = [
       ],
     ],
     points: [["Article 8 tests a statute against the rights."], ["The Fourth Schedule holds the legislative lists."], ["The current wording is the amended article."]],
-    image: { src: "/home/library-dict.webp", alt: "An open book with a green highlighter resting on a marked line" },
+    image: { src: assetUrl("home/library-dict.webp"), alt: "An open book with a green highlighter resting on a marked line" },
     icon: "file",
     link: { label: "Read the PPC", href: SITE_HREFS.ppc },
   },
@@ -212,17 +213,17 @@ const STEPS: SiteStep[] = [
   {
     title: "Find the article",
     body: "Open an article from the list above, or ask which article covers the question.",
-    image: { src: "/home/how-ask.webp", alt: "An illustrated phone with an empty chat box and a green question mark" },
+    image: { src: assetUrl("home/how-ask.webp"), alt: "An illustrated phone with an empty chat box and a green question mark" },
   },
   {
     title: "Read the wording",
     body: "Read the article, including any clause that limits it, then the plain summary.",
-    image: { src: "/home/how-answer.webp", alt: "An illustrated answer card tagged with a section symbol beside an open law book" },
+    image: { src: assetUrl("home/how-answer.webp"), alt: "An illustrated answer card tagged with a section symbol beside an open law book" },
   },
   {
     title: "Talk to a lawyer",
     body: "If it is about your own case, take the article number to a lawyer.",
-    image: { src: "/home/how-next.webp", alt: "An illustrated open book beside a lawyer meeting a client" },
+    image: { src: assetUrl("home/how-next.webp"), alt: "An illustrated open book beside a lawyer meeting a client" },
   },
 ];
 
@@ -238,25 +239,25 @@ const USE_ITEMS: SiteUseCase[] = [
     title: "Citizens",
     body: "Read Article 9, Article 10-A or Article 25 when the question is a right the Constitution names.",
     href: SITE_HREFS.forIndividuals,
-    image: { src: "/home/use-individuals.webp", alt: "A father and his daughter going through papers at home" },
+    image: { src: assetUrl("home/use-individuals.webp"), alt: "A father and his daughter going through papers at home" },
   },
   {
     title: "Lawyers",
     body: "Check the exact clause of Article 199 or Article 184 before a writ petition.",
     href: SITE_HREFS.forLawyers,
-    image: { src: "/home/use-lawyers.webp", alt: "An advocate reviewing files on a laptop in a court bar room" },
+    image: { src: assetUrl("home/use-lawyers.webp"), alt: "An advocate reviewing files on a laptop in a court bar room" },
   },
   {
     title: "Law students",
     body: "Read one part for class, then ask for a plain summary of an article.",
     href: SITE_HREFS.forLawStudents,
-    image: { src: "/home/use-students.webp", alt: "Two law students studying together with law books and a laptop" },
+    image: { src: assetUrl("home/use-students.webp"), alt: "Two law students studying together with law books and a laptop" },
   },
   {
     title: "Businesses",
     body: "Read Article 18 on the freedom of trade, and Article 25 on equality before the law.",
     href: SITE_HREFS.forBusinesses,
-    image: { src: "/home/use-business.webp", alt: "A business owner reading a contract in her office" },
+    image: { src: assetUrl("home/use-business.webp"), alt: "A business owner reading a contract in her office" },
   },
 ];
 
@@ -265,7 +266,7 @@ const CTA = {
   body: "Describe the question in plain words. The answer names the article, and reading it is free.",
   primary: { label: "Ask a legal question", href: ASK_HREF } satisfies SiteLink,
   secondary: { label: "Find a lawyer", href: SITE_HREFS.lawyers } satisfies SiteLink,
-  image: { src: "/home/features-ask.webp", alt: "An illustrated phone with a question, a green reply, a law book and a small set of scales" },
+  image: { src: assetUrl("home/features-ask.webp"), alt: "An illustrated phone with a question, a green reply, a law book and a small set of scales" },
 };
 
 const PRICING = { eyebrow: "Pricing", title: "Reading the Constitution is free", description: "You only use credits when the AI writes an answer, a summary or a draft for you." };
@@ -302,21 +303,21 @@ const POSTS: SiteBlogPost[] = [
     topic: "Rights",
     title: "Fundamental rights in the Constitution",
     excerpt: "Where the fundamental rights sit, from Article 8 to Article 28.",
-    image: { src: "/home/library-guides.webp", alt: "An illustrated path of steps leading to a courthouse" },
+    image: { src: assetUrl("home/library-guides.webp"), alt: "An illustrated path of steps leading to a courthouse" },
   },
   {
     href: "/blogs/article-199",
     topic: "Writs",
     title: "Article 199: writ petitions in the High Court",
     excerpt: "What Article 199 allows a High Court to order.",
-    image: { src: "/home/features-lawyers.webp", alt: "An advocate in a black coat talking with a client across a desk" },
+    image: { src: assetUrl("home/features-lawyers.webp"), alt: "An advocate in a black coat talking with a client across a desk" },
   },
   {
     href: "/blogs/18th-amendment",
     topic: "Amendments",
     title: "18th Amendment explained",
     excerpt: "What the Eighteenth Amendment changed, including the Concurrent Legislative List.",
-    image: { src: "/home/features-summarizer.webp", alt: "A stack of judgment pages turning into a one-page summary card" },
+    image: { src: assetUrl("home/features-summarizer.webp"), alt: "A stack of judgment pages turning into a one-page summary card" },
   },
 ];
 
@@ -325,25 +326,25 @@ const EXPLORE: SiteExploreLink[] = [
     title: "Pakistan Penal Code",
     body: "The criminal offences, which apply so far as they are consistent with the Constitution.",
     href: SITE_HREFS.ppc,
-    image: { src: "/home/library-templates.webp", alt: "Illustrated letters and a certificate held with green paper clips" },
+    image: { src: assetUrl("home/library-templates.webp"), alt: "Illustrated letters and a certificate held with green paper clips" },
   },
   {
     title: "Code of Civil Procedure",
     body: "How a civil suit is filed and heard.",
     href: SITE_HREFS.cpc,
-    image: { src: "/home/features-drafting.webp", alt: "A laptop, a signed document, a rubber stamp and green sticky notes on a desk" },
+    image: { src: assetUrl("home/features-drafting.webp"), alt: "A laptop, a signed document, a rubber stamp and green sticky notes on a desk" },
   },
   {
     title: "Code of Criminal Procedure",
     body: "How a criminal case moves, from the FIR to bail and trial.",
     href: SITE_HREFS.crpc,
-    image: { src: "/home/blog-fir.webp", alt: "A police station desk at night with a register open and an application being handed over" },
+    image: { src: assetUrl("home/blog-fir.webp"), alt: "A police station desk at night with a register open and an application being handed over" },
   },
   {
     title: "Income Tax Ordinance, 2001",
     body: "The statute on income tax, which is an ordinary law under the Constitution.",
     href: SITE_HREFS.incomeTaxOrdinance,
-    image: { src: "/home/blog-gratuity.webp", alt: "A factory worker shaking hands with a woman who is handing him an envelope" },
+    image: { src: assetUrl("home/blog-gratuity.webp"), alt: "A factory worker shaking hands with a woman who is handing him an envelope" },
   },
 ];
 

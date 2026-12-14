@@ -1,4 +1,5 @@
 import type { CompareContent } from "./compare.types";
+import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 
@@ -36,7 +37,7 @@ export const DIGILAWYER_COMPARE: CompareContent = {
   verdictTitle: "Which page should you open?",
   pickOurs: { title: "Use QanoonMate when", points: ["You want a statute or judgment named", "You want to open that page and read it", "You may take that section to a lawyer"] },
   pickTheirs: { title: "Open DigiLawyer when", points: ["You want DigiLawyer's own account of its product", "You searched for their name", "You are not looking for a page in this library"] },
-  verdictImage: { src: "/home/library-acts.webp", alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
+  verdictImage: { src: assetUrl("home/library-acts.webp"), alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
   cta: { label: "Ask a legal question", href: ASK_HREF },
   faqTitle: "Questions about QanoonMate and DigiLawyer",
   faqs: [

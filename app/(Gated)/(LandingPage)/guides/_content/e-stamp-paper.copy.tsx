@@ -1,4 +1,5 @@
 import type { GuideContent } from "./guides.types";
+import { assetUrl } from "@/lib/assets";
 
 export const E_STAMP_GUIDE: GuideContent = {
   slug: "e-stamp-paper",
@@ -10,7 +11,7 @@ export const E_STAMP_GUIDE: GuideContent = {
     crumb: "E-stamp paper",
     title: "E-stamp paper in Pakistan",
     lead: "E-stamp paper is a computerised stamp certificate. It pays the stamp duty on a document. Each province runs its own system, and the duty depends on the kind of document.",
-    image: { src: "/home/features-drafting.webp", alt: "A laptop, an agreement on stamp paper, a rubber stamp and green sticky notes" },
+    image: { src: assetUrl("home/features-drafting.webp"), alt: "A laptop, an agreement on stamp paper, a rubber stamp and green sticky notes" },
     facts: [
       { label: "Law", value: "Stamp Act 1899" },
       { label: "Set by", value: "The province where the document is used" },

@@ -1,4 +1,5 @@
 import type { GuideContent } from "./guides.types";
+import { assetUrl } from "@/lib/assets";
 
 export const DIVORCE_KHULA_GUIDE: GuideContent = {
   slug: "divorce-and-khula",
@@ -10,7 +11,7 @@ export const DIVORCE_KHULA_GUIDE: GuideContent = {
     crumb: "Divorce and khula",
     title: "Divorce and khula in Pakistan",
     lead: "A husband who pronounces talaq has to notify the union council. A wife who wants the marriage dissolved asks the family court for khula, or for dissolution on a statutory ground. The two paths are different.",
-    image: { src: "/home/blog-mehr.webp", alt: "A red dupatta, a ring box, flower garlands and a marriage document on silk" },
+    image: { src: assetUrl("home/blog-mehr.webp"), alt: "A red dupatta, a ring box, flower garlands and a marriage document on silk" },
     facts: [
       { label: "Talaq notice", value: "Muslim Family Laws Ordinance 1961, section 7" },
       { label: "Khula and other forms", value: "Section 8 of the same Ordinance" },

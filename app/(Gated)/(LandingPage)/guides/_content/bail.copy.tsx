@@ -1,4 +1,5 @@
 import type { GuideContent } from "./guides.types";
+import { assetUrl } from "@/lib/assets";
 
 export const BAIL_GUIDE: GuideContent = {
   slug: "bail",
@@ -10,7 +11,7 @@ export const BAIL_GUIDE: GuideContent = {
     crumb: "Bail",
     title: "How bail works in Pakistan",
     lead: "Bail is release from custody while a criminal case goes on. Whether a court must grant it, or may refuse it, depends on the offence and on the stage of the case.",
-    image: { src: "/home/blog-fir.webp", alt: "A police station desk at night with a register open and an application being handed over" },
+    image: { src: assetUrl("home/blog-fir.webp"), alt: "A police station desk at night with a register open and an application being handed over" },
     facts: [
       { label: "Law", value: "Code of Criminal Procedure 1898" },
       { label: "Bailable", value: "Section 496" },

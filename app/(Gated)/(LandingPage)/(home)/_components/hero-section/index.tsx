@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSelector } from "react-redux";
 import { Button } from "@/components/ui/button";
 import type { RootState } from "@/store/store";
+import { assetUrl } from "@/lib/assets";
 
 const HeroSection: React.FC = () => {
   const { user, isAuthenticated } = useSelector((state: RootState) => state.auth);
@@ -50,7 +51,7 @@ const HeroSection: React.FC = () => {
 
         {/* Right Column: Image / Visual */}
         <div className="flex-[4] relative rounded-lg overflow-hidden w-full md:w-auto">
-          <Image src="/Pictures/pk-map.svg" alt="QanoonMate preview" width={600} height={600} className="object-cover wfit h-fit" />
+          <Image src={assetUrl("illustrations/pk-map.svg")} alt="QanoonMate preview" width={600} height={600} className="object-cover wfit h-fit" />
         </div>
       </div>
     </section>

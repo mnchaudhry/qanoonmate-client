@@ -1,3 +1,4 @@
+import { assetUrl } from "@/lib/assets";
 export const ABOUT_COPY = {
   seo: {
     title: "About QanoonMate: Pakistani law in plain words",
@@ -7,7 +8,7 @@ export const ABOUT_COPY = {
     crumb: "About",
     title: "We make Pakistani law easier to find and understand",
     lead: "Most people only meet the law when something has gone wrong. QanoonMate helps them find the section that applies, read it in plain words and reach a lawyer when they need one.",
-    image: { src: "/home/features-library.webp", alt: "Law books and a phone showing a legal answer on a desk" },
+    image: { src: assetUrl("home/features-library.webp"), alt: "Law books and a phone showing a legal answer on a desk" },
   },
   whatTitle: "What QanoonMate does",
   what: [
