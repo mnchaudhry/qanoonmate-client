@@ -1,6 +1,7 @@
 import type { ActChapter, ActKeySection, ActPageContent } from "../../_components/site-kit/act-page/act-page.types";
 import type { SiteBlogPost, SiteExploreLink, SiteFaqItem, SiteLink, SiteStep, SiteUseCase, SiteZFoldRow } from "../../_components/site-kit/site-kit.types";
 import { SITE_HREFS } from "../../_components/site-links/site-links.constants";
+import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 const ACT = SITE_HREFS.peca;
@@ -18,7 +19,7 @@ const HERO = {
   note: "Reading PECA on QanoonMate is free. The punishment shown on a section is the maximum that section sets. If you are not sure which section applies, ask in plain words.",
   primary: { label: "Find a section", href: "#chapters" },
   secondary: { label: "Ask which section applies", href: ASK_HREF },
-  image: { src: "/home/features-ask.webp", alt: "An illustrated phone with a question, a green reply, a law book and a small set of scales" },
+  image: { src: assetUrl("home/features-ask.webp"), alt: "An illustrated phone with a question, a green reply, a law book and a small set of scales" },
   facts: [
     { label: "Act number", value: "XL of 2016" },
     { label: "Assent", value: "18 August 2016" },
@@ -158,7 +159,7 @@ const ROWS: SiteZFoldRow[] = [
       ],
     ],
     points: [["Offences are in Chapter II."], ["Extent is the whole of Pakistan."], ["Some acts outside Pakistan are covered."]],
-    image: { src: "/home/library-dict.webp", alt: "An open book with a green highlighter resting on a marked line" },
+    image: { src: assetUrl("home/library-dict.webp"), alt: "An open book with a green highlighter resting on a marked line" },
     icon: "book",
     label: "Act XL of 2016",
   },
@@ -172,7 +173,7 @@ const ROWS: SiteZFoldRow[] = [
       ["The figure on this page is the maximum the section allows. The court decides the sentence on the facts. Read the section for the full ingredients, including any explanation."],
     ],
     points: [["Section 3: unauthorized access."], ["Section 10: cyber terrorism."], ["The court sets the actual sentence."]],
-    image: { src: "/home/features-library.webp", alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
+    image: { src: assetUrl("home/features-library.webp"), alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
     icon: "scale",
     label: "Chapter II",
   },
@@ -188,7 +189,7 @@ const ROWS: SiteZFoldRow[] = [
       ],
     ],
     points: [["Chapter I-A: the Authority."], ["Section 26-A: false and fake information."], ["Section 29: the investigation agency."]],
-    image: { src: "/home/cta-court.webp", alt: "Lawyers walking up the marble steps of a high court in the morning" },
+    image: { src: assetUrl("home/cta-court.webp"), alt: "Lawyers walking up the marble steps of a high court in the morning" },
     icon: "file",
     label: "Amendment Act, 2025",
   },
@@ -206,7 +207,7 @@ const ROWS: SiteZFoldRow[] = [
       ["An online act can also be an offence under the PPC. The section of PECA is the place to start when the act was done through an information system."],
     ],
     points: [["Section 28: the PPC applies where it is consistent."], ["Section 50: PECA is read with the CrPC."], ["The offence section is still in Chapter II."]],
-    image: { src: "/home/features-summarizer.webp", alt: "A stack of judgment pages turning into a one-page summary card" },
+    image: { src: assetUrl("home/features-summarizer.webp"), alt: "A stack of judgment pages turning into a one-page summary card" },
     icon: "scroll",
     link: { label: "Read the CrPC", href: SITE_HREFS.crpc },
   },
@@ -222,17 +223,17 @@ const STEPS: SiteStep[] = [
   {
     title: "Find the section",
     body: "Open a section from the list above, or ask which section covers what happened.",
-    image: { src: "/home/how-ask.webp", alt: "An illustrated phone with an empty chat box and a green question mark" },
+    image: { src: assetUrl("home/how-ask.webp"), alt: "An illustrated phone with an empty chat box and a green question mark" },
   },
   {
     title: "Read the wording",
     body: "Read the ingredients and the maximum punishment, then the plain summary.",
-    image: { src: "/home/how-answer.webp", alt: "An illustrated answer card tagged with a section symbol beside an open law book" },
+    image: { src: assetUrl("home/how-answer.webp"), alt: "An illustrated answer card tagged with a section symbol beside an open law book" },
   },
   {
     title: "Talk to a lawyer",
     body: "If it is about your own case, take the section number to a lawyer.",
-    image: { src: "/home/how-next.webp", alt: "An illustrated open book beside a lawyer meeting a client" },
+    image: { src: assetUrl("home/how-next.webp"), alt: "An illustrated open book beside a lawyer meeting a client" },
   },
 ];
 
@@ -248,25 +249,25 @@ const USE_ITEMS: SiteUseCase[] = [
     title: "People harmed online",
     body: "Read section 20, section 21 or section 24 to see what the offence requires.",
     href: SITE_HREFS.forIndividuals,
-    image: { src: "/home/use-individuals.webp", alt: "A father and his daughter going through papers at home" },
+    image: { src: assetUrl("home/use-individuals.webp"), alt: "A father and his daughter going through papers at home" },
   },
   {
     title: "People facing an allegation",
     body: "Read the section named in the notice, including the maximum punishment it sets.",
     href: SITE_HREFS.forIndividuals,
-    image: { src: "/home/use-business.webp", alt: "A business owner reading a contract in her office" },
+    image: { src: assetUrl("home/use-business.webp"), alt: "A business owner reading a contract in her office" },
   },
   {
     title: "Lawyers",
     body: "Check the exact ingredients of the section before a hearing.",
     href: SITE_HREFS.forLawyers,
-    image: { src: "/home/use-lawyers.webp", alt: "An advocate reviewing files on a laptop in a court bar room" },
+    image: { src: assetUrl("home/use-lawyers.webp"), alt: "An advocate reviewing files on a laptop in a court bar room" },
   },
   {
     title: "Law students",
     body: "Read Chapter II for class, then ask for a plain summary of one section.",
     href: SITE_HREFS.forLawStudents,
-    image: { src: "/home/use-students.webp", alt: "Two law students studying together with law books and a laptop" },
+    image: { src: assetUrl("home/use-students.webp"), alt: "Two law students studying together with law books and a laptop" },
   },
 ];
 
@@ -275,7 +276,7 @@ const CTA = {
   body: "Describe what happened online in plain words. The answer names the section, and reading it is free.",
   primary: { label: "Ask a legal question", href: ASK_HREF } satisfies SiteLink,
   secondary: { label: "Find a lawyer", href: SITE_HREFS.lawyers } satisfies SiteLink,
-  image: { src: "/home/features-lawyers.webp", alt: "An advocate in a black coat talking with a client across a desk" },
+  image: { src: assetUrl("home/features-lawyers.webp"), alt: "An advocate in a black coat talking with a client across a desk" },
 };
 
 const PRICING = { eyebrow: "Pricing", title: "Reading PECA is free", description: "You only use credits when the AI writes an answer, a summary or a draft for you." };
@@ -311,21 +312,21 @@ const POSTS: SiteBlogPost[] = [
     topic: "Procedure",
     title: "What is an FIR and how to register one",
     excerpt: "What an FIR is. A PECA investigation still sits next to the Code of Criminal Procedure.",
-    image: { src: "/home/library-guides.webp", alt: "An illustrated path of steps leading to a courthouse" },
+    image: { src: assetUrl("home/library-guides.webp"), alt: "An illustrated path of steps leading to a courthouse" },
   },
   {
     href: "/blogs/law-sections-list-in-pakistan",
     topic: "Sections",
     title: "Common law sections in Pakistan, explained",
     excerpt: "A short guide to section numbers, including the ones an FIR names.",
-    image: { src: "/home/library-acts.webp", alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
+    image: { src: assetUrl("home/library-acts.webp"), alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
   },
   {
     href: "/blogs/defamation-law-in-pakistan",
     topic: "Reputation",
     title: "Defamation law in Pakistan",
     excerpt: "Defamation under its own law, which is a different statute from section 20 of PECA.",
-    image: { src: "/features/legal-ai-chat/hero.webp", alt: "A woman reading a green chat reply on her phone, beside a law book with a green ribbon" },
+    image: { src: assetUrl("features/legal-ai-chat-hero.webp"), alt: "A woman reading a green chat reply on her phone, beside a law book with a green ribbon" },
   },
 ];
 
@@ -334,25 +335,25 @@ const EXPLORE: SiteExploreLink[] = [
     title: "Code of Criminal Procedure",
     body: "How a criminal case moves. Section 50 of PECA names this Code.",
     href: SITE_HREFS.crpc,
-    image: { src: "/home/features-drafting.webp", alt: "A laptop, a signed document, a rubber stamp and green sticky notes on a desk" },
+    image: { src: assetUrl("home/features-drafting.webp"), alt: "A laptop, a signed document, a rubber stamp and green sticky notes on a desk" },
   },
   {
     title: "Pakistan Penal Code",
     body: "The Penal Code applies to PECA offences so far as it is consistent with this Act.",
     href: SITE_HREFS.ppc,
-    image: { src: "/home/library-templates.webp", alt: "Illustrated letters and a certificate held with green paper clips" },
+    image: { src: assetUrl("home/library-templates.webp"), alt: "Illustrated letters and a certificate held with green paper clips" },
   },
   {
     title: "Constitution of Pakistan",
     body: "The fundamental rights, including dignity, a fair trial and freedom of speech.",
     href: SITE_HREFS.constitution,
-    image: { src: "/home/blog-fir.webp", alt: "A police station desk at night with a register open and an application being handed over" },
+    image: { src: assetUrl("home/blog-fir.webp"), alt: "A police station desk at night with a register open and an application being handed over" },
   },
   {
     title: "Contract Act, 1872",
     body: "When an online promise is also a contract. That is a civil question, not a PECA offence.",
     href: SITE_HREFS.contractAct,
-    image: { src: "/home/blog-gratuity.webp", alt: "A factory worker shaking hands with a woman who is handing him an envelope" },
+    image: { src: assetUrl("home/blog-gratuity.webp"), alt: "A factory worker shaking hands with a woman who is handing him an envelope" },
   },
 ];
 

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type React from "react";
 import { useState } from "react";
+import { assetUrl } from "@/lib/assets";
 
 interface CommentsSectionProps {
   blogId: string;
@@ -44,7 +45,7 @@ export default function CommentsSection({ comments }: CommentsSectionProps) {
         {commentList.length === 0 && <div className="text-gray-500">No comments yet.</div>}
         {commentList.map((c) => (
           <div key={c.content} className="flex items-start gap-3">
-            <Image src={c.user.avatar || "/general/bot-green.png"} alt={c.user.name} width={36} height={36} className="w-9 h-9 rounded-full border object-cover mt-1" />
+            <Image src={c.user.avatar || assetUrl("brand/bot-green.png")} alt={c.user.name} width={36} height={36} className="w-9 h-9 rounded-full border object-cover mt-1" />
             <div>
               <div className="font-semibold text-gray-900">{c.user.name}</div>
               <div className="text-gray-700 mb-1">{c.content}</div>

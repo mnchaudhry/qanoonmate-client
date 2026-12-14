@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { assetUrl } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "Find Qualified Lawyers in Pakistan",
@@ -11,13 +12,13 @@ export const metadata: Metadata = {
     description: "Connect with experienced lawyers across Pakistan. Browse profiles, read reviews, and book consultations with legal experts.",
     type: "website",
     url: "https://qanoonmate.com/lawyers",
-    images: [{ url: "/Pictures/lawyers-directory-og.jpg", width: 1200, height: 630, alt: "Find Qualified Lawyers in Pakistan - QanoonMate" }],
+    images: [{ url: assetUrl("brand/og-image.jpeg"), width: 1200, height: 630, alt: "Find Qualified Lawyers in Pakistan - QanoonMate" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Find Qualified Lawyers in Pakistan | QanoonMate",
     description: "Connect with experienced lawyers across Pakistan. Browse profiles and book consultations.",
-    images: ["/Pictures/lawyers-directory-twitter.jpg"],
+    images: [assetUrl("brand/og-image.jpeg")],
   },
 };
 

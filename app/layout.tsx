@@ -8,6 +8,7 @@ import { Toaster } from "react-hot-toast";
 import AnalyticsProvider from "@/wrappers/analytics-provider";
 import PostHogProvider from "@/wrappers/post-hog-provider";
 import StateProvider from "@/wrappers/state-provider";
+import { assetUrl } from "@/lib/assets";
 
 const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-inter", display: "swap" });
 
@@ -33,13 +34,13 @@ export const metadata: Metadata = {
     siteName: "QanoonMate",
     title: "QanoonMate - AI-Powered Legal Platform for Pakistan",
     description: "Legal access simplified. QanoonMate is Pakistan's leading legal tech platform that connects users with qualified lawyers and provides AI-driven legal solutions.",
-    images: [{ url: "/Pictures/main.jpeg", width: 1200, height: 630, alt: "QanoonMate - Legal Tech Platform" }],
+    images: [{ url: assetUrl("brand/og-image.jpeg"), width: 1200, height: 630, alt: "QanoonMate - Legal Tech Platform" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "QanoonMate - AI-Powered Legal Platform for Pakistan",
     description: "Legal access simplified. Connect with qualified lawyers and get AI-driven legal solutions.",
-    images: ["/Pictures/main.jpeg"],
+    images: [assetUrl("brand/og-image.jpeg")],
     creator: "@qanoonmate",
     site: "@qanoonmate",
   },

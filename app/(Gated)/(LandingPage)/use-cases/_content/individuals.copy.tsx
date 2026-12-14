@@ -1,5 +1,6 @@
 import { SITE_HREFS } from "../../_components/site-links/site-links.constants";
 import type { UseCaseContent } from "./audience.types";
+import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 
@@ -16,7 +17,7 @@ export const INDIVIDUALS_USE_CASE: UseCaseContent = {
     lead: "QanoonMate for families names the section behind a cheque, a rent dispute, a nikah or a police matter, so you can read that section.",
     primary: { label: "Ask a legal question", href: ASK_HREF },
     secondary: { label: "Find a lawyer", href: SITE_HREFS.lawyers },
-    image: { src: "/home/use-individuals.webp", alt: "A father and his daughter going through property papers at home" },
+    image: { src: assetUrl("home/use-individuals.webp"), alt: "A father and his daughter going through property papers at home" },
     badge: { label: "A cheque that bounced", value: "Section 489-F, Pakistan Penal Code" },
   },
   tasksTitle: "A cheque, rent, a nikah, or the police",
@@ -25,25 +26,25 @@ export const INDIVIDUALS_USE_CASE: UseCaseContent = {
       title: "A cheque that bounced",
       body: "Ask what the law says. The reply names Pakistan Penal Code section 489-F when that is the section. Open it and read the wording. The punishment shown is the maximum. The court decides the sentence.",
       link: { label: "Open the Penal Code", href: SITE_HREFS.ppc },
-      image: { src: "/home/blog-fir.webp", alt: "A police station desk at night, a register open and a paper being handed over" },
+      image: { src: assetUrl("home/blog-fir.webp"), alt: "A police station desk at night, a register open and a paper being handed over" },
     },
     {
       title: "A visit to a police station",
       body: "An FIR is covered by the Code of Criminal Procedure. Bail and the procedure after arrest sit in that Code as well. Read the section. For your own case, book a lawyer.",
       link: { label: "Open the Code of Criminal Procedure", href: SITE_HREFS.crpc },
-      image: { src: "/home/cta-court.webp", alt: "Lawyers walking up the marble steps of a high court in the morning" },
+      image: { src: assetUrl("home/cta-court.webp"), alt: "Lawyers walking up the marble steps of a high court in the morning" },
     },
     {
       title: "Rent, property and family papers",
       body: "A rent dispute can raise the contract and the tenancy paper. A draft is something you read before you sign. Inheritance questions start from the statute. A family settlement still needs advice on your own heirs.",
       link: { label: "Open drafting", href: SITE_HREFS.legalDrafting },
-      image: { src: "/home/features-drafting.webp", alt: "A laptop, an agreement on stamp paper, a rubber stamp and green sticky notes" },
+      image: { src: assetUrl("home/features-drafting.webp"), alt: "A laptop, an agreement on stamp paper, a rubber stamp and green sticky notes" },
     },
     {
       title: "Take the named section to a lawyer",
       body: "When the question is about your own case, the next step is a lawyer. Take the reply and the section it named. The advice on your facts is theirs.",
       link: { label: "Find a lawyer", href: SITE_HREFS.lawyers },
-      image: { src: "/home/features-lawyers.webp", alt: "An advocate in a black coat talking with a client across a desk, a green plant by the window" },
+      image: { src: assetUrl("home/features-lawyers.webp"), alt: "An advocate in a black coat talking with a client across a desk, a green plant by the window" },
     },
   ],
   join: {
@@ -52,7 +53,7 @@ export const INDIVIDUALS_USE_CASE: UseCaseContent = {
     body: "This is not legal advice on your case. When the question is about your own facts, book a lawyer and take the named section with you. Reading that section is free.",
     points: ["Ask about a cheque, the landlord, a nikah, or a police station.", "Open the section the reply names.", "Book a lawyer and take that section to the meeting."],
     cta: { label: "Ask a legal question", href: ASK_HREF },
-    image: { src: "/home/library-acts.webp", alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
+    image: { src: assetUrl("home/library-acts.webp"), alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
   },
   faqTitle: "Questions from families",
   faqs: [

@@ -1,4 +1,5 @@
 import type { BlogPostCategory, BlogPostImage, BlogPostSlug } from "./blog-posts.types";
+import { assetUrl } from "@/lib/assets";
 
 export const BLOG_AUTHOR_NAME = "QanoonMate";
 
@@ -12,7 +13,7 @@ export const BLOG_POST_META: Record<BlogPostSlug, { publishedAt: string; authorS
     authorSlug: "ahmed-raza",
     category: { title: "Criminal law", slug: "criminal-law" },
     image: {
-      src: "/home/blog-fir.webp",
+      src: assetUrl("home/blog-fir.webp"),
       alt: "A police station desk at night with a register open and an application being handed over",
       width: 1200,
       height: 670,
@@ -23,7 +24,7 @@ export const BLOG_POST_META: Record<BlogPostSlug, { publishedAt: string; authorS
     authorSlug: "hira-khan",
     category: { title: "Marriage", slug: "marriage" },
     image: {
-      src: "/home/blog-mehr.webp",
+      src: assetUrl("home/blog-mehr.webp"),
       alt: "A red dupatta, a ring box, flower garlands and a marriage document on silk",
       width: 1200,
       height: 670,

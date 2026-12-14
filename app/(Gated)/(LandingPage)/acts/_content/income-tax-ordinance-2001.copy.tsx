@@ -1,6 +1,7 @@
 import type { ActChapter, ActKeySection, ActPageContent } from "../../_components/site-kit/act-page/act-page.types";
 import type { SiteBlogPost, SiteExploreLink, SiteFaqItem, SiteLink, SiteStep, SiteUseCase, SiteZFoldRow } from "../../_components/site-kit/site-kit.types";
 import { SITE_HREFS } from "../../_components/site-links/site-links.constants";
+import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 const ACT = SITE_HREFS.incomeTaxOrdinance;
@@ -18,7 +19,7 @@ const HERO = {
   note: "Reading the Ordinance on QanoonMate is free. Rates change with the Finance Act. If you are not sure which section applies, ask in plain words.",
   primary: { label: "Find a section", href: "#chapters" },
   secondary: { label: "Ask which section applies", href: ASK_HREF },
-  image: { src: "/home/features-summarizer.webp", alt: "A stack of judgment pages turning into a one-page summary card" },
+  image: { src: assetUrl("home/features-summarizer.webp"), alt: "A stack of judgment pages turning into a one-page summary card" },
   facts: [
     { label: "Ordinance", value: "XLIX of 2001" },
     { label: "Promulgated", value: "13 September 2001" },
@@ -140,7 +141,7 @@ const ROWS: SiteZFoldRow[] = [
       ["The Schedules are amended by the Finance Act. A percentage you remember from last year may no longer be the rate. Read the current Schedule with the section."],
     ],
     points: [["Section 4 imposes the tax."], ["The rate is in the Schedule."], ["The Finance Act changes the rate."]],
-    image: { src: "/home/library-dict.webp", alt: "An open book with a green highlighter resting on a marked line" },
+    image: { src: assetUrl("home/library-dict.webp"), alt: "An open book with a green highlighter resting on a marked line" },
     icon: "calculator",
     label: "Ordinance XLIX of 2001",
   },
@@ -152,7 +153,7 @@ const ROWS: SiteZFoldRow[] = [
       ["Deductions, and the amounts that are not allowed as deductions, are in the same chapter. The head decides which rules apply to that income."],
     ],
     points: [["Section 12 is salary."], ["Business income is its own head."], ["Deductions follow the head."]],
-    image: { src: "/home/features-drafting.webp", alt: "A laptop, a signed document, a rubber stamp and green sticky notes on a desk" },
+    image: { src: assetUrl("home/features-drafting.webp"), alt: "A laptop, a signed document, a rubber stamp and green sticky notes on a desk" },
     icon: "book",
     label: "Chapter III",
   },
@@ -164,7 +165,7 @@ const ROWS: SiteZFoldRow[] = [
       ["Filing a return on the FBR system is an administrative step. The duty to file, and what the return contains, is section 114."],
     ],
     points: [["Section 114: the return."], ["Section 122: amendment of an assessment."], ["Section 137: when the tax is due."]],
-    image: { src: "/home/library-templates.webp", alt: "Illustrated letters and a certificate held with green paper clips" },
+    image: { src: assetUrl("home/library-templates.webp"), alt: "Illustrated letters and a certificate held with green paper clips" },
     icon: "file",
     link: { label: "Read section 114", href: section("114") },
   },
@@ -178,7 +179,7 @@ const ROWS: SiteZFoldRow[] = [
       ["Section 111 is a different question. It concerns income or assets a person cannot explain. It is in the anti-avoidance chapter, not in the withholding chapter."],
     ],
     points: [["Section 149: salary."], ["Section 153: goods, services and contracts."], ["Section 111: unexplained income or assets."]],
-    image: { src: "/home/features-library.webp", alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
+    image: { src: assetUrl("home/features-library.webp"), alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
     icon: "scroll",
     label: "Sections 149 and 153",
   },
@@ -194,17 +195,17 @@ const STEPS: SiteStep[] = [
   {
     title: "Find the section",
     body: "Open a section from the list above, or ask which section covers the income or the notice.",
-    image: { src: "/home/how-ask.webp", alt: "An illustrated phone with an empty chat box and a green question mark" },
+    image: { src: assetUrl("home/how-ask.webp"), alt: "An illustrated phone with an empty chat box and a green question mark" },
   },
   {
     title: "Read the wording",
     body: "Read the section and the Schedule it points to. The rate is in the Schedule.",
-    image: { src: "/home/how-answer.webp", alt: "An illustrated answer card tagged with a section symbol beside an open law book" },
+    image: { src: assetUrl("home/how-answer.webp"), alt: "An illustrated answer card tagged with a section symbol beside an open law book" },
   },
   {
     title: "Talk to a lawyer",
     body: "If the notice is about your own return, take the section number to a lawyer or a tax adviser.",
-    image: { src: "/home/how-next.webp", alt: "An illustrated open book beside a lawyer meeting a client" },
+    image: { src: assetUrl("home/how-next.webp"), alt: "An illustrated open book beside a lawyer meeting a client" },
   },
 ];
 
@@ -220,25 +221,25 @@ const USE_ITEMS: SiteUseCase[] = [
     title: "Salary earners",
     body: "Read section 12 on what salary includes, and section 149 on the tax deducted from it.",
     href: SITE_HREFS.forIndividuals,
-    image: { src: "/home/use-individuals.webp", alt: "A father and his daughter going through papers at home" },
+    image: { src: assetUrl("home/use-individuals.webp"), alt: "A father and his daughter going through papers at home" },
   },
   {
     title: "Businesses",
     body: "Read section 153 before paying a supplier, and section 114 on the return.",
     href: SITE_HREFS.forBusinesses,
-    image: { src: "/home/use-business.webp", alt: "A business owner reading a contract in her office" },
+    image: { src: assetUrl("home/use-business.webp"), alt: "A business owner reading a contract in her office" },
   },
   {
     title: "Lawyers and advisers",
     body: "Check the exact wording of section 111 or section 122 before answering a notice.",
     href: SITE_HREFS.forLawyers,
-    image: { src: "/home/use-lawyers.webp", alt: "An advocate reviewing files on a laptop in a court bar room" },
+    image: { src: assetUrl("home/use-lawyers.webp"), alt: "An advocate reviewing files on a laptop in a court bar room" },
   },
   {
     title: "Law students",
     body: "Read one chapter for class, then ask for a plain summary of a section.",
     href: SITE_HREFS.forLawStudents,
-    image: { src: "/home/use-students.webp", alt: "Two law students studying together with law books and a laptop" },
+    image: { src: assetUrl("home/use-students.webp"), alt: "Two law students studying together with law books and a laptop" },
   },
 ];
 
@@ -247,7 +248,7 @@ const CTA = {
   body: "Describe the income or the notice in plain words. The answer names the section, and reading it is free.",
   primary: { label: "Ask a legal question", href: ASK_HREF } satisfies SiteLink,
   secondary: { label: "Find a lawyer", href: SITE_HREFS.lawyers } satisfies SiteLink,
-  image: { src: "/home/features-ask.webp", alt: "An illustrated phone with a question, a green reply, a law book and a small set of scales" },
+  image: { src: assetUrl("home/features-ask.webp"), alt: "An illustrated phone with a question, a green reply, a law book and a small set of scales" },
 };
 
 const PRICING = { eyebrow: "Pricing", title: "Reading the Ordinance is free", description: "You only use credits when the AI writes an answer, a summary or a draft for you." };
@@ -281,21 +282,21 @@ const POSTS: SiteBlogPost[] = [
     topic: "Returns",
     title: "How to file an income tax return on IRIS",
     excerpt: "The practical steps of a return, next to section 114 of the Ordinance.",
-    image: { src: "/home/blog-gratuity.webp", alt: "A factory worker shaking hands with a woman who is handing him an envelope" },
+    image: { src: assetUrl("home/blog-gratuity.webp"), alt: "A factory worker shaking hands with a woman who is handing him an envelope" },
   },
   {
     href: "/blogs/filer-vs-non-filer",
     topic: "Filer status",
     title: "Filer vs non-filer in Pakistan",
     excerpt: "What the two statuses mean, and why the Ordinance still has to be read with the current rates.",
-    image: { src: "/home/library-guides.webp", alt: "An illustrated path of steps leading to a courthouse" },
+    image: { src: assetUrl("home/library-guides.webp"), alt: "An illustrated path of steps leading to a courthouse" },
   },
   {
     href: "/blogs/withholding-tax",
     topic: "Withholding",
     title: "Withholding tax in Pakistan",
     excerpt: "Tax deducted from a payment before the annual return, including salary and contracts.",
-    image: { src: "/home/library-acts.webp", alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
+    image: { src: assetUrl("home/library-acts.webp"), alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
   },
 ];
 
@@ -304,25 +305,25 @@ const EXPLORE: SiteExploreLink[] = [
     title: "Companies Act, 2017",
     body: "The law on companies, including the company that deducts or pays this tax.",
     href: SITE_HREFS.companiesAct,
-    image: { src: "/features/legal-ai-chat/hero.webp", alt: "A woman reading a green chat reply on her phone, beside a law book with a green ribbon" },
+    image: { src: assetUrl("features/legal-ai-chat-hero.webp"), alt: "A woman reading a green chat reply on her phone, beside a law book with a green ribbon" },
   },
   {
     title: "Constitution of Pakistan",
     body: "The Constitution under which Parliament imposes this tax.",
     href: SITE_HREFS.constitution,
-    image: { src: "/home/features-lawyers.webp", alt: "An advocate in a black coat talking with a client across a desk" },
+    image: { src: assetUrl("home/features-lawyers.webp"), alt: "An advocate in a black coat talking with a client across a desk" },
   },
   {
     title: "Code of Civil Procedure",
     body: "How a civil suit is filed, if a tax dispute reaches a civil court.",
     href: SITE_HREFS.cpc,
-    image: { src: "/home/cta-court.webp", alt: "Lawyers walking up the marble steps of a high court in the morning" },
+    image: { src: assetUrl("home/cta-court.webp"), alt: "Lawyers walking up the marble steps of a high court in the morning" },
   },
   {
     title: "Contract Act, 1872",
     body: "When a payment under a contract is also a contract-law question.",
     href: SITE_HREFS.contractAct,
-    image: { src: "/home/blog-fir.webp", alt: "A police station desk at night with a register open and an application being handed over" },
+    image: { src: assetUrl("home/blog-fir.webp"), alt: "A police station desk at night with a register open and an application being handed over" },
   },
 ];
 

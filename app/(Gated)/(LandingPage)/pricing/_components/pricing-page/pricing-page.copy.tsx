@@ -1,5 +1,6 @@
 import type { SiteFaqItem } from '../../../_components/site-kit/site-kit.types';
 import type { CompareGroup, PricingPlan, PricingStep } from './pricing-page.types';
+import { assetUrl } from "@/lib/assets";
 
 export const PRICING_HERO_COPY = {
   breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Pricing', href: '/pricing' }],
@@ -20,7 +21,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     credits: 50,
     priceUsd: 5,
     isFeatured: false,
-    image: { src: '/home/use-individuals.webp', alt: 'A father and daughter reading property papers at home' },
+    image: { src: assetUrl("home/use-individuals.webp"), alt: 'A father and daughter reading property papers at home' },
     features: ['200 legal AI questions', '25 document summaries', '10 minutes with a lawyer'],
   },
   {
@@ -31,7 +32,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     credits: 120,
     priceUsd: 10,
     isFeatured: true,
-    image: { src: '/home/use-business.webp', alt: 'A business owner reading a contract in her office' },
+    image: { src: assetUrl("home/use-business.webp"), alt: 'A business owner reading a contract in her office' },
     features: ['480 legal AI questions', '60 document summaries', '24 minutes with a lawyer'],
   },
   {
@@ -42,7 +43,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     credits: 300,
     priceUsd: 20,
     isFeatured: false,
-    image: { src: '/home/use-lawyers.webp', alt: 'An advocate working on a laptop in a busy bar room' },
+    image: { src: assetUrl("home/use-lawyers.webp"), alt: 'An advocate working on a laptop in a busy bar room' },
     features: ['1,200 legal AI questions', '150 document summaries', '60 minutes with a lawyer'],
   },
 ];
@@ -73,9 +74,9 @@ export const PRICING_COMPARE: CompareGroup[] = [
 export const PRICING_STEPS_COPY = { title: 'How credits are spent' };
 
 export const PRICING_STEPS: PricingStep[] = [
-  { title: 'Ask a question', body: 'Each question to the legal AI chat takes 0.25 credits. The answer names the law it used.', image: { src: '/home/how-ask.webp', alt: 'A phone with a question bubble' } },
-  { title: 'Summarize a document', body: 'A judgment, contract or notice summary takes 2 credits, however long the document is.', image: { src: '/home/how-answer.webp', alt: 'A document with a section tag beside a law book' } },
-  { title: 'Talk to a lawyer', body: 'Time with a verified lawyer takes 5 credits a minute. You see the cost before you book.', image: { src: '/home/how-next.webp', alt: 'A highlighted page next to a lawyer meeting a client' } },
+  { title: 'Ask a question', body: 'Each question to the legal AI chat takes 0.25 credits. The answer names the law it used.', image: { src: assetUrl("home/how-ask.webp"), alt: 'A phone with a question bubble' } },
+  { title: 'Summarize a document', body: 'A judgment, contract or notice summary takes 2 credits, however long the document is.', image: { src: assetUrl("home/how-answer.webp"), alt: 'A document with a section tag beside a law book' } },
+  { title: 'Talk to a lawyer', body: 'Time with a verified lawyer takes 5 credits a minute. You see the cost before you book.', image: { src: assetUrl("home/how-next.webp"), alt: 'A highlighted page next to a lawyer meeting a client' } },
 ];
 
 export const PRICING_FAQ_COPY = { title: 'Questions about pricing' };

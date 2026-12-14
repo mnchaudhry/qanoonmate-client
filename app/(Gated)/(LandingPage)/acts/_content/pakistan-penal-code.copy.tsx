@@ -1,6 +1,7 @@
 import type { ActChapter, ActKeySection, ActPageContent } from "../../_components/site-kit/act-page/act-page.types";
 import type { SiteBlogPost, SiteExploreLink, SiteFaqItem, SiteLink, SiteStep, SiteUseCase, SiteZFoldRow } from "../../_components/site-kit/site-kit.types";
 import { SITE_HREFS } from "../../_components/site-links/site-links.constants";
+import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 const PPC = SITE_HREFS.ppc;
@@ -22,7 +23,7 @@ const PPC_HERO = {
   note: "Reading the PPC on QanoonMate is free. If you are not sure which section applies to your situation, ask in plain words.",
   primary: { label: "Find a section", href: "#chapters" },
   secondary: { label: "Ask which section applies", href: ASK_HREF },
-  image: { src: "/acts/ppc-hero.webp", alt: "An open green statute volume with index tabs and a green ribbon on a grey stone table, beside a pen and other law books" },
+  image: { src: assetUrl("acts/ppc-hero.webp"), alt: "An open green statute volume with index tabs and a green ribbon on a grey stone table, beside a pen and other law books" },
   facts: [
     { label: "Act number", value: "XLV of 1860" },
     { label: "Passed", value: "6 October 1860" },
@@ -158,7 +159,7 @@ const PPC_ROWS: SiteZFoldRow[] = [
       ["The first chapters are not offences. They define words used across the Code, list the kinds of punishment, and set out general exceptions, such as acts done in private defence, that are not crimes at all."],
     ],
     points: [["Defines each offence and its punishment."], ["Applies across all of Pakistan."], ["General exceptions are in Chapter IV."]],
-    image: { src: "/home/library-acts.webp", alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
+    image: { src: assetUrl("home/library-acts.webp"), alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
     icon: "book",
     label: "Act XLV of 1860",
   },
@@ -170,7 +171,7 @@ const PPC_ROWS: SiteZFoldRow[] = [
       ["A section can also carry explanations and illustrations. Illustrations are short examples written into the Code to show how the section applies. Read them with the section, not instead of it."],
     ],
     points: [["Definition first, then punishment."], ["Illustrations show how a section applies."], ["The punishment shown is the maximum."]],
-    image: { src: "/home/library-dict.webp", alt: "An open book with a green highlighter resting on a marked line" },
+    image: { src: assetUrl("home/library-dict.webp"), alt: "An open book with a green highlighter resting on a marked line" },
     icon: "scroll",
     label: "Sections 378 to 380",
   },
@@ -188,7 +189,7 @@ const PPC_ROWS: SiteZFoldRow[] = [
       ["A criminal case usually needs all three. An FIR names the PPC section, the police and the court follow the CrPC, and the evidence is weighed under the Qanun-e-Shahadat."],
     ],
     points: [["PPC: the offence and its punishment."], ["CrPC: the procedure, from FIR to trial."], ["Qanun-e-Shahadat: the rules of evidence."]],
-    image: { src: "/home/cta-court.webp", alt: "Lawyers walking up the marble steps of a high court in the morning" },
+    image: { src: assetUrl("home/cta-court.webp"), alt: "Lawyers walking up the marble steps of a high court in the morning" },
     icon: "scale",
     link: { label: "Read the CrPC", href: SITE_HREFS.crpc },
   },
@@ -200,7 +201,7 @@ const PPC_ROWS: SiteZFoldRow[] = [
       ["It has been amended many times. In 1990 the sections on murder and hurt, sections 299 to 338, were rewritten under the law of qisas and diyat. In 2010 section 509 was amended to cover sexual harassment. New offences, such as dishonestly issuing a cheque under 489-F, were added as numbered sections with letters."],
     ],
     points: [["Passed in 1860, in force from 1862."], ["Murder and hurt rewritten in 1990."], ["Lettered sections were added later."]],
-    image: { src: "/home/library-case.webp", alt: "A stack of bound judgment volumes with green spines" },
+    image: { src: assetUrl("home/library-case.webp"), alt: "A stack of bound judgment volumes with green spines" },
     icon: "file",
   },
 ];
@@ -215,17 +216,17 @@ const PPC_STEPS: SiteStep[] = [
   {
     title: "Find the section",
     body: "Open a section from the list above, or ask which section covers what happened.",
-    image: { src: "/home/how-ask.webp", alt: "An illustrated phone with an empty chat box and a green question mark" },
+    image: { src: assetUrl("home/how-ask.webp"), alt: "An illustrated phone with an empty chat box and a green question mark" },
   },
   {
     title: "Read the wording",
     body: "Read the definition, the illustrations and the punishment, then the plain summary.",
-    image: { src: "/home/how-answer.webp", alt: "An illustrated answer card tagged with a section symbol beside an open law book" },
+    image: { src: assetUrl("home/how-answer.webp"), alt: "An illustrated answer card tagged with a section symbol beside an open law book" },
   },
   {
     title: "Talk to a lawyer",
     body: "If it is about your own case, take the section number to a lawyer.",
-    image: { src: "/home/how-next.webp", alt: "An illustrated open book beside a lawyer meeting a client" },
+    image: { src: assetUrl("home/how-next.webp"), alt: "An illustrated open book beside a lawyer meeting a client" },
   },
 ];
 
@@ -241,25 +242,25 @@ const PPC_USE_CASE_ITEMS: SiteUseCase[] = [
     title: "Law students",
     body: "Read a chapter for class, then ask for a plain summary of a section.",
     href: SITE_HREFS.forLawStudents,
-    image: { src: "/home/use-students.webp", alt: "Two law students studying together with law books and a laptop" },
+    image: { src: assetUrl("home/use-students.webp"), alt: "Two law students studying together with law books and a laptop" },
   },
   {
     title: "Lawyers",
     body: "Check the exact wording and punishment of a section before a hearing.",
     href: SITE_HREFS.forLawyers,
-    image: { src: "/home/use-lawyers.webp", alt: "An advocate reviewing files on a laptop in a court bar room" },
+    image: { src: assetUrl("home/use-lawyers.webp"), alt: "An advocate reviewing files on a laptop in a court bar room" },
   },
   {
     title: "Complainants",
     body: "See which section an FIR names, and what that section says.",
     href: SITE_HREFS.forIndividuals,
-    image: { src: "/home/use-individuals.webp", alt: "A father and his daughter going through papers at home" },
+    image: { src: assetUrl("home/use-individuals.webp"), alt: "A father and his daughter going through papers at home" },
   },
   {
     title: "Businesses",
     body: "Read section 489-F before acting on a cheque that bounced.",
     href: SITE_HREFS.forBusinesses,
-    image: { src: "/home/use-business.webp", alt: "A business owner reading a contract in her office" },
+    image: { src: assetUrl("home/use-business.webp"), alt: "A business owner reading a contract in her office" },
   },
 ];
 
@@ -268,7 +269,7 @@ const PPC_CTA = {
   body: "Describe what happened in plain words. The answer names the section, and reading it is free.",
   primary: { label: "Ask a legal question", href: ASK_HREF } satisfies SiteLink,
   secondary: { label: "Find a lawyer", href: SITE_HREFS.lawyers } satisfies SiteLink,
-  image: { src: "/home/features-lawyers.webp", alt: "An advocate in a black coat talking with a client across a desk" },
+  image: { src: assetUrl("home/features-lawyers.webp"), alt: "An advocate in a black coat talking with a client across a desk" },
 };
 
 const PPC_PRICING = {
@@ -298,21 +299,21 @@ const PPC_POSTS: SiteBlogPost[] = [
     topic: "Criminal law",
     title: "What is an FIR and how to register one",
     excerpt: "What an FIR is, where to file it, and what to do if the police refuse to register it.",
-    image: { src: "/home/blog-fir.webp", alt: "A police station desk at night with a register open and an application being handed over" },
+    image: { src: assetUrl("home/blog-fir.webp"), alt: "A police station desk at night with a register open and an application being handed over" },
   },
   {
     href: "/blogs/cheque-bounce-case",
     topic: "Cheques",
     title: "Cheque bounce case in Pakistan: what to do",
     excerpt: "What section 489-F covers, and the steps people usually take when a cheque is dishonoured.",
-    image: { src: "/home/features-drafting.webp", alt: "A laptop, a signed document, a rubber stamp and green sticky notes on a desk" },
+    image: { src: assetUrl("home/features-drafting.webp"), alt: "A laptop, a signed document, a rubber stamp and green sticky notes on a desk" },
   },
   {
     href: "/blogs/ppc-in-urdu",
     topic: "PPC",
     title: "Pakistan Penal Code in Urdu",
     excerpt: "Where to read the PPC in Urdu, and how the Urdu terms match the English sections.",
-    image: { src: "/home/features-library.webp", alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
+    image: { src: assetUrl("home/features-library.webp"), alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
   },
 ];
 
@@ -323,25 +324,25 @@ const PPC_EXPLORE: SiteExploreLink[] = [
     title: "Code of Criminal Procedure",
     body: "How a criminal case moves, from the FIR to bail and trial.",
     href: SITE_HREFS.crpc,
-    image: { src: "/home/library-guides.webp", alt: "An illustrated path of steps leading to a courthouse" },
+    image: { src: assetUrl("home/library-guides.webp"), alt: "An illustrated path of steps leading to a courthouse" },
   },
   {
     title: "Constitution of Pakistan",
     body: "The 1973 Constitution, including the fundamental rights.",
     href: SITE_HREFS.constitution,
-    image: { src: "/home/library-acts.webp", alt: "White shelves of green statute volumes" },
+    image: { src: assetUrl("home/library-acts.webp"), alt: "White shelves of green statute volumes" },
   },
   {
     title: "Code of Civil Procedure",
     body: "How civil suits are filed, heard and decided.",
     href: SITE_HREFS.cpc,
-    image: { src: "/home/library-templates.webp", alt: "Illustrated letters and a certificate held with green paper clips" },
+    image: { src: assetUrl("home/library-templates.webp"), alt: "Illustrated letters and a certificate held with green paper clips" },
   },
   {
     title: "Income Tax Ordinance, 2001",
     body: "The law behind income tax, filing and NTN.",
     href: SITE_HREFS.incomeTaxOrdinance,
-    image: { src: "/home/blog-tax.webp", alt: "An illustration of a calculator, coins, a salary slip and a calendar" },
+    image: { src: assetUrl("home/blog-tax.webp"), alt: "An illustration of a calculator, coins, a salary slip and a calendar" },
   },
 ];
 

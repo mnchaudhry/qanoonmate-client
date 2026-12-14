@@ -1,6 +1,7 @@
 import type { ActChapter, ActKeySection, ActPageContent } from "../../_components/site-kit/act-page/act-page.types";
 import type { SiteBlogPost, SiteExploreLink, SiteFaqItem, SiteLink, SiteStep, SiteUseCase, SiteZFoldRow } from "../../_components/site-kit/site-kit.types";
 import { SITE_HREFS } from "../../_components/site-links/site-links.constants";
+import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 const ACT = SITE_HREFS.cpc;
@@ -18,7 +19,7 @@ const HERO = {
   note: "Reading the CPC on QanoonMate is free. If you are not sure which section or Order covers your suit, ask in plain words.",
   primary: { label: "Find a section", href: "#chapters" },
   secondary: { label: "Ask which section applies", href: ASK_HREF },
-  image: { src: "/home/features-library.webp", alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
+  image: { src: assetUrl("home/features-library.webp"), alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
   facts: [
     { label: "Act number", value: "V of 1908" },
     { label: "Passed", value: "21 March 1908" },
@@ -145,7 +146,7 @@ const ROWS: SiteZFoldRow[] = [
       ["A civil suit asks the court to enforce a right, such as a debt, a property claim, or an injunction. It is not a prosecution for an offence."],
     ],
     points: [["Section 9 opens the civil courts."], ["Part II is execution of the decree."], ["Part VII is appeals."]],
-    image: { src: "/home/library-templates.webp", alt: "Illustrated letters and a certificate held with green paper clips" },
+    image: { src: assetUrl("home/library-templates.webp"), alt: "Illustrated letters and a certificate held with green paper clips" },
     icon: "book",
     label: "Act V of 1908",
   },
@@ -159,7 +160,7 @@ const ROWS: SiteZFoldRow[] = [
       ],
     ],
     points: [["Sections state the power."], ["Orders state the step."], ["Order VII is the plaint, not section 7."]],
-    image: { src: "/home/cta-court.webp", alt: "Lawyers walking up the marble steps of a high court in the morning" },
+    image: { src: assetUrl("home/cta-court.webp"), alt: "Lawyers walking up the marble steps of a high court in the morning" },
     icon: "scroll",
     label: "Order VII and Order VIII",
   },
@@ -173,7 +174,7 @@ const ROWS: SiteZFoldRow[] = [
       ["A summary suit on a cheque, a promissory note, or a written promise to pay is a different Order. That is Order XXXVII, and the defendant has to seek leave to defend."],
     ],
     points: [["Order XXXIX: a temporary injunction."], ["Order XXXVII: a summary suit on a written debt."], ["Leave to defend is part of Order XXXVII."]],
-    image: { src: "/home/features-drafting.webp", alt: "A laptop, a signed document, a rubber stamp and green sticky notes on a desk" },
+    image: { src: assetUrl("home/features-drafting.webp"), alt: "A laptop, a signed document, a rubber stamp and green sticky notes on a desk" },
     icon: "file",
     link: { label: "Read Order XXXIX", href: section("order-39") },
   },
@@ -189,7 +190,7 @@ const ROWS: SiteZFoldRow[] = [
       ],
     ],
     points: [["CPC: civil suits."], ["CrPC: criminal cases."], ["The Contract Act: whether the promise is a contract."]],
-    image: { src: "/home/library-dict.webp", alt: "An open book with a green highlighter resting on a marked line" },
+    image: { src: assetUrl("home/library-dict.webp"), alt: "An open book with a green highlighter resting on a marked line" },
     icon: "scale",
     link: { label: "Read the Contract Act", href: SITE_HREFS.contractAct },
   },
@@ -201,17 +202,17 @@ const STEPS: SiteStep[] = [
   {
     title: "Find the provision",
     body: "Open a section or an Order from the list above, or ask which one covers the suit.",
-    image: { src: "/home/how-ask.webp", alt: "An illustrated phone with an empty chat box and a green question mark" },
+    image: { src: assetUrl("home/how-ask.webp"), alt: "An illustrated phone with an empty chat box and a green question mark" },
   },
   {
     title: "Read the wording",
     body: "Read the section or the rules in the Order, then the plain summary.",
-    image: { src: "/home/how-answer.webp", alt: "An illustrated answer card tagged with a section symbol beside an open law book" },
+    image: { src: assetUrl("home/how-answer.webp"), alt: "An illustrated answer card tagged with a section symbol beside an open law book" },
   },
   {
     title: "Talk to a lawyer",
     body: "If it is about your own suit, take the section or the Order number to a lawyer.",
-    image: { src: "/home/how-next.webp", alt: "An illustrated open book beside a lawyer meeting a client" },
+    image: { src: assetUrl("home/how-next.webp"), alt: "An illustrated open book beside a lawyer meeting a client" },
   },
 ];
 
@@ -227,25 +228,25 @@ const USE_ITEMS: SiteUseCase[] = [
     title: "People filing a suit",
     body: "Read section 20 on the court, and Order VII on what the plaint must say.",
     href: SITE_HREFS.forIndividuals,
-    image: { src: "/home/use-individuals.webp", alt: "A father and his daughter going through papers at home" },
+    image: { src: assetUrl("home/use-individuals.webp"), alt: "A father and his daughter going through papers at home" },
   },
   {
     title: "Businesses",
     body: "Read Order XXXVII before filing a summary suit on a written debt.",
     href: SITE_HREFS.forBusinesses,
-    image: { src: "/home/use-business.webp", alt: "A business owner reading a contract in her office" },
+    image: { src: assetUrl("home/use-business.webp"), alt: "A business owner reading a contract in her office" },
   },
   {
     title: "Lawyers",
     body: "Check the exact rule in the Order before a hearing on an injunction or a decree.",
     href: SITE_HREFS.forLawyers,
-    image: { src: "/home/use-lawyers.webp", alt: "An advocate reviewing files on a laptop in a court bar room" },
+    image: { src: assetUrl("home/use-lawyers.webp"), alt: "An advocate reviewing files on a laptop in a court bar room" },
   },
   {
     title: "Law students",
     body: "Read a part for class, then ask for a plain summary of one Order.",
     href: SITE_HREFS.forLawStudents,
-    image: { src: "/home/use-students.webp", alt: "Two law students studying together with law books and a laptop" },
+    image: { src: assetUrl("home/use-students.webp"), alt: "Two law students studying together with law books and a laptop" },
   },
 ];
 
@@ -254,7 +255,7 @@ const CTA = {
   body: "Describe the suit in plain words. The answer names the section or the Order, and reading it is free.",
   primary: { label: "Ask a legal question", href: ASK_HREF } satisfies SiteLink,
   secondary: { label: "Find a lawyer", href: SITE_HREFS.lawyers } satisfies SiteLink,
-  image: { src: "/home/features-lawyers.webp", alt: "An advocate in a black coat talking with a client across a desk" },
+  image: { src: assetUrl("home/features-lawyers.webp"), alt: "An advocate in a black coat talking with a client across a desk" },
 };
 
 const PRICING = { eyebrow: "Pricing", title: "Reading the CPC is free", description: "You only use credits when the AI writes an answer, a summary or a draft for you." };
@@ -285,21 +286,21 @@ const POSTS: SiteBlogPost[] = [
     topic: "Injunctions",
     title: "Stay order: when courts grant one",
     excerpt: "What people mean by a stay, and where a temporary injunction sits in the CPC.",
-    image: { src: "/home/features-summarizer.webp", alt: "A stack of judgment pages turning into a one-page summary card" },
+    image: { src: assetUrl("home/features-summarizer.webp"), alt: "A stack of judgment pages turning into a one-page summary card" },
   },
   {
     href: "/blogs/suit-for-recovery-of-money",
     topic: "Suits",
     title: "Suit for recovery of money",
     excerpt: "The civil suit filed when money under an agreement is not paid.",
-    image: { src: "/home/blog-gratuity.webp", alt: "A factory worker shaking hands with a woman who is handing him an envelope" },
+    image: { src: assetUrl("home/blog-gratuity.webp"), alt: "A factory worker shaking hands with a woman who is handing him an envelope" },
   },
   {
     href: "/blogs/contempt-of-court",
     topic: "Courts",
     title: "Contempt of court in Pakistan",
     excerpt: "What contempt of court is, and how it differs from an ordinary civil suit.",
-    image: { src: "/home/library-guides.webp", alt: "An illustrated path of steps leading to a courthouse" },
+    image: { src: assetUrl("home/library-guides.webp"), alt: "An illustrated path of steps leading to a courthouse" },
   },
 ];
 
@@ -308,25 +309,25 @@ const EXPLORE: SiteExploreLink[] = [
     title: "Contract Act, 1872",
     body: "When an agreement is a contract, before anyone files a suit on it.",
     href: SITE_HREFS.contractAct,
-    image: { src: "/home/library-acts.webp", alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
+    image: { src: assetUrl("home/library-acts.webp"), alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
   },
   {
     title: "Code of Criminal Procedure",
     body: "The procedure for a criminal case, which is not a civil suit.",
     href: SITE_HREFS.crpc,
-    image: { src: "/home/features-ask.webp", alt: "An illustrated phone with a question, a green reply, a law book and a small set of scales" },
+    image: { src: assetUrl("home/features-ask.webp"), alt: "An illustrated phone with a question, a green reply, a law book and a small set of scales" },
   },
   {
     title: "Constitution of Pakistan",
     body: "The 1973 Constitution, including the right to be dealt with in accordance with law.",
     href: SITE_HREFS.constitution,
-    image: { src: "/features/legal-ai-chat/hero.webp", alt: "A woman reading a green chat reply on her phone, beside a law book with a green ribbon" },
+    image: { src: assetUrl("features/legal-ai-chat-hero.webp"), alt: "A woman reading a green chat reply on her phone, beside a law book with a green ribbon" },
   },
   {
     title: "Pakistan Penal Code",
     body: "The criminal offences. Cheating is not the same claim as a civil suit for money.",
     href: SITE_HREFS.ppc,
-    image: { src: "/home/blog-fir.webp", alt: "A police station desk at night with a register open and an application being handed over" },
+    image: { src: assetUrl("home/blog-fir.webp"), alt: "A police station desk at night with a register open and an application being handed over" },
   },
 ];
 

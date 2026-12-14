@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { assetUrl } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "AI Legal Assistant - Get Instant Legal Advice",
@@ -10,13 +11,13 @@ export const metadata: Metadata = {
     description: "Chat with our AI-powered legal assistant for instant answers to your legal questions. Get preliminary legal guidance 24/7.",
     type: "website",
     url: "https://qanoonmate.com/chatbot",
-    images: [{ url: "/Pictures/chatbot-og.jpg", width: 1200, height: 630, alt: "QanoonMate AI Legal Assistant" }],
+    images: [{ url: assetUrl("brand/og-image.jpeg"), width: 1200, height: 630, alt: "QanoonMate AI Legal Assistant" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "AI Legal Assistant - Get Instant Legal Advice | QanoonMate",
     description: "Chat with our AI-powered legal assistant for instant answers to your legal questions.",
-    images: ["/Pictures/chatbot-twitter.jpg"],
+    images: [assetUrl("brand/og-image.jpeg")],
   },
 };
 

@@ -1,4 +1,5 @@
 import type { GuideContent } from "./guides.types";
+import { assetUrl } from "@/lib/assets";
 
 export const NIKAH_NAMA_GUIDE: GuideContent = {
   slug: "nikah-nama",
@@ -10,7 +11,7 @@ export const NIKAH_NAMA_GUIDE: GuideContent = {
     crumb: "Nikah nama",
     title: "Nikah nama in Pakistan",
     lead: "The nikah nama is the official marriage contract. It records the dower, any conditions, and whether the wife has the right of divorce. Read it before anyone signs.",
-    image: { src: "/home/blog-nikahsample.webp", alt: "A 3D illustration of a form with ticked columns, a pen and a magnifying glass" },
+    image: { src: assetUrl("home/blog-nikahsample.webp"), alt: "A 3D illustration of a form with ticked columns, a pen and a magnifying glass" },
     facts: [
       { label: "Law", value: "Muslim Family Laws Ordinance 1961, section 5" },
       { label: "Registered by", value: "Nikah Registrar" },

@@ -1,4 +1,5 @@
 import type { GuideContent } from "./guides.types";
+import { assetUrl } from "@/lib/assets";
 
 export const MINIMUM_WAGE_GUIDE: GuideContent = {
   slug: "minimum-wage",
@@ -7,7 +8,7 @@ export const MINIMUM_WAGE_GUIDE: GuideContent = {
     crumb: "Minimum wage",
     title: "Minimum wage in Pakistan",
     lead: "The minimum wage is the lowest monthly rate a covered worker must be paid. Provinces notify their own rates, and the figure changes when a new notification is issued.",
-    image: { src: "/home/blog-gratuity.webp", alt: "A factory worker shaking hands with a woman who is handing him an envelope" },
+    image: { src: assetUrl("home/blog-gratuity.webp"), alt: "A factory worker shaking hands with a woman who is handing him an envelope" },
     facts: [
       { label: "Set by", value: "Each province, by notification" },
       { label: "Checked against", value: "The latest gazette for that province" },

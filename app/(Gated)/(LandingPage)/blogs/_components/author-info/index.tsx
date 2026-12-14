@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { assetUrl } from "@/lib/assets";
 
 interface AuthorInfoProps {
   author?: { name?: string; avatar?: string; bio?: string; firstname?: string; lastname?: string; profilePicture?: string };
@@ -8,7 +9,7 @@ interface AuthorInfoProps {
 export default function AuthorInfo({ author, createdAt }: AuthorInfoProps) {
   // Fallbacks for seed blogs with no author
   const displayName = author?.name || (author?.firstname && author?.lastname ? `${author.firstname} ${author.lastname}` : "QanoonMate Team");
-  const avatar = author?.avatar || author?.profilePicture || "/general/bot-green.png";
+  const avatar = author?.avatar || author?.profilePicture || assetUrl("brand/bot-green.png");
   const bio = author?.bio || "Legal content by QanoonMate";
 
   return (

@@ -1,5 +1,6 @@
 import { SITE_HREFS } from "../../_components/site-links/site-links.constants";
 import type { UseCaseHubContent } from "./audience.types";
+import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 
@@ -19,25 +20,25 @@ export const USE_CASES_HUB: UseCaseHubContent = {
       title: "Lawyers",
       body: "Ask for the section or the judgment, then open it and read it before you cite it.",
       href: SITE_HREFS.forLawyers,
-      image: { src: "/home/use-lawyers.webp", alt: "An advocate reviewing files on a laptop in a court bar room" },
+      image: { src: assetUrl("home/use-lawyers.webp"), alt: "An advocate reviewing files on a laptop in a court bar room" },
     },
     {
       title: "Law students",
       body: "Ask which Act covers a class topic, then read that Act.",
       href: SITE_HREFS.forLawStudents,
-      image: { src: "/home/use-students.webp", alt: "Two law students studying together with law books and a laptop" },
+      image: { src: assetUrl("home/use-students.webp"), alt: "Two law students studying together with law books and a laptop" },
     },
     {
       title: "Businesses",
       body: "Ask what a contract, tax notice or company rule says, then read that rule.",
       href: SITE_HREFS.forBusinesses,
-      image: { src: "/home/use-business.webp", alt: "A business owner reading a contract in her office" },
+      image: { src: assetUrl("home/use-business.webp"), alt: "A business owner reading a contract in her office" },
     },
     {
       title: "Families",
       body: "Ask about a cheque, a rent dispute or a police matter, then read the section.",
       href: SITE_HREFS.forIndividuals,
-      image: { src: "/home/use-individuals.webp", alt: "A father and his daughter going through property papers at home" },
+      image: { src: assetUrl("home/use-individuals.webp"), alt: "A father and his daughter going through property papers at home" },
     },
   ],
   faqTitle: "Questions about these pages",
