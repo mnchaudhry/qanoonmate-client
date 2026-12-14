@@ -1,4 +1,5 @@
 import type { CompareContent } from "./compare.types";
+import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 
@@ -39,7 +40,7 @@ export const PAKISTAN_LAW_SITE_COMPARE: CompareContent = {
     title: "Open Pakistan Law Site when",
     points: ["You want Pakistan Law Site's own account of its product", "You searched for their name", "You are not looking for a page in this library"],
   },
-  verdictImage: { src: "/home/cta-court.webp", alt: "Lawyers walking up the marble steps of a high court in the morning" },
+  verdictImage: { src: assetUrl("home/cta-court.webp"), alt: "Lawyers walking up the marble steps of a high court in the morning" },
   cta: { label: "Ask a legal question", href: ASK_HREF },
   faqTitle: "Questions about QanoonMate and Pakistan Law Site",
   faqs: [

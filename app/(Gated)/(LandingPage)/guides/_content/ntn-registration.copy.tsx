@@ -1,4 +1,5 @@
 import type { GuideContent } from "./guides.types";
+import { assetUrl } from "@/lib/assets";
 
 export const NTN_GUIDE: GuideContent = {
   slug: "ntn-registration",
@@ -10,7 +11,7 @@ export const NTN_GUIDE: GuideContent = {
     crumb: "NTN registration",
     title: "NTN registration in Pakistan",
     lead: "A National Tax Number is the registration FBR uses for income tax. For many individuals the CNIC already works as that number. A business still registers on IRIS before it files.",
-    image: { src: "/home/features-library.webp", alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
+    image: { src: assetUrl("home/features-library.webp"), alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
     facts: [
       { label: "Law", value: "Income Tax Ordinance 2001, section 181" },
       { label: "Office", value: "Federal Board of Revenue" },

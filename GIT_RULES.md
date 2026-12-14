@@ -30,9 +30,9 @@ Production is served by Vercel. Vercel rejects a deployment when the commit auth
 
 The pipeline's empty `Release vX.Y.Z` commit is authored as:
 
-`mnchaudhry <254150676+mnchaudhry@users.noreply.github.com>`
+`naumanch969 <mnauman.bese23seecs@seecs.edu.pk>`
 
-That is the account whose pull requests receive Vercel checks on the primary repo. Feature commits keep the normal local git author. Only the empty release commit uses this address. If production moves to a different GitHub account, change `RELEASE_AUTHOR` in `scripts/deploy-targets.mjs` before the next release.
+Vercel production only deploys a `main` whose head commit is authored with `mnauman.bese23seecs@seecs.edu.pk`. Any other author (including the mnchaudhry noreply address) is rejected with "Account is blocked". Feature commits keep the normal local git author. Only the empty release commit uses this address. If production moves to a different GitHub account, change `RELEASE_AUTHOR` in `scripts/deploy-targets.mjs` before the next release.
 
 ## Automated pipeline
 

@@ -1,6 +1,7 @@
 import { SITE_HREFS } from '../../../_components/site-links/site-links.constants';
 import type { SiteLink, SiteZFoldRow } from '../../../_components/site-kit/site-kit.types';
 import type { HomeFeatureCopy, HomeFeatureId } from './home-content.types';
+import { assetUrl } from "@/lib/assets";
 
 const FEATURE_COPY: Record<HomeFeatureId, HomeFeatureCopy> = {
   chat: {
@@ -61,9 +62,9 @@ export const HOME_FEATURES_COPY = {
 export const HOME_FEATURES_FOOTER_LINK: SiteLink = { label: 'See all features', href: SITE_HREFS.features };
 
 export const HOME_FEATURE_ROWS: SiteZFoldRow[] = [
-  { id: 'chat', title: FEATURE_COPY.chat.title, paragraphs: FEATURE_COPY.chat.paragraphs, label: FEATURE_COPY.chat.label, icon: 'message', image: { src: '/home/features-ask.webp', alt: FEATURE_COPY.chat.imageAlt }, link: { label: LEARN_MORE, href: SITE_HREFS.legalAiChat } },
-  { id: 'library', title: FEATURE_COPY.library.title, paragraphs: FEATURE_COPY.library.paragraphs, label: FEATURE_COPY.library.label, icon: 'book', image: { src: '/home/features-library.webp', alt: FEATURE_COPY.library.imageAlt }, link: { label: LEARN_MORE, href: SITE_HREFS.acts } },
-  { id: 'drafting', title: FEATURE_COPY.drafting.title, paragraphs: FEATURE_COPY.drafting.paragraphs, label: FEATURE_COPY.drafting.label, icon: 'file', image: { src: '/home/features-drafting.webp', alt: FEATURE_COPY.drafting.imageAlt }, link: { label: LEARN_MORE, href: SITE_HREFS.legalDrafting } },
-  { id: 'summarizer', title: FEATURE_COPY.summarizer.title, paragraphs: FEATURE_COPY.summarizer.paragraphs, label: FEATURE_COPY.summarizer.label, icon: 'scroll', image: { src: '/home/features-summarizer.webp', alt: FEATURE_COPY.summarizer.imageAlt }, link: { label: LEARN_MORE, href: SITE_HREFS.documentSummarizer } },
-  { id: 'lawyers', title: FEATURE_COPY.lawyers.title, paragraphs: FEATURE_COPY.lawyers.paragraphs, label: FEATURE_COPY.lawyers.label, icon: 'user', image: { src: '/home/features-lawyers.webp', alt: FEATURE_COPY.lawyers.imageAlt }, link: { label: LEARN_MORE, href: SITE_HREFS.lawyers } },
+  { id: 'chat', title: FEATURE_COPY.chat.title, paragraphs: FEATURE_COPY.chat.paragraphs, label: FEATURE_COPY.chat.label, icon: 'message', image: { src: assetUrl("home/features-ask.webp"), alt: FEATURE_COPY.chat.imageAlt }, link: { label: LEARN_MORE, href: SITE_HREFS.legalAiChat } },
+  { id: 'library', title: FEATURE_COPY.library.title, paragraphs: FEATURE_COPY.library.paragraphs, label: FEATURE_COPY.library.label, icon: 'book', image: { src: assetUrl("home/features-library.webp"), alt: FEATURE_COPY.library.imageAlt }, link: { label: LEARN_MORE, href: SITE_HREFS.acts } },
+  { id: 'drafting', title: FEATURE_COPY.drafting.title, paragraphs: FEATURE_COPY.drafting.paragraphs, label: FEATURE_COPY.drafting.label, icon: 'file', image: { src: assetUrl("home/features-drafting.webp"), alt: FEATURE_COPY.drafting.imageAlt }, link: { label: LEARN_MORE, href: SITE_HREFS.legalDrafting } },
+  { id: 'summarizer', title: FEATURE_COPY.summarizer.title, paragraphs: FEATURE_COPY.summarizer.paragraphs, label: FEATURE_COPY.summarizer.label, icon: 'scroll', image: { src: assetUrl("home/features-summarizer.webp"), alt: FEATURE_COPY.summarizer.imageAlt }, link: { label: LEARN_MORE, href: SITE_HREFS.documentSummarizer } },
+  { id: 'lawyers', title: FEATURE_COPY.lawyers.title, paragraphs: FEATURE_COPY.lawyers.paragraphs, label: FEATURE_COPY.lawyers.label, icon: 'user', image: { src: assetUrl("home/features-lawyers.webp"), alt: FEATURE_COPY.lawyers.imageAlt }, link: { label: LEARN_MORE, href: SITE_HREFS.lawyers } },
 ];

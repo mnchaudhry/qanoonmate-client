@@ -1,4 +1,5 @@
 import type { CompareContent } from "./compare.types";
+import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 
@@ -44,7 +45,7 @@ export const CHATGPT_COMPARE: CompareContent = {
   verdictTitle: "Which one should you open?",
   pickOurs: { title: "Use QanoonMate when", points: ["Your question is about Pakistani law", "You want the statute or judgment on its own page", "You may take that section to a lawyer"] },
   pickTheirs: { title: "Use ChatGPT when", points: ["Your question is not about Pakistani law", "You want a general chat across many subjects", "You are not opening a statute page in this library"] },
-  verdictImage: { src: "/home/features-ask.webp", alt: "An illustrated phone with a question, a green reply, a law book and a small set of scales" },
+  verdictImage: { src: assetUrl("home/features-ask.webp"), alt: "An illustrated phone with a question, a green reply, a law book and a small set of scales" },
   cta: { label: "Ask a legal question", href: ASK_HREF },
   faqTitle: "Questions about QanoonMate and ChatGPT",
   faqs: [

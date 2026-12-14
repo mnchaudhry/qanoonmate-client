@@ -1,4 +1,5 @@
 import type { GuideContent } from "./guides.types";
+import { assetUrl } from "@/lib/assets";
 
 export const SUCCESSION_CERTIFICATE_GUIDE: GuideContent = {
   slug: "succession-certificate",
@@ -10,7 +11,7 @@ export const SUCCESSION_CERTIFICATE_GUIDE: GuideContent = {
     crumb: "Succession certificate",
     title: "Succession certificate in Pakistan",
     lead: "A succession certificate lets the heirs collect the debts and securities of someone who has died. A letter of administration is the paper for immovable property. NADRA can issue both where a provincial law says so.",
-    image: { src: "/home/library-templates.webp", alt: "Illustrated letters and a certificate held with green paper clips" },
+    image: { src: assetUrl("home/library-templates.webp"), alt: "Illustrated letters and a certificate held with green paper clips" },
     facts: [
       { label: "Court route", value: "Succession Act 1925" },
       { label: "Punjab NADRA route", value: "Letters of Administration and Succession Certificates Act 2021" },

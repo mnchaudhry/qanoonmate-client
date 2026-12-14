@@ -1,4 +1,5 @@
 import type { GuideContent } from "./guides.types";
+import { assetUrl } from "@/lib/assets";
 
 export const COMPANY_REGISTRATION_GUIDE: GuideContent = {
   slug: "company-registration",
@@ -7,7 +8,7 @@ export const COMPANY_REGISTRATION_GUIDE: GuideContent = {
     crumb: "Company registration",
     title: "Register a company in Pakistan",
     lead: "A company is incorporated with the Securities and Exchange Commission of Pakistan under the Companies Act 2017. The name, the subscribers and the registered office come first. Tax registration comes after.",
-    image: { src: "/home/use-business.webp", alt: "A business owner reading a contract in her office" },
+    image: { src: assetUrl("home/use-business.webp"), alt: "A business owner reading a contract in her office" },
     facts: [
       { label: "Law", value: "Companies Act 2017" },
       { label: "Office", value: "SECP" },

@@ -146,6 +146,14 @@ Tailwind's scale only; no one-off pixel values.
 - `next/image`, sized for its slot, `.webp` or `.jpg` for photos, `.svg` for marks. Content images have alt text that states the content; decorative images use `alt=""`. The hero image uses `priority`.
 - Generate one sample and get the owner's approval before generating a set. Generations go to the team account's private folder.
 
+### Where images live
+
+- Site images live on Cloudflare R2 (bucket `qanoonmate`), not in `public/`. `public/` keeps only files that must be served from the site's own domain, such as `pdf.worker.js`.
+- Production reads `site/...`; development reads `local/site/...`, the same structure. `NEXT_PUBLIC_ASSETS_URL` is the bucket's public URL and `NEXT_PUBLIC_ASSETS_FOLDER=local` is set only in development.
+- Folders under `site/`: `home/`, `features/`, `acts/`, `guides/`, `blog/`, `authors/`, `brand/` (logos, share image), `illustrations/`, `placeholders/`. Put a new image in the folder for the section it belongs to, in kebab-case.
+- In code, always use `assetUrl("home/hero.webp")` from `@/lib/assets`. Never hard-code an R2 URL or a `/public` path for a site image.
+- Upload with `node scripts/r2-upload.mjs <file> <key> both`, which writes to both `site/` and `local/site/`. It reads the R2 keys from `.env`.
+
 ## Copy
 
 - The headline names the page in plain language.

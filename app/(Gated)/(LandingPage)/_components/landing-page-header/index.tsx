@@ -1,3 +1,4 @@
+import { assetUrl } from "@/lib/assets";
 const LandingPageHeader = ({ title, description }: { title: string; description: string }) => {
   return (
     <section className="relative h-[300px] pt-[240px] bg-gradient-to-br from-surface to-background overflow-hidden">
@@ -5,7 +6,7 @@ const LandingPageHeader = ({ title, description }: { title: string; description:
       <div className="absolute -top-20 -left-20 w-[400px] h-[400px] bg-primary opacity-20 blur-3xl rounded-full pointer-events-none" />
 
       {/* Subtle grid pattern */}
-      <div className="absolute inset-0 z-0 opacity-5 bg-[url('/general/grid.svg')] bg-cover" />
+      <div className="absolute inset-0 z-0 bg-cover opacity-5" style={{ backgroundImage: `url(${assetUrl("illustrations/grid.svg")})` }} />
 
       {/* Text content */}
       <div className="relative z-10 container flex flex-col items-start justify-center h-full px-4 mx-auto md:px-6">

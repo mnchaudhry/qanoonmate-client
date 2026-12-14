@@ -1,10 +1,11 @@
 import type { FeaturePageContent } from "../../_components/site-kit/feature-page/feature-page.types";
 import type { SiteBlogPost, SiteExploreLink, SiteFaqItem, SiteLink, SiteStep, SiteUseCase, SiteZFoldRow } from "../../_components/site-kit/site-kit.types";
 import { SITE_HREFS } from "../../_components/site-links/site-links.constants";
+import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 
-const HERO_IMAGE = { src: "/features/legal-ai-chat/hero.webp", alt: "A woman reading a green chat reply on her phone, beside a law book with a green ribbon" };
+const HERO_IMAGE = { src: assetUrl("features/legal-ai-chat-hero.webp"), alt: "A woman reading a green chat reply on her phone, beside a law book with a green ribbon" };
 
 export const LEGAL_AI_CHAT_PATH = "/features/legal-ai-chat";
 
@@ -50,7 +51,7 @@ export const LEGAL_AI_CHAT_ROWS: SiteZFoldRow[] = [
       ["The reply comes back in a few short points. This chat also opens from the ", { text: "home page", href: SITE_HREFS.home }, ", so you can start there or on this page."],
     ],
     points: [["Plain English is enough."], ["You can ask about family, property, work, tax or a criminal matter."], ["The reply names the statute or judgment it used."]],
-    image: { src: "/home/features-ask.webp", alt: "An illustrated phone with a question, a green reply, a law book and a small set of scales" },
+    image: { src: assetUrl("home/features-ask.webp"), alt: "An illustrated phone with a question, a green reply, a law book and a small set of scales" },
     link: { label: "Ask a question", href: ASK_HREF },
   },
   {
@@ -69,7 +70,7 @@ export const LEGAL_AI_CHAT_ROWS: SiteZFoldRow[] = [
       ["Open that section in the ", { text: "law library", href: SITE_HREFS.acts }, " and read the wording yourself. The reply only summarizes that section."],
     ],
     points: [["The Act and the section are named."], ["The source opens on its own page."], ["Reading a statute does not use a credit."]],
-    image: { src: "/home/library-acts.webp", alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
+    image: { src: assetUrl("home/library-acts.webp"), alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
   },
   {
     id: "judgment",
@@ -79,7 +80,7 @@ export const LEGAL_AI_CHAT_ROWS: SiteZFoldRow[] = [
       ["Open it in ", { text: "case law", href: SITE_HREFS.caseLaws }, " and read the decision the court wrote."],
     ],
     points: [["The case is named, not only described."], ["You can open the decision and read it."], ["Read the judgment the reply names."]],
-    image: { src: "/home/cta-court.webp", alt: "Lawyers walking up the marble steps of a high court in the morning" },
+    image: { src: assetUrl("home/cta-court.webp"), alt: "Lawyers walking up the marble steps of a high court in the morning" },
     link: { label: "Browse case law", href: SITE_HREFS.caseLaws },
   },
   {
@@ -94,7 +95,7 @@ export const LEGAL_AI_CHAT_ROWS: SiteZFoldRow[] = [
       ],
     ],
     points: [["It explains the law."], ["It does not advise on your facts."], ["A booked lawyer can use the named source as the starting point."]],
-    image: { src: "/home/features-lawyers.webp", alt: "An advocate in a black coat talking with a client across a desk, a green plant by the window" },
+    image: { src: assetUrl("home/features-lawyers.webp"), alt: "An advocate in a black coat talking with a client across a desk, a green plant by the window" },
     link: { label: "Find a lawyer", href: SITE_HREFS.lawyers },
   },
 ];
@@ -109,17 +110,17 @@ export const LEGAL_AI_CHAT_STEPS: SiteStep[] = [
   {
     title: "Ask your question",
     body: "Type it in plain words, about a cheque, a rent dispute, a nikah or a job.",
-    image: { src: "/home/how-ask.webp", alt: "An illustrated phone with an empty chat box and a green question mark" },
+    image: { src: assetUrl("home/how-ask.webp"), alt: "An illustrated phone with an empty chat box and a green question mark" },
   },
   {
     title: "Read the named source",
     body: "The reply names the Act, section or judgment. Open it and read the words yourself.",
-    image: { src: "/home/how-answer.webp", alt: "An illustrated answer card tagged with a section symbol beside an open law book" },
+    image: { src: assetUrl("home/how-answer.webp"), alt: "An illustrated answer card tagged with a section symbol beside an open law book" },
   },
   {
     title: "Stop, or talk to a lawyer",
     body: "Reading the source is free. Book a lawyer when you need legal advice on your own case.",
-    image: { src: "/home/how-next.webp", alt: "An illustrated open book beside a lawyer meeting a client" },
+    image: { src: assetUrl("home/how-next.webp"), alt: "An illustrated open book beside a lawyer meeting a client" },
   },
 ];
 
@@ -135,37 +136,37 @@ export const LEGAL_AI_CHAT_USE_CASE_ITEMS: SiteUseCase[] = [
     title: "Lawyers",
     body: "Ask for the section or judgment for a hearing, then open that source before you cite it.",
     href: SITE_HREFS.forLawyers,
-    image: { src: "/home/use-lawyers.webp", alt: "An advocate reviewing files on a laptop in a court bar room" },
+    image: { src: assetUrl("home/use-lawyers.webp"), alt: "An advocate reviewing files on a laptop in a court bar room" },
   },
   {
     title: "Law students",
     body: "Ask which Act or judgment covers a topic in class, then read that source.",
     href: SITE_HREFS.forLawStudents,
-    image: { src: "/home/use-students.webp", alt: "Two law students studying together with law books and a laptop" },
+    image: { src: assetUrl("home/use-students.webp"), alt: "Two law students studying together with law books and a laptop" },
   },
   {
     title: "Business owners",
     body: "Ask what a contract, tax notice or labour rule says, then read that rule.",
     href: SITE_HREFS.forBusinesses,
-    image: { src: "/home/use-business.webp", alt: "A business owner reading a contract in her office" },
+    image: { src: assetUrl("home/use-business.webp"), alt: "A business owner reading a contract in her office" },
   },
   {
     title: "Families",
     body: "Ask about property, inheritance or a police matter, then read the section the reply names.",
     href: SITE_HREFS.forIndividuals,
-    image: { src: "/home/use-individuals.webp", alt: "A father and his daughter going through property papers at home" },
+    image: { src: assetUrl("home/use-individuals.webp"), alt: "A father and his daughter going through property papers at home" },
   },
   {
     title: "Couples",
     body: "Ask what a nikah nama records, then open the rule and read it yourself.",
     href: SITE_HREFS.forIndividuals,
-    image: { src: "/home/blog-mehr.webp", alt: "A red bridal dress, a gold ring and a nikah nama on a white bedspread" },
+    image: { src: assetUrl("home/blog-mehr.webp"), alt: "A red bridal dress, a gold ring and a nikah nama on a white bedspread" },
   },
   {
     title: "Employees",
     body: "Ask about gratuity, a warning or unpaid wages, then read the labour rule the reply names.",
     href: SITE_HREFS.forIndividuals,
-    image: { src: "/home/blog-gratuity.webp", alt: "A factory worker shaking hands with a woman who is handing him an envelope" },
+    image: { src: assetUrl("home/blog-gratuity.webp"), alt: "A factory worker shaking hands with a woman who is handing him an envelope" },
   },
 ];
 
@@ -174,7 +175,7 @@ export const LEGAL_AI_CHAT_CTA = {
   body: "Type it in plain words. The answer names the statute or the judgment, and reading that law is free.",
   primary: { label: "Ask a legal question", href: ASK_HREF } satisfies SiteLink,
   secondary: { label: "Read the law", href: SITE_HREFS.acts } satisfies SiteLink,
-  image: { src: "/home/newsletter-rooftop.webp", alt: "A man on a rooftop at dusk, reading a green screen on his phone" },
+  image: { src: assetUrl("home/newsletter-rooftop.webp"), alt: "A man on a rooftop at dusk, reading a green screen on his phone" },
 };
 
 export const LEGAL_AI_CHAT_PRICING = {
@@ -205,21 +206,21 @@ export const LEGAL_AI_CHAT_POSTS: SiteBlogPost[] = [
     topic: "Legal advice",
     title: "Free legal advice in Pakistan: your real options",
     excerpt: "What you can learn from the law for free, and why advice on your own case still needs a lawyer.",
-    image: { src: "/home/blog-fir.webp", alt: "A police station desk at night, a register open and a paper being handed over" },
+    image: { src: assetUrl("home/blog-fir.webp"), alt: "A police station desk at night, a register open and a paper being handed over" },
   },
   {
     href: "/blogs/how-to-read-case-citations",
     topic: "Citations",
     title: "How to read a Pakistani case citation",
     excerpt: "What the letters in a citation stand for, so you can find the judgment the answer named.",
-    image: { src: "/home/library-dict.webp", alt: "An open book with a green highlighter resting on a marked line" },
+    image: { src: assetUrl("home/library-dict.webp"), alt: "An open book with a green highlighter resting on a marked line" },
   },
   {
     href: "/blogs/how-to-find-case-law-in-pakistan",
     topic: "Case law",
     title: "How to find case law in Pakistan",
     excerpt: "How to go from a question to the judgment, then read the decision yourself.",
-    image: { src: "/home/features-library.webp", alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
+    image: { src: assetUrl("home/features-library.webp"), alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
   },
 ];
 
@@ -230,25 +231,25 @@ export const LEGAL_AI_CHAT_EXPLORE: SiteExploreLink[] = [
     title: "Search case law",
     body: "Look up the judgment behind an answer and read the decision.",
     href: SITE_HREFS.caseLawSearch,
-    image: { src: "/home/library-guides.webp", alt: "An illustrated path of five steps leading to a courthouse and a signed paper" },
+    image: { src: assetUrl("home/library-guides.webp"), alt: "An illustrated path of five steps leading to a courthouse and a signed paper" },
   },
   {
     title: "Legal templates",
     body: "Letters, deeds and notices in the usual Pakistani format.",
     href: SITE_HREFS.templates,
-    image: { src: "/home/library-templates.webp", alt: "Illustrated letters and a certificate held with green paper clips" },
+    image: { src: assetUrl("home/library-templates.webp"), alt: "Illustrated letters and a certificate held with green paper clips" },
   },
   {
     title: "Summarize a document",
     body: "Turn a long judgment or contract into a short summary.",
     href: SITE_HREFS.documentSummarizer,
-    image: { src: "/home/features-summarizer.webp", alt: "A stack of judgment pages turning into a one-page summary card" },
+    image: { src: assetUrl("home/features-summarizer.webp"), alt: "A stack of judgment pages turning into a one-page summary card" },
   },
   {
     title: "Draft a document",
     body: "Fill a rent agreement, affidavit or notice in the usual format.",
     href: SITE_HREFS.legalDrafting,
-    image: { src: "/home/features-drafting.webp", alt: "A laptop, an agreement on stamp paper, a rubber stamp and green sticky notes" },
+    image: { src: assetUrl("home/features-drafting.webp"), alt: "A laptop, an agreement on stamp paper, a rubber stamp and green sticky notes" },
   },
 ];
 

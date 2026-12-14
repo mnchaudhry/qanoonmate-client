@@ -2,6 +2,7 @@ import { ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { CompareContent } from "../../../_content/compare.types";
+import { assetUrl } from "@/lib/assets";
 
 const CompareHero = ({ content }: { content: CompareContent }) => (
   <section className="bg-background px-6 pb-16 pt-28 md:px-10 md:pb-20 md:pt-36">
@@ -19,7 +20,7 @@ const CompareHero = ({ content }: { content: CompareContent }) => (
       <p className="max-w-2xl text-balance text-lg leading-relaxed text-muted-foreground">{content.hero.lead}</p>
       <div className="relative mt-6 grid w-full max-w-4xl gap-4 md:grid-cols-2">
         <div className="flex flex-col items-start gap-6 rounded-3xl bg-[var(--canvas)] p-8 text-left">
-          <Image src="/general/logo.png" alt="QanoonMate" width={1598} height={227} className="h-6 w-auto" />
+          <Image src={assetUrl("brand/logo.png")} alt="QanoonMate" width={1598} height={227} className="h-6 w-auto" />
           <p className="text-xl font-medium leading-snug tracking-tight text-foreground">{content.hero.oursLine}</p>
         </div>
         <div className="flex flex-col items-start gap-6 rounded-3xl bg-secondary p-8 text-left">

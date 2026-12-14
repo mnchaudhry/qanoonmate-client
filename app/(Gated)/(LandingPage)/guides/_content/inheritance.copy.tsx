@@ -1,4 +1,5 @@
 import type { GuideContent } from "./guides.types";
+import { assetUrl } from "@/lib/assets";
 
 export const INHERITANCE_GUIDE: GuideContent = {
   slug: "inheritance",
@@ -7,7 +8,7 @@ export const INHERITANCE_GUIDE: GuideContent = {
     crumb: "Inheritance",
     title: "Inheritance law in Pakistan",
     lead: "A Muslim's estate pays the funeral and the debts first. A will can give away up to one third. What remains is shared under the personal law that applies to that family. Sunni and Shia heirs do not take the same fractions.",
-    image: { src: "/home/cta-court.webp", alt: "Lawyers walking up the marble steps of a high court in the morning" },
+    image: { src: assetUrl("home/cta-court.webp"), alt: "Lawyers walking up the marble steps of a high court in the morning" },
     facts: [
       { label: "Muslim estates", value: "Personal law of the school the family follows" },
       { label: "Will", value: "Up to one third, after debts" },

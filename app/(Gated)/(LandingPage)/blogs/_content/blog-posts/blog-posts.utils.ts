@@ -4,6 +4,7 @@ import { BLOG_AUTHOR_NAME, BLOG_HUB_PATH, BLOG_POST_META, BLOG_POST_ORDER } from
 import { BLOG_AUTHORS } from "../blog-authors/blog-authors.copy";
 import { BLOG_POST_COPY } from "./blog-posts.copy";
 import type { BlogCategorySection, BlogPost, BlogPostSlug, BlogSearchEntry } from "./blog-posts.types";
+import { assetUrl } from "@/lib/assets";
 
 const siteBase = () => (process.env.NEXT_PUBLIC_BASE_URL || "https://qanoonmate.com").replace(/\/$/, "");
 
@@ -145,7 +146,7 @@ export const blogPostStructuredData = (post: BlogPost) => {
     publisher: {
       "@type": "Organization",
       name: BLOG_AUTHOR_NAME,
-      logo: { "@type": "ImageObject", url: absoluteUrl("/general/logo.png") },
+      logo: { "@type": "ImageObject", url: assetUrl("brand/logo.png") },
     },
     mainEntityOfPage: url,
   };

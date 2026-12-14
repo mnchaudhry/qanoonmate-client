@@ -1,4 +1,5 @@
 import type { GuideContent } from "./guides.types";
+import { assetUrl } from "@/lib/assets";
 
 export const PROPERTY_TRANSFER_GUIDE: GuideContent = {
   slug: "property-transfer",
@@ -7,7 +8,7 @@ export const PROPERTY_TRANSFER_GUIDE: GuideContent = {
     crumb: "Property transfer",
     title: "Property transfer in Pakistan",
     lead: "A sale of land is a registered deed. The mutation, or inteqal, is the later entry in the revenue record. People treat the mutation as the sale. The registered deed is the transfer between the buyer and the seller.",
-    image: { src: "/home/library-acts.webp", alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
+    image: { src: assetUrl("home/library-acts.webp"), alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
     facts: [
       { label: "Deed", value: "Registration Act 1908" },
       { label: "Duty", value: "Stamp Act 1899, at the provincial rate" },

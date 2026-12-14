@@ -1,6 +1,7 @@
 import type { ActChapter, ActKeySection, ActPageContent } from "../../_components/site-kit/act-page/act-page.types";
 import type { SiteBlogPost, SiteExploreLink, SiteFaqItem, SiteLink, SiteStep, SiteUseCase, SiteZFoldRow } from "../../_components/site-kit/site-kit.types";
 import { SITE_HREFS } from "../../_components/site-links/site-links.constants";
+import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 const ACT = SITE_HREFS.companiesAct;
@@ -18,7 +19,7 @@ const HERO = {
   note: "Reading the Companies Act on QanoonMate is free. If you are not sure which section covers the step you are on, ask in plain words.",
   primary: { label: "Find a section", href: "#chapters" },
   secondary: { label: "Ask which section applies", href: ASK_HREF },
-  image: { src: "/home/features-drafting.webp", alt: "A laptop, a signed document, a rubber stamp and green sticky notes on a desk" },
+  image: { src: assetUrl("home/features-drafting.webp"), alt: "A laptop, a signed document, a rubber stamp and green sticky notes on a desk" },
   facts: [
     { label: "Act number", value: "XIX of 2017" },
     { label: "Assent", value: "30 May 2017" },
@@ -153,7 +154,7 @@ const ROWS: SiteZFoldRow[] = [
       ],
     ],
     points: [["Section 16: the certificate of incorporation."], ["Section 17: the memorandum binds the members."], ["Section 27: the memorandum of a company limited by shares."]],
-    image: { src: "/home/library-acts.webp", alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
+    image: { src: assetUrl("home/library-acts.webp"), alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
     icon: "file",
     label: "Act XIX of 2017",
   },
@@ -167,7 +168,7 @@ const ROWS: SiteZFoldRow[] = [
       ["The Act received the President's assent on 30 May 2017 and came into force at once, except section 456, which waits for a notification."],
     ],
     points: [["Assent on 30 May 2017."], ["In force at once, except section 456."], ["Part VIIIA of the 1984 Ordinance was saved."]],
-    image: { src: "/home/features-library.webp", alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
+    image: { src: assetUrl("home/features-library.webp"), alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
     icon: "book",
     label: "Section 509",
   },
@@ -181,7 +182,7 @@ const ROWS: SiteZFoldRow[] = [
       ["Part XII begins at section 434. It applies to a company incorporated outside Pakistan that establishes a place of business here."],
     ],
     points: [["Section 100: register a charge."], ["Section 286: oppression and mismanagement."], ["Section 434: a foreign company."]],
-    image: { src: "/home/library-templates.webp", alt: "Illustrated letters and a certificate held with green paper clips" },
+    image: { src: assetUrl("home/library-templates.webp"), alt: "Illustrated letters and a certificate held with green paper clips" },
     icon: "scroll",
     label: "Sections 100, 286 and 434",
   },
@@ -199,7 +200,7 @@ const ROWS: SiteZFoldRow[] = [
       ["The Commission under this Act is the Securities and Exchange Commission of Pakistan. Section 7 sets out its powers and functions."],
     ],
     points: [["Company law is this Act."], ["The contract is the Contract Act."], ["Income tax is the 2001 Ordinance."]],
-    image: { src: "/home/features-lawyers.webp", alt: "An advocate in a black coat talking with a client across a desk" },
+    image: { src: assetUrl("home/features-lawyers.webp"), alt: "An advocate in a black coat talking with a client across a desk" },
     icon: "scale",
     link: { label: "Read the Contract Act", href: SITE_HREFS.contractAct },
   },
@@ -215,17 +216,17 @@ const STEPS: SiteStep[] = [
   {
     title: "Find the section",
     body: "Open a section from the list above, or ask which section covers this step.",
-    image: { src: "/home/how-ask.webp", alt: "An illustrated phone with an empty chat box and a green question mark" },
+    image: { src: assetUrl("home/how-ask.webp"), alt: "An illustrated phone with an empty chat box and a green question mark" },
   },
   {
     title: "Read the wording",
     body: "Read the section, then the plain summary. The form the registrar wants is made under the Act.",
-    image: { src: "/home/how-answer.webp", alt: "An illustrated answer card tagged with a section symbol beside an open law book" },
+    image: { src: assetUrl("home/how-answer.webp"), alt: "An illustrated answer card tagged with a section symbol beside an open law book" },
   },
   {
     title: "Talk to a lawyer",
     body: "If it is about your own company, take the section number to a lawyer.",
-    image: { src: "/home/how-next.webp", alt: "An illustrated open book beside a lawyer meeting a client" },
+    image: { src: assetUrl("home/how-next.webp"), alt: "An illustrated open book beside a lawyer meeting a client" },
   },
 ];
 
@@ -241,25 +242,25 @@ const USE_ITEMS: SiteUseCase[] = [
     title: "Founders",
     body: "Read section 16 and section 27 before filing the memorandum.",
     href: SITE_HREFS.forBusinesses,
-    image: { src: "/home/use-business.webp", alt: "A business owner reading a contract in her office" },
+    image: { src: assetUrl("home/use-business.webp"), alt: "A business owner reading a contract in her office" },
   },
   {
     title: "Directors and members",
     body: "Read section 17 on how the articles bind you, and section 286 if the affairs are being conducted oppressively.",
     href: SITE_HREFS.forIndividuals,
-    image: { src: "/home/use-individuals.webp", alt: "A father and his daughter going through papers at home" },
+    image: { src: assetUrl("home/use-individuals.webp"), alt: "A father and his daughter going through papers at home" },
   },
   {
     title: "Lawyers",
     body: "Check the exact wording of the section named in the notice before a filing or a hearing.",
     href: SITE_HREFS.forLawyers,
-    image: { src: "/home/use-lawyers.webp", alt: "An advocate reviewing files on a laptop in a court bar room" },
+    image: { src: assetUrl("home/use-lawyers.webp"), alt: "An advocate reviewing files on a laptop in a court bar room" },
   },
   {
     title: "Law students",
     body: "Read one part for class, then ask for a plain summary of a section.",
     href: SITE_HREFS.forLawStudents,
-    image: { src: "/home/use-students.webp", alt: "Two law students studying together with law books and a laptop" },
+    image: { src: assetUrl("home/use-students.webp"), alt: "Two law students studying together with law books and a laptop" },
   },
 ];
 
@@ -268,7 +269,7 @@ const CTA = {
   body: "Describe the step in plain words. The answer names the section, and reading it is free.",
   primary: { label: "Ask a legal question", href: ASK_HREF } satisfies SiteLink,
   secondary: { label: "Find a lawyer", href: SITE_HREFS.lawyers } satisfies SiteLink,
-  image: { src: "/home/cta-court.webp", alt: "Lawyers walking up the marble steps of a high court in the morning" },
+  image: { src: assetUrl("home/cta-court.webp"), alt: "Lawyers walking up the marble steps of a high court in the morning" },
 };
 
 const PRICING = { eyebrow: "Pricing", title: "Reading the Companies Act is free", description: "You only use credits when the AI writes an answer, a summary or a draft for you." };
@@ -305,21 +306,21 @@ const POSTS: SiteBlogPost[] = [
     topic: "Names",
     title: "Trademark registration in Pakistan",
     excerpt: "How a trademark is registered. It is a different filing from incorporation under this Act.",
-    image: { src: "/home/features-summarizer.webp", alt: "A stack of judgment pages turning into a one-page summary card" },
+    image: { src: assetUrl("home/features-summarizer.webp"), alt: "A stack of judgment pages turning into a one-page summary card" },
   },
   {
     href: "/blogs/sole-proprietorship-registration",
     topic: "Businesses",
     title: "Sole proprietorship registration",
     excerpt: "A sole proprietorship is not a company. This guide says what that registration is.",
-    image: { src: "/home/blog-gratuity.webp", alt: "A factory worker shaking hands with a woman who is handing him an envelope" },
+    image: { src: assetUrl("home/blog-gratuity.webp"), alt: "A factory worker shaking hands with a woman who is handing him an envelope" },
   },
   {
     href: "/blogs/sales-tax-registration",
     topic: "Tax",
     title: "Sales tax registration",
     excerpt: "Sales tax registration is a tax filing. Income tax on a company is the Income Tax Ordinance.",
-    image: { src: "/home/library-guides.webp", alt: "An illustrated path of steps leading to a courthouse" },
+    image: { src: assetUrl("home/library-guides.webp"), alt: "An illustrated path of steps leading to a courthouse" },
   },
 ];
 
@@ -328,25 +329,25 @@ const EXPLORE: SiteExploreLink[] = [
     title: "Contract Act, 1872",
     body: "When an agreement the company signs is a contract.",
     href: SITE_HREFS.contractAct,
-    image: { src: "/home/library-dict.webp", alt: "An open book with a green highlighter resting on a marked line" },
+    image: { src: assetUrl("home/library-dict.webp"), alt: "An open book with a green highlighter resting on a marked line" },
   },
   {
     title: "Income Tax Ordinance, 2001",
     body: "The law on income tax, including tax on a company's income.",
     href: SITE_HREFS.incomeTaxOrdinance,
-    image: { src: "/home/features-ask.webp", alt: "An illustrated phone with a question, a green reply, a law book and a small set of scales" },
+    image: { src: assetUrl("home/features-ask.webp"), alt: "An illustrated phone with a question, a green reply, a law book and a small set of scales" },
   },
   {
     title: "Constitution of Pakistan",
     body: "The Constitution, including the freedom of trade and the legislative lists.",
     href: SITE_HREFS.constitution,
-    image: { src: "/features/legal-ai-chat/hero.webp", alt: "A woman reading a green chat reply on her phone, beside a law book with a green ribbon" },
+    image: { src: assetUrl("features/legal-ai-chat-hero.webp"), alt: "A woman reading a green chat reply on her phone, beside a law book with a green ribbon" },
   },
   {
     title: "Code of Civil Procedure",
     body: "How a civil suit by or against a company is filed.",
     href: SITE_HREFS.cpc,
-    image: { src: "/home/blog-fir.webp", alt: "A police station desk at night with a register open and an application being handed over" },
+    image: { src: assetUrl("home/blog-fir.webp"), alt: "A police station desk at night with a register open and an application being handed over" },
   },
 ];
 

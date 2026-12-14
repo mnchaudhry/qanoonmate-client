@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
     remotePatterns: [
+      { protocol: "https", hostname: "*.r2.dev" },
       { protocol: "https", hostname: "assets.aceternity.com" },
       { protocol: "https", hostname: "qanoonmate.com" },
       { protocol: "https", hostname: "randomuser.me" },

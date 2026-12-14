@@ -1,18 +1,19 @@
 import type { BlogAuthorProfile } from "./blog-authors.types";
+import { assetUrl } from "@/lib/assets";
 
 export const BLOG_AUTHORS: BlogAuthorProfile[] = [
   {
     slug: "hira-khan",
     name: "Hira Khan",
     role: "Writer, family law",
-    avatar: "/authors/hira-khan.webp",
+    avatar: assetUrl("authors/hira-khan.webp"),
     bio: "Hira writes QanoonMate's guides on marriage, divorce and inheritance: what the law says and what to do next, in plain words.",
   },
   {
     slug: "ahmed-raza",
     name: "Ahmed Raza",
     role: "Writer, criminal law",
-    avatar: "/authors/ahmed-raza.webp",
+    avatar: assetUrl("authors/ahmed-raza.webp"),
     bio: "Ahmed writes about criminal law and police procedure in Pakistan: FIRs, bail and what happens at each step of a case.",
   },
 ];

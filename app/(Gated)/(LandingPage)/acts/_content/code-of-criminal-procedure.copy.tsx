@@ -1,6 +1,7 @@
 import type { ActChapter, ActKeySection, ActPageContent } from "../../_components/site-kit/act-page/act-page.types";
 import type { SiteBlogPost, SiteExploreLink, SiteFaqItem, SiteLink, SiteStep, SiteUseCase, SiteZFoldRow } from "../../_components/site-kit/site-kit.types";
 import { SITE_HREFS } from "../../_components/site-links/site-links.constants";
+import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 const ACT = SITE_HREFS.crpc;
@@ -18,7 +19,7 @@ const HERO = {
   note: "Reading the CrPC on QanoonMate is free. If you are not sure which section covers the step you are on, ask in plain words.",
   primary: { label: "Find a section", href: "#chapters" },
   secondary: { label: "Ask which section applies", href: ASK_HREF },
-  image: { src: "/home/cta-court.webp", alt: "Lawyers walking up the marble steps of a high court in the morning" },
+  image: { src: assetUrl("home/cta-court.webp"), alt: "Lawyers walking up the marble steps of a high court in the morning" },
   facts: [
     { label: "Act number", value: "V of 1898" },
     { label: "Passed", value: "22 March 1898" },
@@ -166,7 +167,7 @@ const ROWS: SiteZFoldRow[] = [
       ["It does not define theft, cheating or hurt. Those offences, and the maximum punishment for each, are in the ", { text: "Pakistan Penal Code", href: SITE_HREFS.ppc }, "."],
     ],
     points: [["Procedure, from the FIR to the appeal."], ["The offence is named in the PPC."], ["Special laws can set a different procedure."]],
-    image: { src: "/home/library-acts.webp", alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
+    image: { src: assetUrl("home/library-acts.webp"), alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
     icon: "book",
     label: "Act V of 1898",
   },
@@ -180,7 +181,7 @@ const ROWS: SiteZFoldRow[] = [
       ["Section 173 is the police report sent when the investigation is complete. People call that report the challan. The trial starts from that report, or from a complaint under Chapter XVI."],
     ],
     points: [["Section 154: the FIR."], ["Section 167: further detention during investigation."], ["Section 173: the report to the magistrate."]],
-    image: { src: "/home/features-library.webp", alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
+    image: { src: assetUrl("home/features-library.webp"), alt: "A woman in a library reading on a tablet, law books on the shelves behind her" },
     icon: "scroll",
     label: "Sections 154, 167 and 173",
   },
@@ -194,7 +195,7 @@ const ROWS: SiteZFoldRow[] = [
       ["A direction to the police when an FIR is not registered is a different section. That power is in section 22-A, in the chapter on criminal courts, not in the bail chapter."],
     ],
     points: [["Section 496: bailable offences."], ["Section 497: non-bailable offences."], ["Section 22-A: a direction about registration."]],
-    image: { src: "/home/features-lawyers.webp", alt: "An advocate in a black coat talking with a client across a desk" },
+    image: { src: assetUrl("home/features-lawyers.webp"), alt: "An advocate in a black coat talking with a client across a desk" },
     icon: "scale",
     link: { label: "Read section 497", href: section("497") },
   },
@@ -210,7 +211,7 @@ const ROWS: SiteZFoldRow[] = [
       ["A page of the CrPC tells you the step. It does not tell you whether the offence is made out. That depends on the facts and on the offence section."],
     ],
     points: [["PPC: the offence and its punishment."], ["CrPC: the steps of the case."], ["Qanun-e-Shahadat: the rules of evidence."]],
-    image: { src: "/home/library-dict.webp", alt: "An open book with a green highlighter resting on a marked line" },
+    image: { src: assetUrl("home/library-dict.webp"), alt: "An open book with a green highlighter resting on a marked line" },
     icon: "file",
     link: { label: "Read the PPC", href: SITE_HREFS.ppc },
   },
@@ -226,17 +227,17 @@ const STEPS: SiteStep[] = [
   {
     title: "Find the section",
     body: "Open a section from the list above, or ask which section covers this step of the case.",
-    image: { src: "/home/how-ask.webp", alt: "An illustrated phone with an empty chat box and a green question mark" },
+    image: { src: assetUrl("home/how-ask.webp"), alt: "An illustrated phone with an empty chat box and a green question mark" },
   },
   {
     title: "Read the wording",
     body: "Read the section, then the plain summary. The punishment is in the offence section, not here.",
-    image: { src: "/home/how-answer.webp", alt: "An illustrated answer card tagged with a section symbol beside an open law book" },
+    image: { src: assetUrl("home/how-answer.webp"), alt: "An illustrated answer card tagged with a section symbol beside an open law book" },
   },
   {
     title: "Talk to a lawyer",
     body: "If it is about your own case, take the section number to a lawyer.",
-    image: { src: "/home/how-next.webp", alt: "An illustrated open book beside a lawyer meeting a client" },
+    image: { src: assetUrl("home/how-next.webp"), alt: "An illustrated open book beside a lawyer meeting a client" },
   },
 ];
 
@@ -252,25 +253,25 @@ const USE_ITEMS: SiteUseCase[] = [
     title: "Complainants",
     body: "Read section 154 to see what an FIR is, and section 22-A if the police did not register the case.",
     href: SITE_HREFS.forIndividuals,
-    image: { src: "/home/use-individuals.webp", alt: "A father and his daughter going through papers at home" },
+    image: { src: assetUrl("home/use-individuals.webp"), alt: "A father and his daughter going through papers at home" },
   },
   {
     title: "People facing a case",
     body: "Read the bail sections in Chapter XXXIX, and section 167 if the question is remand.",
     href: SITE_HREFS.forIndividuals,
-    image: { src: "/home/use-business.webp", alt: "A business owner reading a contract in her office" },
+    image: { src: assetUrl("home/use-business.webp"), alt: "A business owner reading a contract in her office" },
   },
   {
     title: "Lawyers",
     body: "Check the exact wording of the section named in the order before a hearing.",
     href: SITE_HREFS.forLawyers,
-    image: { src: "/home/use-lawyers.webp", alt: "An advocate reviewing files on a laptop in a court bar room" },
+    image: { src: assetUrl("home/use-lawyers.webp"), alt: "An advocate reviewing files on a laptop in a court bar room" },
   },
   {
     title: "Law students",
     body: "Read a chapter for class, then ask for a plain summary of one section.",
     href: SITE_HREFS.forLawStudents,
-    image: { src: "/home/use-students.webp", alt: "Two law students studying together with law books and a laptop" },
+    image: { src: assetUrl("home/use-students.webp"), alt: "Two law students studying together with law books and a laptop" },
   },
 ];
 
@@ -279,7 +280,7 @@ const CTA = {
   body: "Describe the step in plain words. The answer names the section, and reading it is free.",
   primary: { label: "Ask a legal question", href: ASK_HREF } satisfies SiteLink,
   secondary: { label: "Find a lawyer", href: SITE_HREFS.lawyers } satisfies SiteLink,
-  image: { src: "/home/features-ask.webp", alt: "An illustrated phone with a question, a green reply, a law book and a small set of scales" },
+  image: { src: assetUrl("home/features-ask.webp"), alt: "An illustrated phone with a question, a green reply, a law book and a small set of scales" },
 };
 
 const PRICING = { eyebrow: "Pricing", title: "Reading the CrPC is free", description: "You only use credits when the AI writes an answer, a summary or a draft for you." };
@@ -310,21 +311,21 @@ const POSTS: SiteBlogPost[] = [
     topic: "FIR",
     title: "What is an FIR and how to register one",
     excerpt: "What an FIR is, where it is recorded, and what section 154 says.",
-    image: { src: "/home/blog-fir.webp", alt: "A police station desk at night with a register open and an application being handed over" },
+    image: { src: assetUrl("home/blog-fir.webp"), alt: "A police station desk at night with a register open and an application being handed over" },
   },
   {
     href: "/blogs/pre-arrest-bail",
     topic: "Bail",
     title: "Pre-arrest bail in Pakistan",
     excerpt: "What pre-arrest bail is, and how it sits next to the bail sections in the CrPC.",
-    image: { src: "/home/library-guides.webp", alt: "An illustrated path of steps leading to a courthouse" },
+    image: { src: assetUrl("home/library-guides.webp"), alt: "An illustrated path of steps leading to a courthouse" },
   },
   {
     href: "/blogs/law-sections-list-in-pakistan",
     topic: "Sections",
     title: "Common law sections in Pakistan, explained",
     excerpt: "A short guide to the section numbers people meet in an FIR or an order.",
-    image: { src: "/home/features-summarizer.webp", alt: "A stack of judgment pages turning into a one-page summary card" },
+    image: { src: assetUrl("home/features-summarizer.webp"), alt: "A stack of judgment pages turning into a one-page summary card" },
   },
 ];
 
@@ -333,25 +334,25 @@ const EXPLORE: SiteExploreLink[] = [
     title: "Pakistan Penal Code",
     body: "The offences and punishments an FIR usually names.",
     href: SITE_HREFS.ppc,
-    image: { src: "/home/library-templates.webp", alt: "Illustrated letters and a certificate held with green paper clips" },
+    image: { src: assetUrl("home/library-templates.webp"), alt: "Illustrated letters and a certificate held with green paper clips" },
   },
   {
     title: "Code of Civil Procedure",
     body: "The procedure for a civil suit, which is a different case from a criminal one.",
     href: SITE_HREFS.cpc,
-    image: { src: "/home/features-drafting.webp", alt: "A laptop, a signed document, a rubber stamp and green sticky notes on a desk" },
+    image: { src: assetUrl("home/features-drafting.webp"), alt: "A laptop, a signed document, a rubber stamp and green sticky notes on a desk" },
   },
   {
     title: "Constitution of Pakistan",
     body: "The safeguards on arrest, detention and a fair trial.",
     href: SITE_HREFS.constitution,
-    image: { src: "/features/legal-ai-chat/hero.webp", alt: "A woman reading a green chat reply on her phone, beside a law book with a green ribbon" },
+    image: { src: assetUrl("features/legal-ai-chat-hero.webp"), alt: "A woman reading a green chat reply on her phone, beside a law book with a green ribbon" },
   },
   {
     title: "Contract Act, 1872",
     body: "When an agreement is a contract. A broken contract is usually a civil suit, not a CrPC case.",
     href: SITE_HREFS.contractAct,
-    image: { src: "/home/blog-gratuity.webp", alt: "A factory worker shaking hands with a woman who is handing him an envelope" },
+    image: { src: assetUrl("home/blog-gratuity.webp"), alt: "A factory worker shaking hands with a woman who is handing him an envelope" },
   },
 ];
 

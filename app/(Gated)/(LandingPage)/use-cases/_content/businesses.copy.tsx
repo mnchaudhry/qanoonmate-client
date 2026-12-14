@@ -1,5 +1,6 @@
 import { SITE_HREFS } from "../../_components/site-links/site-links.constants";
 import type { UseCaseContent } from "./audience.types";
+import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 
@@ -16,7 +17,7 @@ export const BUSINESSES_USE_CASE: UseCaseContent = {
     lead: "QanoonMate for businesses names the contract, company or tax section behind a paper, so you can open that section and read it.",
     primary: { label: "Ask a legal question", href: ASK_HREF },
     secondary: { label: "Read the Contract Act", href: SITE_HREFS.contractAct },
-    image: { src: "/home/use-business.webp", alt: "A business owner reading a contract in her office" },
+    image: { src: assetUrl("home/use-business.webp"), alt: "A business owner reading a contract in her office" },
     badge: { label: "For a missed contract date", value: "Contract Act, 1872" },
   },
   tasksTitle: "A contract, a company, or a tax section",
@@ -25,25 +26,25 @@ export const BUSINESSES_USE_CASE: UseCaseContent = {
       title: "Read the Contract Act before you sign",
       body: "Ask what makes an agreement a contract, or what follows a breach. Chapter VII of that Act was repealed by the Sale of Goods Act, and Chapter XI by the Partnership Act, so read the chapter that is still in force.",
       link: { label: "Open the Contract Act", href: SITE_HREFS.contractAct },
-      image: { src: "/home/features-drafting.webp", alt: "A laptop, an agreement on stamp paper, a rubber stamp and green sticky notes" },
+      image: { src: assetUrl("home/features-drafting.webp"), alt: "A laptop, an agreement on stamp paper, a rubber stamp and green sticky notes" },
     },
     {
       title: "Company questions go to the Companies Act",
       body: "Registration, the memorandum, and a shareholder dispute sit in the Companies Act, 2017. Open the section the reply names and read who it binds. The regulator named in the Act is the SECP.",
       link: { label: "Open the Companies Act", href: SITE_HREFS.companiesAct },
-      image: { src: "/home/library-templates.webp", alt: "Illustrated letters and a certificate held with green paper clips" },
+      image: { src: assetUrl("home/library-templates.webp"), alt: "Illustrated letters and a certificate held with green paper clips" },
     },
     {
       title: "Tax questions name the Ordinance, not a rate",
       body: "A question about salary, a return, or tax withheld from a payment belongs in the Income Tax Ordinance, 2001. The rate is in the Schedule and changes with the Finance Act, so read the current Schedule with the section.",
       link: { label: "Open the Income Tax Ordinance", href: SITE_HREFS.incomeTaxOrdinance },
-      image: { src: "/home/library-acts.webp", alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
+      image: { src: assetUrl("home/library-acts.webp"), alt: "White shelves of green statute volumes beside an open book with a green ribbon" },
     },
     {
       title: "A draft is a starting paper",
       body: "A rent agreement, an affidavit or a notice can be filled in the drafting tool. Read the draft before you sign it or send it. It is not a document a court has accepted, and it is not advice on your deal.",
       link: { label: "Open legal drafting", href: SITE_HREFS.legalDrafting },
-      image: { src: "/home/blog-gratuity.webp", alt: "A factory worker shaking hands with a woman who is handing him an envelope" },
+      image: { src: assetUrl("home/blog-gratuity.webp"), alt: "A factory worker shaking hands with a woman who is handing him an envelope" },
     },
   ],
   join: {
@@ -56,7 +57,7 @@ export const BUSINESSES_USE_CASE: UseCaseContent = {
       "Sign only after you have read it. Your own deal may need a lawyer.",
     ],
     cta: { label: "Ask a legal question", href: ASK_HREF },
-    image: { src: "/home/cta-court.webp", alt: "Lawyers walking up the marble steps of a high court in the morning" },
+    image: { src: assetUrl("home/cta-court.webp"), alt: "Lawyers walking up the marble steps of a high court in the morning" },
   },
   faqTitle: "Questions from businesses",
   faqs: [

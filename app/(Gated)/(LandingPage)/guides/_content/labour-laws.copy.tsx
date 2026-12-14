@@ -1,4 +1,5 @@
 import type { GuideContent } from "./guides.types";
+import { assetUrl } from "@/lib/assets";
 
 export const LABOUR_LAWS_GUIDE: GuideContent = {
   slug: "labour-laws",
@@ -7,7 +8,7 @@ export const LABOUR_LAWS_GUIDE: GuideContent = {
     crumb: "Labour laws",
     title: "Labour laws in Pakistan",
     lead: "Labour law in Pakistan is mostly provincial. Wages, standing orders, factories and industrial relations each have their own statute, and the province of the workplace decides which text applies.",
-    image: { src: "/home/library-guides.webp", alt: "An illustrated path of steps leading to a courthouse" },
+    image: { src: assetUrl("home/library-guides.webp"), alt: "An illustrated path of steps leading to a courthouse" },
     facts: [
       { label: "Since", value: "The Eighteenth Amendment" },
       { label: "Look up", value: "The province of the workplace" },

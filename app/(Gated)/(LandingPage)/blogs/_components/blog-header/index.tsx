@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BLOG_HUB_PATH } from "../../_content/blog-posts/blog-posts.constants";
 import type { BlogPost } from "../../_content/blog-posts/blog-posts.types";
 import { formatBlogDate, readingTimeMinutes } from "../../_content/blog-posts/blog-posts.utils";
+import { assetUrl } from "@/lib/assets";
 
 const BlogHeader = ({ post }: { post: BlogPost }) => (
   <header className="bg-background px-4 pb-10 pt-24 md:px-6 md:pb-12 md:pt-28">
@@ -38,7 +39,7 @@ const BlogHeader = ({ post }: { post: BlogPost }) => (
         <h1 className="text-balance text-4xl font-medium leading-[1.1] tracking-tight text-foreground sm:text-5xl md:text-6xl">{post.title}</h1>
         <div className="flex items-center gap-3">
           <span className="relative size-10 shrink-0 overflow-hidden rounded-full border border-border bg-background">
-            <Image src={getBlogAuthor(post.authorSlug)?.avatar ?? "/general/mini-logo.png"} alt="" fill sizes="40px" className="object-cover" />
+            <Image src={getBlogAuthor(post.authorSlug)?.avatar ?? assetUrl("brand/mini-logo.png")} alt="" fill sizes="40px" className="object-cover" />
           </span>
           <p className="text-sm text-muted-foreground">
             <Link href={blogAuthorPath(post.authorSlug)} className="font-medium text-foreground underline-offset-4 hover:underline">{post.authorName}</Link> · Updated <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time> · {readingTimeMinutes(post.body)} min read
