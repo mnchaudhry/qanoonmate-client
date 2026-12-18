@@ -8,7 +8,7 @@ category: marriage
 cluster: C1
 image:
   key: blog/haq-mehr/cover.webp
-  alt: A red bridal dupatta, a ring box, jasmine garlands and a nikah nama on a bed
+  alt: A nikah nama, gold bangles on red velvet and a sealed envelope on a table with a bridal dupatta
   width: 1200
   height: 675
 ---
@@ -36,13 +36,11 @@ The nikah nama records mehr in four columns ([Express Tribune, October 2026](htt
 | 15 | Any part paid at the nikah |
 | 16 | Property given as mehr, with its description and value |
 
-The Supreme Court has held that these columns are read together and that the nikah nama is the main evidence of what was agreed ([Express Tribune, September 2026](https://tribune.com.pk/story/2630802/supreme-court-rules-dower-is-a-wifes-enforceable-right-not-her-price)). Registrars sometimes write only "Shariah" instead of a figure, or leave column 14 blank. Fill in every column before anyone signs, and keep your own copy.
+The Supreme Court has held that these columns are read together and that the nikah nama is the main evidence of what was agreed ([Express Tribune, September 2026](https://tribune.com.pk/story/2630802/supreme-court-rules-dower-is-a-wifes-enforceable-right-not-her-price)). Registrars sometimes write only "Shariah" instead of a figure, or leave column 14 blank ([Express Tribune, October 2026](https://tribune.com.pk/story/2632896/blank-promises)). Fill in every column before anyone signs, and keep your own copy.
 
-If property is given as mehr, it must be the husband's to give. In May 2026 the Supreme Court held that property owned by someone else cannot be included without the owner's clear consent ([Express Tribune, May 2026](https://tribune.com.pk/story/2607615/sc-bars-third-party-property-in-dower)). If the husband's own property is never transferred, he owes its value instead ([Express Tribune, September 2026](https://tribune.com.pk/story/2630802/supreme-court-rules-dower-is-a-wifes-enforceable-right-not-her-price)).
+If property is given as mehr, it should be the husband's own, or its owner must agree. In May 2026 the Supreme Court held that property owned by someone else cannot be included without the owner's clear consent ([Express Tribune, May 2026](https://tribune.com.pk/story/2607615/sc-bars-third-party-property-in-dower)). If the husband's own property is never transferred, he owes its value instead ([Express Tribune, September 2026](https://tribune.com.pk/story/2630802/supreme-court-rules-dower-is-a-wifes-enforceable-right-not-her-price)).
 
 ## Prompt and deferred mehr
-
-![Gold bangles, an envelope of rupee notes and a nikah nama on a wooden table beside a red dupatta](asset:blog/haq-mehr/inline-1.webp)
 
 **Prompt mehr** is payable as soon as the wife asks for it. Couples often pay part at the nikah and leave the rest owing. She does not need a divorce to claim the unpaid part.
 
@@ -50,11 +48,11 @@ If property is given as mehr, it must be the husband's to give. In May 2026 the 
 
 If the nikah nama does not say how the mehr is to be paid, the law decides for you. Section 10 of the [Muslim Family Laws Ordinance 1961](https://sja.gos.pk/assets/Updated_Laws/Muslim%20Family%20Laws%20Ordinance.1961%20%28Amendments%20upto%20date%29.pdf) says that the entire amount is then payable on demand. In December 2023 the Supreme Court applied this and held that such mehr must be paid whenever the wife demands it, during the marriage ([The News, December 2023](https://thenews.com.pk/print/1135905-mehr-will-have-to-be-paid-whenever-wife-demands-sc)).
 
-The wife can forgive part or all of her mehr. The Quran says that if she willingly gives up some of it, the husband may keep it ([4:4](https://quran.com/4/4)). If you were pressured into a waiver, take legal advice before treating it as final.
+The wife can forgive part of her mehr of her own free will. The Quran says that if she willingly gives up some of it, the husband may keep it ([4:4](https://quran.com/4/4)). If you were pressured into a waiver, take legal advice before treating it as final.
 
 ## How a wife claims it
 
-Unpaid mehr is claimed in a family court. Dower is one of the matters listed in the schedule of the [West Pakistan Family Courts Act 1964](https://thelex.live/wp-content/uploads/2023/03/West-Pakistan-Family-Courts-Act-1964.pdf), alongside maintenance and dissolution of marriage. The court can enforce its decree against the husband's property (section 13 of the Act). Ask the [legal AI chat](/features/legal-ai-chat) to explain which section fits your situation before you see a lawyer.
+Unpaid mehr is claimed in a family court. Dower is one of the matters listed in the schedule of the [West Pakistan Family Courts Act 1964](https://thelex.live/wp-content/uploads/2023/03/West-Pakistan-Family-Courts-Act-1964.pdf), alongside maintenance and dissolution of marriage. If the husband does not pay, the court can have the decree recovered as arrears of land revenue (section 13 of the Act). Ask the [legal AI chat](/features/legal-ai-chat) to explain which section fits your situation before you see a lawyer.
 
 There is a time limit. Under Article 104 of the Limitation Act 1908, a suit for deferred mehr must be filed within three years of the marriage ending by death or divorce. In a 2024 case the Sindh High Court counted this three-year period from the date of a khula decree, though the claim there was for dowry articles ([Sindh High Court, 2024](https://caselaw.shc.gov.pk/caselaw/view-file/MjE3Mjc3Y2Ztcy1kYzgz)). For prompt mehr the period is counted from a different point, so speak to a lawyer early.
 
@@ -65,6 +63,8 @@ There is a time limit. Under Article 104 of the Limitation Act 1908, a suit for 
 **Second marriage.** Under section 6(5) of the Ordinance, a husband who marries again without the arbitration council's permission must pay his existing wife or wives the entire mehr at once, prompt and deferred. Any unpaid amount can be recovered like arrears of land revenue.
 
 ## What to keep
+
+![Gold bangles weighed on a brass jeweller's scale beside a receipt pad and a calculator](asset:blog/haq-mehr/inline-1.webp)
 
 Keep the nikah nama, any receipt or note of part payment, and the description of any property or gold given as mehr. If gold is the mehr, write its weight, because a rupee figure loses value over time. Under section 5(6) of the Ordinance anyone can get a copy of the union council's entry for a fee, so a lost copy can be replaced. The [NADRA marriage certificate](/blogs/nadra-marriage-certificate) is the computerised record of the same entry.
 
