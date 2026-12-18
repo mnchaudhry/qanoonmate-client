@@ -1,7 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
-import { BLOG_FRONTMATTER_PATTERN, BLOG_INTERNAL_POST_LINK_PATTERN, BLOG_POSTS_DIR, BLOG_SLUG_PATTERN, blogFrontmatterSchema } from "./blog-source.constants";
+import {
+  BLOG_ASSET_LINK_PATTERN,
+  BLOG_FRONTMATTER_PATTERN,
+  BLOG_INLINE_IMAGE_LIMITS,
+  BLOG_INLINE_IMAGE_PATTERN,
+  BLOG_INTERNAL_POST_LINK_PATTERN,
+  BLOG_POSTS_DIR,
+  BLOG_SLUG_PATTERN,
+  blogFrontmatterSchema,
+} from "./blog-source.constants";
 import type { z } from "zod";
 import type { BlogAuthorSource, BlogCategorySource, BlogPostSource } from "./blog-source.types";
 
@@ -29,6 +38,16 @@ export const readPostFiles = (): BlogPostSource[] =>
     .filter((fileName) => fileName.endsWith(".md"))
     .map(readPostFile);
 
+const inlineImageCount = (body: string) => Array.from(body.matchAll(BLOG_INLINE_IMAGE_PATTERN)).length;
+
+const inlineImageErrors = (post: BlogPostSource) => {
+  const count = inlineImageCount(post.body);
+  if (count >= BLOG_INLINE_IMAGE_LIMITS.min && count <= BLOG_INLINE_IMAGE_LIMITS.max) return [];
+  return [`${post.slug}: has ${count} inline images; needs ${BLOG_INLINE_IMAGE_LIMITS.min} or ${BLOG_INLINE_IMAGE_LIMITS.max} written as ![alt](asset:blog/${post.slug}/<name>.webp)`];
+};
+
+export const resolveInlineImages = (body: string, toUrl: (key: string) => string) => body.replace(BLOG_ASSET_LINK_PATTERN, (_match, key: string) => `](${toUrl(key)})`);
+
 const linkedPostSlugs = (body: string) => Array.from(body.matchAll(BLOG_INTERNAL_POST_LINK_PATTERN), (match) => match[1]);
 
 export const validatePosts = (posts: BlogPostSource[], authors: BlogAuthorSource[], categories: BlogCategorySource[]) => {
@@ -38,6 +57,7 @@ export const validatePosts = (posts: BlogPostSource[], authors: BlogAuthorSource
   const errors = posts.flatMap((post) => [
     ...(authorSlugs.has(post.author) ? [] : [`${post.slug}: author "${post.author}" is not in authors.yml`]),
     ...(categorySlugs.has(post.category) ? [] : [`${post.slug}: category "${post.category}" is not in categories.yml`]),
+    ...inlineImageErrors(post),
     ...linkedPostSlugs(post.body)
       .filter((linked) => !liveSlugs.has(linked))
       .map((linked) => `${post.slug}: links to /blogs/${linked}, which is not a live post`),

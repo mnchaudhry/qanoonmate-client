@@ -4,13 +4,13 @@ import { loadBlogSource } from "../blog-source";
 import type { BlogAuthorProfile } from "./blog-authors.types";
 import { assetUrl } from "@/lib/assets";
 
-const authors: BlogAuthorProfile[] = loadBlogSource().authors.map((author) => ({ ...author, avatar: assetUrl(author.avatar) }));
+const loadAuthors = (): BlogAuthorProfile[] => loadBlogSource().authors.map((author) => ({ ...author, avatar: assetUrl(author.avatar) }));
 
 export const BLOG_AUTHOR_BASE_PATH = "/blogs/author";
 
-export const getBlogAuthor = (slug: string) => authors.find((author) => author.slug === slug);
+export const getBlogAuthor = (slug: string) => loadAuthors().find((author) => author.slug === slug);
 
-export const getBlogAuthors = () => authors;
+export const getBlogAuthors = () => loadAuthors();
 
 export const blogAuthorPath = (slug: string) => `${BLOG_AUTHOR_BASE_PATH}/${slug}`;
 

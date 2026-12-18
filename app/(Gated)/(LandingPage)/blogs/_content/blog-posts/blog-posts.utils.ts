@@ -2,33 +2,35 @@ import type { Metadata } from "next";
 import { BLOG_HUB_DESCRIPTION, BLOG_HUB_TITLE } from "../../_components/blog-hub-hero/blog-hub-hero.copy";
 import { BLOG_AUTHOR_NAME, BLOG_HUB_PATH } from "./blog-posts.constants";
 import { loadBlogSource } from "../blog-source";
+import { resolveInlineImages } from "../blog-source/blog-source.utils";
 import type { BlogCategorySection, BlogPost, BlogSearchEntry } from "./blog-posts.types";
 import { assetUrl } from "@/lib/assets";
 
 const siteBase = () => (process.env.NEXT_PUBLIC_BASE_URL || "https://qanoonmate.com").replace(/\/$/, "");
 
-const source = loadBlogSource();
+const loadPosts = (): BlogPost[] => {
+  const source = loadBlogSource();
+  return source.posts.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    description: post.description,
+    publishedAt: post.publishedAt,
+    updatedAt: post.updatedAt ?? post.publishedAt,
+    category: { slug: post.category, title: source.categories.find((category) => category.slug === post.category)?.title ?? post.category },
+    authorSlug: post.author,
+    authorName: source.authors.find((author) => author.slug === post.author)?.name ?? BLOG_AUTHOR_NAME,
+    image: { src: assetUrl(post.image.key), alt: post.image.alt, width: post.image.width, height: post.image.height },
+    body: resolveInlineImages(post.body, assetUrl),
+  }));
+};
 
-const posts: BlogPost[] = source.posts.map((post) => ({
-  slug: post.slug,
-  title: post.title,
-  description: post.description,
-  publishedAt: post.publishedAt,
-  updatedAt: post.updatedAt ?? post.publishedAt,
-  category: { slug: post.category, title: source.categories.find((category) => category.slug === post.category)?.title ?? post.category },
-  authorSlug: post.author,
-  authorName: source.authors.find((author) => author.slug === post.author)?.name ?? BLOG_AUTHOR_NAME,
-  image: { src: assetUrl(post.image.key), alt: post.image.alt, width: post.image.width, height: post.image.height },
-  body: post.body,
-}));
+export const getBlogPosts = (): BlogPost[] => loadPosts();
 
-export const getBlogPosts = (): BlogPost[] => posts;
-
-export const getBlogPost = (slug: string): BlogPost | undefined => posts.find((post) => post.slug === slug);
+export const getBlogPost = (slug: string): BlogPost | undefined => loadPosts().find((post) => post.slug === slug);
 
 export const getBlogCategories = (): BlogCategorySection[] => {
   const sections: BlogCategorySection[] = [];
-  for (const post of posts) {
+  for (const post of loadPosts()) {
     const existing = sections.find((section) => section.slug === post.category.slug);
     if (existing) {
       existing.posts.push(post);
@@ -39,9 +41,9 @@ export const getBlogCategories = (): BlogCategorySection[] => {
   return sections;
 };
 
-export const relatedBlogPosts = (slug: string): BlogPost[] => posts.filter((post) => post.slug !== slug);
+export const relatedBlogPosts = (slug: string): BlogPost[] => loadPosts().filter((post) => post.slug !== slug);
 
-export const toSearchEntries = (source: BlogPost[] = posts): BlogSearchEntry[] =>
+export const toSearchEntries = (source: BlogPost[] = loadPosts()): BlogSearchEntry[] =>
   source.map((post) => ({ slug: post.slug, title: post.title, description: post.description, categoryTitle: post.category.title, authorName: post.authorName, href: `${BLOG_HUB_PATH}/${post.slug}` }));
 
 export const readingTimeMinutes = (markdown: string): number => {
@@ -57,7 +59,7 @@ export const blogPostPath = (slug: string) => `${BLOG_HUB_PATH}/${slug}`;
 const absoluteUrl = (path: string) => (/^https?:\/\//.test(path) ? path : `${siteBase()}${path.startsWith("/") ? path : `/${path}`}`);
 
 export const blogHubMetadata = (): Metadata => {
-  const image = posts[0]?.image;
+  const image = loadPosts()[0]?.image;
   return {
     title: BLOG_HUB_TITLE,
     description: BLOG_HUB_DESCRIPTION,

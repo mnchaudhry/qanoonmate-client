@@ -5,7 +5,7 @@ import { byNewest, readPostFiles, readYamlFile, validatePosts } from "./blog-sou
 let cached: BlogSource | undefined;
 
 export const loadBlogSource = (): BlogSource => {
-  if (cached) return cached;
+  if (cached && process.env.NODE_ENV === "production") return cached;
   const authors = readYamlFile(BLOG_AUTHORS_FILE, blogAuthorsSchema);
   const categories = readYamlFile(BLOG_CATEGORIES_FILE, blogCategoriesSchema);
   const posts = readPostFiles()
