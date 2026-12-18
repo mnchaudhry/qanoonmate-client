@@ -14,24 +14,27 @@ import { ThemeProvider } from "../theme-provider";
 import TokenRefreshProvider from "../token-refresh-provider";
 
 const StateProvider = ({ children }: { children: ReactNode }) => {
-  useStateProvider();
-
+  const { waitsForStoredState } = useStateProvider();
 
   return (
     <Provider store={store}>
       <HydrationProvider>
         <PersistGate loading={null} persistor={persistor}>
-          <AuthProvider>
-            <ContextProvider>
-              <SocketProvider>
-                <TokenRefreshProvider>
-                  <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
-                    {children}
-                  </ThemeProvider>
-                </TokenRefreshProvider>
-              </SocketProvider>
-            </ContextProvider>
-          </AuthProvider>
+          {(bootstrapped) =>
+            (bootstrapped || !waitsForStoredState) && (
+              <AuthProvider>
+                <ContextProvider>
+                  <SocketProvider>
+                    <TokenRefreshProvider>
+                      <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+                        {children}
+                      </ThemeProvider>
+                    </TokenRefreshProvider>
+                  </SocketProvider>
+                </ContextProvider>
+              </AuthProvider>
+            )
+          }
         </PersistGate>
       </HydrationProvider>
     </Provider>
