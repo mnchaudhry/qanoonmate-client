@@ -63,6 +63,7 @@ export const INHERITANCE_GUIDE: GuideContent = {
     "Any will, and whether the heirs accept a gift in it to another heir",
   ],
   related: [
+    { label: "NADRA succession certificate fee", href: "/blogs/succession-certificate-fee" },
     { label: "Inheritance calculator", href: "/tools/inheritance-calculator" },
     { label: "Succession certificate", href: "/guides/succession-certificate" },
     { label: "Property transfer", href: "/guides/property-transfer" },

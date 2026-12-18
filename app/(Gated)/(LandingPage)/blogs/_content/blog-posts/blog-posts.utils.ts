@@ -1,36 +1,36 @@
 import type { Metadata } from "next";
 import { BLOG_HUB_DESCRIPTION, BLOG_HUB_TITLE } from "../../_components/blog-hub-hero/blog-hub-hero.copy";
-import { BLOG_AUTHOR_NAME, BLOG_HUB_PATH, BLOG_POST_META, BLOG_POST_ORDER } from "./blog-posts.constants";
-import { BLOG_AUTHORS } from "../blog-authors/blog-authors.copy";
-import { BLOG_POST_COPY } from "./blog-posts.copy";
-import type { BlogCategorySection, BlogPost, BlogPostSlug, BlogSearchEntry } from "./blog-posts.types";
+import { BLOG_AUTHOR_NAME, BLOG_HUB_PATH } from "./blog-posts.constants";
+import { loadBlogSource } from "../blog-source";
+import { resolveInlineImages } from "../blog-source/blog-source.utils";
+import type { BlogCategorySection, BlogPost, BlogSearchEntry } from "./blog-posts.types";
 import { assetUrl } from "@/lib/assets";
 
 const siteBase = () => (process.env.NEXT_PUBLIC_BASE_URL || "https://qanoonmate.com").replace(/\/$/, "");
 
-const posts: BlogPost[] = BLOG_POST_ORDER.map((slug) => {
-  const meta = BLOG_POST_META[slug];
-  const copy = BLOG_POST_COPY[slug];
-  return {
-    slug,
-    title: copy.title,
-    description: copy.description,
-    publishedAt: meta.publishedAt,
-    category: meta.category,
-    authorSlug: meta.authorSlug,
-    authorName: BLOG_AUTHORS.find((author) => author.slug === meta.authorSlug)?.name ?? BLOG_AUTHOR_NAME,
-    image: meta.image,
-    body: copy.body,
-  };
-});
+const loadPosts = (): BlogPost[] => {
+  const source = loadBlogSource();
+  return source.posts.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    description: post.description,
+    publishedAt: post.publishedAt,
+    updatedAt: post.updatedAt ?? post.publishedAt,
+    category: { slug: post.category, title: source.categories.find((category) => category.slug === post.category)?.title ?? post.category },
+    authorSlug: post.author,
+    authorName: source.authors.find((author) => author.slug === post.author)?.name ?? BLOG_AUTHOR_NAME,
+    image: { src: assetUrl(post.image.key), alt: post.image.alt, width: post.image.width, height: post.image.height },
+    body: resolveInlineImages(post.body, assetUrl),
+  }));
+};
 
-export const getBlogPosts = (): BlogPost[] => posts;
+export const getBlogPosts = (): BlogPost[] => loadPosts();
 
-export const getBlogPost = (slug: string): BlogPost | undefined => posts.find((post) => post.slug === slug);
+export const getBlogPost = (slug: string): BlogPost | undefined => loadPosts().find((post) => post.slug === slug);
 
 export const getBlogCategories = (): BlogCategorySection[] => {
   const sections: BlogCategorySection[] = [];
-  for (const post of posts) {
+  for (const post of loadPosts()) {
     const existing = sections.find((section) => section.slug === post.category.slug);
     if (existing) {
       existing.posts.push(post);
@@ -41,17 +41,10 @@ export const getBlogCategories = (): BlogCategorySection[] => {
   return sections;
 };
 
-export const relatedBlogPosts = (slug: string): BlogPost[] => posts.filter((post) => post.slug !== slug);
+export const relatedBlogPosts = (slug: string): BlogPost[] => loadPosts().filter((post) => post.slug !== slug);
 
-export const toSearchEntries = (source: BlogPost[] = posts): BlogSearchEntry[] =>
-  source.map((post) => ({
-    slug: post.slug,
-    title: post.title,
-    description: post.description,
-    categoryTitle: post.category.title,
-    authorName: post.authorName,
-    href: `${BLOG_HUB_PATH}/${post.slug}`,
-  }));
+export const toSearchEntries = (source: BlogPost[] = loadPosts()): BlogSearchEntry[] =>
+  source.map((post) => ({ slug: post.slug, title: post.title, description: post.description, categoryTitle: post.category.title, authorName: post.authorName, href: `${BLOG_HUB_PATH}/${post.slug}` }));
 
 export const readingTimeMinutes = (markdown: string): number => {
   const words = markdown.split(/\s+/).filter(Boolean).length;
@@ -61,12 +54,12 @@ export const readingTimeMinutes = (markdown: string): number => {
 export const formatBlogDate = (isoDate: string): string =>
   new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${isoDate}T00:00:00.000Z`));
 
-export const blogPostPath = (slug: BlogPostSlug | string) => `${BLOG_HUB_PATH}/${slug}`;
+export const blogPostPath = (slug: string) => `${BLOG_HUB_PATH}/${slug}`;
 
-const absoluteUrl = (path: string) => `${siteBase()}${path.startsWith("/") ? path : `/${path}`}`;
+const absoluteUrl = (path: string) => (/^https?:\/\//.test(path) ? path : `${siteBase()}${path.startsWith("/") ? path : `/${path}`}`);
 
 export const blogHubMetadata = (): Metadata => {
-  const image = posts[0]?.image;
+  const image = loadPosts()[0]?.image;
   return {
     title: BLOG_HUB_TITLE,
     description: BLOG_HUB_DESCRIPTION,
@@ -80,12 +73,7 @@ export const blogHubMetadata = (): Metadata => {
       type: "website",
       images: image ? [{ url: image.src, width: image.width, height: image.height, alt: image.alt }] : undefined,
     },
-    twitter: {
-      card: "summary_large_image",
-      title: BLOG_HUB_TITLE,
-      description: BLOG_HUB_DESCRIPTION,
-      images: image ? [image.src] : undefined,
-    },
+    twitter: { card: "summary_large_image", title: BLOG_HUB_TITLE, description: BLOG_HUB_DESCRIPTION, images: image ? [image.src] : undefined },
   };
 };
 
@@ -104,25 +92,15 @@ export const blogPostMetadata = (post: BlogPost): Metadata => {
       locale: "en_US",
       type: "article",
       publishedTime: `${post.publishedAt}T00:00:00.000Z`,
-      modifiedTime: `${post.publishedAt}T00:00:00.000Z`,
+      modifiedTime: `${post.updatedAt}T00:00:00.000Z`,
       authors: [post.authorName],
       images: [{ url: post.image.src, width: post.image.width, height: post.image.height, alt: post.image.alt }],
     },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.description,
-      images: [post.image.src],
-    },
+    twitter: { card: "summary_large_image", title: post.title, description: post.description, images: [post.image.src] },
   };
 };
 
-export const blogHubStructuredData = () => ({
-  "@type": "Blog",
-  name: BLOG_HUB_TITLE,
-  description: BLOG_HUB_DESCRIPTION,
-  url: absoluteUrl(BLOG_HUB_PATH),
-});
+export const blogHubStructuredData = () => ({ "@type": "Blog", name: BLOG_HUB_TITLE, description: BLOG_HUB_DESCRIPTION, url: absoluteUrl(BLOG_HUB_PATH) });
 
 export const blogBreadcrumbStructuredData = (crumb?: { name: string; path: string }) => ({
   "@type": "BreadcrumbList",
@@ -141,13 +119,9 @@ export const blogPostStructuredData = (post: BlogPost) => {
     description: post.description,
     image: absoluteUrl(post.image.src),
     datePublished: `${post.publishedAt}T00:00:00.000Z`,
-    dateModified: `${post.publishedAt}T00:00:00.000Z`,
+    dateModified: `${post.updatedAt}T00:00:00.000Z`,
     author: { "@type": "Person", name: post.authorName, url: absoluteUrl(`/blogs/author/${post.authorSlug}`) },
-    publisher: {
-      "@type": "Organization",
-      name: BLOG_AUTHOR_NAME,
-      logo: { "@type": "ImageObject", url: assetUrl("brand/logo.png") },
-    },
+    publisher: { "@type": "Organization", name: BLOG_AUTHOR_NAME, logo: { "@type": "ImageObject", url: assetUrl("brand/logo.png") } },
     mainEntityOfPage: url,
   };
 };

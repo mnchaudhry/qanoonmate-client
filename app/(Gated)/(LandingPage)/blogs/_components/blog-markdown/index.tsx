@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -19,6 +20,7 @@ const BlogMarkdown = ({ markdown, lead = false }: { markdown: string; lead?: boo
       ),
       ul: ({ children }) => <ul className="mt-3 flex list-disc flex-col gap-2 pl-6 text-lg leading-8 text-foreground/80 marker:text-primary">{children}</ul>,
       ol: ({ children }) => <ol className="mt-3 flex list-decimal flex-col gap-2 pl-6 text-lg leading-8 text-foreground/80 marker:font-semibold marker:text-primary">{children}</ol>,
+      img: ({ src, alt }) => (typeof src === "string" ? <Image src={src} alt={alt ?? ""} width={1200} height={675} sizes="(min-width: 1024px) 720px, 100vw" className="mt-6 h-auto w-full rounded-xl" /> : null),
       strong: ({ children }) => <strong className="font-semibold text-foreground">{children}</strong>,
       blockquote: ({ children }) => <blockquote className="mt-5 rounded-2xl bg-primary/5 px-6 py-5 [&>p]:mt-0">{children}</blockquote>,
       table: ({ children }) => (
