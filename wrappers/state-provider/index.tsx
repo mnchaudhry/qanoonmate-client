@@ -2,7 +2,7 @@
 
 import { useStateProvider } from "./use-state-provider";
 
-import { type ReactNode } from "react";
+import { type ReactNode, Suspense } from "react";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 import { SocketProvider } from "@/context/use-socket-context";
@@ -27,7 +27,7 @@ const StateProvider = ({ children }: { children: ReactNode }) => {
                   <SocketProvider>
                     <TokenRefreshProvider>
                       <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
-                        {children}
+                        <Suspense>{children}</Suspense>
                       </ThemeProvider>
                     </TokenRefreshProvider>
                   </SocketProvider>
