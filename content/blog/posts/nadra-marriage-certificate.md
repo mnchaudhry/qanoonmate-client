@@ -7,7 +7,7 @@ category: marriage
 cluster: C1
 image:
   key: blog/nadra-marriage-certificate/cover.webp
-  alt: Two wooden rings resting on a cream envelope sealed with green wax
+  alt: A marriage certificate beside two CNICs and a phone on a white desk
   width: 1200
   height: 675
 ---
@@ -47,7 +47,7 @@ If the question is whether a marriage is valid, or whether a second marriage was
 
 ## How to get the MRC
 
-![A small stack of blank documents held by a green clip, with a rubber stamp beside them](asset:blog/nadra-marriage-certificate/inline-1.webp)
+![A union council counter with tied files, a rubber stamp and photocopied ID cards](asset:blog/nadra-marriage-certificate/inline-1.webp)
 
 Either spouse can apply at the union council where the nikah registrar submitted the nikah nama. Bring:
 

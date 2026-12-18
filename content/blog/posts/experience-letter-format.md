@@ -7,7 +7,7 @@ category: employment
 cluster: C10
 image:
   key: blog/experience-letter-format/cover.webp
-  alt: A cream envelope closed with a green wax seal on a white table
+  alt: A stamped letter on company letterhead lying on an office desk
   width: 1200
   height: 675
 ---
@@ -69,7 +69,7 @@ For government jobs, check the job advert. The Federal Public Service Commission
 
 ## When your employer must give you one
 
-![A small wooden ladder leaning on a blank card with a green flag at the top](asset:blog/experience-letter-format/inline-1.webp)
+![An open personnel file with a typed letter, a rubber stamp and a pen on an HR desk](asset:blog/experience-letter-format/inline-1.webp)
 
 The Standing Orders laws give a permanent worker in a covered establishment the right to a service certificate when employment ends. None of them sets a format or a number of days.
 

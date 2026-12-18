@@ -7,7 +7,7 @@ category: inheritance
 cluster: C3
 image:
   key: blog/succession-certificate-fee/cover.webp
-  alt: A small ceramic house with a brass key and blank cards on a white table
+  alt: Inheritance papers and a family registration certificate on a wooden desk
   width: 1200
   height: 675
 ---
@@ -63,7 +63,7 @@ The FRC is the paper most likely to hold an application up. NADRA issues the cer
 
 ## How long it takes
 
-![Five flat stones laid in a row like stepping stones, the last one green](asset:blog/succession-certificate-fee/inline-1.webp)
+![A newspaper public notices page with reading glasses beside a family registration certificate](asset:blog/succession-certificate-fee/inline-1.webp)
 
 The law sets the order of the steps in section 6 of both Acts:
 
