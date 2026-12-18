@@ -54,7 +54,7 @@ export const formatBlogDate = (isoDate: string): string =>
 
 export const blogPostPath = (slug: string) => `${BLOG_HUB_PATH}/${slug}`;
 
-const absoluteUrl = (path: string) => `${siteBase()}${path.startsWith("/") ? path : `/${path}`}`;
+const absoluteUrl = (path: string) => (/^https?:\/\//.test(path) ? path : `${siteBase()}${path.startsWith("/") ? path : `/${path}`}`);
 
 export const blogHubMetadata = (): Metadata => {
   const image = posts[0]?.image;
