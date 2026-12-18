@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${inter.variable} ${poppins.variable} ${nunito.variable} ${figtree.variable} bg-neutral text-foreground`}
         style={{ fontFamily: "var(--font-inter), ui-sans-serif, system-ui, sans-serif" }}

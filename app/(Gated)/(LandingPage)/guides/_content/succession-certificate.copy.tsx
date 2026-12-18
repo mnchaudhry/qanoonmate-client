@@ -58,6 +58,7 @@ export const SUCCESSION_CERTIFICATE_GUIDE: GuideContent = {
     "Any will, if one exists, so the office can see the one-third limit",
   ],
   related: [
+    { label: "NADRA fee and full document list", href: "/blogs/succession-certificate-fee" },
     { label: "Inheritance in Pakistan", href: "/guides/inheritance" },
     { label: "Inheritance calculator", href: "/tools/inheritance-calculator" },
     { label: "Property transfer", href: "/guides/property-transfer" },

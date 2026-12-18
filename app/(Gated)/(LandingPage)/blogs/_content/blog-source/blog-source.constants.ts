@@ -15,6 +15,12 @@ export const BLOG_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 export const BLOG_FRONTMATTER_PATTERN = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/;
 
+export const BLOG_INLINE_IMAGE_PATTERN = /!\[[^\]]+\]\(asset:([^)\s]+)\)/g;
+
+export const BLOG_ASSET_LINK_PATTERN = /\]\(asset:([^)\s]+)\)/g;
+
+export const BLOG_INLINE_IMAGE_LIMITS = { min: 1, max: 2 };
+
 export const BLOG_INTERNAL_POST_LINK_PATTERN = /\]\(\/blogs\/([a-z0-9-]+)\/?(?:#[^)]*)?\)/g;
 
 const slug = z.string().regex(BLOG_SLUG_PATTERN);
