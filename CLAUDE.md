@@ -1,19 +1,16 @@
 # QanoonMate client
 
-Canonical product and process notes live in `.project/` and `AGENTS.md`. Do not duplicate them here. Do not add new guidelines to this file.
+Project memory lives in `../.project/` (project root) and code rules in `AGENTS.md`. Do not duplicate them here. Do not add new guidelines to this file.
 
 ## Boot
 
-1. `.project/INDEX.md`
+1. `../.project/README.md` and its "Start of a session"
 2. `AGENTS.md`
-3. `.project/PROJECT.md`
-4. `GIT_RULES.md` before git operations
-5. `.project/preferences/INDEX.md` (open only what matches)
-6. The domain doc for this task
-7. `.project/DESIGN_SYSTEM.md` if you touch UI
-8. `.project/guides/public-page-seo.md` if you touch a public page
+3. `GIT_RULES.md` before git operations
+4. `../.project/foundation/design-system.md` if you touch UI
+5. `../.project/guides/public-page-seo.md` if you touch a public page
 
-`.claude/rules/` and `.cursor/rules/` are thin pointers. Edit the `.project` or `.agents/rules` file, then keep the pointers in sync.
+`.claude/rules/` and `.cursor/rules/` are thin pointers. Edit the `../.project` guide or `.agents/rules` file, then keep the pointers in sync.
 
 ## Structural rules
 
@@ -34,4 +31,4 @@ Canonical product and process notes live in `.project/` and `AGENTS.md`. Do not 
 
 ## Remember
 
-When someone says "remember this", "guideline", "preference", or "always do this", follow the routing table in `.project/INDEX.md`. Write the file there.
+When someone says "remember this", "guideline", "preference", or "always do this", follow `~/playbook/routing.md` and write a guide in `../.project/guides/`.
