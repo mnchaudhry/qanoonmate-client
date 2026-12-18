@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import { getBlogPosts } from "../blog-posts/blog-posts.utils";
-import { BLOG_AUTHORS } from "./blog-authors.copy";
+import { loadBlogSource } from "../blog-source";
+import type { BlogAuthorProfile } from "./blog-authors.types";
+import { assetUrl } from "@/lib/assets";
+
+const authors: BlogAuthorProfile[] = loadBlogSource().authors.map((author) => ({ ...author, avatar: assetUrl(author.avatar) }));
 
 export const BLOG_AUTHOR_BASE_PATH = "/blogs/author";
 
-export const getBlogAuthor = (slug: string) => BLOG_AUTHORS.find((author) => author.slug === slug);
+export const getBlogAuthor = (slug: string) => authors.find((author) => author.slug === slug);
 
-export const getBlogAuthors = () => BLOG_AUTHORS;
+export const getBlogAuthors = () => authors;
 
 export const blogAuthorPath = (slug: string) => `${BLOG_AUTHOR_BASE_PATH}/${slug}`;
 
@@ -18,13 +22,7 @@ export const blogAuthorMetadata = (slug: string): Metadata => {
   const title = `${author.name}, ${author.role.toLowerCase()} at QanoonMate`;
   const description = author.bio;
   const url = `https://qanoonmate.com${blogAuthorPath(author.slug)}`;
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: { title, description, url, type: "profile" },
-    twitter: { card: "summary", title, description },
-  };
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, type: "profile" }, twitter: { card: "summary", title, description } };
 };
 
 export const blogAuthorStructuredData = (slug: string) => {
@@ -33,6 +31,13 @@ export const blogAuthorStructuredData = (slug: string) => {
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    mainEntity: { "@type": "Person", name: author.name, jobTitle: author.role, description: author.bio, image: `https://qanoonmate.com${author.avatar}`, worksFor: { "@type": "Organization", name: "QanoonMate" } },
+    mainEntity: {
+      "@type": "Person",
+      name: author.name,
+      jobTitle: author.role,
+      description: author.bio,
+      image: `https://qanoonmate.com${author.avatar}`,
+      worksFor: { "@type": "Organization", name: "QanoonMate" },
+    },
   };
 };
