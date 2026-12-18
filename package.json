@@ -34,7 +34,6 @@
     "@fullcalendar/react": "^6.1.18",
     "@fullcalendar/timegrid": "^6.1.18",
     "@fullcalendar/web-component": "^6.1.18",
-    "@google/generative-ai": "^0.24.1",
     "@hookform/resolvers": "^5.2.1",
     "@lexical/history": "^0.33.1",
     "@lexical/html": "^0.33.1",
