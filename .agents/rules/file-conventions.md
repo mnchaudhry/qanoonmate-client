@@ -1,6 +1,6 @@
 # File conventions
 
-Follow `.project/preferences/file-conventions.md`.
+Follow `../.project/guides/file-conventions.md`.
 
 - `*.constants.ts` holds data, not functions and not marketing copy.
 - `*.types.ts` holds shared types.
