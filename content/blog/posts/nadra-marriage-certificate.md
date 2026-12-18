@@ -7,9 +7,9 @@ category: marriage
 cluster: C1
 image:
   key: blog/nadra-marriage-certificate/cover.webp
-  alt: A printed marriage registration certificate on a white desk beside two identity cards and a phone
+  alt: Two wooden rings resting on a cream envelope sealed with green wax
   width: 1200
-  height: 670
+  height: 675
 ---
 
 There is no public NADRA website where you enter a CNIC and see whether that person is married. We found no NADRA service that lets the public run a NADRA marriage certificate online check on someone else. Pakistan Observer wrote in January 2025 that an online platform for checking marital status was not yet ready, and that people must visit a NADRA centre ([Pakistan Observer, January 2025](https://pakobserver.net/how-to-check-your-marital-status-in-pakistan-full-guide-here/)). We found no official page called a "NADRA online marriage verification system", so do not enter anyone's CNIC on sites that promise one.
@@ -21,7 +21,7 @@ What you can do is check your own certificate in the Pak-ID app, if it was issue
 Two documents get mixed up.
 
 - **The nikah nama** is the form filled in and signed at the nikah. The nikah registrar who fills it is licensed by the union council under section 5(2) of the [Muslim Family Laws Ordinance 1961](https://sja.gos.pk/assets/Updated_Laws/Muslim%20Family%20Laws%20Ordinance.1961%20%28Amendments%20upto%20date%29.pdf).
-- **The marriage registration certificate (MRC)** is the computerized certificate. The union council issues it after the nikah is registered there. People call it the "NADRA marriage certificate" because it is made in NADRA's Civil Registration Management System and carries a CRMS number ([ARY News, October 2026](https://arynews.tv/how-to-update-marital-status-nadra-explains-complete-process)).
+- **The marriage registration certificate (MRC)** is the computerized certificate. The union council issues it after the nikah is registered there. People call it the "NADRA marriage certificate" because it carries a Civil Registration Management System (CRMS) number, which NADRA uses to update your record ([ARY News, October 2026](https://arynews.tv/how-to-update-marital-status-nadra-explains-complete-process)).
 
 That CRMS number is what NADRA needs to change your marital status on your CNIC. Getting the MRC and updating your CNIC are two separate steps. The first happens at the union council. The second happens in the Pak-ID app or at a NADRA centre.
 
@@ -37,7 +37,7 @@ That CRMS number is what NADRA needs to change your marital status on your CNIC.
 
 **Registration apps in Punjab and Sindh.** Punjab's CRMS app, built with NADRA, lets people register a marriage and receive the certificate in the app ([ARY News, December 2025](https://arynews.tv/crms-mobile-app-launched-in-punjab-with-nadra-collaboration)). Sindh launched a similar app ([Express Tribune, November 2025](https://tribune.com.pk/story/2579604/birth-death-marriage-and-divorce-registration-goes-online-in-sindh)). These apps register your own marriage and deliver your own certificate. You cannot use them to look up someone else's.
 
-**Your marital status on your CNIC.** Once NADRA has the CRMS number, your CNIC record shows the change. If they do not, the update has not been made, even if the union council issued the MRC.
+**Your marital status on your CNIC.** Once NADRA has the CRMS number, your CNIC record shows the change. If your CNIC record does not show it, the update has not been made, even if the union council issued the MRC.
 
 ## How to check a union council marriage certificate
 
@@ -46,6 +46,8 @@ The legal route is the union council's register. Section 5(6) of the Ordinance l
 If the question is whether a marriage is valid, or whether a second marriage was registered with the arbitration council's permission (section 6 of the Ordinance), the register only shows what was recorded. Ask the [legal AI chat](/features/legal-ai-chat) to explain the sections that apply to your facts, then take the papers to a lawyer.
 
 ## How to get the MRC
+
+![A small stack of blank documents held by a green clip, with a rubber stamp beside them](asset:blog/nadra-marriage-certificate/inline-1.webp)
 
 Either spouse can apply at the union council where the nikah registrar submitted the nikah nama. Bring:
 

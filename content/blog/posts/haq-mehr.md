@@ -1,47 +1,71 @@
 ---
 title: Haq mehr in Islam and in Pakistani law
-description: What haq mehr is, how prompt and deferred dower are written in the nikah nama, and how a wife claims it in a family court.
+description: What haq mehr is in Islam, how the nikah nama records it, when a wife can claim it in Pakistan, and what happens to it in khula.
 publishedAt: 2026-12-01
+updatedAt: 2026-12-21
 author: hira-khan
 category: marriage
 cluster: C1
 image:
-  key: home/blog-mehr.webp
-  alt: A red dupatta, a ring box, flower garlands and a marriage document on silk
+  key: blog/haq-mehr/cover.webp
+  alt: A small ceramic dish with gold coins beside a folded square of green silk
   width: 1200
-  height: 670
+  height: 675
 ---
 
-Haq mehr is the dower a husband owes his wife in a Muslim marriage. It is her property. It is not a payment to her parents, and it is not the cost of the wedding.
+Haq mehr is the dower a husband must give his wife in a Muslim marriage. In Islam it is her right and her property alone. The Quran tells husbands to give women their dower "graciously" ([Surah An-Nisa 4:4](https://quran.com/4/4)) and calls it an obligation ([4:24](https://quran.com/4/24)). It belongs to her, and her family has no claim to it.
 
-## Where it is written
+Pakistani law turns that right into a debt a court will enforce. This post covers where mehr is written, prompt and deferred mehr, how to claim it, and what happens on khula or a second marriage. For the nikah nama itself, start with the [nikah nama guide](/guides/nikah-nama).
 
-The nikah registrar records the mehr in the nikah nama. The form has columns for the amount, for whether that amount is prompt or deferred, and for the form of payment: money, gold, or other property. Read those columns on the signed form. What was said at the wedding does not replace what was written.
+## What mehr is, and what it is not
 
-If no amount was fixed, the wife can still claim a proper dower. A court then looks at the family's position and at what was customary. A fixed amount in the nikah nama is simpler to prove, so the figure should be filled in before anyone signs.
+In September 2026 the Supreme Court called it "a serious doctrinal error to describe dower as the price of the wife." It held that dower is a mandatory, enforceable right that belongs to the wife alone, and that neither the husband nor his family can claim it ([Express Tribune, September 2026](https://tribune.com.pk/story/2630802/supreme-court-rules-dower-is-a-wifes-enforceable-right-not-her-price)).
 
-Ask for your own copy of the nikah nama from the registrar. Check the names, the amount, and the prompt or deferred column before you leave. A blank column is harder to repair later than a column that was filled in and signed.
+Mehr is also different from dowry (jahez). The Dowry and Bridal Gifts (Restriction) Act 1976 defines dowry as property the bride's parents give her, and defines bridal gifts from the groom's side as excluding mehr ([section 2 of the Act](https://law.gok.pk/wp-content/uploads/2024/03/The-Dowry-and-Bridal-Gifts-Restriction-Act-1976-ACT-IX-OF-1976.pdf)). Mehr comes from the husband and stays owed until he pays it.
 
-## Prompt mehr and deferred mehr
+The Quran sets no fixed amount. You will hear figures called "sharai mehr", but a Hanafi fatwa source describes the sharai mehr as the amount customary in the bride's family ([islamqa.org](https://islamqa.org/hanafi/muftionline/111465/shar-ee-haq-e-mehr-in-marriage-explained/)). Treat any fixed rupee figure as an opinion, and write the amount you actually agree.
 
-Prompt mehr, called muajjal, is payable when the wife asks for it. Couples often pay part of it at the nikah and leave the rest outstanding. She does not have to wait for a divorce to ask for the unpaid part.
+## Where it is written: columns 13 to 16
 
-Deferred mehr, called muwajjal, is payable later. The nikah nama should say when. If the form does not name a date, deferred mehr is commonly treated as due on divorce or on the husband's death. The column on your form is the one that decides, so do not rely on a speech that contradicts it.
+The nikah nama records mehr in four columns ([Express Tribune, October 2026](https://tribune.com.pk/story/2632896/blank-promises)):
 
-The mehr can be a sum of money, a weight of gold, or another piece of property. If it is gold, write the weight. A rupee figure alone will not mean the same thing in a later year. If part was paid at the nikah, write that part on the form or on a separate receipt so the unpaid balance is clear.
+| Column | What it records |
+|---|---|
+| 13 | The amount of mehr |
+| 14 | How much is prompt and how much is deferred |
+| 15 | Any part paid at the nikah |
+| 16 | Property given as mehr, with its description and value |
+
+The Supreme Court has held that these columns are read together and that the nikah nama is the main evidence of what was agreed ([Express Tribune, September 2026](https://tribune.com.pk/story/2630802/supreme-court-rules-dower-is-a-wifes-enforceable-right-not-her-price)). Registrars sometimes write only "Shariah" instead of a figure, or leave column 14 blank. Fill in every column before anyone signs, and keep your own copy.
+
+If property is given as mehr, it must be the husband's to give. In May 2026 the Supreme Court held that property owned by someone else cannot be included without the owner's clear consent, and that a promise over joint property counts only for the husband's own share ([Express Tribune, May 2026](https://tribune.com.pk/story/2607615/sc-bars-third-party-property-in-dower)). If the property is never transferred, the husband owes its value instead.
+
+## Prompt and deferred mehr
+
+![Two clay pots, one open with gold coins inside and one closed with a green ribbon](asset:blog/haq-mehr/inline-1.webp)
+
+**Prompt mehr** is payable as soon as the wife asks for it. Couples often pay part at the nikah and leave the rest owing. She does not need a divorce to claim the unpaid part.
+
+**Deferred mehr** is payable later, at the time the nikah nama names, or when the marriage ends by divorce or death.
+
+If the nikah nama does not say how the mehr is to be paid, the law decides for you. Section 10 of the [Muslim Family Laws Ordinance 1961](https://sja.gos.pk/assets/Updated_Laws/Muslim%20Family%20Laws%20Ordinance.1961%20%28Amendments%20upto%20date%29.pdf) says that the entire amount is then payable on demand. In December 2023 the Supreme Court applied this and held that such mehr must be paid whenever the wife demands it, during the marriage ([The News, December 2023](https://thenews.com.pk/print/1135905-mehr-will-have-to-be-paid-whenever-wife-demands-sc)).
+
+The wife can forgive all or part of her mehr. The Quran allows it when she gives it up willingly ([4:4](https://quran.com/4/4)). A waiver signed under family pressure can be challenged.
 
 ## How a wife claims it
 
-Unpaid mehr is claimed in a family court. The West Pakistan Family Courts Act, 1964, lists dower among the matters those courts hear. The wife can sue for the amount in the nikah nama, and for any part that was promised and not paid.
+Unpaid mehr is claimed in a family court. Dower is one of the matters listed in the schedule of the West Pakistan Family Courts Act 1964, alongside maintenance and dissolution of marriage. The court can enforce its decree against the husband's property. Ask the [legal AI chat](/features/legal-ai-chat) to explain which section fits your situation before you see a lawyer.
 
-She can remit the mehr, in whole or in part. The remission should be her own decision. A court can look at a waiver that was signed under pressure. Do not treat a signature at the nikah as a waiver unless that is what the column says and she meant it.
+There is a time limit. Under Article 104 of the Limitation Act 1908, a suit for deferred mehr must be filed within three years of the marriage ending by death or divorce. The Sindh High Court applied it from the date of a khula decree ([Sindh High Court, 2024](https://caselaw.shc.gov.pk/caselaw/view-file/MjE3Mjc3Y2Ztcy1kYzgz)). For prompt mehr, the clock depends on when she demanded it, so speak to a lawyer early.
 
-The claim is a civil family matter. It is not a criminal case, and it does not depend on a police report. Take the nikah nama to a lawyer if the husband disputes the amount or says it was already paid.
+## Mehr in khula and second marriage
+
+**Khula.** What happens to mehr when the wife seeks khula is contested. In 2022 the Federal Shariat Court struck down Punjab's 2015 rules that let a wife keep part of her deferred mehr on khula ([Express Tribune, March 2022](https://tribune.com.pk/story/2345805/no-haq-e-mahr-in-case-of-khula-rules-fsc)). In July 2026 the Lahore High Court held that a wife who ends the marriage because of cruelty or another ground in the law cannot be deprived of her mehr, and that courts must look at the real reason the marriage broke down ([Express Tribune, July 2026](https://tribune.com.pk/story/2619731/lhc-grants-woman-full-dower-after-marriage-dissolution)). The answer depends on why the marriage ended, so take advice before agreeing to give mehr up.
+
+**Second marriage.** Under section 6(5) of the Ordinance, a husband who marries again without the arbitration council's permission must pay his existing wife or wives the entire mehr at once, prompt and deferred. Any unpaid amount can be recovered like arrears of land revenue.
 
 ## What to keep
 
-Keep the nikah nama, the registrar's receipt, and any writing that shows a part payment. If gold was handed over, a note of the weight and the date is useful. If the form is in Urdu, keep that copy. A translation is a help, not a replacement.
+Keep the nikah nama, any receipt or note of part payment, and the description of any property or gold given as mehr. If gold is the mehr, write its weight, because a rupee figure loses value over time. Under section 5(6) of the Ordinance anyone can get a copy of the union council's entry for a fee, so a lost copy can be replaced.
 
-If the registrar's office later issues a computerized copy, keep that with the original. The original signatures are what a court will want to see if the amount is disputed.
-
-This page is general information about mehr. It is not advice on a dispute. [Start from the home page](/) for the law library, and see the other [guides on the blog](/blogs).
+This post is general information about mehr in Islam and in Pakistani law. It is not a religious ruling or advice on your marriage. Start from the [home page](/) for the law library.

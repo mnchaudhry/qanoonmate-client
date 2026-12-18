@@ -7,9 +7,9 @@ category: inheritance
 cluster: C3
 image:
   key: blog/succession-certificate-fee/cover.webp
-  alt: Inheritance papers tied with ribbon on a white table with a brass house key and an identity card
+  alt: A small ceramic house with a brass key and blank cards on a white table
   width: 1200
-  height: 670
+  height: 675
 ---
 
 The NADRA succession certificate fee is reported as Rs10,000 when the estate is worth less than Rs100,000 and Rs20,000 when it is worth Rs100,000 or more ([Pakistan Observer, September 2025](https://pakobserver.net/nadra-makes-succession-certificate-process-easier-check-free-from-september-2025/); [Minute Mirror, November 2026](https://minutemirror.com.pk/nadra-introduces-chatbot-for-succession-certificates-659442/)). In Sindh the reported figure is Rs22,000. It is a flat fee in two slabs. The estate's value only decides which slab applies.
@@ -29,7 +29,9 @@ The provincial succession laws let NADRA charge "prescribed fees", including the
 
 The estate value is the total of everything the deceased left: bank balances, shares, vehicles, land and houses. One fee covers the whole application. We found no source for a separate charge per heir or per asset.
 
-Two points are still open. In 2024 the Sindh High Court questioned the fee and asked NADRA to review it by estate value, and NADRA's counsel told the court that a rejected application would be charged only Rs1,000 or Rs2,000 ([The News, September 2024](https://thenews.com.pk/print/1234287-nadra-not-to-charge-processing-fee-if-succession-certificate-not-issued)). We found no report of a final order. Reports since then still quote Rs20,000 and Rs22,000. We found no newer report on what happens to the fee when NADRA declines a case. Ask before you pay, and keep the receipt.
+Two points are still open. In 2024 the Sindh High Court questioned the fee and asked NADRA to review it by estate value, and NADRA's counsel told the court that a rejected application would be charged only Rs1,000 or Rs2,000 ([The News, September 2024](https://thenews.com.pk/print/1234287-nadra-not-to-charge-processing-fee-if-succession-certificate-not-issued)).
+
+We found no report of a final order. Reports since then still quote Rs20,000 and Rs22,000. We found no newer report on what happens to the fee when NADRA declines a case. Ask before you pay, and keep the receipt.
 
 ## What it costs in total
 
@@ -60,6 +62,8 @@ Some cases need one more paper: a search certificate for immovable property in S
 The FRC is the paper most likely to hold an application up. NADRA issues the certificate according to the FRC, so an heir missing from it, a wrong name or a second marriage that was never recorded has to be fixed at NADRA first.
 
 ## How long it takes
+
+![Five flat stones laid in a row like stepping stones, the last one green](asset:blog/succession-certificate-fee/inline-1.webp)
 
 The law sets the order of the steps in section 6 of both Acts:
 

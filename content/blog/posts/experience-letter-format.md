@@ -7,9 +7,9 @@ category: employment
 cluster: C10
 image:
   key: blog/experience-letter-format/cover.webp
-  alt: A signed and stamped letter on a grey desk beside a laptop and a pen
+  alt: A cream envelope closed with a green wax seal on a white table
   width: 1200
-  height: 670
+  height: 675
 ---
 
 An experience letter is a one-page letter, on the company's letterhead, that confirms who you are, the job you held, the dates you worked and what you did. It is signed by someone with authority and stamped with the company seal. The sample below is the format most Pakistani employers use, and you can hand it to HR as a draft.
@@ -68,6 +68,8 @@ No Pakistani law defines these terms. In everyday practice:
 For government jobs, check the job advert. The Federal Public Service Commission publishes its own [specimen experience certificate](https://www.fpsc.gov.pk/assets/media/2025-09-18-05-21-05-General-Recruitment-Format-of-Experience-Certificate-(Annex-3).pdf), which has to be typed on the employer's letterhead. Use that format if the advert asks for it.
 
 ## When your employer must give you one
+
+![A small wooden ladder leaning on a blank card with a green flag at the top](asset:blog/experience-letter-format/inline-1.webp)
 
 The Standing Orders laws give a permanent worker in a covered establishment the right to a service certificate when employment ends. None of them sets a format or a number of days.
 
