@@ -55,6 +55,7 @@ export const LABOUR_LAWS_GUIDE: GuideContent = {
     "Any provident fund or pension the employer pays into",
   ],
   related: [
+    { label: "Experience letter format and sample", href: "/blogs/experience-letter-format" },
     { label: "Minimum wage", href: "/guides/minimum-wage" },
     { label: "Gratuity calculator", href: "/tools/gratuity-calculator" },
     { label: "Constitution of Pakistan", href: "/acts/constitution-of-pakistan" },

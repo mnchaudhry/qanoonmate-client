@@ -62,6 +62,7 @@ export const NIKAH_NAMA_GUIDE: GuideContent = {
     "The agreed dower and conditions, written down",
   ],
   related: [
+    { label: "Check a NADRA marriage certificate", href: "/blogs/nadra-marriage-certificate" },
     { label: "Divorce and khula", href: "/guides/divorce-and-khula" },
     { label: "Inheritance in Pakistan", href: "/guides/inheritance" },
     { label: "Ask about a nikah nama", href: "/chat" },
