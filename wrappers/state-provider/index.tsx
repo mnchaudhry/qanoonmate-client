@@ -1,7 +1,5 @@
 "use client";
 
-import { useStateProvider } from "./use-state-provider";
-
 import { type ReactNode, Suspense } from "react";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
@@ -12,6 +10,7 @@ import AuthProvider from "../auth-provider";
 import HydrationProvider from "../hydration-provider";
 import { ThemeProvider } from "../theme-provider";
 import TokenRefreshProvider from "../token-refresh-provider";
+import { useStateProvider } from "./use-state-provider";
 
 const StateProvider = ({ children }: { children: ReactNode }) => {
   const { waitsForStoredState } = useStateProvider();
