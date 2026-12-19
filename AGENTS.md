@@ -38,14 +38,14 @@ components/          shared UI, including components/ui
 biome.json           lint and format. Plugins live in biome-plugins/
 scripts/pipeline.mjs release pipeline
 .agents/rules/       structural code rules
-GIT_RULES.md         branches, commits, releases
+GIT_RULES.md         branches, commits, pull requests
 ```
 
 Run from the repo root: `npm run dev`, `npm run build`, `npm run lint`.
 
 ## Universal rules
 
-1. Follow `GIT_RULES.md` for every branch, commit, pull request, and release.
+1. Follow `GIT_RULES.md` for every branch, commit, and pull request.
 2. Keep the color tokens in `app/globals.css`. Public pages follow `../.project/foundation/design-system.md` and `../.project/guides/clear-design.md`.
 3. Public pages follow `../.project/guides/public-page-seo.md`.
 4. Do not re-export values. Import from the file that defines the symbol.
