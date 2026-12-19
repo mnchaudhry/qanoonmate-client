@@ -2,7 +2,7 @@
 title: What is an FIR? Full form and how to file one
 description: FIR stands for First Information Report. What section 154 CrPC requires, where to file it, online options, and what to do if the police refuse.
 publishedAt: 2026-12-01
-updatedAt: 2026-12-18
+updatedAt: 2026-12-19
 author: ahmed-raza
 category: criminal-law
 cluster: C7
@@ -61,7 +61,7 @@ Some provinces now take complaints online, but submitting a form is not the same
 - **Islamabad.** The online women police station takes complaints on helpline 1815, by video call and chat ([Gulf News, 2025](https://gulfnews.com/world/asia/pakistan/helpline-1815-pakistan-launches-first-women-only-digital-police-station-1.500209874)).
 - **Khyber Pakhtunkhwa.** KP Police run an online FIR form that promises a tracking number within 48 hours, with progress shown on its portal and app (Landinfo, 2025).
 
-Check the provincial police website for the current service before relying on it.
+Check the provincial police website for the current service before relying on it. To track an FIR you already filed or get a copy of one, see [how to check an FIR online](/blogs/check-fir-online).
 
 ## If the police refuse
 
