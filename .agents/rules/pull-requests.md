@@ -4,10 +4,8 @@ Follow `GIT_RULES.md`.
 
 | Head to base         | Title                          |
 | -------------------- | ------------------------------ |
-| `feat/*` to `dev`    | Starts with an imperative verb |
-| `fix/*` to `dev`     | Starts with Fix                |
-| `hotfix/*` to `dev`  | Starts with Hotfix             |
-| `dev` to `main`      | `Release vX.Y.Z`               |
-| `hotfix/*` to `main` | `Release vX.Y.Z`               |
+| `feat/*` to `main`   | Starts with an imperative verb |
+| `fix/*` to `main`    | Starts with Fix                |
+| `hotfix/*` to `main` | Starts with Hotfix             |
 
-The body says what changes, why, and how to test it. Merge when checks are green. Open the pull request on `mnchaudhry/qanoonmate-client`.
+The body says what changes, why, and how to test it. Merge the pull request as soon as it is open. Open it on `mnchaudhry/qanoonmate-client`.
