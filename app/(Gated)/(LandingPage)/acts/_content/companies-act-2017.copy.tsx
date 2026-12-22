@@ -5,7 +5,6 @@ import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 const ACT = SITE_HREFS.companiesAct;
-const section = (number: string) => `${ACT}/section-${number.toLowerCase()}`;
 
 const HERO = {
   breadcrumbs: [
@@ -36,35 +35,30 @@ const KEY_SECTIONS: ActKeySection[] = [
     title: "Associations of more than twenty persons",
     summary: "An association or partnership of more than twenty persons, formed to carry on a business for gain, has to be registered as a company.",
     chapter: "Part IV",
-    href: section("9"),
   },
   {
     number: "16",
     title: "Registration and the certificate of incorporation",
     summary: "The promoters file the memorandum, and the articles where they are required, with the registrar. On registration the registrar issues a certificate of incorporation.",
     chapter: "Part IV",
-    href: section("16"),
   },
   {
     number: "17",
     title: "Effect of the memorandum and articles",
     summary: "Once registered, the memorandum and the articles bind the company and its members as if each member had signed them.",
     chapter: "Part IV",
-    href: section("17"),
   },
   {
     number: "27",
     title: "Memorandum of a company limited by shares",
     summary: "Section 27 says what the memorandum of a company limited by shares must state, including the name and the word Limited, or (Private) Limited.",
     chapter: "Part IV",
-    href: section("27"),
   },
   {
     number: "100",
     title: "Registration of a mortgage or charge",
     summary: "A company that creates a mortgage or charge to which the section applies has to register it. Part VI is the part on mortgages and charges.",
     chapter: "Part VI",
-    href: section("100"),
   },
   {
     number: "286",
@@ -72,23 +66,20 @@ const KEY_SECTIONS: ActKeySection[] = [
     summary:
       "A member holding at least ten percent, or a creditor with an equivalent interest, may apply to the Court where the affairs of the company are being conducted in an unlawful or oppressive way.",
     chapter: "Part IX",
-    href: section("286"),
   },
   {
     number: "434",
     title: "Foreign companies",
     summary: "Part XII applies to a company incorporated outside Pakistan that establishes a place of business in Pakistan. Section 434 is the opening section of that part.",
     chapter: "Part XII",
-    href: section("434"),
   },
 ];
 
 const KEY = {
   eyebrow: "Key sections",
   title: "The Companies Act sections people open",
-  description: "Each section has its own page with the wording and a plain summary. The Securities and Exchange Commission of Pakistan administers the Act.",
+  description: "Each card gives the heading of the section and a plain summary. The Securities and Exchange Commission of Pakistan administers the Act.",
   sections: KEY_SECTIONS,
-  linkLabel: "Read the section",
   askCard: {
     title: "Looking for another section?",
     body: "Describe the company step in plain words. The answer names the section, and you read it yourself.",
@@ -100,23 +91,15 @@ const CHAPTERS: ActChapter[] = [
   { number: "I", title: "Preliminary", range: "Sections 1 to 4" },
   { number: "II", title: "Jurisdiction of the Court", range: "Sections 5 to 6" },
   { number: "III", title: "Powers and functions of the Commission", range: "Sections 7 to 8" },
-  {
-    number: "IV",
-    title: "Incorporation of companies and matters incidental thereto",
-    range: "Sections 9 to 56",
-    keySections: [
-      { label: "16", href: section("16") },
-      { label: "27", href: section("27") },
-    ],
-  },
+  { number: "IV", title: "Incorporation of companies and matters incidental thereto", range: "Sections 9 to 56", keySections: [{ label: "16" }, { label: "27" }] },
   { number: "V", title: "Prospectus, allotment, issue and transfer of shares", range: "Sections 57 to 99" },
-  { number: "VI", title: "Registration of mortgages and charges", range: "Sections 100 to 117", keySections: [{ label: "100", href: section("100") }] },
+  { number: "VI", title: "Registration of mortgages and charges", range: "Sections 100 to 117", keySections: [{ label: "100" }] },
   { number: "VII", title: "Management and administration", range: "Sections 118 to 275" },
   { number: "VIII", title: "Mediation, arbitration, arrangements and reconstruction", range: "Sections 276 to 285" },
-  { number: "IX", title: "Prevention of oppression and mismanagement", range: "Sections 286 to 292", keySections: [{ label: "286", href: section("286") }] },
+  { number: "IX", title: "Prevention of oppression and mismanagement", range: "Sections 286 to 292", keySections: [{ label: "286" }] },
   { number: "X", title: "Winding up", range: "Sections 293 to 426" },
   { number: "XI", title: "Winding up of unregistered companies", range: "Sections 427 to 433" },
-  { number: "XII", title: "Companies established outside Pakistan", range: "Sections 434 to 450", keySections: [{ label: "434", href: section("434") }] },
+  { number: "XII", title: "Companies established outside Pakistan", range: "Sections 434 to 450", keySections: [{ label: "434" }] },
   { number: "XIII", title: "General", range: "Sections 451 to 515" },
 ];
 

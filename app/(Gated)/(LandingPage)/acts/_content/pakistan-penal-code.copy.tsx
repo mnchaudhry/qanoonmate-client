@@ -1,11 +1,10 @@
-import type { ActChapter, ActKeySection, ActPageContent } from "../../_components/site-kit/act-page/act-page.types";
+import type { ActChapter, ActChapterSection, ActKeySection, ActPageContent } from "../../_components/site-kit/act-page/act-page.types";
 import type { SiteBlogPost, SiteExploreLink, SiteFaqItem, SiteLink, SiteStep, SiteUseCase, SiteZFoldRow } from "../../_components/site-kit/site-kit.types";
 import { SITE_HREFS } from "../../_components/site-links/site-links.constants";
 import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 const PPC = SITE_HREFS.ppc;
-const section = (number: string) => `${PPC}/section-${number.toLowerCase()}`;
 
 export const PPC_TITLE = "Pakistan Penal Code (PPC) 1860: sections and chapters";
 
@@ -41,7 +40,6 @@ const KEY_SECTIONS: ActKeySection[] = [
     summary: "A cheque given to repay a loan or meet an obligation is dishonoured, and it was issued dishonestly.",
     punishment: "Up to 3 years, a fine, or both",
     chapter: "Ch. XVIII",
-    href: section("489-F"),
   },
   {
     number: "420",
@@ -49,7 +47,6 @@ const KEY_SECTIONS: ActKeySection[] = [
     summary: "Someone is cheated into handing over property, money or a valuable document.",
     punishment: "Up to 7 years and a fine",
     chapter: "Ch. XVII",
-    href: section("420"),
   },
   {
     number: "506",
@@ -57,7 +54,6 @@ const KEY_SECTIONS: ActKeySection[] = [
     summary: "A person threatens harm to someone, their reputation or their property to make them act or stop acting.",
     punishment: "Up to 2 years, a fine, or both. Up to 7 years for a threat of death or grievous hurt",
     chapter: "Ch. XXII",
-    href: section("506"),
   },
   {
     number: "509",
@@ -65,7 +61,6 @@ const KEY_SECTIONS: ActKeySection[] = [
     summary: "Words, gestures or acts meant to insult a woman's modesty, including sexual harassment.",
     punishment: "Up to 3 years, a fine up to Rs. 500,000, or both",
     chapter: "Ch. XXII",
-    href: section("509"),
   },
   {
     number: "354",
@@ -73,7 +68,6 @@ const KEY_SECTIONS: ActKeySection[] = [
     summary: "Assault or criminal force against a woman, meant to outrage her modesty.",
     punishment: "Up to 2 years, a fine, or both",
     chapter: "Ch. XVI",
-    href: section("354"),
   },
   {
     number: "380",
@@ -81,23 +75,20 @@ const KEY_SECTIONS: ActKeySection[] = [
     summary: "Theft from a building, tent or vessel used as a home or for keeping property.",
     punishment: "Up to 7 years and a fine",
     chapter: "Ch. XVII",
-    href: section("380"),
   },
   {
     number: "295-C",
     title: "Derogatory remarks about the Holy Prophet",
     summary: "One of the offences relating to religion in Chapter XV. Read the wording of the section in full.",
     chapter: "Ch. XV",
-    href: section("295-C"),
   },
 ];
 
 const PPC_KEY_SECTIONS = {
   eyebrow: "Key sections",
   title: "The most read PPC sections",
-  description: "Each section has its own page with the wording and a plain summary. The punishment shown here is the maximum the section sets.",
+  description: "Each card gives the heading of the section and a plain summary. The punishment shown here is the maximum the section sets.",
   sections: KEY_SECTIONS,
-  linkLabel: "Read the section",
   askCard: {
     title: "Looking for another section?",
     body: "Describe what happened in plain words. The answer names the PPC section that covers it, and you read it yourself.",
@@ -105,7 +96,7 @@ const PPC_KEY_SECTIONS = {
   },
 };
 
-const sectionLinks = (...numbers: string[]): SiteLink[] => numbers.map((number) => ({ label: number, href: section(number) }));
+const sectionLinks = (...numbers: string[]): ActChapterSection[] => numbers.map((number) => ({ label: number }));
 
 const CHAPTERS: ActChapter[] = [
   { number: "I", title: "Introduction", range: "Sections 1 to 5" },

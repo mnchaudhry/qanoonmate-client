@@ -52,6 +52,8 @@ const nextConfig: NextConfig = {
       { source: "/knowledgebase/dictionary", destination: "/legal-dictionary", permanent: true },
       { source: "/knowledgebase/faqs", destination: "/", permanent: true },
       { source: "/knowledgebase/forums", destination: "/", permanent: true },
+      { source: "/knowledgebase/:path+", destination: "/acts", permanent: true },
+      { source: "/acts/:act/:section", destination: "/acts/:act", permanent: false },
       { source: "/faq", destination: "/", permanent: true },
       { source: "/contacts", destination: "/contact", permanent: true },
       { source: "/support", destination: "/contact", permanent: true },

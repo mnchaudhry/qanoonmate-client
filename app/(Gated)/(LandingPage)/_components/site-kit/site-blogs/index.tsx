@@ -13,6 +13,8 @@ import { SITE_BLOGS_COPY } from "./site-blogs.copy";
 const SiteBlogs = ({ tone = "background", eyebrow = SITE_BLOGS_COPY.eyebrow, title, description, posts, guides, showCta = true }: SiteBlogsProps) => {
   const [featured, ...rest] = posts;
 
+  if (!featured) return null;
+
   return (
     <SiteSection tone={tone}>
       <SectionHeading eyebrow={eyebrow} title={title} description={description} tone={tone} />

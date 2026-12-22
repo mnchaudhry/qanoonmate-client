@@ -5,7 +5,6 @@ import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 const ACT = SITE_HREFS.incomeTaxOrdinance;
-const section = (number: string) => `${ACT}/section-${number.toLowerCase()}`;
 
 const HERO = {
   breadcrumbs: [
@@ -36,53 +35,30 @@ const KEY_SECTIONS: ActKeySection[] = [
     title: "Tax on taxable income",
     summary: "Subject to the Ordinance, income tax is imposed for each tax year, at the rate in the relevant Schedule, on every person who has taxable income for the year.",
     chapter: "Ch. II",
-    href: section("4"),
   },
-  {
-    number: "12",
-    title: "Salary",
-    summary: "Section 12 is the head of income called salary. It says what amounts are salary for the purpose of the Ordinance.",
-    chapter: "Ch. III",
-    href: section("12"),
-  },
+  { number: "12", title: "Salary", summary: "Section 12 is the head of income called salary. It says what amounts are salary for the purpose of the Ordinance.", chapter: "Ch. III" },
   {
     number: "111",
     title: "Unexplained income or assets",
     summary: "Section 111 deals with an amount, or an asset, that a person cannot explain to the satisfaction of the Commissioner.",
     chapter: "Ch. VIII",
-    href: section("111"),
   },
-  { number: "114", title: "Return of income", summary: "Section 114 is the return of income. It says who furnishes a return and what the return covers.", chapter: "Ch. X", href: section("114") },
-  {
-    number: "137",
-    title: "Due date for payment of tax",
-    summary: "Section 137 states when the tax payable on an assessment, or under the other provisions it names, is due.",
-    chapter: "Ch. X",
-    href: section("137"),
-  },
-  {
-    number: "149",
-    title: "Salary withheld at source",
-    summary: "Section 149 requires a person paying salary to deduct tax at the time of payment, at the rate in the Schedule.",
-    chapter: "Ch. X",
-    href: section("149"),
-  },
+  { number: "114", title: "Return of income", summary: "Section 114 is the return of income. It says who furnishes a return and what the return covers.", chapter: "Ch. X" },
+  { number: "137", title: "Due date for payment of tax", summary: "Section 137 states when the tax payable on an assessment, or under the other provisions it names, is due.", chapter: "Ch. X" },
+  { number: "149", title: "Salary withheld at source", summary: "Section 149 requires a person paying salary to deduct tax at the time of payment, at the rate in the Schedule.", chapter: "Ch. X" },
   {
     number: "153",
     title: "Payments for goods, services and contracts",
     summary: "Section 153 requires tax to be deducted from payments for the sale of goods, for services, and for the execution of a contract.",
     chapter: "Ch. X",
-    href: section("153"),
   },
 ];
 
 const KEY = {
   eyebrow: "Key sections",
   title: "The Income Tax Ordinance sections people open",
-  description:
-    "Each section has its own page with the wording and a plain summary. The rate of tax is in the Schedules and is changed by the Finance Act, so read the current Schedule with the section.",
+  description: "Each card gives the heading of the section and a plain summary. The rate of tax is in the Schedules and is changed by the Finance Act, so read the current Schedule with the section.",
   sections: KEY_SECTIONS,
-  linkLabel: "Read the section",
   askCard: {
     title: "Looking for another section?",
     body: "Describe the income or the notice in plain words. The answer names the section, and you read it yourself.",
@@ -92,25 +68,15 @@ const KEY = {
 
 const CHAPTERS: ActChapter[] = [
   { number: "I", title: "Preliminary", range: "Sections 1 to 3" },
-  { number: "II", title: "Charge of tax", range: "Sections 4 to 8", keySections: [{ label: "4", href: section("4") }] },
-  { number: "III", title: "Tax on taxable income", range: "Sections 9 to 65-H", keySections: [{ label: "12", href: section("12") }] },
+  { number: "II", title: "Charge of tax", range: "Sections 4 to 8", keySections: [{ label: "4" }] },
+  { number: "III", title: "Tax on taxable income", range: "Sections 9 to 65-H", keySections: [{ label: "12" }] },
   { number: "IV", title: "Common rules", range: "Sections 66 to 79" },
   { number: "V", title: "Provisions governing persons", range: "Sections 80 to 98-C" },
   { number: "VI", title: "Special industries", range: "Sections 99 to 100-F" },
   { number: "VII", title: "International and geographical source of income", range: "Sections 101 to 107" },
-  { number: "VIII", title: "Anti-avoidance", range: "Sections 108 to 112", keySections: [{ label: "111", href: section("111") }] },
+  { number: "VIII", title: "Anti-avoidance", range: "Sections 108 to 112", keySections: [{ label: "111" }] },
   { number: "IX", title: "Minimum tax", range: "Sections 113 to 113-C" },
-  {
-    number: "X",
-    title: "Procedure",
-    range: "Sections 114 to 206",
-    keySections: [
-      { label: "114", href: section("114") },
-      { label: "137", href: section("137") },
-      { label: "149", href: section("149") },
-      { label: "153", href: section("153") },
-    ],
-  },
+  { number: "X", title: "Procedure", range: "Sections 114 to 206", keySections: [{ label: "114" }, { label: "137" }, { label: "149" }, { label: "153" }] },
   { number: "XI", title: "Administration", range: "Sections 207 to 230-K" },
   { number: "XII", title: "Transitional advance tax provisions", range: "Sections 231-A to 236-Z" },
   { number: "XIII", title: "Miscellaneous", range: "From section 237" },
@@ -167,7 +133,6 @@ const ROWS: SiteZFoldRow[] = [
     points: [["Section 114: the return."], ["Section 122: amendment of an assessment."], ["Section 137: when the tax is due."]],
     image: { src: assetUrl("home/library-templates.webp"), alt: "Illustrated letters and a certificate held with green paper clips" },
     icon: "file",
-    link: { label: "Read section 114", href: section("114") },
   },
   {
     id: "withholding",

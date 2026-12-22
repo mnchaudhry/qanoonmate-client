@@ -5,7 +5,6 @@ import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 const ACT = SITE_HREFS.peca;
-const section = (number: string) => `${ACT}/section-${number.toLowerCase()}`;
 
 const HERO = {
   breadcrumbs: [
@@ -37,7 +36,6 @@ const KEY_SECTIONS: ActKeySection[] = [
     summary: "A person who, with dishonest intention, gains unauthorized access to an information system or to data.",
     punishment: "Up to 3 months, a fine up to Rs. 50,000, or both",
     chapter: "Ch. II",
-    href: section("3"),
   },
   {
     number: "10",
@@ -45,7 +43,6 @@ const KEY_SECTIONS: ActKeySection[] = [
     summary: "An offence under section 6, 7, 8 or 9, done or threatened to coerce the government or the public, to advance hatred, or to advance the objectives of a proscribed organization.",
     punishment: "Up to 14 years, a fine up to Rs. 50 million, or both",
     chapter: "Ch. II",
-    href: section("10"),
   },
   {
     number: "14",
@@ -53,7 +50,6 @@ const KEY_SECTIONS: ActKeySection[] = [
     summary: "A person who, for wrongful gain, interferes with an information system or data, or deceives a person, in a way likely to cause damage or harm.",
     punishment: "Up to 2 years, a fine up to Rs. 10 million, or both",
     chapter: "Ch. II",
-    href: section("14"),
   },
   {
     number: "20",
@@ -61,7 +57,6 @@ const KEY_SECTIONS: ActKeySection[] = [
     summary: "Intentionally and publicly exhibiting information through an information system which the person knows to be false, and which intimidates someone or harms their reputation or privacy.",
     punishment: "Up to 3 years, a fine up to Rs. 1 million, or both",
     chapter: "Ch. II",
-    href: section("20"),
   },
   {
     number: "21",
@@ -70,7 +65,6 @@ const KEY_SECTIONS: ActKeySection[] = [
       "Intentionally and publicly exhibiting or transmitting a sexually explicit image or video, or intimidating a person with one, to harm, take revenge, or blackmail. A higher maximum applies where the person is a minor.",
     punishment: "Up to 5 years, a fine up to Rs. 5 million, or both. Up to 7 years and a fine where the person is a minor",
     chapter: "Ch. II",
-    href: section("21"),
   },
   {
     number: "24",
@@ -78,7 +72,6 @@ const KEY_SECTIONS: ActKeySection[] = [
     summary: "Using an information system to follow, monitor, watch or photograph a person, with intent to coerce, intimidate or harass, in the ways the section lists.",
     punishment: "Up to 3 years, a fine up to Rs. 1 million, or both. Up to 5 years, or a fine up to Rs. 10 million, or both, if the person is a minor",
     chapter: "Ch. II",
-    href: section("24"),
   },
   {
     number: "26-A",
@@ -86,7 +79,6 @@ const KEY_SECTIONS: ActKeySection[] = [
     summary: "Intentionally disseminating information the person knows, or has reason to believe, to be false or fake and likely to cause fear, panic, disorder or unrest.",
     punishment: "Up to 3 years, a fine up to Rs. 2 million, or both",
     chapter: "Ch. II",
-    href: section("26a"),
   },
 ];
 
@@ -94,9 +86,8 @@ const KEY = {
   eyebrow: "Key sections",
   title: "The most read PECA sections",
   description:
-    "Each section has its own page with the wording and a plain summary. The punishment shown here is the maximum the section sets. Chapter II also contains offences against minors. Read those sections in full.",
+    "Each card gives the heading of the section and a plain summary. The punishment shown here is the maximum the section sets. Chapter II also contains offences against minors. Read those sections in full.",
   sections: KEY_SECTIONS,
-  linkLabel: "Read the section",
   askCard: {
     title: "Looking for another section?",
     body: "Describe what happened online in plain words. The answer names the PECA section that covers it, and you read it yourself.",
@@ -109,16 +100,7 @@ const CHAPTERS: ActChapter[] = [
   { number: "I-A", title: "The Authority", range: "Added in 2025, from section 2-A" },
   { number: "I-B", title: "Enlistment", range: "Added in 2025" },
   { number: "I-C", title: "Social Media Protection Tribunal", range: "Added in 2025" },
-  {
-    number: "II",
-    title: "Offences and punishments",
-    range: "Sections 3 to 28",
-    keySections: [
-      { label: "10", href: section("10") },
-      { label: "14", href: section("14") },
-      { label: "24", href: section("24") },
-    ],
-  },
+  { number: "II", title: "Offences and punishments", range: "Sections 3 to 28", keySections: [{ label: "10" }, { label: "14" }, { label: "24" }] },
   { number: "III", title: "Investigation agency and procedural powers", range: "Sections 29 to 41" },
   { number: "IV", title: "International cooperation", range: "Section 42" },
   { number: "V", title: "Prosecution and trial of offences", range: "Sections 43 to 47" },

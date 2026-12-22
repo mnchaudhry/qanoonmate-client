@@ -1,20 +1,20 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import SectionHeading from "../../section-heading";
 import { reveal } from "../../site-kit.utils";
 import SiteSection from "../../site-section";
 import type { ActKeySectionsProps } from "../act-page.types";
 
-const ActKeySections = ({ tone = "background", eyebrow, title, description, sections, linkLabel, askCard }: ActKeySectionsProps) => (
+const ActKeySections = ({ tone = "background", eyebrow, title, description, sections, askCard }: ActKeySectionsProps) => (
   <SiteSection id="key-sections" tone={tone}>
     <SectionHeading eyebrow={eyebrow} title={title} description={description} tone={tone} />
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {sections.map((section, index) => (
-        <motion.div key={section.href} {...reveal(index * 0.04)}>
-          <Link href={section.href} className="group flex h-full flex-col gap-4 rounded-2xl border border-border bg-background p-6 transition-colors hover:border-primary/30 hover:bg-primary/[0.03]">
+        <motion.div key={section.number} {...reveal(index * 0.04)}>
+          <article className="flex h-full flex-col gap-4 rounded-2xl border border-border bg-background p-6">
             <div className="flex items-start justify-between gap-3">
               <span className="text-3xl font-semibold tracking-tight text-primary">{section.number}</span>
               <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-muted-foreground">{section.chapter}</span>
@@ -29,11 +29,7 @@ const ActKeySections = ({ tone = "background", eyebrow, title, description, sect
                 <p className="mt-1 text-sm font-medium text-foreground">{section.punishment}</p>
               </div>
             )}
-            <span className="inline-flex items-center gap-1 text-sm font-medium text-primary">
-              {linkLabel}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </span>
-          </Link>
+          </article>
         </motion.div>
       ))}
       <motion.div {...reveal(sections.length * 0.04)}>

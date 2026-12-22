@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { ActChapter } from "../../act-page.types";
 
 const ActChapterRow = ({ chapter }: { chapter: ActChapter }) => (
@@ -9,11 +8,9 @@ const ActChapterRow = ({ chapter }: { chapter: ActChapter }) => (
       <p className="text-sm text-muted-foreground">{chapter.range}</p>
       {chapter.keySections && (
         <ul className="flex flex-wrap gap-1.5 pt-1">
-          {chapter.keySections.map((link) => (
-            <li key={link.href}>
-              <Link href={link.href} className="inline-flex rounded-full border border-primary/20 px-2.5 py-0.5 text-xs font-medium text-primary transition-colors hover:bg-primary/5">
-                {link.label}
-              </Link>
+          {chapter.keySections.map((section) => (
+            <li key={section.label} className="inline-flex rounded-full border border-primary/20 px-2.5 py-0.5 text-xs font-medium text-primary">
+              {section.label}
             </li>
           ))}
         </ul>
