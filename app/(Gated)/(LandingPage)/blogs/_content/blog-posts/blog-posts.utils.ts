@@ -56,6 +56,11 @@ export const formatBlogDate = (isoDate: string): string =>
 
 export const blogPostPath = (slug: string) => `${BLOG_HUB_PATH}/${slug}`;
 
+export const publishedBlogLinks = <T extends { href: string }>(links: T[]): T[] => {
+  const published = new Set(loadPosts().map((post) => blogPostPath(post.slug)));
+  return links.filter((link) => published.has(link.href));
+};
+
 const absoluteUrl = (path: string) => (/^https?:\/\//.test(path) ? path : `${siteBase()}${path.startsWith("/") ? path : `/${path}`}`);
 
 export const blogHubMetadata = (): Metadata => {

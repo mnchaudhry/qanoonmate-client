@@ -1,11 +1,10 @@
-import type { ActChapter, ActKeySection, ActPageContent } from "../../_components/site-kit/act-page/act-page.types";
+import type { ActChapter, ActChapterSection, ActKeySection, ActPageContent } from "../../_components/site-kit/act-page/act-page.types";
 import type { SiteBlogPost, SiteExploreLink, SiteFaqItem, SiteLink, SiteStep, SiteUseCase, SiteZFoldRow } from "../../_components/site-kit/site-kit.types";
 import { SITE_HREFS } from "../../_components/site-links/site-links.constants";
 import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 const ACT = SITE_HREFS.contractAct;
-const section = (number: string) => `${ACT}/section-${number.toLowerCase()}`;
 
 const HERO = {
   breadcrumbs: [
@@ -36,53 +35,46 @@ const KEY_SECTIONS: ActKeySection[] = [
     title: "What agreements are contracts",
     summary: "An agreement is a contract when competent parties make it by free consent, for a lawful consideration and a lawful object, and the Act does not declare it void.",
     chapter: "Ch. II",
-    href: section("10"),
   },
   {
     number: "11",
     title: "Who are competent to contract",
     summary: "A person can contract if he has reached the age of majority, is of sound mind, and is not disqualified by any law.",
     chapter: "Ch. II",
-    href: section("11"),
   },
-  { number: "14", title: "Free consent", summary: "Consent is free when it is not caused by coercion, undue influence, fraud, misrepresentation or mistake.", chapter: "Ch. II", href: section("14") },
+  { number: "14", title: "Free consent", summary: "Consent is free when it is not caused by coercion, undue influence, fraud, misrepresentation or mistake.", chapter: "Ch. II" },
   {
     number: "23",
     title: "Lawful consideration and object",
     summary:
       "The consideration or object is unlawful if the law forbids it, it defeats the law, it is fraudulent, it injures a person, or the court regards it as immoral or opposed to public policy.",
     chapter: "Ch. II",
-    href: section("23"),
   },
   {
     number: "73",
     title: "Compensation for breach of contract",
     summary: "The party who suffers from a breach can claim compensation for the loss that arose in the usual course, or that the parties knew was likely when they made the contract.",
     chapter: "Ch. VI",
-    href: section("73"),
   },
   {
     number: "126",
     title: "Contract of guarantee",
     summary: "A guarantee is a contract to perform the promise, or discharge the liability, of a third person if that person defaults. The person who gives it is the surety.",
     chapter: "Ch. VIII",
-    href: section("126"),
   },
   {
     number: "182",
     title: "Agent and principal",
     summary: "An agent is employed to do an act for another person, or to represent that person in dealings with third persons. That other person is the principal.",
     chapter: "Ch. X",
-    href: section("182"),
   },
 ];
 
 const KEY = {
   eyebrow: "Key sections",
   title: "The sections people open in the Contract Act",
-  description: "Each section has its own page with the wording and a plain summary. The Act does not set a criminal punishment for breaking a contract.",
+  description: "Each card gives the heading of the section and a plain summary. The Act does not set a criminal punishment for breaking a contract.",
   sections: KEY_SECTIONS,
-  linkLabel: "Read the section",
   askCard: {
     title: "Looking for another section?",
     body: "Describe the agreement in plain words. The answer names the section of the Contract Act that covers it, and you read it yourself.",
@@ -90,7 +82,7 @@ const KEY = {
   },
 };
 
-const sectionLinks = (...numbers: string[]): SiteLink[] => numbers.map((number) => ({ label: number, href: section(number) }));
+const sectionLinks = (...numbers: string[]): ActChapterSection[] => numbers.map((number) => ({ label: number }));
 
 const CHAPTERS: ActChapter[] = [
   { number: "P", title: "Preliminary", range: "Sections 1 to 2" },

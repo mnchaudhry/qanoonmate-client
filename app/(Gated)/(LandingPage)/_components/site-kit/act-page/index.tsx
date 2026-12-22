@@ -1,3 +1,4 @@
+import { publishedBlogLinks } from "@/app/(Gated)/(LandingPage)/blogs/_content/blog-posts/blog-posts.utils";
 import StructuredData from "@/components/structured-data";
 import SiteBlogs from "../site-blogs";
 import SiteCta from "../site-cta";
@@ -30,7 +31,7 @@ const ActPage = ({ page }: { page: ActPageContent }) => {
       <SiteCta {...page.cta} analyticsSection={page.analyticsSection} />
       <SitePricing tone="background" {...page.pricing} />
       <SiteFaq tone="background" {...page.faq} items={page.faqItems} />
-      <SiteBlogs tone="background" {...page.blog} posts={page.posts} showCta={false} />
+      <SiteBlogs tone="background" {...page.blog} posts={publishedBlogLinks(page.posts)} showCta={false} />
       <SiteExploreMore tone="background" title={page.exploreTitle} links={page.explore} />
     </>
   );

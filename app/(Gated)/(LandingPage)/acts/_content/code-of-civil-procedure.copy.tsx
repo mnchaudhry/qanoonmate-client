@@ -5,7 +5,6 @@ import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 const ACT = SITE_HREFS.cpc;
-const section = (number: string) => `${ACT}/section-${number.toLowerCase()}`;
 
 const HERO = {
   breadcrumbs: [
@@ -31,63 +30,45 @@ const HERO = {
 };
 
 const KEY_SECTIONS: ActKeySection[] = [
-  {
-    number: "9",
-    title: "Courts to try all civil suits unless barred",
-    summary: "A civil court tries all suits of a civil nature, unless a law bars that suit.",
-    chapter: "Part I",
-    href: section("9"),
-  },
+  { number: "9", title: "Courts to try all civil suits unless barred", summary: "A civil court tries all suits of a civil nature, unless a law bars that suit.", chapter: "Part I" },
   {
     number: "11",
     title: "Res judicata",
     summary: "A court will not try an issue that was directly and substantially in issue in a former suit between the same parties, and was heard and finally decided.",
     chapter: "Part I",
-    href: section("11"),
   },
-  {
-    number: "20",
-    title: "Where the suit is filed",
-    summary: "Other suits are filed where the defendant resides, or where a part of the cause of action arose.",
-    chapter: "Part I",
-    href: section("20"),
-  },
+  { number: "20", title: "Where the suit is filed", summary: "Other suits are filed where the defendant resides, or where a part of the cause of action arose.", chapter: "Part I" },
   {
     number: "O. VII",
     title: "The plaint",
     summary: "Order VII says what the plaint must contain, including the facts, the relief, and the description of the property when the suit is about land.",
     chapter: "Order VII",
-    href: section("order-7"),
   },
   {
     number: "O. VIII",
     title: "The written statement",
     summary: "Order VIII is the defendant's written statement: the new facts that must be pleaded, and the denial of the plaint.",
     chapter: "Order VIII",
-    href: section("order-8"),
   },
   {
     number: "O. 37",
     title: "Summary procedure on negotiable instruments",
     summary: "Order XXXVII is the summary suit on a bill of exchange, a promissory note, or a written contract for a debt. The defendant needs leave to defend.",
     chapter: "Order XXXVII",
-    href: section("order-37"),
   },
   {
     number: "O. 39",
     title: "Temporary injunctions",
     summary: "Order XXXIX is the temporary injunction. A court may restrain a party while the suit is pending, on the terms the Order sets out.",
     chapter: "Order XXXIX",
-    href: section("order-39"),
   },
 ];
 
 const KEY = {
   eyebrow: "Key provisions",
   title: "The CPC sections and Orders people open",
-  description: "The body of the Code is in numbered sections. The day-to-day steps of a suit are in the Orders of the First Schedule. Each one linked here has its own page.",
+  description: "The body of the Code is in numbered sections. The day-to-day steps of a suit are in the Orders of the First Schedule. Each card gives the heading and a plain summary.",
   sections: KEY_SECTIONS,
-  linkLabel: "Read it",
   askCard: {
     title: "Looking for another provision?",
     body: "Describe the suit in plain words. The answer names the section or the Order, and you read it yourself.",
@@ -97,16 +78,7 @@ const KEY = {
 
 const CHAPTERS: ActChapter[] = [
   { number: "Pre", title: "Preliminary", range: "Sections 1 to 8" },
-  {
-    number: "I",
-    title: "Suits in general",
-    range: "Sections 9 to 35-A",
-    keySections: [
-      { label: "9", href: section("9") },
-      { label: "11", href: section("11") },
-      { label: "20", href: section("20") },
-    ],
-  },
+  { number: "I", title: "Suits in general", range: "Sections 9 to 35-A", keySections: [{ label: "9" }, { label: "11" }, { label: "20" }] },
   { number: "II", title: "Execution", range: "Sections 36 to 74" },
   { number: "III", title: "Incidental proceedings", range: "Sections 75 to 78" },
   { number: "IV", title: "Suits in particular cases", range: "Sections 79 to 88" },
@@ -176,7 +148,6 @@ const ROWS: SiteZFoldRow[] = [
     points: [["Order XXXIX: a temporary injunction."], ["Order XXXVII: a summary suit on a written debt."], ["Leave to defend is part of Order XXXVII."]],
     image: { src: assetUrl("home/features-drafting.webp"), alt: "A laptop, a signed document, a rubber stamp and green sticky notes on a desk" },
     icon: "file",
-    link: { label: "Read Order XXXIX", href: section("order-39") },
   },
   {
     id: "crpc",

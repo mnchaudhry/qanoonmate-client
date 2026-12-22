@@ -1,11 +1,10 @@
-import type { ActChapter, ActKeySection, ActPageContent } from "../../_components/site-kit/act-page/act-page.types";
+import type { ActChapter, ActChapterSection, ActKeySection, ActPageContent } from "../../_components/site-kit/act-page/act-page.types";
 import type { SiteBlogPost, SiteExploreLink, SiteFaqItem, SiteLink, SiteStep, SiteUseCase, SiteZFoldRow } from "../../_components/site-kit/site-kit.types";
 import { SITE_HREFS } from "../../_components/site-links/site-links.constants";
 import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 const ACT = SITE_HREFS.crpc;
-const section = (number: string) => `${ACT}/section-${number.toLowerCase()}`;
 
 const HERO = {
   breadcrumbs: [
@@ -36,49 +35,42 @@ const KEY_SECTIONS: ActKeySection[] = [
     title: "Information in cognizable cases",
     summary: "Information about a cognizable offence, given to the officer in charge of a police station, is entered in the book kept for that purpose. That entry is the first information report.",
     chapter: "Ch. XIV",
-    href: section("154"),
   },
   {
     number: "22-A",
     title: "Powers of a justice of the peace",
     summary: "Section 22-A sets out the powers of a justice of the peace, including a direction when a person says the police did not register a cognizable case.",
     chapter: "Ch. II",
-    href: section("22a"),
   },
   {
     number: "144",
     title: "Temporary order in an urgent case",
     summary: "A magistrate may pass a temporary order to prevent a nuisance or an apprehended danger. The order is the one people call section 144.",
     chapter: "Ch. XI",
-    href: section("144"),
   },
   {
     number: "167",
     title: "Investigation not finished in 24 hours",
     summary: "If the investigation cannot be completed within twenty-four hours, the police produce the person before a magistrate, who may authorize further detention.",
     chapter: "Ch. XIV",
-    href: section("167"),
   },
   {
     number: "173",
     title: "Report when the investigation is complete",
     summary: "When the investigation is finished, the officer sends a report to the magistrate. That report is the challan.",
     chapter: "Ch. XIV",
-    href: section("173"),
   },
   {
     number: "497",
     title: "Bail in a non-bailable offence",
     summary: "Section 497 is the bail section for a non-bailable offence. The court decides whether to release the person, and the section sets out when bail is refused.",
     chapter: "Ch. XXXIX",
-    href: section("497"),
   },
   {
     number: "491",
     title: "Direction of the nature of habeas corpus",
     summary: "A High Court may issue a direction of the nature of habeas corpus. The section sits in the chapter on those directions.",
     chapter: "Ch. XXXVII",
-    href: section("491"),
   },
 ];
 
@@ -86,9 +78,8 @@ const KEY = {
   eyebrow: "Key sections",
   title: "The most read CrPC sections",
   description:
-    "Each section has its own page with the wording and a plain summary. The CrPC sets the procedure. The punishment for an offence is in the Pakistan Penal Code, or in the special law that creates it.",
+    "Each card gives the heading of the section and a plain summary. The CrPC sets the procedure. The punishment for an offence is in the Pakistan Penal Code, or in the special law that creates it.",
   sections: KEY_SECTIONS,
-  linkLabel: "Read the section",
   askCard: {
     title: "Looking for another section?",
     body: "Describe the step in the case in plain words. The answer names the CrPC section that covers it, and you read it yourself.",
@@ -96,7 +87,7 @@ const KEY = {
   },
 };
 
-const sectionLinks = (...numbers: string[]): SiteLink[] => numbers.map((number) => ({ label: number.replace("22a", "22-A"), href: section(number) }));
+const sectionLinks = (...numbers: string[]): ActChapterSection[] => numbers.map((number) => ({ label: number.replace("22a", "22-A") }));
 
 const CHAPTERS: ActChapter[] = [
   { number: "I", title: "Preliminary", range: "Sections 1 to 5" },
@@ -197,7 +188,6 @@ const ROWS: SiteZFoldRow[] = [
     points: [["Section 496: bailable offences."], ["Section 497: non-bailable offences."], ["Section 22-A: a direction about registration."]],
     image: { src: assetUrl("home/features-lawyers.webp"), alt: "An advocate in a black coat talking with a client across a desk" },
     icon: "scale",
-    link: { label: "Read section 497", href: section("497") },
   },
   {
     id: "other-laws",

@@ -5,7 +5,6 @@ import { assetUrl } from "@/lib/assets";
 
 const ASK_HREF = "/chat";
 const ACT = SITE_HREFS.constitution;
-const article = (number: string) => `${ACT}/article-${number.toLowerCase()}`;
 
 const HERO = {
   breadcrumbs: [
@@ -36,46 +35,40 @@ const KEY_SECTIONS: ActKeySection[] = [
     title: "Right to be dealt with in accordance with law",
     summary: "To enjoy the protection of law, and to be treated in accordance with law, is the inalienable right of every citizen.",
     chapter: "Part I",
-    href: article("4"),
   },
   {
     number: "8",
     title: "Laws inconsistent with fundamental rights",
     summary: "A law, or a custom, that is inconsistent with the fundamental rights is void to the extent of that inconsistency.",
     chapter: "Part II",
-    href: article("8"),
   },
-  { number: "9", title: "Security of person", summary: "No person shall be deprived of life or liberty save in accordance with law.", chapter: "Part II", href: article("9") },
+  { number: "9", title: "Security of person", summary: "No person shall be deprived of life or liberty save in accordance with law.", chapter: "Part II" },
   {
     number: "10-A",
     title: "Right to a fair trial",
     summary: "For the determination of civil rights and obligations, or in a criminal charge, a person is entitled to a fair trial and due process.",
     chapter: "Part II",
-    href: article("10a"),
   },
-  { number: "25", title: "Equality of citizens", summary: "All citizens are equal before the law and are entitled to equal protection of the law.", chapter: "Part II", href: article("25") },
+  { number: "25", title: "Equality of citizens", summary: "All citizens are equal before the law and are entitled to equal protection of the law.", chapter: "Part II" },
   {
     number: "184",
     title: "Original jurisdiction of the Supreme Court",
     summary: "Article 184 includes the Supreme Court's original jurisdiction where the question is of public importance and relates to the enforcement of fundamental rights.",
     chapter: "Part VII",
-    href: article("184"),
   },
   {
     number: "199",
     title: "Jurisdiction of a High Court",
     summary: "Article 199 is the writ jurisdiction of a High Court, including an order directed to a person performing functions in connection with the affairs of the Federation or a Province.",
     chapter: "Part VII",
-    href: article("199"),
   },
 ];
 
 const KEY = {
   eyebrow: "Key articles",
   title: "The articles people open in the Constitution",
-  description: "The Constitution is arranged in articles, not sections. Each article linked here has its own page with the wording and a plain summary.",
+  description: "The Constitution is arranged in articles, not sections. Each card gives the heading of the article and a plain summary.",
   sections: KEY_SECTIONS,
-  linkLabel: "Read the article",
   askCard: {
     title: "Looking for another article?",
     body: "Describe the question in plain words. The answer names the article, and you read it yourself.",
@@ -84,30 +77,13 @@ const KEY = {
 };
 
 const CHAPTERS: ActChapter[] = [
-  { number: "I", title: "Introductory", range: "Articles 1 to 6", keySections: [{ label: "4", href: article("4") }] },
-  {
-    number: "II",
-    title: "Fundamental rights and principles of policy",
-    range: "Articles 7 to 40",
-    keySections: [
-      { label: "8", href: article("8") },
-      { label: "9", href: article("9") },
-      { label: "25", href: article("25") },
-    ],
-  },
+  { number: "I", title: "Introductory", range: "Articles 1 to 6", keySections: [{ label: "4" }] },
+  { number: "II", title: "Fundamental rights and principles of policy", range: "Articles 7 to 40", keySections: [{ label: "8" }, { label: "9" }, { label: "25" }] },
   { number: "III", title: "The Federation of Pakistan", range: "Articles 41 to 100" },
   { number: "IV", title: "Provinces", range: "Articles 101 to 140-A" },
   { number: "V", title: "Relations between the Federation and the Provinces", range: "Articles 141 to 159" },
   { number: "VI", title: "Finance, property, contracts and suits", range: "Articles 160 to 174" },
-  {
-    number: "VII",
-    title: "The judicature",
-    range: "Articles 175 to 212-B",
-    keySections: [
-      { label: "184", href: article("184") },
-      { label: "199", href: article("199") },
-    ],
-  },
+  { number: "VII", title: "The judicature", range: "Articles 175 to 212-B", keySections: [{ label: "184" }, { label: "199" }] },
   { number: "VIII", title: "Elections", range: "Articles 213 to 226" },
   { number: "IX", title: "Islamic provisions", range: "Articles 227 to 231" },
   { number: "X", title: "Emergency provisions", range: "Articles 232 to 237" },
@@ -179,7 +155,6 @@ const ROWS: SiteZFoldRow[] = [
     points: [["Article 184: the Supreme Court."], ["Article 199: a High Court."], ["Both sit in Part VII."]],
     image: { src: assetUrl("home/cta-court.webp"), alt: "Lawyers walking up the marble steps of a high court in the morning" },
     icon: "scroll",
-    link: { label: "Read Article 199", href: article("199") },
   },
   {
     id: "statutes",

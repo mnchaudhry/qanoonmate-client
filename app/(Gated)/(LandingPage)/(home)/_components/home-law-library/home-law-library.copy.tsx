@@ -17,7 +17,7 @@ export const LIBRARY_COLLECTION_COPY: Record<LibraryCollectionId, LibraryCollect
     imageAlt: 'Shelves of green statute volumes with one open on a ledge',
     rows: [
       { label: 'What is inside', text: 'Every Act in the library, split into its numbered sections.' },
-      { label: 'Each section', text: 'Has its own page with its number, heading and full text.' },
+      { label: 'Key sections', text: 'Listed on the page of the Act with the number, the heading and a plain summary.' },
     ],
     popularLabel: 'Most read',
     popular: ['Pakistan Penal Code', 'Code of Criminal Procedure', 'Code of Civil Procedure', 'Constitution of Pakistan'],

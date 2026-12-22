@@ -23,7 +23,6 @@ export interface ActKeySection {
   summary: string;
   punishment?: string;
   chapter: string;
-  href: string;
 }
 
 export interface ActKeySectionsProps {
@@ -32,15 +31,18 @@ export interface ActKeySectionsProps {
   title: string;
   description?: string;
   sections: ActKeySection[];
-  linkLabel: string;
   askCard: { title: string; body: string; link: Site.SiteLink };
+}
+
+export interface ActChapterSection {
+  label: string;
 }
 
 export interface ActChapter {
   number: string;
   title: string;
   range: string;
-  keySections?: Site.SiteLink[];
+  keySections?: ActChapterSection[];
 }
 
 export interface ActChaptersProps {

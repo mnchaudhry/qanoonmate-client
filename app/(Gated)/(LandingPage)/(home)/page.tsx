@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import { assetUrl } from "@/lib/assets"
+import { publishedBlogLinks } from "../blogs/_content/blog-posts/blog-posts.utils"
 import About from "./_components/About"
 // import ChatBotButton from "./_components/ChatBotButton"
 import HomeAnswerDemo from "./_components/home-answer-demo"
@@ -71,7 +72,7 @@ export default function Home() {
         <HomeLawyers />
         <CtaBand tone="background" {...HOME_CTA_BAND} analyticsSection="home_cta_band" />
         <SitePricing tone="surface" />
-        <SiteBlogs tone="background" {...HOME_BLOG_COPY} posts={HOME_BLOG_POSTS} guides={HOME_POPULAR_GUIDES} />
+        <SiteBlogs tone="background" {...HOME_BLOG_COPY} posts={publishedBlogLinks(HOME_BLOG_POSTS)} guides={HOME_POPULAR_GUIDES} />
         <StructuredData data={toFaqStructuredData(HOME_FAQ_ITEMS)} />
         <SiteFaq tone="surface" {...HOME_FAQ_COPY} items={HOME_FAQ_ITEMS} />
         <SiteExploreMore tone="background" title={HOME_EXPLORE_TITLE} links={HOME_EXPLORE_LINKS} />
