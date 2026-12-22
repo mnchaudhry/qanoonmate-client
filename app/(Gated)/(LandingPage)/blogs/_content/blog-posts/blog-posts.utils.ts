@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/lib/site-metadata.constants";
 import type { Metadata } from "next";
 import { assetUrl } from "@/lib/assets";
 import { siteTitle } from "@/lib/site-metadata";
@@ -7,7 +8,7 @@ import { resolveInlineImages } from "../blog-source/blog-source.utils";
 import { BLOG_AUTHOR_NAME, BLOG_HUB_PATH } from "./blog-posts.constants";
 import type { BlogCategorySection, BlogPost, BlogSearchEntry } from "./blog-posts.types";
 
-const siteBase = () => (process.env.NEXT_PUBLIC_BASE_URL || "https://qanoonmate.com").replace(/\/$/, "");
+const siteBase = () => SITE_ORIGIN;
 
 const loadPosts = (): BlogPost[] => {
   const source = loadBlogSource();

@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/lib/site-metadata.constants";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import StructuredData from "@/components/structured-data";
@@ -19,8 +20,8 @@ const SalaryTaxPage = () => {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: (process.env.NEXT_PUBLIC_BASE_URL || "https://qanoonmate.com").replace(/\/$/, "") },
-            { "@type": "ListItem", position: 2, name: SALARY_TAX_COPY.crumb, item: `${(process.env.NEXT_PUBLIC_BASE_URL || "https://qanoonmate.com").replace(/\/$/, "")}/tools/salary-tax-calculator` },
+            { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
+            { "@type": "ListItem", position: 2, name: SALARY_TAX_COPY.crumb, item: `${SITE_ORIGIN}/tools/salary-tax-calculator` },
           ],
         }}
       />

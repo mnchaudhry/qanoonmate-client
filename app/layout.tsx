@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { Figtree, Inter, Nunito, Poppins } from "next/font/google";
 import type React from "react";
+import { SITE_ORIGIN } from "@/lib/site-metadata.constants";
 import "./globals.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Toaster } from "react-hot-toast";
+import { assetUrl } from "@/lib/assets";
 import AnalyticsProvider from "@/wrappers/analytics-provider";
 import PostHogProvider from "@/wrappers/post-hog-provider";
 import StateProvider from "@/wrappers/state-provider";
-import { assetUrl } from "@/lib/assets";
 
 const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-inter", display: "swap" });
 
@@ -26,11 +27,11 @@ export const metadata: Metadata = {
   creator: "QanoonMate",
   publisher: "QanoonMate",
   formatDetection: { email: false, address: false, telephone: false },
-  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "https://qanoonmate.com"),
+  metadataBase: new URL(SITE_ORIGIN),
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: process.env.NEXT_PUBLIC_BASE_URL || "https://qanoonmate.com",
+    url: SITE_ORIGIN,
     siteName: "QanoonMate",
     title: "QanoonMate - AI-Powered Legal Platform for Pakistan",
     description: "Legal access simplified. QanoonMate is Pakistan's leading legal tech platform that connects users with qualified lawyers and provides AI-driven legal solutions.",

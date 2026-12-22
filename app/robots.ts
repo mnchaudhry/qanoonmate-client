@@ -1,7 +1,8 @@
+import { SITE_ORIGIN } from "@/lib/site-metadata.constants";
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://qanoonmate.com";
+  const baseUrl = SITE_ORIGIN;
 
   return {
     rules: [
