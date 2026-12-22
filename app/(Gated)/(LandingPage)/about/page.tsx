@@ -1,17 +1,17 @@
-import type { Metadata } from "next";
+import { sitePageMetadata } from "@/lib/site-metadata";
+import SiteBreadcrumbSchema from "../_components/site-kit/site-breadcrumb-schema";
 import AboutPage from "./_components/about-page";
 import { ABOUT_COPY } from "./_content/about.copy";
 
-const URL = "https://qanoonmate.com/about";
+const PATH = "/about";
 
-export const metadata: Metadata = {
-  title: ABOUT_COPY.seo.title,
-  description: ABOUT_COPY.seo.description,
-  alternates: { canonical: URL },
-  openGraph: { title: ABOUT_COPY.seo.title, description: ABOUT_COPY.seo.description, url: URL, type: "website" },
-  twitter: { card: "summary_large_image", title: ABOUT_COPY.seo.title, description: ABOUT_COPY.seo.description },
-};
+export const metadata = sitePageMetadata({ title: ABOUT_COPY.seo.title, description: ABOUT_COPY.seo.description, path: PATH });
 
-const Page = () => <AboutPage />;
+const Page = () => (
+  <>
+    <SiteBreadcrumbSchema trail={[{ name: "About", path: PATH }]} />
+    <AboutPage />
+  </>
+);
 
 export default Page;

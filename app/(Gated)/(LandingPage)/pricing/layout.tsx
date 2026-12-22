@@ -1,27 +1,20 @@
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { sitePageMetadata } from "@/lib/site-metadata";
+import SiteBreadcrumbSchema from "../_components/site-kit/site-breadcrumb-schema";
 
-export const metadata: Metadata = {
+const PATH = "/pricing";
+
+export const metadata = sitePageMetadata({
   title: "QanoonMate pricing: credits for legal AI in Pakistan",
   description: "Buy QanoonMate credits once and use them for legal AI answers, document summaries and lawyer consultations. Reading Pakistani law is always free.",
-  alternates: { canonical: "https://qanoonmate.com/pricing" },
-  openGraph: {
-    title: "QanoonMate pricing: credits for legal AI in Pakistan",
-    description: "Buy credits once and use them for legal AI answers, document summaries and lawyer consultations. Reading the law is free.",
-    type: "website",
-    url: "https://qanoonmate.com/pricing",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "QanoonMate pricing: credits for legal AI in Pakistan",
-    description: "Buy credits once and use them for legal AI answers, document summaries and lawyer consultations. Reading the law is free.",
-  },
-};
+  path: PATH,
+});
 
-interface PricingLayoutProps {
-  children: ReactNode;
-}
+const PricingLayout = ({ children }: { children: ReactNode }) => (
+  <>
+    <SiteBreadcrumbSchema trail={[{ name: "Pricing", path: PATH }]} />
+    {children}
+  </>
+);
 
-export default function PricingLayout({ children }: PricingLayoutProps) {
-  return children;
-}
+export default PricingLayout;

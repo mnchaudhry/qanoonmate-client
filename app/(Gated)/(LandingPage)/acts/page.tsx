@@ -1,22 +1,17 @@
-import type { Metadata } from "next";
-import { Suspense } from "react";
+import { sitePageMetadata } from "@/lib/site-metadata";
+import SiteBreadcrumbSchema from "../_components/site-kit/site-breadcrumb-schema";
 import ActsHub from "./_components/acts-hub";
 import { ACTS_HUB_COPY } from "./_content/acts-hub.copy";
 
-const URL = "https://qanoonmate.com/acts";
+const PATH = "/acts";
 
-export const metadata: Metadata = {
-  title: ACTS_HUB_COPY.seo.title,
-  description: ACTS_HUB_COPY.seo.description,
-  alternates: { canonical: URL },
-  openGraph: { title: ACTS_HUB_COPY.seo.title, description: ACTS_HUB_COPY.seo.description, url: URL, type: "website" },
-  twitter: { card: "summary_large_image", title: ACTS_HUB_COPY.seo.title, description: ACTS_HUB_COPY.seo.description },
-};
+export const metadata = sitePageMetadata({ title: ACTS_HUB_COPY.seo.title, description: ACTS_HUB_COPY.seo.description, path: PATH });
 
 const ActsPage = () => (
-  <Suspense>
+  <>
+    <SiteBreadcrumbSchema trail={[{ name: "Acts", path: PATH }]} />
     <ActsHub />
-  </Suspense>
+  </>
 );
 
 export default ActsPage;

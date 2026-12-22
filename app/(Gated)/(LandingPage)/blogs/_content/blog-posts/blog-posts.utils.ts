@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { assetUrl } from "@/lib/assets";
+import { siteTitle } from "@/lib/site-metadata";
 import { BLOG_HUB_DESCRIPTION, BLOG_HUB_TITLE } from "../../_components/blog-hub-hero/blog-hub-hero.copy";
-import { BLOG_AUTHOR_NAME, BLOG_HUB_PATH } from "./blog-posts.constants";
 import { loadBlogSource } from "../blog-source";
 import { resolveInlineImages } from "../blog-source/blog-source.utils";
+import { BLOG_AUTHOR_NAME, BLOG_HUB_PATH } from "./blog-posts.constants";
 import type { BlogCategorySection, BlogPost, BlogSearchEntry } from "./blog-posts.types";
-import { assetUrl } from "@/lib/assets";
 
 const siteBase = () => (process.env.NEXT_PUBLIC_BASE_URL || "https://qanoonmate.com").replace(/\/$/, "");
 
@@ -66,7 +67,7 @@ const absoluteUrl = (path: string) => (/^https?:\/\//.test(path) ? path : `${sit
 export const blogHubMetadata = (): Metadata => {
   const image = loadPosts()[0]?.image;
   return {
-    title: BLOG_HUB_TITLE,
+    title: siteTitle(BLOG_HUB_TITLE),
     description: BLOG_HUB_DESCRIPTION,
     alternates: { canonical: BLOG_HUB_PATH },
     openGraph: {
@@ -85,7 +86,7 @@ export const blogHubMetadata = (): Metadata => {
 export const blogPostMetadata = (post: BlogPost): Metadata => {
   const path = blogPostPath(post.slug);
   return {
-    title: post.title,
+    title: siteTitle(post.title),
     description: post.description,
     alternates: { canonical: path },
     authors: [{ name: post.authorName }],

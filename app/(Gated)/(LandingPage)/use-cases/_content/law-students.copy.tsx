@@ -6,11 +6,14 @@ const ASK_HREF = "/chat";
 
 export const LAW_STUDENTS_USE_CASE: UseCaseContent = {
   slug: "law-students",
-  seo: { title: "QanoonMate for law students", description: "Law students ask which Act or judgment covers a class topic, then open that source and read it. Reading the statute is free." },
+  seo: {
+    title: "QanoonMate for law students in Pakistan",
+    description: "Law students ask which Act or judgment covers a class topic, then open that source and read it. Reading the statute is free.",
+  },
   hero: {
     crumb: "Law students",
     eyebrow: "For law students",
-    title: "QanoonMate for law students",
+    title: "QanoonMate for law students in Pakistan",
     lead: "QanoonMate for law students names the Act or the judgment behind a class topic, so you can open that source and read it.",
     primary: { label: "Ask a legal question", href: ASK_HREF },
     secondary: { label: "Read the Constitution", href: SITE_HREFS.constitution },

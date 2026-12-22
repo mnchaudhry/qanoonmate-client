@@ -1,17 +1,17 @@
-import type { Metadata } from "next";
+import { sitePageMetadata } from "@/lib/site-metadata";
+import SiteBreadcrumbSchema from "../_components/site-kit/site-breadcrumb-schema";
 import GuidesHub from "./_components/guides-hub";
 import { GUIDES_HUB_COPY } from "./_content/guides-hub.copy";
 
-const URL = "https://qanoonmate.com/guides";
+const PATH = "/guides";
 
-export const metadata: Metadata = {
-  title: GUIDES_HUB_COPY.seo.title,
-  description: GUIDES_HUB_COPY.seo.description,
-  alternates: { canonical: URL },
-  openGraph: { title: GUIDES_HUB_COPY.seo.title, description: GUIDES_HUB_COPY.seo.description, url: URL, type: "website" },
-  twitter: { card: "summary_large_image", title: GUIDES_HUB_COPY.seo.title, description: GUIDES_HUB_COPY.seo.description },
-};
+export const metadata = sitePageMetadata({ title: GUIDES_HUB_COPY.seo.title, description: GUIDES_HUB_COPY.seo.description, path: PATH });
 
-const GuidesPage = () => <GuidesHub />;
+const GuidesPage = () => (
+  <>
+    <SiteBreadcrumbSchema trail={[{ name: "Guides", path: PATH }]} />
+    <GuidesHub />
+  </>
+);
 
 export default GuidesPage;

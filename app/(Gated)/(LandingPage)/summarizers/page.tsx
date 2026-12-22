@@ -7,7 +7,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { useAnalytics } from "@/hooks/use-analytics";
 import { clearCurrentSummary, fetchSummaryStats, fetchUserSummaries } from "@/store/reducers/summary-slice";
 import type { AppDispatch, RootState } from "@/store/store";
-import LandingPageHeader from "../_components/landing-page-header";
 import Dropbox from "./_components/dropbox";
 import EmptyState from "./_components/empty-state";
 import SummarizerSidebar from "./_components/summarizer-sidebar";
@@ -50,11 +49,6 @@ const Summarizers = () => {
 
   return (
     <section className="relative bg-background antialiased min-h-screen !pt-0">
-      <LandingPageHeader
-        title="Legal AI Summarizers"
-        description="Discover our AI-powered summarizers that condense complex legal documents into concise, easy-to-understand summaries. Save time and enhance your understanding of legal texts."
-      />
-
       <div className="container mx-auto">
         {/* Mobile type selector chips */}
         <div className="px-4 md:px-6 py-4 md:hidden">
@@ -62,25 +56,29 @@ const Summarizers = () => {
             <button
               onClick={() => handleTypeChange("act")}
               className={`flex items-center gap-2 px-2 py-1 rounded-lg border whitespace-nowrap ${selectedType === "act" ? "bg-primary/10 border-primary text-primary" : "border-border"}`}
-             type="button">
+              type="button"
+            >
               <ScrollText className="w-4 h-4" /> Act
             </button>
             <button
               onClick={() => handleTypeChange("case")}
               className={`flex items-center gap-2 px-2 py-1 rounded-lg border whitespace-nowrap ${selectedType === "case" ? "bg-primary/10 border-primary text-primary" : "border-border"}`}
-             type="button">
+              type="button"
+            >
               <Gavel className="w-4 h-4" /> Case
             </button>
             <button
               onClick={() => handleTypeChange("document")}
               className={`flex items-center gap-2 px-2 py-1 rounded-lg border whitespace-nowrap ${selectedType === "document" ? "bg-primary/10 border-primary text-primary" : "border-border"}`}
-             type="button">
+              type="button"
+            >
               <FileText className="w-4 h-4" /> Document
             </button>
             <button
               onClick={() => handleTypeChange("topic")}
               className={`flex items-center gap-2 px-2 py-1 rounded-lg border whitespace-nowrap ${selectedType === "topic" ? "bg-primary/10 border-primary text-primary" : "border-border"}`}
-             type="button">
+              type="button"
+            >
               <BookOpenText className="w-4 h-4" /> Topic
             </button>
           </div>
