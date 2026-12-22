@@ -1,16 +1,21 @@
-import type { Metadata } from "next";
+import { sitePageMetadata } from "@/lib/site-metadata";
+import SiteBreadcrumbSchema from "../_components/site-kit/site-breadcrumb-schema";
 import SiteLegalPage from "../_components/site-kit/site-legal-page";
 import { TERMS_COPY } from "./_content/terms.copy";
 
-const URL = "https://qanoonmate.com/terms-of-services";
+const PATH = "/terms-of-services";
 
-export const metadata: Metadata = {
+export const metadata = sitePageMetadata({
   title: "Terms of service for using QanoonMate",
   description: "The terms that govern your use of QanoonMate: accounts, credits and payments, content you post, and why QanoonMate does not give legal advice.",
-  alternates: { canonical: URL },
-  openGraph: { title: "Terms of service for using QanoonMate", description: "The terms that govern your use of QanoonMate: accounts, credits and payments, content you post, and why QanoonMate does not give legal advice.", url: URL, type: "website" },
-};
+  path: PATH,
+});
 
-const Page = () => <SiteLegalPage {...TERMS_COPY} />;
+const Page = () => (
+  <>
+    <SiteBreadcrumbSchema trail={[{ name: "Terms of service", path: PATH }]} />
+    <SiteLegalPage {...TERMS_COPY} />
+  </>
+);
 
 export default Page;

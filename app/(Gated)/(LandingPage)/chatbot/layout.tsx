@@ -1,30 +1,20 @@
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { assetUrl } from "@/lib/assets";
+import { sitePageMetadata } from "@/lib/site-metadata";
+import SiteBreadcrumbSchema from "../_components/site-kit/site-breadcrumb-schema";
 
-export const metadata: Metadata = {
+const PATH = "/chatbot";
+
+export const metadata = sitePageMetadata({
   title: "AI Legal Assistant - Get Instant Legal Advice",
-  description: "Chat with our AI-powered legal assistant for instant answers to your legal questions. Get preliminary legal guidance 24/7 from QanoonMate's advanced AI trained on Pakistani law.",
-  keywords: "AI legal assistant, legal chatbot, instant legal advice, automated legal help, legal AI Pakistan, 24/7 legal support, Pakistani law AI",
-  openGraph: {
-    title: "AI Legal Assistant - Get Instant Legal Advice | QanoonMate",
-    description: "Chat with our AI-powered legal assistant for instant answers to your legal questions. Get preliminary legal guidance 24/7.",
-    type: "website",
-    url: "https://qanoonmate.com/chatbot",
-    images: [{ url: assetUrl("brand/og-image.jpeg"), width: 1200, height: 630, alt: "QanoonMate AI Legal Assistant" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "AI Legal Assistant - Get Instant Legal Advice | QanoonMate",
-    description: "Chat with our AI-powered legal assistant for instant answers to your legal questions.",
-    images: [assetUrl("brand/og-image.jpeg")],
-  },
-};
+  description: "Chat with the QanoonMate AI legal assistant for answers to your questions about Pakistani law, with preliminary guidance available 24/7.",
+  path: PATH,
+});
 
-interface ChatbotLayoutProps {
-  children: ReactNode;
-}
+const ChatbotLayout = ({ children }: { children: ReactNode }) => (
+  <>
+    <SiteBreadcrumbSchema trail={[{ name: "AI legal assistant", path: PATH }]} />
+    {children}
+  </>
+);
 
-export default function ChatbotLayout({ children }: ChatbotLayoutProps) {
-  return children;
-}
+export default ChatbotLayout;

@@ -15,7 +15,6 @@ import { useAnalytics } from "@/hooks/use-analytics";
 import { useDebounce } from "@/hooks/use-debounce";
 import { fetchDictionaryTerms } from "@/store/reducers/dictionary-slice";
 import type { AppDispatch, RootState } from "@/store/store";
-import LandingPageHeader from "../_components/landing-page-header";
 import DictionaryGrid from "./_components/dictionary-grid";
 import DictionarySidebar from "./_components/dictionary-sidebar";
 import TermCard from "./_components/term-card";
@@ -141,7 +140,6 @@ const LegalDictionary = () => {
 
   return (
     <section className="relative bg-background antialiased min-h-screen !pt-0 pb-20">
-      <LandingPageHeader title="Legal Dictionary" description="Explore our comprehensive legal dictionary to understand key legal terms and concepts." />
       <div className="container mx-auto px-6 py-8">
         {/* Mobile Filters: search + dropdown */}
         <div className="md:hidden mb-6">

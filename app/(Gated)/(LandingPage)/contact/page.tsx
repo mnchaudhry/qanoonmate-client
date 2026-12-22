@@ -1,19 +1,20 @@
-import type { Metadata } from "next";
+import { sitePageMetadata } from "@/lib/site-metadata";
+import SiteBreadcrumbSchema from "../_components/site-kit/site-breadcrumb-schema";
 import ContactPage from "./_components/contact-page";
 
-export const metadata: Metadata = {
+const PATH = "/contact";
+
+export const metadata = sitePageMetadata({
   title: "Contact QanoonMate: email and support",
   description: "Contact QanoonMate about your account, credits or joining as a lawyer. Email contact@qanoonmate.com or message us on social media.",
-  alternates: { canonical: "https://qanoonmate.com/contact" },
-  openGraph: {
-    title: "Contact QanoonMate: email and support",
-    description: "Contact QanoonMate about your account, credits or joining as a lawyer.",
-    type: "website",
-    url: "https://qanoonmate.com/contact",
-  },
-  twitter: { card: "summary", title: "Contact QanoonMate: email and support", description: "Contact QanoonMate about your account, credits or joining as a lawyer." },
-};
+  path: PATH,
+});
 
 export default function Page() {
-  return <ContactPage />;
+  return (
+    <>
+      <SiteBreadcrumbSchema trail={[{ name: "Contact", path: PATH }]} />
+      <ContactPage />
+    </>
+  );
 }

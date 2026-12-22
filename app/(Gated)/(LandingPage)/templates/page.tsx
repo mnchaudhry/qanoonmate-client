@@ -15,7 +15,6 @@ import { useAnalytics } from "@/hooks/use-analytics";
 import { useDebounce } from "@/hooks/use-debounce";
 import { getDrafts } from "@/store/reducers/draft-slice";
 import type { AppDispatch, RootState } from "@/store/store";
-import LandingPageHeader from "../_components/landing-page-header";
 import DraftGrid from "./_components/draft-grid";
 import DraftSidebar from "./_components/draft-sidebar";
 
@@ -93,7 +92,6 @@ const Drafts = () => {
     setPage(urlPage);
   }, [urlSearch, urlCategory, urlFormat, urlIsFree, urlSort, urlView, urlPage]);
 
-
   const handleSearch = (value: string) => {
     setSearch(value);
     setPage(1);
@@ -148,8 +146,6 @@ const Drafts = () => {
 
   return (
     <section className="relative bg-background antialiased min-h-screen !pt-0 pb-20">
-      <LandingPageHeader title="Legal Drafts" description="Explore our collection of legal drafts, including contracts, agreements, and templates, designed to simplify your legal processes." />
-
       <div className="container mx-auto px-6 py-8">
         {/* Mobile Filters: search + dropdown */}
         <div className="md:hidden mb-6">

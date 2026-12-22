@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
 import SiteHubHero from "../../../_components/site-kit/site-hub-hero";
 import SiteSection from "../../../_components/site-kit/site-section";
 import { ACT_PAGES } from "../../_content/act-pages";
@@ -35,7 +36,9 @@ const ActsHub = () => (
         <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">{ACTS_HUB_COPY.libraryLead}</p>
       </div>
     </div>
-    <ActsLibrary />
+    <Suspense>
+      <ActsLibrary />
+    </Suspense>
   </>
 );
 

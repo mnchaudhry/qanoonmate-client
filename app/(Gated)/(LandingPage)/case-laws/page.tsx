@@ -15,7 +15,6 @@ import { useAnalytics } from "@/hooks/use-analytics";
 import { useDebounce } from "@/hooks/use-debounce";
 import { fetchCaseLaws } from "@/store/reducers/case-law-slice";
 import type { AppDispatch, RootState } from "@/store/store";
-import LandingPageHeader from "../_components/landing-page-header";
 import CaseLawGrid from "./_components/case-law-grid";
 import CaseLawList from "./_components/case-law-list";
 import CaseLawsSidebar from "./_components/case-laws-sidebar";
@@ -158,7 +157,6 @@ const CaseLaws = () => {
 
   return (
     <section className="relative bg-background antialiased min-h-screen !pt-0 pb-20">
-      <LandingPageHeader title="Pakistan Case Laws" description="Explore the legal framework of Pakistan with our comprehensive collection of case laws and judgments." />
       <div className="container mx-auto px-6 py-8">
         {/* Mobile Filters: search + dropdown */}
         <div className="md:hidden mb-6">

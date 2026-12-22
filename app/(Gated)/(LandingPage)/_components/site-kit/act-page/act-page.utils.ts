@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteTitle } from "@/lib/site-metadata";
 import { toFaqStructuredData } from "../site-faq/site-faq.utils";
 import type { ActPageContent } from "./act-page.types";
 
@@ -6,7 +7,7 @@ export const actPageMetadata = (page: ActPageContent): Metadata => {
   const image = { url: page.hero.image.src, width: 1200, height: 896, alt: page.hero.image.alt };
 
   return {
-    title: page.title,
+    title: siteTitle(page.title),
     description: page.description,
     alternates: { canonical: page.path },
     openGraph: { title: page.title, description: page.description, url: page.path, type: "website", images: [image] },

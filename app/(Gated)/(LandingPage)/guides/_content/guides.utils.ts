@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteTitle } from "@/lib/site-metadata";
 import { BAIL_GUIDE } from "./bail.copy";
 import { COMPANY_REGISTRATION_GUIDE } from "./company-registration.copy";
 import { DIVORCE_KHULA_GUIDE } from "./divorce-and-khula.copy";
@@ -35,7 +36,7 @@ export const getGuide = (slug: string) => GUIDES.find((guide) => guide.slug === 
 export const guideMetadata = (guide: GuideContent): Metadata => {
   const path = `/guides/${guide.slug}`;
   return {
-    title: guide.seo.title,
+    title: siteTitle(guide.seo.title),
     description: guide.seo.description,
     alternates: { canonical: path },
     openGraph: { title: guide.seo.title, description: guide.seo.description, url: path, type: "article", images: [{ url: guide.hero.image.src, alt: guide.hero.image.alt }] },

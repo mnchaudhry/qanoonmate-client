@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sitePageMetadata, siteTitle } from "@/lib/site-metadata";
 import { CHATGPT_COMPARE } from "./chatgpt.copy";
 import type { CompareContent } from "./compare.types";
 import { DIGILAWYER_COMPARE } from "./digilawyer.copy";
@@ -18,7 +19,7 @@ export const getCompare = (slug: string) => COMPARES.find((item) => item.slug ==
 export const compareMetadata = (item: CompareContent): Metadata => {
   const path = `/compare/${item.slug}`;
   return {
-    title: item.seo.title,
+    title: siteTitle(item.seo.title),
     description: item.seo.description,
     alternates: { canonical: path },
     openGraph: { title: item.seo.title, description: item.seo.description, url: path, type: "website", images: [{ url: item.verdictImage.src, alt: item.verdictImage.alt }] },
@@ -26,13 +27,4 @@ export const compareMetadata = (item: CompareContent): Metadata => {
   };
 };
 
-export const compareHubMetadata = (): Metadata => {
-  const hub = COMPARE_HUB;
-  return {
-    title: hub.seo.title,
-    description: hub.seo.description,
-    alternates: { canonical: "/compare" },
-    openGraph: { title: hub.seo.title, description: hub.seo.description, url: "/compare", type: "website" },
-    twitter: { card: "summary_large_image", title: hub.seo.title, description: hub.seo.description },
-  };
-};
+export const compareHubMetadata = (): Metadata => sitePageMetadata({ title: COMPARE_HUB.seo.title, description: COMPARE_HUB.seo.description, path: "/compare" });

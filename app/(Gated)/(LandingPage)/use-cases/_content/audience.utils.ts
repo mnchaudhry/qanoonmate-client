@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sitePageMetadata, siteTitle } from "@/lib/site-metadata";
 import type { UseCaseContent } from "./audience.types";
 import { BUSINESSES_USE_CASE } from "./businesses.copy";
 import { USE_CASES_HUB } from "./hub.copy";
@@ -17,7 +18,7 @@ export const getUseCase = (slug: string) => USE_CASES.find((item) => item.slug =
 export const casePageMetadata = (item: UseCaseContent): Metadata => {
   const path = `/use-cases/${item.slug}`;
   return {
-    title: item.seo.title,
+    title: siteTitle(item.seo.title),
     description: item.seo.description,
     alternates: { canonical: path },
     openGraph: { title: item.seo.title, description: item.seo.description, url: path, type: "website", images: [{ url: item.hero.image.src, alt: item.hero.image.alt }] },
@@ -25,13 +26,4 @@ export const casePageMetadata = (item: UseCaseContent): Metadata => {
   };
 };
 
-export const caseHubMetadata = (): Metadata => {
-  const hub = USE_CASES_HUB;
-  return {
-    title: hub.seo.title,
-    description: hub.seo.description,
-    alternates: { canonical: "/use-cases" },
-    openGraph: { title: hub.seo.title, description: hub.seo.description, url: "/use-cases", type: "website" },
-    twitter: { card: "summary_large_image", title: hub.seo.title, description: hub.seo.description },
-  };
-};
+export const caseHubMetadata = (): Metadata => sitePageMetadata({ title: USE_CASES_HUB.seo.title, description: USE_CASES_HUB.seo.description, path: "/use-cases" });

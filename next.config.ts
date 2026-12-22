@@ -1,5 +1,24 @@
 import type { NextConfig } from "next";
 
+const PRIVATE_SOURCES = [
+  "/admin/:path*",
+  "/client/:path*",
+  "/lawyer/:path*",
+  "/auth/:path*",
+  "/chat/:path*",
+  "/profile/:path*",
+  "/settings/:path*",
+  "/payment-success",
+  "/payment-cancel",
+  "/payment-failed",
+  "/blogs/write",
+  "/beta",
+  "/request-beta",
+  "/coming-soon-example",
+  "/under-maintenance",
+  "/lawyers/:username/book",
+];
+
 const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
@@ -35,6 +54,7 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "origin-when-cross-origin" },
         ],
       },
+      ...PRIVATE_SOURCES.map((source) => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] })),
       { source: "/sitemap.xml", headers: [{ key: "Cache-Control", value: "public, max-age=3600, s-maxage=3600" }] },
       { source: "/robots.txt", headers: [{ key: "Cache-Control", value: "public, max-age=86400, s-maxage=86400" }] },
     ];
@@ -61,7 +81,6 @@ const nextConfig: NextConfig = {
       { source: "/info/terms-of-services", destination: "/terms-of-services", permanent: true },
     ];
   },
-
 };
 
 export default nextConfig;

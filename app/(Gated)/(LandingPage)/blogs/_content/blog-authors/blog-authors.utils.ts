@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { assetUrl } from "@/lib/assets";
+import { siteTitle } from "@/lib/site-metadata";
+import { SITE_SHARE_IMAGE } from "@/lib/site-metadata.constants";
 import { getBlogPosts } from "../blog-posts/blog-posts.utils";
 import { loadBlogSource } from "../blog-source";
 import type { BlogAuthorProfile } from "./blog-authors.types";
-import { assetUrl } from "@/lib/assets";
 
 const loadAuthors = (): BlogAuthorProfile[] => loadBlogSource().authors.map((author) => ({ ...author, avatar: assetUrl(author.avatar) }));
 
@@ -21,8 +23,14 @@ export const blogAuthorMetadata = (slug: string): Metadata => {
   if (!author) return {};
   const title = `${author.name}, ${author.role.toLowerCase()} at QanoonMate`;
   const description = author.bio;
-  const url = `https://qanoonmate.com${blogAuthorPath(author.slug)}`;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, type: "profile" }, twitter: { card: "summary", title, description } };
+  const url = blogAuthorPath(author.slug);
+  return {
+    title: siteTitle(title),
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, type: "profile", images: [SITE_SHARE_IMAGE] },
+    twitter: { card: "summary_large_image", title, description, images: [SITE_SHARE_IMAGE.url] },
+  };
 };
 
 export const blogAuthorStructuredData = (slug: string) => {
