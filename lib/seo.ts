@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/lib/site-metadata.constants";
 import type { Metadata } from "next";
 import { assetUrl } from "./assets";
 import type { SEOConfig } from "./seo.types";
@@ -7,7 +8,7 @@ import type { SEOConfig } from "./seo.types";
 
 const defaultConfig = {
   siteName: "QanoonMate",
-  baseUrl: process.env.NEXT_PUBLIC_BASE_URL || "https://qanoonmate.com",
+  baseUrl: SITE_ORIGIN,
   defaultImage: assetUrl("brand/og-image.jpeg"),
   twitterHandle: "@qanoonmate",
 };

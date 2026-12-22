@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/lib/site-metadata.constants";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import StructuredData from "@/components/structured-data";
@@ -7,7 +8,7 @@ import SiteSection from "../../../../_components/site-kit/site-section";
 import { GRATUITY_COPY } from "./gratuity.copy";
 import GratuityCalculator from "./gratuity-calculator";
 
-const origin = () => (process.env.NEXT_PUBLIC_BASE_URL || "https://qanoonmate.com").replace(/\/$/, "");
+const origin = () => SITE_ORIGIN;
 
 const GratuityPage = () => {
   const copy = GRATUITY_COPY;

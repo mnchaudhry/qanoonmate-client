@@ -1,9 +1,10 @@
+import { SITE_ORIGIN } from "@/lib/site-metadata.constants";
 import { assetUrl } from "@/lib/assets";
 
 export const organizationStructuredData = {
   "@type": "Organization",
   name: "QanoonMate",
-  url: "https://qanoonmate.com",
+  url: SITE_ORIGIN,
   logo: assetUrl("brand/logo.png"),
   description: "Pakistan's leading legal tech platform providing AI-driven legal solutions, lawyer consultations, and comprehensive legal database access.",
   contactPoint: { "@type": "ContactPoint", telephone: "+92-XXX-XXXXXXX", contactType: "customer service", availableLanguage: ["English", "Urdu"] },
@@ -14,9 +15,9 @@ export const organizationStructuredData = {
 export const websiteStructuredData = {
   "@type": "WebSite",
   name: "QanoonMate",
-  url: "https://qanoonmate.com",
+  url: SITE_ORIGIN,
   description: "AI-powered legal platform for Pakistan providing instant legal advice, lawyer consultations, and comprehensive legal database.",
-  potentialAction: { "@type": "SearchAction", target: "https://qanoonmate.com/search?q={search_term_string}", "query-input": "required name=search_term_string" },
+  potentialAction: { "@type": "SearchAction", target: `${SITE_ORIGIN}/search?q={search_term_string}`, "query-input": "required name=search_term_string" },
 };
 
 export const legalServiceStructuredData = {

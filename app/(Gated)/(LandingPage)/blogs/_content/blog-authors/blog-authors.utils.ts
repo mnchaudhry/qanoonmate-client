@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/lib/site-metadata.constants";
 import type { Metadata } from "next";
 import { assetUrl } from "@/lib/assets";
 import { siteTitle } from "@/lib/site-metadata";
@@ -44,7 +45,7 @@ export const blogAuthorStructuredData = (slug: string) => {
       name: author.name,
       jobTitle: author.role,
       description: author.bio,
-      image: `https://qanoonmate.com${author.avatar}`,
+      image: `${SITE_ORIGIN}${author.avatar}`,
       worksFor: { "@type": "Organization", name: "QanoonMate" },
     },
   };

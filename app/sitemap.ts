@@ -1,9 +1,10 @@
+import { SITE_ORIGIN } from "@/lib/site-metadata.constants";
 import type { MetadataRoute } from "next";
 import { blogAuthorPath, getBlogAuthors } from "./(Gated)/(LandingPage)/blogs/_content/blog-authors/blog-authors.utils";
 import { getBlogPosts } from "./(Gated)/(LandingPage)/blogs/_content/blog-posts/blog-posts.utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://qanoonmate.com";
+  const baseUrl = SITE_ORIGIN;
 
   // Static routes
   const staticRoutes = [

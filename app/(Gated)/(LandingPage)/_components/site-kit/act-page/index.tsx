@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/lib/site-metadata.constants";
 import { publishedBlogLinks } from "@/app/(Gated)/(LandingPage)/blogs/_content/blog-posts/blog-posts.utils";
 import StructuredData from "@/components/structured-data";
 import SiteBlogs from "../site-blogs";
@@ -15,7 +16,7 @@ import type { ActPageContent } from "./act-page.types";
 import { actPageStructuredData } from "./act-page.utils";
 
 const ActPage = ({ page }: { page: ActPageContent }) => {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://qanoonmate.com";
+  const baseUrl = SITE_ORIGIN;
 
   return (
     <>

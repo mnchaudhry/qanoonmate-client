@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/lib/site-metadata.constants";
 import type { Metadata } from "next";
 import { siteTitle } from "@/lib/site-metadata";
 import { BAIL_GUIDE } from "./bail.copy";
@@ -27,7 +28,7 @@ const GUIDES: GuideContent[] = [
   INHERITANCE_GUIDE,
 ];
 
-const siteOrigin = () => (process.env.NEXT_PUBLIC_BASE_URL || "https://qanoonmate.com").replace(/\/$/, "");
+const siteOrigin = () => SITE_ORIGIN;
 
 export const getGuides = () => GUIDES;
 

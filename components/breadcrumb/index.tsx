@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/lib/site-metadata.constants";
 import { ChevronRight, Home } from "lucide-react";
 import Link from "next/link";
 import type React from "react";
@@ -19,7 +20,7 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, className = "" }) => {
   // Generate structured data for breadcrumbs
   const breadcrumbStructuredData = {
     "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.label, item: item.href === "/" ? undefined : `https://qanoonmate.com${item.href}` })),
+    itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.label, item: item.href === "/" ? undefined : `${SITE_ORIGIN}${item.href}` })),
   };
 
   return (
