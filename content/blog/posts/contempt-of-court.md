@@ -5,6 +5,7 @@ publishedAt: 2026-12-23
 author: ahmed-raza
 category: courts
 cluster: C12
+draft: true
 image:
   key: blog/contempt-of-court/cover.webp
   alt: "Lawyers in black gowns standing before an empty judges' bench in an old courtroom"
