@@ -5,6 +5,7 @@ publishedAt: 2026-12-24
 author: ahmed-raza
 category: property
 cluster: C4
+draft: true
 image:
   key: blog/property-tax-punjab/cover.webp
   alt: "Rooftops of a dense residential neighbourhood in morning haze, with water tanks and a minaret"

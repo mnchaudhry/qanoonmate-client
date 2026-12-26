@@ -5,6 +5,7 @@ publishedAt: 2026-12-24
 author: ahmed-raza
 category: criminal-law
 cluster: C7
+draft: true
 image:
   key: blog/section-144-crpc/cover.webp
   alt: "Police barricades across a nearly empty street at dusk, with closed shops on both sides"

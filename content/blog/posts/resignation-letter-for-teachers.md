@@ -5,6 +5,7 @@ publishedAt: 2026-12-23
 author: hira-khan
 category: employment
 cluster: C10
+draft: true
 image:
   key: blog/resignation-letter-for-teachers/cover.webp
   alt: "A teacher seen from behind in an empty classroom, reading a letter by the window"

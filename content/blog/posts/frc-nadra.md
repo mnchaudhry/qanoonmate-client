@@ -5,6 +5,7 @@ publishedAt: 2026-12-24
 author: hira-khan
 category: inheritance
 cluster: C3
+draft: true
 image:
   key: blog/frc-nadra/cover.webp
   alt: "A family of four seen from behind, holding hands in a registration centre with service counters"

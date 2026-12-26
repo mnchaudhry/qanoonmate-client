@@ -5,6 +5,7 @@ publishedAt: 2026-12-23
 author: ahmed-raza
 category: courts
 cluster: C14
+draft: true
 image:
   key: blog/free-legal-advice-in-pakistan/cover.webp
   alt: "A lawyer in a black gown and a woman in a chador talking at a small table under a large tree"
