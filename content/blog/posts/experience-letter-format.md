@@ -2,6 +2,7 @@
 title: Experience letter format in Pakistan (sample)
 description: A ready experience letter sample for Pakistan, what each line should say, and when the law makes your employer give you a service certificate.
 publishedAt: 2026-12-21
+updatedAt: 2026-12-28
 author: hira-khan
 category: employment
 cluster: C10
@@ -61,7 +62,7 @@ No Pakistani law defines these terms. In everyday practice:
 | Letter | What it says | Who usually issues it |
 |---|---|---|
 | Experience letter | Your designation, dates and duties | HR, when you leave or on request |
-| Relieving letter | Your resignation was accepted, your last day, and dues are cleared | HR, at exit. Some employers combine it with the experience letter |
+| Relieving letter | Your resignation was accepted, your last day, and dues are cleared | HR, at exit. Some employers combine it with the experience letter. Teachers can ask for both in their [resignation letter](/blogs/resignation-letter-for-teachers) |
 | Reference letter | An opinion of your work and skills | Your manager, personally |
 | Service certificate | The statutory term for a record of service at the end of employment | The employer, under the Standing Orders |
 
@@ -73,10 +74,10 @@ For government jobs, check the job advert. The Federal Public Service Commission
 
 The Standing Orders laws give a permanent worker in a covered establishment the right to a service certificate when employment ends. None of them sets a format or a number of days.
 
-- **1968 Ordinance.** Standing Order 19 of the [Industrial and Commercial Employment (Standing Orders) Ordinance 1968](https://khalidzafar.com/wp-content/files_mf/1530866979TheIndustrialandCommercialEmploymentStandingOrdersOrdinance1968.pdf) entitles every permanent workman to a service certificate on dismissal, discharge, retrenchment or retirement. It covers establishments with 20 or more workers. Resignation is not on that list. It still applies in Islamabad, and in Punjab until the Labour Code is notified.
+- **1968 Ordinance.** Standing Order 19 of the [Industrial and Commercial Employment (Standing Orders) Ordinance 1968](https://khalidzafar.com/wp-content/files_mf/1530866979TheIndustrialandCommercialEmploymentStandingOrdersOrdinance1968.pdf) entitles every permanent workman to a service certificate on dismissal, discharge, retrenchment or retirement. It covers establishments with 20 or more workers. Resignation is not on that list. It still applies in Islamabad, and in Punjab until the Labour Code takes effect.
 - **Sindh.** Standing Order 17 of the [Sindh Terms of Employment (Standing Orders) Act 2015](https://www.sindhlaws.gov.pk/Setup/Publications_SindhCode/PUB-NEW-18-000108.pdf) adds "cessation of relationship for any reason", so a worker who resigns is covered too. It applies to establishments with 10 or more workers, and names schools, hospitals and banks as commercial establishments.
 - **Balochistan.** Standing Order 23 of the [Balochistan Standing Orders Act 2021](https://pabalochistan.gov.pk/storage/4225/2021-07-19_09_54_53_cfe51.pdf) uses the 1968 wording, for establishments with 10 or more workers.
-- **Punjab.** The Punjab Labour Code 2026 (Act IX of 2026) received assent on 10 February 2026. It replaces Punjab's separate labour laws only once the government notifies it, and until then the existing law stays in force ([ABS & Co, April 2026](https://absco.pk/insights/the-punjab-labour-code-2026-a-transformative-shift-in-employment-law-and-workplace-regulation/)). Check whether the Code has been notified before relying on either.
+- **Punjab.** The Punjab Labour Code 2026 (Act IX of 2026) received assent on 10 February 2026. It replaces Punjab's separate labour laws only once the government notifies it, and until then the existing law stays in force ([ABS & Co, April 2026](https://absco.pk/insights/the-punjab-labour-code-2026-a-transformative-shift-in-employment-law-and-workplace-regulation/)). In May 2026 it was [reported as notified and enforced](https://dunyanews.tv/amp/english/954213.php), but we could not find the notification itself. Check with the labour department before relying on either.
 
 These rules protect permanent workers. Probationers, temporary and contract staff, managers with hiring and firing power, and government employees under service rules are outside them. They can still ask, and most employers issue the letter anyway.
 
