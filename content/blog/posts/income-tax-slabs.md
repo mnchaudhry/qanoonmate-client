@@ -2,6 +2,7 @@
 title: "Tax card 2026-27: salary tax slabs in Pakistan"
 description: "The 2026-27 salary tax slabs under the Finance Act 2026, what changed from 2025-26, and worked monthly examples."
 publishedAt: 2026-12-20
+updatedAt: 2026-12-29
 author: ahmed-raza
 category: tax
 cluster: C8
@@ -14,7 +15,7 @@ image:
 
 The tax card for 2026-27 (1 July 2026 to 30 June 2027) is the table below. A salaried person pays nothing on the first Rs 600,000 a year and a top rate of 35% above Rs 7,000,000. The Finance Act 2026 cut the rates on four middle slabs and removed the 9% surcharge for salaried people ([KPMG, Brief of Finance Act 2026, July 2026](https://assets.kpmg.com/content/dam/kpmgsites/pk/pdf/2026/07/A%20Brief%20of%20Finance%20Act%202026.pdf.coredownload.inline.pdf)).
 
-To see your own figure without doing the arithmetic, put your salary into the [salary tax calculator](/tools/salary-tax-calculator), which uses these slabs. The rest of this post explains how the slabs work, shows what changed from 2025-26 and works two monthly examples. Slabs were checked against the sources below on 19 December 2026 and are reviewed after every June budget.
+To see your own figure without doing the arithmetic, put your salary into the [salary tax calculator](/tools/salary-tax-calculator), which uses these slabs. If you do not file yet, see [how to become a filer](/blogs/how-to-become-a-filer). The rest of this post explains how the slabs work, shows what changed from 2025-26 and works two monthly examples. Slabs were checked against the sources below on 19 December 2026 and are reviewed after every June budget.
 
 ## Salary tax slabs for 2026-27
 
