@@ -2,7 +2,7 @@
 title: Experience letter format in Pakistan (sample)
 description: A ready experience letter sample for Pakistan, what each line should say, and when the law makes your employer give you a service certificate.
 publishedAt: 2026-12-21
-updatedAt: 2026-12-28
+updatedAt: 2027-01-01
 author: hira-khan
 category: employment
 cluster: C10
@@ -52,6 +52,8 @@ Every name and number above is made up. Replace them with yours.
 - **Signature, name, designation and stamp.** The signer should be HR or a manager with authority to speak for the company.
 
 Leave your salary out unless the body you are applying to asks for it in the letter. Otherwise ask for a separate salary certificate if a bank or embassy needs one.
+
+If you haven't resigned yet, start with the [resignation letter format](/blogs/resignation-letter-format), which asks for this certificate.
 
 Your final settlement is a separate matter from the letter. If you are owed gratuity, the [gratuity calculator](/tools/gratuity-calculator) works out the amount from your last wage and years of service.
 

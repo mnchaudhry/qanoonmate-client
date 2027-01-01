@@ -2,6 +2,7 @@
 title: "Resignation letter for teachers: 3 samples for Pakistan"
 description: "Copy a resignation letter for teachers in Pakistan: private school with notice, immediate for health reasons, or government school through the proper channel."
 publishedAt: "2026-12-28"
+updatedAt: "2027-01-01"
 author: hira-khan
 category: employment
 cluster: C10
@@ -14,7 +15,7 @@ image:
 
 A resignation letter for teachers needs five things: your post, a clear line that you are resigning, your last working day, an offer to hand over your classes, and a request for your dues and documents. Keep it to one page and address it to the principal. A government teacher writes to the authority that can accept the resignation and sends the letter through the school head.
 
-Pick the sample that fits your job. For the wider law on private jobs, see the [labour laws guide](/guides/labour-laws).
+Pick the sample that fits your job. For other private jobs, use the general [resignation letter format](/blogs/resignation-letter-format). For the wider law on private jobs, see the [labour laws guide](/guides/labour-laws).
 
 ## Sample 1: private school, with notice
 

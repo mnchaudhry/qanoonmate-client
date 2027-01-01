@@ -2,6 +2,7 @@
 title: "Property tax in Punjab: rates, exemptions and how to pay"
 description: "How yearly property tax in Punjab is worked out from the DC value, the rates and Rs 5 million exemption, surcharge dates, online payment and appeals."
 publishedAt: "2026-12-29"
+updatedAt: 2027-01-01
 author: "ahmed-raza"
 category: "property"
 cluster: "C4"
@@ -115,5 +116,7 @@ Appealing does not pause the bill (section 11), so pay on time, and civil courts
 The federal rows come from KPMG's [summary of the Finance Act 2026](https://assets.kpmg.com/content/dam/kpmgsites/pk/pdf/2026/07/A%20Brief%20of%20Finance%20Act%202026.pdf.coredownload.inline.pdf). For yearly federal tax on what you earn, see our post on [income tax slabs](/blogs/income-tax-slabs).
 
 The yearly tax still matters when you sell. Section 16-A of the 1958 Act bars the registering authority from registering a sale, gift or exchange until outstanding property tax is paid. Clear arrears before you sell, and ask for paid challans before you buy.
+
+Selling at a profit also brings a federal tax: see [gain tax on property](/blogs/gain-tax-on-property).
 
 This post is general information about property tax in Punjab, not legal or tax advice on your property. Confirm rates and dates with your Excise office before you pay. More laws and guides are on the [home page](/).

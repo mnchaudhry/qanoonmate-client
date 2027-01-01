@@ -2,7 +2,7 @@
 title: Haq mehr in Islam and in Pakistani law
 description: What haq mehr is in Islam, how the nikah nama records it, when a wife can claim it in Pakistan, and what happens to it in khula.
 publishedAt: 2026-12-01
-updatedAt: 2026-12-18
+updatedAt: 2027-01-01
 author: hira-khan
 category: marriage
 cluster: C1
@@ -54,7 +54,7 @@ The wife can forgive part of her mehr of her own free will. The Quran says that 
 
 Unpaid mehr is claimed in a family court. Dower is one of the matters listed in the schedule of the [West Pakistan Family Courts Act 1964](https://thelex.live/wp-content/uploads/2023/03/West-Pakistan-Family-Courts-Act-1964.pdf), alongside maintenance and dissolution of marriage. If the husband does not pay, the court can have the decree recovered as arrears of land revenue (section 13 of the Act). Ask the [legal AI chat](/features/legal-ai-chat) to explain which section fits your situation before you see a lawyer.
 
-There is a time limit. Under Article 104 of the Limitation Act 1908, a suit for deferred mehr must be filed within three years of the marriage ending by death or divorce. In a 2024 case the Sindh High Court counted this three-year period from the date of a khula decree, though the claim there was for dowry articles ([Sindh High Court, 2024](https://caselaw.shc.gov.pk/caselaw/view-file/MjE3Mjc3Y2Ztcy1kYzgz)). For prompt mehr the period is counted from a different point, so speak to a lawyer early.
+There is a time limit. Under Article 104 of the Limitation Act 1908, a suit for deferred mehr must be filed within three years of the marriage ending by death or divorce. In a 2024 case the Sindh High Court counted this three-year period from the date of a khula decree, though the claim there was for dowry articles ([Sindh High Court, 2024](https://caselaw.shc.gov.pk/caselaw/view-file/MjE3Mjc3Y2Ztcy1kYzgz)). For prompt mehr the period is counted from a different point, so speak to a lawyer early. In February 2026 the Islamabad High Court held in [Asia Ijaz](https://mis.ihc.gov.pk/attachments/judgements/199574/1/Wp-2561-2025_639076260372843160.pdf) that this limitation rule could not defeat a widow's claim to deferred dower, but that is one High Court ruling, so still file within three years.
 
 ## Mehr in khula and second marriage
 

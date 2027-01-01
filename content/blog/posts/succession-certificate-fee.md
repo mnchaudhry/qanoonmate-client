@@ -2,6 +2,7 @@
 title: NADRA succession certificate fee and documents
 description: The reported NADRA succession certificate fee, the documents every heir needs, how long it takes, and when NADRA sends you to court instead.
 publishedAt: 2026-12-21
+updatedAt: 2027-01-01
 author: hira-khan
 category: inheritance
 cluster: C3
@@ -95,5 +96,7 @@ If someone objects after the certificate is issued, Sindh gives 30 days to go to
 ## Before you go to the NADRA centre
 
 Check the FRC first, collect the original asset papers, and get the authorisation letter attested. Ask the counter for the current fee in writing.
+
+If you are the widow, check [the wife's share in her husband's property](/blogs/wife-share-in-husband-property) before you file.
 
 This post is general information about the NADRA succession process. It is not advice on your family's estate. If an heir objects or the FRC is wrong, talk to a lawyer before you file. You can also [ask QanoonMate](/) which Act covers your case.
