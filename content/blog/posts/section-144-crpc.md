@@ -2,6 +2,7 @@
 title: "Section 144 in Pakistan: meaning, limits and penalty"
 description: "Section 144 lets the government ban gatherings or other acts for a short time. Who can impose it in each province, how long it lasts and the penalty."
 publishedAt: "2026-12-29"
+updatedAt: 2027-01-01
 author: ahmed-raza
 category: criminal-law
 cluster: C7
@@ -102,5 +103,7 @@ You must have known about the order. The prosecution does not have to show that 
 The useful questions are who signed the order, whether the law gave them that power, what facts it states, and whether it has outlived its time limit. Short orders can expire before a hearing, so see a lawyer quickly. Follow the order unless a court suspends it.
 
 **In Islamabad**, a ban made under the 2024 Act has its own route: a revision before the Chief Commissioner within 15 days of the order. A refusal or other order of the district magistrate under that Act can be appealed to the Chief Commissioner within 15 days.
+
+Terrorism cases are a separate matter with their own courts and bail rules: see the [Anti Terrorism Act 1997](/blogs/anti-terrorism-act-1997).
 
 This post is general information about section 144 and not legal advice on your case. Orders change at short notice, so check the current notification for your district. Start from the [home page](/) for the law library.
